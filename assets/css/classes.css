@@ -383,7 +383,11 @@
     align-items: start;
   }
   .cl-hub .cl-stage__image { aspect-ratio: 1; grid-row: span 2; }
-  .cl-hub .cl-stage__act .hb-btn { min-height: 44px; }
+  .cl-hub .cl-stage__act .hb-btn { min-height: 44px; white-space: normal; text-align: center; }
+}
+@media (max-width: 360px) {
+  .cl-hub .cl-stage__image { grid-row: auto; }
+  .cl-hub .cl-stage .cl-stage__act { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .cl-hub .cl-stage { padding-block: 20px; }

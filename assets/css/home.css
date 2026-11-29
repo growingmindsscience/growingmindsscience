@@ -142,6 +142,10 @@
   }
 }
 @keyframes hero-settle { from { opacity: 0; transform: translateY(var(--hero-rise, 16px)); } }
+/* Paint the mobile hero image as soon as it decodes. Its annotations still draw in. */
+@media (max-width: 760px) and (min-height: 540px) {
+  html.anim .hero__piece { animation: none; }
+}
 @keyframes hero-draw { from { stroke-dashoffset: 1; opacity: 0; } 3% { opacity: 1; } }
 @keyframes hero-set { from { opacity: 0; transform: translateY(5px); } }
 @keyframes hero-drift { to { translate: 0 28px; } }

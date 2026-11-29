@@ -35,8 +35,9 @@
   function enter(el) { el.classList.add("is-in"); }
   if (root.classList.contains("anim") && "IntersectionObserver" in window && rises.length) {
     var fold = window.innerHeight || root.clientHeight;
-    // Read every position first, then write, so the page lays out once.
-    var held = rises.filter(function (el) { return el.getBoundingClientRect().top >= fold; });
+    // The homepage rise elements all follow the playground story. Leave their
+    // initial visibility check to the observer instead of laying out the page.
+    var held = body.classList.contains("fg--home") ? rises : rises.filter(function (el) { return el.getBoundingClientRect().top >= fold; });
     rises.forEach(function (el) { if (held.indexOf(el) === -1) enter(el); });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -138,17 +139,13 @@
     var heroMoves = root.classList.contains("anim");
     var heroStage = heroPlate.querySelector(".hero__stage");
     if (heroMoves && heroStage && "IntersectionObserver" in window) {
-      var stageBox = heroStage.getBoundingClientRect();
-      var inView = Math.min(stageBox.bottom, window.innerHeight || root.clientHeight) - Math.max(stageBox.top, 0);
-      if (inView < stageBox.height * 0.9) {
-        heroPlate.classList.add("is-waiting");
-        var heroSeen = new IntersectionObserver(function (entries) {
-          if (!entries[0].isIntersecting) return;
-          heroPlate.classList.remove("is-waiting");
-          heroSeen.disconnect();
-        }, { threshold: 0.9 });
-        heroSeen.observe(heroStage);
-      }
+      heroPlate.classList.add("is-waiting");
+      var heroSeen = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        heroPlate.classList.remove("is-waiting");
+        heroSeen.disconnect();
+      }, { threshold: 0.9 });
+      heroSeen.observe(heroStage);
     }
     var heroStep = "";
     var redraw = function (n) {

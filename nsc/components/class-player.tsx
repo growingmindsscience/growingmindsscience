@@ -1,7 +1,7 @@
 "use client";
 
 import { track } from "@/components/track";
-import { useEffect, useRef, useState, type ComponentRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentRef, type MouseEvent } from "react";
 import MuxPlayer from "@mux/mux-player-react";
 import type { ClassCourseSlug } from "@/lib/classes";
 import { sitePath } from "@/lib/site";
@@ -29,7 +29,7 @@ function LessonPoster({ label, title, minutes, resume, loading, onPlay }: {
   minutes?: number | null;
   resume: boolean;
   loading: boolean;
-  onPlay: () => void;
+  onPlay: (event: MouseEvent<HTMLButtonElement>) => void;
 }) {
   return (
     <div className="ink-band ink-grid absolute inset-0 flex flex-col justify-between gap-3 bg-ink-800 p-4 text-on-dark sm:p-8">
@@ -87,6 +87,8 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
   posterMinutes?: number | null;
 }) {
   const player = useRef<ComponentRef<typeof MuxPlayer>>(null);
+  const playerRegion = useRef<HTMLDivElement>(null);
+  const moveFocusOnStart = useRef(false);
   const [started, setStarted] = useState(false);
   const [playback, setPlayback] = useState<PlaybackInfo | null>(null);
   const [loadError, setLoadError] = useState<LoadError | null>(null);
@@ -107,6 +109,12 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
   const position = useRef(startTime);
   const endpoint = `/nsc/api/classes/${courseSlug}/lessons/${lessonId}`;
   const playbackUrl = preview ? `/nsc/api/classes/${courseSlug}/preview/playback` : `${endpoint}/playback`;
+
+  useLayoutEffect(() => {
+    if (!started || !moveFocusOnStart.current) return;
+    moveFocusOnStart.current = false;
+    playerRegion.current?.focus({ preventScroll: true });
+  }, [started]);
 
   useEffect(() => {
     let live = true;
@@ -171,7 +179,8 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
   }
 
   // The click is the user gesture the browser needs to start playback with sound.
-  function startPlaying() {
+  function startPlaying(event: MouseEvent<HTMLButtonElement>) {
+    moveFocusOnStart.current = document.activeElement === event.currentTarget;
     setStarted(true);
     void Promise.resolve(player.current?.play()).catch(() => { /* the player's own Play control is still there */ });
   }
@@ -211,7 +220,7 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
     media = (
       <div className="relative aspect-video w-full overflow-hidden rounded-card bg-ink-800">
         {playback && (
-          <div inert={!started} className="size-full">
+          <div ref={playerRegion} role="group" aria-label="Lesson video" tabIndex={-1} inert={!started} className="size-full focus-visible:-outline-offset-4 focus-visible:outline-on-dark">
             <MuxPlayer
               ref={player}
               className="block aspect-video w-full overflow-hidden rounded-card"

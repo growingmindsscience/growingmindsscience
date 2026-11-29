@@ -60,6 +60,7 @@
   .pg-live .pg-stage { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); overflow: hidden; background: var(--pg-ground); }
   .fg .pg-live .pg-beats { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; height: 100%; margin: 0; }
   .pg-live .pg-beat { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); column-gap: clamp(24px, 4vw, 64px); align-items: center; min-height: 0; }
+  .pg-live:not([data-beat]) .pg-beat:not(:first-child) :is(.pg-cam, .pg-text) { opacity: 0; }
   .pg-live .pg-text { min-height: 15.5rem; }
   .fg .pg-live .pg-line { margin-top: 14px; font-size: clamp(1.875rem, 1rem + 2.5vw, 3.25rem); line-height: 1.1; letter-spacing: -0.022em; }
   /* The caption is sized from its own column, so the longest line (the last beat) never
@@ -81,6 +82,7 @@
   .pg-live .pg-progress { position: absolute; z-index: 2; left: 0; bottom: clamp(24px, 6vh, 56px); display: flex; gap: 8px; }
   .pg-progress i { width: 28px; height: 2px; border-radius: 1px; background: var(--border); transition: background-color 240ms ease; }
   .pg-progress i.is-on { background: var(--forest); }
+  .pg-live:not([data-beat]) .pg-progress i:first-child { background: var(--forest); }
 }
 
 /* The handoff: the moment the reader just watched is a lesson in the toddler class. */
