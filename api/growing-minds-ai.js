@@ -1,10 +1,7 @@
 export const config = { runtime: "edge" };
 
 import {
-  base64UrlDecode,
-  base64UrlEncode,
-  constantTimeEqual,
-  hmacSha256,
+  isValidEmail,
   jsonResponse,
   parseJsonBody,
   sameOriginJsonGuard,
@@ -13,6 +10,8 @@ import {
 import { retrieve, formatContext } from "./_retrieval.js";
 import { clientKey, createSharedDailyAllowance, createWindowLimiter } from "./_ratelimit.js";
 import { LIMITS, anthropicToOpenAiStream, sanitizeHistory } from "./_ai-chat.js";
+
+import { checkSubscriberEntitlement, readValidToken } from "./_stripe-subscriptions.js";
 
 const SYSTEM_PROMPT = `You are Ask the research, a developmental science tutor for From Little Onward, a parent education platform grounded in developmental neuroscience, child development research, and 50+ years of rigorous published science.
 
@@ -268,13 +267,14 @@ const MESSAGES = {
   unavailable: "Ask the research couldn't answer right now. Please try again.",
 };
 
-function sseResponse(body, status = 200) {
+function sseResponse(body, status = 200, extraHeaders = {}) {
   return new Response(body, {
     status,
     headers: {
       "Content-Type": "text/event-stream; charset=utf-8",
       "Cache-Control": "no-cache, no-transform",
       "X-Accel-Buffering": "no",
+      ...extraHeaders,
     },
   });
 }
@@ -282,7 +282,7 @@ function sseResponse(body, status = 200) {
 // Errors travel on the SSE channel the chat page already listens on, so they
 // render like any other message. `code` lets the page react, for example by
 // forgetting a saved access code that no longer works.
-function errorSSE(message, code, status) {
+function errorSSE(message, code, status, extraHeaders) {
   const enc = new TextEncoder();
   const stream = new ReadableStream({
     start(ctrl) {
@@ -290,26 +290,19 @@ function errorSSE(message, code, status) {
       ctrl.close();
     },
   });
-  return sseResponse(stream, status);
+  return sseResponse(stream, status, extraHeaders);
 }
 
 async function verifySubscriberToken(token) {
   const sessionSecret = String(process.env.GMS_SESSION_SECRET || "").trim();
-  const value = String(token || "").trim();
-  if (!sessionSecret || !value || value.length > 1024) return false;
+  const stripeKey = process.env.STRIPE_SECRET_KEY;
+  if (!sessionSecret || !stripeKey) return null;
 
-  const [payload, signature] = value.split(".");
-  if (!payload || !signature) return false;
+  const claims = await readValidToken(token, sessionSecret);
+  if (!claims || !isValidEmail(claims.email)) return false;
 
-  const expected = base64UrlEncode(await hmacSha256(sessionSecret, payload));
-  if (!constantTimeEqual(signature, expected)) return false;
-
-  try {
-    const data = JSON.parse(new TextDecoder().decode(base64UrlDecode(payload)));
-    return data?.type === "subscriber" && data.exp && data.exp >= Math.floor(Date.now() / 1000);
-  } catch (_) {
-    return false;
-  }
+  const check = await checkSubscriberEntitlement(claims, stripeKey, AbortSignal.timeout(2500));
+  return check.error ? null : check.active;
 }
 
 /**
@@ -413,9 +406,13 @@ export default async function handler(request) {
     if (result === "locked") return errorSSE(MESSAGES.tooManyCodes, "too_many_code_attempts", 429);
     hasAccessCode = result === "ok";
   }
-  const hasSubscriberToken = await verifySubscriberToken(subscriberToken);
+  const subscriptionActive = subscriberToken && !hasAccessCode
+    ? await verifySubscriberToken(subscriberToken)
+    : null;
+  const hasSubscriberToken = subscriptionActive === true;
+  const entitlementHeaders = subscriptionActive === false ? { "X-AI-Subscription": "inactive" } : {};
   if (providedCode && !hasAccessCode && !hasSubscriberToken) {
-    return errorSSE(MESSAGES.invalidCode, "invalid_access_code", 401);
+    return errorSSE(MESSAGES.invalidCode, "invalid_access_code", 401, entitlementHeaders);
   }
 
   // Signed-in accounts with the AI (a class, a gift code, the legacy shared
@@ -433,10 +430,10 @@ export default async function handler(request) {
   if (hasAccessCode || hasSubscriberToken || (session && !session.membership)) {
     const key = session?.userId ? `account:${session.userId}` : `code:${who}`;
     questionTicket = await getClassAllowance().reserve(key);
-    if (!questionTicket) return errorSSE(MESSAGES.classLimit, "class_limit_reached", 429);
+    if (!questionTicket) return errorSSE(MESSAGES.classLimit, "class_limit_reached", 429, entitlementHeaders);
   } else if (!session) {
     questionTicket = await getFreeAllowance().reserve(who);
-    if (!questionTicket) return errorSSE(MESSAGES.freeLimit, "free_limit_reached", 429);
+    if (!questionTicket) return errorSSE(MESSAGES.freeLimit, "free_limit_reached", 429, entitlementHeaders);
   }
   const refundQuestion = () => {
     if (!questionTicket) return;
@@ -493,13 +490,13 @@ export default async function handler(request) {
     });
   } catch (_) {
     refundQuestion();
-    return errorSSE(MESSAGES.unreachable, "upstream_unavailable", 502);
+    return errorSSE(MESSAGES.unreachable, "upstream_unavailable", 502, entitlementHeaders);
   }
 
   if (!upstream.ok || !upstream.body) {
     refundQuestion();
     upstream.body?.cancel().catch(() => {});
-    return errorSSE(MESSAGES.unavailable, "upstream_unavailable", 502);
+    return errorSSE(MESSAGES.unavailable, "upstream_unavailable", 502, entitlementHeaders);
   }
 
   // Anthropic's SSE is transformed to the OpenAI-compatible shape the chat page
@@ -509,5 +506,5 @@ export default async function handler(request) {
   // before the stream is transformed and redacted. A "sources" event goes
   // first; the page shows it under the answer once the answer has finished.
   const answer = anthropicToOpenAiStream(protectHelpLines(upstream.body), { onNoAnswer: refundQuestion });
-  return sseResponse(sources.length ? withLeadingEvent(answer, { sources }) : answer);
+  return sseResponse(sources.length ? withLeadingEvent(answer, { sources }) : answer, 200, entitlementHeaders);
 }

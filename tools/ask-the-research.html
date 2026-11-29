@@ -1353,6 +1353,7 @@
       let gotDone = false;
       let failure = null;      // { message, code }
       let sources = [];        // further reading the server sent first
+      const sentSubscriberToken = subscriberToken;
 
       try {
         const res = await fetch('/api/growing-minds-ai', {
@@ -1361,6 +1362,10 @@
           body: buildRequestBody(question),
           signal: controller.signal,
         });
+        if (sentSubscriberToken && sentSubscriberToken === subscriberToken
+            && res.headers.get('X-AI-Subscription') === 'inactive') {
+          forgetSubscriberToken();
+        }
         if (!res.body) throw new Error('No response body.');
 
         const reader = res.body.getReader();

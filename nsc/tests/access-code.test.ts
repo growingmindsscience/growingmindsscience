@@ -16,6 +16,9 @@ vi.mock("next/navigation", () => ({
     throw new Error(`REDIRECT ${url}`);
   },
 }));
+vi.mock("next/headers", () => ({
+  headers: async () => new Headers({ "x-forwarded-for": "192.0.2.42" }),
+}));
 vi.mock("next/cache", () => ({ revalidatePath: () => {} }));
 vi.mock("@/lib/auth", () => ({ requireAuth: async () => ({ id: "user-1" }) }));
 vi.mock("@/lib/supabase/server", () => ({
@@ -79,6 +82,20 @@ describe("access-code attempt limit", () => {
     expect(await takeAccessCodeAttemptWith(asRpc(counter), "user-1", new Date("2026-10-20T01:00:00Z"))).toBe("ok");
   });
 
+  it("shares the network limit across different accounts", async () => {
+    const counter = fakeCounter();
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "test-service-key");
+    try {
+      for (let i = 0; i < 40; i++) {
+        expect(await takeAccessCodeAttemptWith(asRpc(counter), `user-${i}`, day1, "192.0.2.42")).toBe("ok");
+      }
+      expect(await takeAccessCodeAttemptWith(asRpc(counter), "another", day1, "192.0.2.42")).toBe("locked");
+      expect(await takeAccessCodeAttemptWith(asRpc(counter), "another", day1, "192.0.2.43")).toBe("ok");
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("fails closed when the counter errors or throws", async () => {
     const counter = fakeCounter();
     counter.state.down = true;
@@ -96,6 +113,7 @@ describe("redeemAccessCode (account form)", () => {
 
   beforeEach(() => {
     vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "test-service-key");
     vi.stubEnv("GMS_AI_ACCESS_CODE", "the-right-code");
     counter = fakeCounter();
     db = new FakeDb({ uniques: { entitlements: [["user_id", "product_scope", "source", "source_ref"]] } });
@@ -119,7 +137,7 @@ describe("redeemAccessCode (account form)", () => {
   it("links AI for the right code while under the limit", async () => {
     expect(await submit("the-right-code")).toBe("/app/account?code=ok");
     expect(granted()).toBe(true);
-    expect(counter.calls).toHaveLength(1);
+    expect(counter.calls.map(({ args }) => args.p_limit)).toEqual([8, 40]);
   });
 
   it("counts wrong tries, then refuses even the right code for the rest of the day", async () => {
