@@ -50,6 +50,7 @@
   var live = false, frame = 0, shown = -1, target = 0, lastTime = 0, activeIndex = -1, completed = false;
   var resting = true, restTimer = 0, arrived = document.readyState === 'complete';
   var stickyTop = 0, stageHeight = 0, decoded = false;
+  var nearTrack = typeof IntersectionObserver !== 'function' || location.hash === '#' + root.id;
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function ramp(u, a, b) { var t = clamp((u - a) / (b - a)); return t * t * (3 - 2 * t); }
@@ -116,7 +117,7 @@
      Runs only while there is a gap to close. */
   function tick(now) {
     frame = 0;
-    if (!live) return;
+    if (!live || !nearTrack) return;
     var state = progress();
     target = resting ? settled(state.p) : state.p;
     var gap = target - shown;
@@ -139,13 +140,13 @@
   }
   function request() { if (live && !frame) { lastTime = performance.now(); frame = requestAnimationFrame(tick); } }
   function onScroll() {
-    if (!live) return;
+    if (!live || !nearTrack) return;
     resting = false;
     clearTimeout(restTimer);
     restTimer = setTimeout(function () { resting = true; request(); }, 160);
     request();
   }
-  function settle() { if (!live) return; measure(); shown = -1; resting = true; request(); }
+  function settle() { if (!live || !nearTrack) return; measure(); shown = -1; resting = true; request(); }
 
   function start() {
     if (live) return;
@@ -154,9 +155,11 @@
     track.style.setProperty('--pg-travel', total.toFixed(3));
     beats.forEach(function (b) { b.last = ''; });
     activeIndex = -1; shown = -1;
-    measure();
-    shown = settled(progress().p);   // first paint is already a whole beat
-    render(shown);
+    if (nearTrack) {
+      measure();
+      shown = settled(progress().p);
+      render(shown);
+    }
   }
   function stop() {
     if (!live) return;
@@ -172,6 +175,17 @@
   }
   function choose() { if (sticky && roomy.matches && !reduce.matches) start(); else stop(); }
 
+  if (!nearTrack) {
+    // Reserve the scroll track immediately, but measure and decode its contents
+    // when the reader approaches it.
+    var trackObserver = new IntersectionObserver(function (entries) {
+      if (!entries[entries.length - 1].isIntersecting) return;
+      nearTrack = true;
+      trackObserver.disconnect();
+      settle();
+    }, { rootMargin: '360px 0px' });
+    trackObserver.observe(track);
+  }
   choose();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', settle);

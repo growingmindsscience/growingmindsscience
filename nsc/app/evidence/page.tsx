@@ -4,11 +4,13 @@ import { Card, EnrichmentFooter } from "@/components/ui";
 import { brand } from "@/lib/config/brand";
 import type { Citation } from "@/lib/content-types";
 import { NORMS_SOURCES } from "@/lib/norms";
+import { DEFAULT_SITE_ORIGIN } from "@/lib/site";
 
 export const metadata = {
   title: "The evidence | Tallykin",
   description:
     "Every study behind Tallykin: the counting-ladder research, the trials behind each game, and what we deliberately left out.",
+  alternates: { canonical: `${DEFAULT_SITE_ORIGIN}/nsc/evidence` },
 };
 
 /** Display order + headings for citation groups, keyed by tag_id prefix. */
@@ -59,7 +61,7 @@ export default async function EvidencePage() {
   const { citations } = await getCitations();
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-14 px-6 py-16">
+    <main className="tallykin-public mx-auto flex min-h-screen max-w-3xl flex-col gap-14 px-6 py-16">
       <header className="flex flex-col gap-4">
         <Link href="/" className="text-sm text-ink-muted underline">
           ← {brand.productName}
