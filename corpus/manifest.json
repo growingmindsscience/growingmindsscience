@@ -1,14 +1,15 @@
 {
   "corpusVersion": 1,
   "status": "green",
-  "contentHash": "4736df5f196549b8da6dbb8c444ad5836a006d6112b5b2dc6ab5d212da056815",
+  "contentHash": "b6e1d47b28c24a7445070badff545cf05627bd9b6b9b8cf16dadae23670437e1",
   "counts": {
-    "cards": 1354,
+    "cards": 1363,
     "withExternalSource": 49,
     "externalSourceCoverage": 0.036,
     "provenance": {
       "milestone": 42,
       "uploaded-source": 1294,
+      "claim": 9,
       "curated": 18
     },
     "registeredSources": 11,
