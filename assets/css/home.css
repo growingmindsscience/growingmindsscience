@@ -219,7 +219,7 @@ html:not(.anim) .label { transition: none; }
 /* ---------- 02 The Lens: the plate again, step by step ---------- */
 .lens-section { background: var(--sage-mist); }
 /* In-page links land flush under the header, with no sliver of the band above showing. */
-#class-finder, #lens, #classes { scroll-margin-top: var(--header-h); }
+#class-finder, #lens, #classes, #tools { scroll-margin-top: var(--header-h); }
 .lens-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: clamp(28px, 4vw, 48px); }
 .lens-head p { max-width: 42ch; }
 .lens__meta { margin-top: 10px; color: var(--ink-muted); font-size: 15px; }
@@ -339,10 +339,11 @@ html:not(.anim) .label { transition: none; }
 .classes .menu__bundle-facts { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 /* Bundle: the full price it is measured against, and the one recommended default. */
 .classes .price__was { margin-left: 6px; color: var(--ink-muted); font-weight: 400; text-decoration-thickness: 1px; }
-.classes .menu__pick { grid-column: 1 / -1; justify-self: start; margin-bottom: 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: var(--forest); }
+.classes .menu__pick { grid-column: 1 / -1; justify-self: start; margin-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: var(--forest); }
 .classes .menu__item .menu__go { margin-top: 20px; }
-.classes .menu__go { grid-column: 1 / -1; justify-self: start; font-size: 15px; font-weight: 500; color: var(--forest); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-.classes .menu__item:hover .menu__go { color: var(--forest-deep); text-decoration-thickness: 2px; }
+/* Desktop: a quiet outlined button, so the row's way in reads as an action (phones fill it forest below). */
+.classes .menu__go { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: var(--radius); box-shadow: inset 0 0 0 1.5px var(--forest); font-size: 15px; font-weight: 500; color: var(--forest); transition: background-color 200ms var(--ease-out); }
+.classes .menu__item:hover .menu__go { background: var(--sage-mist); color: var(--forest-deep); }
 /* A class row: the title link stretches over the row, so the whole row still opens the class,
    while the age windows inside it stay their own links to the Explore pages. */
 .classes .menu__item--class { position: relative; }
@@ -391,8 +392,14 @@ html:not(.anim) .label { transition: none; }
 /* The index of tools first, under the heading; one graded claim beside it as the proof. */
 .tools__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: start; margin-top: clamp(32px, 4vw, 56px); }
 /* A row: the situation in Inter, then the tool's name in Newsreader with one line of purpose. */
-.fg .tools__row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4px 16px; padding: 20px 0; color: var(--ink); text-decoration: none; min-height: 48px; align-items: baseline; }
-.fg .tools__row:first-child { padding-top: 0; }
+.fg .tools__row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr) auto; gap: 4px 16px; padding: 20px 0; border-top: 1px solid var(--border-soft); color: var(--ink); text-decoration: none; min-height: 48px; align-items: baseline; }
+.fg .tools__row:first-child { padding-top: 0; border-top: 0; }
+/* The lead row: the tool for a hard moment, which the hero no longer carries, named a size up. */
+.fg .tools__row--lead { padding-bottom: 28px; }
+.fg .tools__row--lead .tools__what b { font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem); }
+.tools__go { align-self: center; flex: none; fill: none; stroke: var(--forest); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms var(--ease-out); }
+.tools__row:hover .tools__go { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .tools__go { transition: none; } }
 .tools__when { color: var(--ink-muted); font-size: 15px; }
 .tools__what { display: grid; gap: 4px; }
 .tools__what b { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem); line-height: 1.15; letter-spacing: -0.01em; }
@@ -410,7 +417,7 @@ html:not(.anim) .label { transition: none; }
 .fg .grade__src a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; font-weight: 500; color: var(--research); }
 .fg .grade__src a:hover { color: var(--research); text-decoration-thickness: 2px; }
 @media (max-width: 860px) { .tools__grid { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .fg .tools__row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 12px; } .tools__when { font-size: 14px; } }
+@media (max-width: 560px) { .fg .tools__row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; column-gap: 12px; } .tools__when { font-size: 14px; } }
 
 /* ---------- 08 Trust ---------- */
 .trust { background: var(--paper-2); }
@@ -429,20 +436,21 @@ html:not(.anim) .label { transition: none; }
 .fg .trust__src:hover { color: var(--research); text-decoration-thickness: 2px; }
 @media (max-width: 860px) { .trust__grid { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- 09 Close: last photograph, text beside ---------- */
-.close { position: relative; min-height: 80svh; display: grid; align-items: end; background: var(--field-ink); color: var(--on-ink); }
-/* The walk home: anchored right so the pair sits in the left half and the statement on the right stays clear of the parent. */
-.close img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; filter: brightness(0.8); }
-/* The foliage behind the statement is busy, so an ink wash deepens toward the words and leaves the pair in daylight. */
-.close::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(25 60 57 / 0) 30%, rgb(25 60 57 / 0.62) 58%, rgb(25 60 57 / 0.86) 100%); pointer-events: none; }
-.close__inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-block: clamp(64px, 10vw, 140px) clamp(48px, 7vw, 96px); }
+/* ---------- 09 Close: the story's last beat as a plate on the ink field, text beside ---------- */
+/* field-guide.css gives .close a tall grid with deep padding; here the inner grid sets the size. */
+.close { display: block; min-height: 0; padding-block: 0; background: var(--field-ink); color: var(--on-ink); }
+/* The watercolor is painted on a ground a little lighter than Haze; drawn with darken over a true
+   Haze sheet (as .pg-cam does) the ground disappears into the sheet. */
+.fg .close__plate { margin: 0; border-radius: var(--radius-lg); overflow: hidden; background: #F8F9FB; isolation: isolate; }
+.close__plate img { display: block; width: 100%; height: auto; mix-blend-mode: darken; }
+.close__inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding-block: clamp(64px, 9vw, 128px); }
 .close__text { grid-column: 2; }
 .close h2 { color: #FFFFFF; font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4rem); line-height: 0.98; letter-spacing: -0.025em; }
 .close p { margin-top: 20px; max-width: 36ch; color: #EEF3F0; }
 .close .hb-btn { margin-top: 28px; }
 .close .close__terms { margin-top: 16px; font-size: 15px; }
-/* Phones: the photo stacks above the words, so drop field-guide.css's .close padding (it showed as an empty band) and frame the pair and the slide instead of anchoring right. */
-@media (max-width: 800px) { .close { min-height: 0; padding-block: 0; } .close img { position: relative; height: auto; aspect-ratio: 4 / 3; object-position: 25% 50%; filter: none; } .close::after { content: none; } .close__inner { display: block; padding-top: 32px; } }
+/* Phones: the plate stacks above the words. */
+@media (max-width: 800px) { .close__inner { grid-template-columns: minmax(0, 1fr); } .close__text { grid-column: 1; } }
 
 /* Age picker: one question, five ages; picking one marks the class that covers it */
 .agepick { margin-top: clamp(28px, 3vw, 40px); }
@@ -521,6 +529,8 @@ html:not(.anim) .label { transition: none; }
 .fg .finder-classes a:hover .finder-classes__name { color: var(--forest); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .finder-classes a:hover svg { transform: translateX(3px); }
 .finder-classes li.is-match a { background: var(--sage-mist); }
+.fg .finder-free { margin-top: 16px; font-size: 15px; color: var(--ink-soft); }
+.fg .finder-free a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; color: var(--forest); font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { .fg .finder-classes a, .finder-classes svg { transition: none; } }
 .class-finder .agepick { margin-top: 0; }
 .class-finder .hb-soft { margin-top: 16px; }
