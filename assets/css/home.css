@@ -219,7 +219,7 @@ html:not(.anim) .label { transition: none; }
 /* ---------- 02 The Lens: the plate again, step by step ---------- */
 .lens-section { background: var(--sage-mist); }
 /* In-page links land flush under the header, with no sliver of the band above showing. */
-#lens, #classes { scroll-margin-top: var(--header-h); }
+#class-finder, #lens, #classes { scroll-margin-top: var(--header-h); }
 .lens-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: clamp(28px, 4vw, 48px); }
 .lens-head p { max-width: 42ch; }
 .lens__meta { margin-top: 10px; color: var(--ink-muted); font-size: 15px; }
@@ -510,7 +510,6 @@ html:not(.anim) .label { transition: none; }
 
 /* An early, compact route to the class that fits the family. */
 .class-finder__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-.class-finder { scroll-margin-top: var(--header-h, 72px); }
 /* The three classes, readable before an age is chosen: rows under quiet rules. Choosing an age
    marks its class here too (home.js toggles .is-match on every [data-class-id]). */
 .finder-classes { margin-top: 24px; padding: 0; list-style: none; border-top: 1px solid var(--border-soft); max-width: 34rem; }
