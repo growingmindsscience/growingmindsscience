@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/site/hero/shared-attention-people-680.webp 680w, /assets/img/site/hero/shared-attention-people-1020.webp 1020w, /assets/img/site/hero/shared-attention-people-1360.webp 1360w" imagesizes="(min-width: 1400px) 500px, (min-width: 901px) 35vw, 66vw" fetchpriority="high" />
   <link rel="stylesheet" href="/assets/css/fg-base.css?v=ee0161fdd8" />
-  <link rel="stylesheet" href="/assets/css/home.css?v=37d7598f93" />
+  <link rel="stylesheet" href="/assets/css/home.css?v=9ccd1970f2" />
   <link rel="stylesheet" href="/assets/css/home-lens.css?v=f50abf8e55" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
 
@@ -168,7 +168,12 @@
       <div class="hb-container class-finder__grid">
         <div>
           <h2 class="hb-display hb-display--m" id="class-finder-heading">Find a class for your child’s age.</h2>
-          <p class="hb-soft">Choose their age to see a class and try a full lesson free.</p>
+          <p class="hb-soft">Three classes, one for each stage. Choose their age to see which fits, and try a full lesson free.</p>
+          <ul class="finder-classes" aria-label="The three classes">
+            <li data-class-id="infant"><a href="/classes/birth-to-12-months" data-track-cta="finder-class-infant"><span class="finder-classes__name">Birth to 12 months</span><span class="finder-classes__meta">16 lessons · $49</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a></li>
+            <li data-class-id="toddler"><a href="/classes/toddlerhood" data-track-cta="finder-class-toddler"><span class="finder-classes__name">Toddler years, 1 to 3</span><span class="finder-classes__meta">13 lessons · $49</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a></li>
+            <li data-class-id="preschool"><a href="/classes/preschool" data-track-cta="finder-class-preschool"><span class="finder-classes__name">Preschool years, 3 to 5</span><span class="finder-classes__meta">15 lessons · $49</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a></li>
+          </ul>
           <p class="class-finder__trust">Matthew McArthur · M.A. in Developmental Psychology · Two years in early intervention. <a href="/about/">Meet Matthew</a></p>
         </div>
           <div class="agepick" id="class-picker" data-agepick>
@@ -249,19 +254,6 @@
       </div>
     </section>
 
-    <!-- 05 Mission: why this exists, just before the classes -->
-    <section class="hb-section mission" id="mission" aria-labelledby="mission-heading">
-      <div class="hb-container mission__inner">
-        <h2 class="hb-display hb-display--l" id="mission-heading" data-rise style="--i:0">Why this exists.</h2>
-        <div class="mission__body">
-          <p class="mission__thesis" data-rise style="--i:1">When parents understood what was happening developmentally, hard moments made more sense.</p>
-          <p class="mission__line" data-rise style="--i:2">That pattern held across more than 100 families in early intervention, and it left parents with more ideas for what to try next.</p>
-          <p class="mission__line" data-rise style="--i:3">Children build the adults they become one ordinary day at a time, and understanding that work makes it lighter to carry.</p>
-          <p class="mission__by" data-rise style="--i:4"><img src="/assets/img/matthew-photo-400.jpg" width="400" height="499" alt="" loading="lazy" decoding="async" /><span><strong>Matthew McArthur</strong>, M.A. in Developmental Psychology. Two years coaching families in state-funded early intervention. <a href="/about/">How we teach</a></span></p>
-        </div>
-      </div>
-    </section>
-
     <!-- 06 Classes -->
     <section class="hb-section classes" id="classes" aria-labelledby="classes-heading">
       <div class="hb-container classes__grid">
@@ -325,8 +317,9 @@
         <figure class="trust__photo" data-rise style="--i:0"><img src="/assets/img/site/matthew-reading.jpg" srcset="/assets/img/site/matthew-reading-1000.jpg 1000w, /assets/img/site/matthew-reading.jpg 2000w" sizes="(min-width: 761px) 50vw, 100vw" width="2000" height="1500" alt="Matthew McArthur sits on a rug reading a board book with three young children; one toddler reaches for the page he is pointing to." loading="lazy" /></figure>
         <div>
           <h2 class="hb-display hb-display--l" id="about-heading" data-rise style="--i:1">The person behind the classes.</h2>
-          <p class="trust__para" data-rise style="--i:2">Matthew McArthur, M.A. in Developmental Psychology, has coached more than 100 families in early intervention. He turns developmental research into practical guidance for everyday parenting.</p>
-          <p class="trust__facts" data-rise style="--i:3"><span>Sources cited on every page</span><span>Educational, not clinical</span><a href="/about/">More about Matthew</a></p>
+          <p class="trust__thesis" data-rise style="--i:2">When parents understood what was happening developmentally, hard moments made more sense.</p>
+          <p class="trust__para" data-rise style="--i:3">Matthew McArthur, M.A. in Developmental Psychology, has coached more than 100 families in early intervention. He turns developmental research into practical guidance for everyday parenting.</p>
+          <p class="trust__facts" data-rise style="--i:4"><span>Sources cited on every page</span><span>Educational, not clinical</span><a href="/about/">More about Matthew</a></p>
         </div>
       </div>
     <!-- quotes:home:start -->
