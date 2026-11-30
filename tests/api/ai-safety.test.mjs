@@ -12,7 +12,7 @@ const ai = await import("../../api/growing-minds-ai.js");
 const { HELP_LINES, formatHelpLines, createHelpLineFormatter, protectHelpLines, furtherReading } = ai;
 const { anthropicToOpenAiStream } = await import("../../api/_ai-chat.js");
 const { redactPII } = await import("../../api/_pii-guard.js");
-const { retrieve, RED_FLAG_CARDS, AT_THE_EDGE_CARDS } = await import("../../api/_retrieval.js");
+const { retrieve, formatContext, RED_FLAG_CARDS, AT_THE_EDGE_CARDS } = await import("../../api/_retrieval.js");
 const { KNOWLEDGE } = await import("../../api/_knowledge-data.js");
 const { extractSystemPrompt } = await import("../../evals/lib/persona.mjs");
 
@@ -186,6 +186,43 @@ test("further reading: only listed public pages, never class chunks, at most thr
   assert.deepEqual(furtherReading(retrieve("How do I handle tantrums without giving in or yelling?", 4)), []);
   const all = furtherReading(KNOWLEDGE.filter((c) => c.source?.url).map((card) => ({ card, score: 10, matched: 3 })));
   assert.ok(all.length <= 3);
+});
+
+test("claims: every graded claim is a card whose studies each carry an https link", () => {
+  const claims = KNOWLEDGE.filter((c) => c.id.startsWith("claim-"));
+  assert.ok(claims.length >= 9);
+  for (const c of claims) {
+    assert.ok(!c.source?.url, `${c.id} must not cite its own claim page`);
+    assert.ok(c.studies.length >= 2, c.id);
+    for (const s of c.studies) assert.match(s.url, /^https:\/\/\S+$/, `${c.id}: ${s.citation}`);
+  }
+});
+
+test("claims: a claim question gets the studies behind the review, never the claim page", () => {
+  for (const q of ["Pacifier use will delay my child's speech.", "Will a pacifier delay my baby's speech?", "what does the research say about the pacifier claim"]) {
+    const r = retrieve(q, 4);
+    assert.equal(r[0].card.id, "claim-pacifiers-speech", q);
+    const reading = furtherReading(r);
+    assert.ok(reading.length > 0, q);
+    assert.ok(reading.every((s) => s.url.startsWith("https://doi.org/") || s.url.startsWith("https://www.aafp.org/")), q);
+    assert.ok(reading.every((s) => !s.url.includes("/claims/")), q);
+    assert.ok(reading.some((s) => s.label.startsWith("Burr et al. (2021)")), q);
+  }
+  const notes = formatContext(retrieve("Will a pacifier delay my baby's speech?", 4));
+  assert.ok(notes.includes("Studies behind this review:"));
+  assert.ok(notes.includes("https://doi.org/10.1159/000505266"));
+});
+
+test("further reading: a match on a common word alone lists nothing", () => {
+  // "use" sits in hundreds of cards; it once put a toddler language milestone's
+  // link under a question about baby walkers.
+  const walker = retrieve("should I use a baby walker", 4);
+  assert.ok(!walker.some((r) => r.card.id.startsWith("milestone-")));
+  assert.ok(walker.some((r) => r.card.id === "claim-baby-walkers"));
+  // Questions next to a claim but not about it get no links at all.
+  for (const q of ["do sippy cups delay speech", "does using a bottle cause speech problems"]) {
+    assert.deepEqual(furtherReading(retrieve(q, 4)), [], q);
+  }
 });
 
 test("endpoint: sends further reading first, then the answer with help lines intact", async () => {

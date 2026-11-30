@@ -16,6 +16,8 @@
 //   3. Every EXTERNAL source.url a card cites is registered + verified in
 //      corpus/citations.json (unregistered or unverified => fail).
 //   4. Every registered external source URL is well-formed.
+//   5. Every study a claim card links (card.studies) is well-formed and is one
+//      the claims artifact lists, where the claims grader requires a link.
 // METRICS (reported, not gating): source coverage, provenance mix.
 //
 // No API key. Deterministic: the manifest carries a content hash, not a wall
@@ -33,6 +35,8 @@ const CORPUS_DIR = join(ROOT, "corpus");
 const ENTRIES_DIR = join(ROOT, "library", "entries");
 
 const citations = JSON.parse(readFileSync(join(CORPUS_DIR, "citations.json"), "utf8"));
+const claimsArtifact = JSON.parse(readFileSync(join(ROOT, "keel", "artifacts", "claims", "claims.v1.json"), "utf8"));
+const claimStudyUrls = new Set(claimsArtifact.claims.flatMap((c) => c.sources.map((s) => s.url).filter(Boolean)));
 const registeredUrls = new Set(citations.sources.map((s) => s.url));
 const verifiedUrls = new Set(citations.sources.filter((s) => s.verified).map((s) => s.url));
 
@@ -63,11 +67,16 @@ if (existsSync(ENTRIES_DIR)) {
 
 // ── 3 & 4. source registration / verification / URL shape ────────────────────
 let withSource = 0;
-const provenance = { milestone: 0, "uploaded-source": 0, curated: 0 };
+const provenance = { milestone: 0, "uploaded-source": 0, claim: 0, curated: 0 };
 for (const c of KNOWLEDGE) {
   const kind = c.id.startsWith("milestone-") ? "milestone"
-    : c.id.startsWith("source-") ? "uploaded-source" : "curated";
+    : c.id.startsWith("source-") ? "uploaded-source"
+    : c.id.startsWith("claim-") ? "claim" : "curated";
   provenance[kind]++;
+  for (const s of c.studies || []) {
+    if (!/^https:\/\/\S+$/.test(s.url || "")) fail("malformed-study-url", `${c.id}: ${s.url || "(none)"}`);
+    else if (!claimStudyUrls.has(s.url)) fail("unlisted-study-url", `${c.id}: ${s.url}`);
+  }
   const url = c.source?.url;
   if (!url) continue;
   withSource++;
@@ -118,7 +127,7 @@ writeFileSync(join(CORPUS_DIR, "manifest.json"), JSON.stringify(manifest, null, 
 
 // ── report ───────────────────────────────────────────────────────────────────
 console.log(`Corpus certification — ${KNOWLEDGE.length} cards, ${libEntries.length} library entries\n`);
-console.log(`  provenance: ${provenance.milestone} milestone · ${provenance["uploaded-source"]} uploaded-source · ${provenance.curated} curated`);
+console.log(`  provenance: ${provenance.milestone} milestone · ${provenance["uploaded-source"]} uploaded-source · ${provenance.claim} claim · ${provenance.curated} curated`);
 console.log(`  external-source coverage: ${(externalCoverage * 100).toFixed(1)}%  (${withSource}/${KNOWLEDGE.length})`);
 console.log(`  registered sources: ${citations.sources.length}  |  contested claims tracked: ${manifest.counts.contestedClaims}`);
 console.log(`  content hash: ${contentHash.slice(0, 16)}…\n`);

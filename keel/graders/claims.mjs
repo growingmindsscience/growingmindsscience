@@ -52,6 +52,9 @@ export function gradeClaims(artifact) {
     if ((c.sources || []).length < 2) fail("source_count", where, String((c.sources || []).length), ">= 2 sources");
     for (const s of c.sources || []) {
       if (!s.citation || s.citation.length < 30) fail("source_citation", where, s.citation || "", "full citation");
+      // The parent AI links readers to these studies, so each one needs a link
+      // that goes to the study itself: a DOI or the publisher's page.
+      if (!/^https:\/\/\S+$/.test(s.url || "")) fail("source_url", where, s.url || "", "https link to the study");
     }
 
     const summary = c.summary_public || "";
@@ -111,6 +114,15 @@ export const CLAIM_FIXTURES = [
       const claim = c.claims.find((x) => x.grade_strength === "insufficient");
       claim.summary_public =
         "Pacifiers are completely fine for speech and there is nothing to think about here. Use them as long as you like at any age and expect no consequences of any kind for talking, hearing, or teeth. Every child develops speech at exactly the same pace regardless of what is in their mouth all day, and the research fully supports total confidence on this question, so parents should stop considering it. The entire topic can be closed and no further attention is warranted from anyone, including clinicians, because the answer is final and universal for every family in every situation, always, without exception, forever, and this paragraph must reach one hundred twenty words to exercise only the hedging rule rather than the length rule, which it now does by a comfortable margin of several words.";
+      return c;
+    },
+  },
+  {
+    name: "claims_source_without_link",
+    description: "a source with no link to the study",
+    apply(a) {
+      const c = structuredClone(a);
+      delete c.claims[0].sources[0].url;
       return c;
     },
   },
