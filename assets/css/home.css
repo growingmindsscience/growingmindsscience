@@ -525,6 +525,7 @@ html:not(.anim) .label { transition: none; }
 
 /* An early, compact route to the class that fits the family. */
 .class-finder__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.class-finder { scroll-margin-top: var(--header-h, 72px); }
 .class-finder .agepick { margin-top: 0; }
 .class-finder .hb-soft { margin-top: 16px; }
 .class-finder__trust { margin-top: 24px; max-width: 48ch; color: var(--ink-muted); font-size: 15px; line-height: 1.6; }

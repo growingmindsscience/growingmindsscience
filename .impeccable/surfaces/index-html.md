@@ -82,8 +82,9 @@ it with you." / "You look too." Name: "Joint attention, from about 12 months."
 twelve months; his call to keep or drop.) Way on: "That was an easy moment.
 Here is a harder one." to #lens.
 
-ACTIONS: "Find help for this moment" (forest button) to /tools/right-now.
-"Explore the classes" (underlined forest link) to /classes/. Existing routes.
+ACTIONS: "Find a class by age" (forest button) to #class-finder. "Help with a
+hard moment" (underlined forest link) to /tools/right-now. Swapped 2026-11-29
+after the critique: the hero's loudest action now leads to the classes.
 
 ART: one watercolor generated to match the playground story, with its two
 paintings as references. Cut into two pieces where the paper was bare (cat;
