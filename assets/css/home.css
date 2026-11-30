@@ -219,7 +219,7 @@ html:not(.anim) .label { transition: none; }
 /* ---------- 02 The Lens: the plate again, step by step ---------- */
 .lens-section { background: var(--sage-mist); }
 /* In-page links land flush under the header, with no sliver of the band above showing. */
-#lens, #classes { scroll-margin-top: var(--header-h); }
+#class-finder, #lens, #classes { scroll-margin-top: var(--header-h); }
 .lens-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: clamp(28px, 4vw, 48px); }
 .lens-head p { max-width: 42ch; }
 .lens__meta { margin-top: 10px; color: var(--ink-muted); font-size: 15px; }
@@ -318,23 +318,6 @@ html:not(.anim) .label { transition: none; }
   .seq__track, .seq__text, .seq__photo .plate__fig, .seq__dots i { transition: none; }
 }
 
-/* ---------- Why this exists: the mission on the ink field ---------- */
-/* Its own dark band, so it never reads as part of the classes heading below it. */
-.mission { background: var(--field-ink); color: var(--on-ink); }
-.mission .hb-display { color: var(--on-ink); }
-.fg .mission__body a { color: var(--on-ink); }
-.fg .mission__body a:hover { color: var(--on-ink); text-decoration-thickness: 2px; }
-.mission__inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(16px, 5vw, 80px); align-items: baseline; }
-/* The heading stays small; the founder's thesis is the statement, set at the title step. */
-.mission h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1.1; }
-.fg .mission__thesis { font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); line-height: 1.18; letter-spacing: -0.02em; max-width: 30ch; color: var(--on-ink); text-wrap: pretty; }
-.fg .mission__line + .mission__line { margin-top: 14px; }
-.fg .mission__line { margin-top: 24px; max-width: 46ch; color: var(--on-ink-soft); font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); line-height: 1.55; }
-.fg .mission__by { display: flex; align-items: center; gap: 16px; margin-top: 32px; max-width: 46ch; color: var(--on-ink-soft); font-size: 1rem; line-height: 1.5; }
-.mission__by img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; }
-.fg .mission__by strong { color: var(--on-ink); font-weight: 600; }
-.mission__body a { display: inline-block; padding-block: 12px; margin-block: -12px; }
-@media (max-width: 900px) { .mission__inner { grid-template-columns: 1fr; } }
 
 /* ---------- 06 Classes: prices like a menu ---------- */
 .classes { background: var(--paper); }
@@ -436,7 +419,9 @@ html:not(.anim) .label { transition: none; }
 .trust__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 /* The reading photograph beside the words, not across the page. */
 .trust__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 32px clamp(32px, 5vw, 80px); align-items: center; }
-.fg .trust__para { font-family: var(--font-display); font-size: clamp(1.25rem, 1rem + 1.1vw, 1.625rem); line-height: 1.35; max-width: 40ch; margin-top: 20px; }
+/* The finding the classes grew from states (Newsreader); the bio under it explains (Inter). */
+.fg .trust__thesis { font-family: var(--font-display); font-size: clamp(1.25rem, 1rem + 1.1vw, 1.625rem); line-height: 1.35; max-width: 32ch; margin-top: 20px; color: var(--ink); }
+.fg .trust__para { max-width: 46ch; margin-top: 16px; color: var(--ink-soft); font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem); line-height: 1.6; }
 .fg .trust__facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; margin-top: 24px; color: var(--ink-soft); font-size: 15px; }
 .trust__facts a { display: inline-block; padding-block: 12px; margin-block: -12px; font-weight: 500; }
 /* The article is a source, so it is research blue (DESIGN, The Research Blue Rule). */
@@ -525,6 +510,18 @@ html:not(.anim) .label { transition: none; }
 
 /* An early, compact route to the class that fits the family. */
 .class-finder__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+/* The three classes, readable before an age is chosen: rows under quiet rules. Choosing an age
+   marks its class here too (home.js toggles .is-match on every [data-class-id]). */
+.finder-classes { margin-top: 24px; padding: 0; list-style: none; border-top: 1px solid var(--border-soft); max-width: 34rem; }
+.finder-classes li { border-bottom: 1px solid var(--border-soft); }
+.fg .finder-classes a { display: flex; align-items: center; gap: 4px 16px; min-height: 56px; padding: 12px 10px; margin-inline: -10px; border-radius: 6px; color: var(--ink); text-decoration: none; transition: background-color 200ms var(--ease-out); }
+.finder-classes__name { flex: 1 1 auto; font-family: var(--font-display); font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); line-height: 1.25; }
+.finder-classes__meta { flex: none; color: var(--ink-muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.finder-classes svg { flex: none; fill: none; stroke: var(--forest); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms var(--ease-out); }
+.fg .finder-classes a:hover .finder-classes__name { color: var(--forest); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.finder-classes a:hover svg { transform: translateX(3px); }
+.finder-classes li.is-match a { background: var(--sage-mist); }
+@media (prefers-reduced-motion: reduce) { .fg .finder-classes a, .finder-classes svg { transition: none; } }
 .class-finder .agepick { margin-top: 0; }
 .class-finder .hb-soft { margin-top: 16px; }
 .class-finder__trust { margin-top: 24px; max-width: 48ch; color: var(--ink-muted); font-size: 15px; line-height: 1.6; }

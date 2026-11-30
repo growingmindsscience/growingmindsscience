@@ -53,7 +53,7 @@ const measure = page => page.evaluate(() => {
     /* naturalWidth is corrected by the sizes hint, so the file's real width is read from its name. */
     images: [...document.querySelectorAll('.hero__piece img')].map(i => ({ ok: i.complete && i.naturalWidth > 0, sharp: Number((i.currentSrc.match(/-(\d+)\.webp$/) || [])[1]) >= Math.floor(i.getBoundingClientRect().width * Math.min(devicePixelRatio, 2)), alt: i.alt })),
     hrefs: [...document.querySelectorAll('.hero__actions a, .hero__next')].map(a => a.getAttribute('href')),
-    next_id: document.querySelector('.hero').nextElementSibling.id,
+    next_ids: (h => [h.nextElementSibling.id, h.nextElementSibling.nextElementSibling.id])(document.querySelector('.hero')),
     ground: getComputedStyle(document.body).backgroundColor,
     shift: window.__shift,
   };
@@ -102,7 +102,7 @@ try {
     check(m.lines === 2, `${at}: the title sits on two lines, one sentence each`);
     check(m.go[3] <= m.vh && m.go[1] >= 0, `${at}: the first action is inside the first screen`);
     check(m.more[3] - m.more[1] >= 44 && m.go[3] - m.go[1] >= 48 && m.next[3] - m.next[1] >= 44, `${at}: the actions and the way on are each a full touch target tall`);
-    check(m.hrefs.join() === '/tools/right-now,/classes/,#lens', `${at}: the actions go to the right-now tool and the classes, and the way on to the playground story`);
+    check(m.hrefs.join() === '#class-finder,/tools/right-now,#lens', `${at}: the actions go to the class finder and the right-now tool, and the way on to the playground story`);
     check(m.images.every(i => i.ok && i.sharp), `${at}: both pictures loaded at a size that fills their box`);
     check(m.images.filter(i => i.alt).length === 1 && m.images[0].alt === '', `${at}: one description for the whole scene, on the people`);
     check(m.cat[2] <= m.people[0] + 0.5, `${at}: the cat's sheet and the people's sheet do not overlap`);
@@ -126,7 +126,7 @@ try {
       check(m.stage[3] <= m.notes[0][1] && m.notes[0][3] <= m.notes[1][1] && m.notes[1][3] <= m.notes[2][1] && m.notes[2][3] <= m.name[1] && m.name[3] <= m.next[1], `${at}: under the painting come the three notes, the name, then the way on`);
     }
     check(m.shift < 0.01, `${at}: nothing shifts while the page loads (${m.shift.toFixed(4)})`);
-    check(m.next_id === 'lens', `${at}: the playground story follows the hero`);
+    check(m.next_ids.join() === 'class-finder,lens', `${at}: the class finder follows the hero, then the playground story`);
     if (capture) await page.screenshot({ path: `${output}/${at}.png` });
     for (const piece of ['people', 'cat']) {
       const colours = await edgeColours(page, '.hero__piece--' + piece);
