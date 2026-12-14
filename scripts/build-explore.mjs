@@ -34,8 +34,9 @@ const claimOf = (it) => {
   return c;
 };
 const title = (it) => (it.type !== "claim" ? txt(it.title) : `“${txt(claimOf(it).claim_text.replace(/\.$/, ""))}”`);
-// The strength label's tone, as on /claims/: clay for contradicted, ink for evidence that holds,
-// muted for thin evidence. Ink, not forest: forest is the action color.
+// The strength label's tone: ink for a firm answer either way (evidence that holds, or evidence
+// against), muted for thin evidence. The grade is never colored by whether the news is good or
+// bad (DESIGN, The grade), so contradicted is ink too. Ink, not forest: forest is the action color.
 const gradeClass = (s) => (s === "contradicted" ? "ex-grade--contra" : s === "strong" || s === "moderate" ? "ex-grade--solid" : "ex-grade--thin");
 const ORDER = ["lens", "tool", "guide", "article", "claim", "class"];
 const sorted = (items) => [...items].sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type));

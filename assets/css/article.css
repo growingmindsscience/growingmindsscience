@@ -75,7 +75,7 @@
   .art-compare tbody tr { padding-block: 14px; }
   .art-compare tbody tr + tr { border-top: 1px solid var(--border-soft); }
   .art-compare tbody tr + tr > * { border-top: 0; }
-  .art-compare tbody tr.is-key { padding-inline: 12px; border-radius: var(--radius-sm); background: var(--sage-mist); border-top-color: transparent; }
+  .art-compare tbody tr.is-key { margin-inline: -12px; padding-inline: 12px; border-radius: var(--radius-sm); background: var(--sage-mist); border-top-color: transparent; }
   .art-compare tbody tr.is-key > * { background: none; }
   .art-compare th, .art-compare td { padding: 0; }
   .art-compare td { margin-top: 6px; }
@@ -153,7 +153,9 @@
 .fg .art-sources a:hover { color: var(--research); text-decoration-thickness: 2px; }
 
 /* ---------- Keep reading ---------- */
-.art-next { margin-top: clamp(56px, 7vw, 88px); max-width: 68ch; }
+/* The reading column's measure (68ch of its 18px text), stated in rem: this block's own text is
+   larger, so 68ch here ran 43px past the column and its sources rule on wide screens. */
+.art-next { margin-top: clamp(56px, 7vw, 88px); max-width: 48.25rem; }
 
 /* ---------- Close ---------- */
 /* Article closes carry longer statements than the hubs: a step smaller, a shorter measure. */

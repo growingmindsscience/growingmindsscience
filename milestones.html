@@ -21,8 +21,8 @@
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=ee0161fdd8" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=05c4490964" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=d83a2ba776" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=3db580b242" />
   <style>
     /* Milestone tracker. Field-guide tokens only, so both themes follow the system:
        flat at rest, 6px controls, 10px panels, forest only for actions, sage mist
@@ -86,6 +86,7 @@
     .tracker-progress[hidden] { display: none; }
     .fg .tp-count { color: var(--ink); }
     .tp-count strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .tp-count [data-progress-scope] { white-space: nowrap; }
     .tp-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
     .fg .tp-act [hidden] { display: none; }
     .fg .ms-link { min-height: 44px; color: var(--ink-soft); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; font-size: 15px; }
