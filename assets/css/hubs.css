@@ -51,7 +51,10 @@
 .row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) auto; gap: 6px 28px; padding-block: 22px; border-top: 1px solid var(--border-soft); align-items: baseline; }
 .row:first-child { border-top: 0; padding-top: 0; }
 .row__name { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem); line-height: 1.15; letter-spacing: -0.01em; }
-.row__name a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
+/* The link stays inline so a name that wraps keeps the height of its lines: as an inline-flex box
+   with negative margins it was 20px shorter than its text, and the meta line ran into the name.
+   Block padding on an inline box widens the target to 44px without moving a line. */
+.row__name a { text-decoration: none; padding-block: 7px; }
 .row__name a:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 0.16em; }
 .row__meta { font-size: 14px; color: var(--ink-muted); margin-top: 6px; }
 .row__desc { color: var(--ink-soft); }
@@ -85,7 +88,7 @@
 
 /* ---------- Tools hub ---------- */
 .hard-door { display: grid; gap: 10px; padding: clamp(22px, 3vw, 36px); border-radius: var(--radius-lg); background: var(--field-ink); color: var(--on-ink); text-decoration: none; }
-.hard-door strong { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1.1; letter-spacing: -0.015em; }
+.hard-door strong { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
 .hard-door span { color: var(--on-ink-soft); }
 .hard-door:hover { background: var(--field-ink-2); color: var(--on-ink); }
 .hard-door:hover strong { text-decoration: underline; text-underline-offset: 0.12em; }
@@ -205,6 +208,8 @@
 .hb-toc__fold > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 12px; align-items: center; min-height: 48px; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink); border-block: 1px solid var(--border-soft); }
 .hb-toc__fold > summary::-webkit-details-marker { display: none; }
 .hb-toc__fold[open] > summary { border-bottom-color: transparent; }
+/* Below the rail's breakpoint the open list closes on a rule, so its last item does not run into the text. */
+@media (max-width: 1099px) { .hb-toc__fold[open] > .hb-toc__list { border-bottom: 1px solid var(--border-soft); } }
 .fg .hb-toc__list { display: grid; margin: 0; padding: 0 0 8px; list-style: none; }
 .hb-toc__list a { position: relative; display: flex; align-items: center; min-height: 44px; padding-block: 4px; font-size: 15px; line-height: 1.35; color: var(--ink-soft); text-decoration: none; border-top: 1px solid var(--border-soft); }
 .hb-toc__list li:first-child > a { border-top: 0; }
@@ -367,9 +372,10 @@
 @media (min-width: 1100px) {
   .ct__who { grid-template-columns: 200px minmax(0, 1fr); gap: 28px; }
   .ct__face { width: 200px; }
-  .ct__form { position: sticky; top: 96px; }
   .fg .ct__crisis > p:first-child { color: var(--ink); font-size: 1rem; max-width: 50ch; }
 }
+/* The form only follows the scroll where the window is tall enough to hold all of it, errors included. */
+@media (min-width: 1100px) and (min-height: 820px) { .ct__form { position: sticky; top: 96px; } }
 @media (max-width: 420px) { .ct__who { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; } .ct__face { width: 64px; } }
 
 /* ---------- Forms: a visible hint under a label (Programs) ---------- */

@@ -340,7 +340,7 @@ The recurring composition is the **split**: a heading and its one-line explanati
 
 Reading pages (articles, guides, claims, legal and FAQ pages) are one column at a reading measure (62 to 68ch) sharing the title block's left edge. From 1100px the long ones gain a contents rail: articles and `.hb-read` pages put a sticky contents list in a 3-column track beside a 9-column text, and the guides put their "On this page" rail to the right of an 880px column (`.g-layout`).
 
-Every inline link that sits in a list or action row reaches a 44px touch target with negative block margins, so the line keeps its rhythm. Breakpoints that matter: 1100 (contents rails appear beside reading columns), 1000 (header menu becomes a sheet), 900 (hero stacks, labels become a list), 860 (splits go single column; the homepage age line becomes a five-cell strip), 760 (rows stack), 700 (the homepage Lens frames become a swiped carousel), 640 (action-row buttons go full width).
+Every inline link that sits in a list or action row reaches a 44px touch target with negative block margins, so the line keeps its rhythm. A row name, which can wrap to a second line, takes 7px of inline block padding instead: a flex box with negative margins is only as tall as one line, and the meta beneath ran into a wrapped name. Breakpoints that matter: 1100 (contents rails appear beside reading columns), 1000 (header menu becomes a sheet), 900 (hero stacks, labels become a list), 860 (splits go single column; the homepage age line becomes a five-cell strip), 760 (rows stack), 700 (the homepage Lens frames become a swiped carousel), 640 (action-row buttons go full width).
 
 ## Elevation & Depth
 

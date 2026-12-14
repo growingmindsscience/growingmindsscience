@@ -161,7 +161,7 @@
 .explore .ex-verdict { flex: 0 0 100%; margin: -4px 0 0; padding-bottom: 14px; font-size: 15px; line-height: 1.5; color: var(--ink-soft); max-width: 62ch; }
 .ex-grade { font-weight: 600; }
 .ex-grade--solid { color: var(--ink); }
-.ex-grade--contra { color: var(--clay-text); }
+.ex-grade--contra { color: var(--ink); }
 .ex-grade--thin { color: var(--ink-muted); }
 /* A stage page's moments: the same rows, set closer, so seven situations read as one index. */
 .ex-row--tight { padding-block: clamp(14px, 1.5vw, 20px); }
