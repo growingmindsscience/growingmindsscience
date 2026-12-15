@@ -160,9 +160,6 @@
   "use strict";
   // The insights script loads deferred; queue calls made before it arrives.
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  if (location.pathname === "/" || location.pathname === "/index.html") {
-    document.cookie = "flo-origin=homepage-age-picker; Path=/; Max-Age=2592000; SameSite=Lax";
-  }
   window.floTrack = function (name, data) {
     try {
       var payload = { from: location.pathname, origin: document.cookie.includes("flo-origin=homepage-age-picker") ? "homepage-age-picker" : "other" };
@@ -181,6 +178,12 @@
   document.addEventListener("click", function (e) {
     var target = e.target;
     if (!target || !target.closest) return;
+    // Only an explicit lesson age selection qualifies, never a page view or room suggestion.
+    if (target.closest("#lessons button[data-year-choice]")) {
+      try {
+        document.cookie = "flo-origin=homepage-age-picker; Path=/; Max-Age=2592000; SameSite=Lax";
+      } catch (e) { /* Cookie restrictions must not interrupt the picker. */ }
+    }
     var marked = target.closest("[data-track], [data-track-cta]");
     if (marked) {
       window.floTrack(marked.getAttribute("data-track") || "CTA Click", { cta: marked.getAttribute("data-track-cta") || "unnamed" });
