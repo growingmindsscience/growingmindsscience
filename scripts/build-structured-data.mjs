@@ -29,7 +29,7 @@ const PUBLISHER = {
   url: ORIGIN,
   logo: {
     "@type": "ImageObject",
-    url: `${ORIGIN}/assets/img/brand/icon-512.png`,
+    url: `${ORIGIN}/assets/flo/icon-512.png`,
   },
 };
 

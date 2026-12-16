@@ -21,7 +21,7 @@ export function ClassLessonNav({ courseSlug, lessonSlug, always = false }: { cou
   );
 }
 
-/** One margin-labelled part of the companion: a Newsreader note on the left, the content on the right. */
+/** One margin-labelled part of the companion: a Lora note on the left, the content on the right. */
 function Part({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-x-8 gap-y-3 border-t border-line-soft py-6 first:border-t-0 first:pt-0 sm:grid-cols-[8.5rem_minmax(0,1fr)]">

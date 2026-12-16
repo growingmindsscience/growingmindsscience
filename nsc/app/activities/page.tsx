@@ -180,7 +180,7 @@ export default async function ActivitiesPage({
             {activities.length === 1 ? "activity" : "activities"}
           </p>
           {/* Rows under quiet rules, the site's list form: a rule on top
-              of every row but the first, the name in Newsreader. */}
+              of every row but the first, the name in Lora. */}
           <ul>
             {activities.map((a) => (
               <li key={a.id} className="border-t border-line-soft first:border-t-0">

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Milestone Tracker | From Little Onward</title>
   <meta name="description" content="A non-diagnostic milestone tracker for parents, made by From Little Onward. Browse development from birth to 36 months by age and domain, and know when not to wait." />
-  <link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/assets/img/brand/favicon-32.png" type="image/png" sizes="32x32" />
-  <link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon-180.png" />
+  <link rel="icon" href="/assets/flo/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/flo/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/flo/apple-touch-icon-180.png" />
   <link rel="canonical" href="https://www.fromlittleonward.com/milestones" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.fromlittleonward.com/milestones" />
@@ -16,8 +16,8 @@
   <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/site/caregiving-newborn.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/site/caregiving-newborn.jpg" />
-  <link rel="preload" href="/assets/fonts/newsreader-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/inter-v20-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
@@ -150,8 +150,7 @@
     .report[hidden] { display: none; }
     .report-inner { max-width: 820px; padding: clamp(24px, 4vw, 40px); border-radius: var(--radius-lg); background: var(--paper); }
     .report-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border-soft); }
-    .rh-brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 500; font-size: 1.125rem; }
-    .rh-brand img { width: 32px; height: 32px; }
+    .rh-brand img { width: 205px; height: auto; }
     .fg .rh-meta { font-size: 14px; color: var(--ink-muted); text-align: right; }
     .fg .rh-title { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1.1; }
     .fg .rh-title:focus-visible { outline-offset: 6px; }
@@ -256,6 +255,7 @@
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */try{var t=localStorage.getItem('gms-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
   <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=584c12dedf" />
 </head>
 <body class="fg fg--page hub ms">
   <!-- header:start -->
@@ -263,10 +263,7 @@
 
   <header class="site-header" role="banner">
     <div class="container site-header__inner">
-      <a class="brand" href="/" aria-label="From Little Onward, home">
-        <svg class="brand__mark" viewBox="8 -6 96 96" width="32" height="32" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="11.0" stroke-linecap="round" stroke-linejoin="round"><path d="M16.00,88.00 L16.00,82.00 A44.00,44.00 0 0 1 50.85,38.96"/><path d="M39.00,91.00 L39.00,88.00 A27.00,27.00 0 0 1 66.00,61.00 L78.00,61.00"/></g><path class="brand__leaf" d="M49.35,39.96 C43.58,16.28 74.29,-4.99 95.31,1.39 C94.25,18.80 69.07,42.93 49.35,39.96 Z"/></svg>
-        <span class="brand__name">from little</span><span class="brand__desc">Onward</span>
-      </a>
+      <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
 
       <nav class="nav" aria-label="Primary">
         <button class="nav-toggle" type="button" aria-controls="primary-nav-list" aria-expanded="false" aria-label="Open menu">
@@ -481,10 +478,7 @@
   <footer class="site-footer" role="contentinfo">
     <div class="container site-footer__inner">
       <div class="site-footer__brand">
-        <a class="brand" href="/" aria-label="From Little Onward, home">
-          <svg class="brand__mark" viewBox="8 -6 96 96" width="32" height="32" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="11.0" stroke-linecap="round" stroke-linejoin="round"><path d="M16.00,88.00 L16.00,82.00 A44.00,44.00 0 0 1 50.85,38.96"/><path d="M39.00,91.00 L39.00,88.00 A27.00,27.00 0 0 1 66.00,61.00 L78.00,61.00"/></g><path class="brand__leaf" d="M49.35,39.96 C43.58,16.28 74.29,-4.99 95.31,1.39 C94.25,18.80 69.07,42.93 49.35,39.96 Z"/></svg>
-          <span class="brand__name">from little</span><span class="brand__desc">Onward</span>
-        </a>
+        <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
         <p class="site-footer__line">Every grown-up starts little.</p>
         <p class="site-footer__tag">Science-backed parent education, open to any parent who seeks it.</p>
       </div>
@@ -531,7 +525,7 @@
       </nav>
     </div>
     <div class="container site-footer__close">
-      <p class="site-footer__wordmark" aria-hidden="true">from little <span class="site-footer__wordmark-desc">onward</span></p>
+      <p class="site-footer__wordmark" aria-hidden="true">From Little <em>Onward</em></p>
       <div class="footer-bottom">
         <p>&copy; <span data-year>2026</span> From Little Onward</p><!-- TODO legal: confirm entity name and structure with attorney -->
         <p><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms of use</a> &middot; <a href="/terms-of-sale/">Terms of sale</a></p>
@@ -627,7 +621,7 @@ function buildReport(){var box=el('milestoneReport');var byId={};DATA.milestones
   var stageBand=(state.age!=='All')?state.age:(Object.keys(bands).sort(function(a,b){return bands[b]-bands[a]})[0]||null);
   var cfg=stageBand?SG_STAGE[stageBand]:null;
   if(cfg){var cls=SG_CLASSES[cfg.cls];var links=[];cfg.articles.forEach(function(s){links.push('<li>'+reportLink('/articles/'+s,SG_ART[s]||s)+'</li>')});if(cls)links.push('<li>'+reportLink(cls.href,cls.title,cls.tag)+'</li>');if(cfg.np)links.push('<li>'+reportLink('/nsc','Tallykin','a ten-minute counting check-in')+'</li>');body+='<div class="r-next"><h3>Further reading for the '+esc(stageBand)+' stage</h3><ul>'+links.join('')+'</ul></div>'}
-  box.innerHTML='<div class="report-inner"><div class="report-head"><span class="rh-brand"><img src="/assets/img/brand/mark-small.svg" alt="" width="32" height="32">From Little Onward</span><span class="rh-meta">Developmental reflection<br>'+esc(date)+'</span></div>'+
+  box.innerHTML='<div class="report-inner"><div class="report-head"><span class="rh-brand"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="From Little Onward" width="205" height="32"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="From Little Onward" width="205" height="32"></span><span class="rh-meta">Developmental reflection<br>'+esc(date)+'</span></div>'+
     '<h2 class="rh-title" tabindex="-1">What you’ve been noticing</h2>'+
     '<p class="rh-sub">A personal snapshot from the milestone tracker, saved on this device. A mark means you’ve seen some of what a card describes. This is a reflection, not an assessment of your child.</p>'+
     body+

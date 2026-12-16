@@ -1,26 +1,25 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter, Newsreader } from "next/font/google";
+import { DM_Sans, Lora } from "next/font/google";
 import "./globals.css";
 import { brand } from "@/lib/config/brand";
 import { TimeZoneSync } from "@/components/timezone-sync";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 
-// Brand fonts, matching the parent site's field guide: Newsreader for
-// display, Inter for everything a parent has to read. next/font downloads
-// them at build time and serves them from this origin, which the CSP
-// (font-src 'self') requires. Both are variable fonts, so any weight works.
-const newsreader = Newsreader({
+// Brand fonts, matching the parent site: Lora for display, DM Sans for
+// everything a parent has to read. next/font downloads them at build time and
+// serves them from this app, which the CSP (font-src 'self') requires. Both
+// are variable fonts, so any weight works.
+const lora = Lora({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  axes: ["opsz"],
   display: "swap",
-  variable: "--font-newsreader",
+  variable: "--font-lora",
 });
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-dm-sans",
 });
 
 const THEME_SCRIPT =
@@ -36,7 +35,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${lora.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
         {/* Apply the saved or system theme before paint, with the main site's
             key. Only the classes area styles it (see .class-theme). */}
