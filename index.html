@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
+  <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */document.documentElement.classList.add('js');addEventListener('load',function(){var c=document.documentElement.classList;if(!c.contains('ready'))c.remove('js')});/* If the page script never arrives, fall back to the readable page. */
+  try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */try{var t=localStorage.getItem('gms-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
   <title>From Little Onward: child development for parents</title>
   <meta name="description" content="Science-backed parent education for children 0 to 5, open to any parent who seeks it: self-paced classes, free tools and articles, every claim sourced." />
@@ -13,7 +14,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="From Little Onward" />
   <meta property="og:url" content="https://www.fromlittleonward.com/" />
-  <meta property="og:title" content="A whole world in a little moment. | From Little Onward" />
+  <meta property="og:title" content="Parenting tools and online classes, birth to five | From Little Onward" />
   <meta property="og:description" content="Science-backed parent education for children 0 to 5, open to any parent who seeks it. Learn what your child is building and how to respond with the confidence that comes from knowing the research." />
   <meta property="og:image" content="https://www.fromlittleonward.com/assets/flo/site-brand.png" />
   <meta property="og:image:width" content="1200" />
@@ -54,7 +55,7 @@
     }
   ]
   </script>
-  <link rel="stylesheet" href="/assets/css/flo-home.css?v=652e80f191" />
+  <link rel="stylesheet" href="/assets/css/flo-home.css?v=489b3ff090" />
 </head>
 <body class="fg fg--home flo" id="top">
   <!-- header:start -->
@@ -71,26 +72,80 @@
         </button>
 
         <ul class="nav__list" id="primary-nav-list">
-          <li class="room-link"><a class="nav__link" data-open="room" href="#room">Explore the room</a></li>
-          <li><a class="nav__link" href="/classes/">Classes</a></li>
           <li class="nav__item">
             <details class="nav__details">
-              <summary class="nav__link nav__summary">Free tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+              <summary class="nav__link nav__summary"><span class="nav__label">Learn</span> <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
                 <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">A calm, research-grounded answer to a parenting question.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication Snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A free ten-minute counting check-in.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/explore/"><span class="nav__submenu-title">Explore by age</span><span class="nav__submenu-desc">Guides, tools and articles for each age, birth to five.</span></a></li>
+                  <li><a class="nav__submenu-link" href="#questions"><span class="nav__submenu-title">Everyday questions</span><span class="nav__submenu-desc">Short answers to what you see at home.</span></a></li>
+                  <li><a class="nav__submenu-link" href="#room"><span class="nav__submenu-title">One room, three ages</span><span class="nav__submenu-desc">What the same toy offers as a child grows.</span></a></li>
                   <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Developmental science in plain language.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Your question, answered from our sourced library.</span></a></li>
                 </ul>
-                <a class="nav__menu-all" href="#tools">Find a tool by need <span aria-hidden="true">&rarr;</span></a>
+                <a class="nav__menu-all" href="#library">Browse by subject <span aria-hidden="true">&rarr;</span></a>
               </div>
             </details>
           </li>
-          <li><a class="nav__link" href="/about/">About</a></li>
+          <li class="nav__item">
+            <details class="nav__details">
+              <summary class="nav__link nav__summary"><span class="nav__label"><span class="wide">Explore by </span><span class="cap">age</span></span> <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+              <div class="nav__menu">
+                <ul class="nav__submenu">
+                  <li><a class="nav__submenu-link" href="/explore/birth-to-1"><span class="nav__submenu-title">Birth to 1</span></a></li>
+                  <li><a class="nav__submenu-link" href="/explore/1-to-2"><span class="nav__submenu-title">1 to 2</span></a></li>
+                  <li><a class="nav__submenu-link" href="/explore/2-to-3"><span class="nav__submenu-title">2 to 3</span></a></li>
+                  <li><a class="nav__submenu-link" href="/explore/3-to-4"><span class="nav__submenu-title">3 to 4</span></a></li>
+                  <li><a class="nav__submenu-link" href="/explore/4-to-5"><span class="nav__submenu-title">4 to 5</span></a></li>
+                </ul>
+                <a class="nav__menu-all" href="/explore/">All ages <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </details>
+          </li>
+          <li class="nav__item">
+            <details class="nav__details">
+              <summary class="nav__link nav__summary"><span class="nav__label"><span class="wide">Parenting </span><span class="cap">tools</span></span> <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+              <div class="nav__menu">
+                <ul class="nav__submenu">
+                  <li><a class="nav__submenu-link" href="/tools/right-now"><span class="nav__submenu-title">Help right now</span><span class="nav__submenu-desc">A calm next step in two minutes.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What’s typical at each age, birth to three.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication Snapshot</span><span class="nav__submenu-desc">Notes on talking for a checkup, 6 to 36 months.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/activity-library"><span class="nav__submenu-title">Activity library</span><span class="nav__submenu-desc">Things to do together at home.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A free ten-minute counting check-in.</span></a></li>
+                </ul>
+                <a class="nav__menu-all" href="/tools/">All free tools <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </details>
+          </li>
+          <li class="nav__item">
+            <details class="nav__details">
+              <summary class="nav__link nav__summary"><span class="nav__label">Classes</span> <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+              <div class="nav__menu">
+                <ul class="nav__submenu">
+                  <li><a class="nav__submenu-link" href="#lessons"><span class="nav__submenu-title">Free lessons</span><span class="nav__submenu-desc">Watch one now. No account needed.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/classes/birth-to-12-months"><span class="nav__submenu-title">Infant</span></a></li>
+                  <li><a class="nav__submenu-link" href="/classes/toddlerhood"><span class="nav__submenu-title">Toddlerhood</span></a></li>
+                  <li><a class="nav__submenu-link" href="/classes/preschool"><span class="nav__submenu-title">Preschool</span></a></li>
+                  <li><a class="nav__submenu-link" href="/classes/family-systems"><span class="nav__submenu-title">Family systems</span></a></li>
+                </ul>
+                <a class="nav__menu-all" href="/classes/">All classes <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </details>
+          </li>
+          <li class="nav__item">
+            <details class="nav__details">
+              <summary class="nav__link nav__summary"><span class="nav__label">About</span> <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+              <div class="nav__menu">
+                <ul class="nav__submenu">
+                  <li><a class="nav__submenu-link" href="#about"><span class="nav__submenu-title">Meet Matthew</span><span class="nav__submenu-desc">Why From Little Onward exists.</span></a></li>
+                  <li><a class="nav__submenu-link" href="#evidence"><span class="nav__submenu-title">How we use research</span><span class="nav__submenu-desc">One claim, read from start to finish.</span></a></li>
+                  <li><a class="nav__submenu-link" href="#community"><span class="nav__submenu-title">Work with us</span><span class="nav__submenu-desc">Libraries, programs and community groups.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/contact/"><span class="nav__submenu-title">Contact</span></a></li>
+                </ul>
+                <a class="nav__menu-all" href="/about/">Our story <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </details>
+          </li>
           <li class="nav__item nav__auth"><a class="nav__link" href="/nsc/class-login">Sign in</a></li>
         </ul>
 
@@ -105,268 +160,470 @@
   <main id="main" tabindex="-1">
   <p id="lens" tabindex="-1">Looking for the park story? <a href="/lens/leaving-the-playground">Read the guide to leaving the playground</a>.</p>
 <div class="flo-island">
-  <section class="wrap scene" id="moment" aria-label="A little moment">
-    <div class="intro">
-      <p class="category">Child development <span>·</span> Birth to five</p>
-      <h1 tabindex="-1">A whole world<br>in a <em>little moment.<svg aria-hidden="true" viewBox="0 0 232 16"><path d="M2 12Q106 -5 228 9Q124 4 3 16" fill="currentColor"/></svg></em></h1>
-    </div>
-    <figure>
-      <div class="painting first">
-        <img src="/assets/flo/cat-2.webp" alt="A toddler points at a tabby cat and turns to look up at their mother." width="726" height="732" fetchpriority="high">
-        <svg class="ink" aria-hidden="true" viewBox="0 0 360 360">
-         <path class="dots" d="M281 181Q300 131 330 171"/>
-         <text x="277" y="132" transform="rotate(-8 277 132)">Look!</text>
-         <path class="glint" d="M218 32q0 9 8 11-8 2-8 12-1-10-9-12 8-2 9-11M234 21q0 6 5 7-5 1-5 7-1-6-5-7 5-1 5-7"/>
-        </svg>
+  <!-- 01 The mission, and a lesson already under way -->
+  <section class="wrap opening" id="moment" aria-labelledby="welcome">
+    <div class="pitch">
+      <p class="category">For parents and caregivers · Birth to five</p>
+      <h1 id="welcome" tabindex="-1">Every parent deserves to <span class="inked">understand<svg aria-hidden="true" viewBox="0 0 232 16" preserveAspectRatio="none"><path d="M2 12Q106 -5 228 9Q124 4 3 16"/></svg></span> <span class="keep">child development.</span></h1>
+      <p class="lede">The science usually taught in graduate school, made accessible to every family. Free guidance for everyday questions, with optional online classes when you want more.</p>
+      <div class="welcome-actions">
+        <a class="primary" href="#questions">Start learning for free</a>
+        <a class="go" href="/classes/">Explore our classes</a>
       </div>
-    </figure>
-    <div class="question">
-      <p>Your child points at the cat.<br>So why are they looking at <em>you?</em></p>
-      <button type="button" class="primary start" data-track-cta="discovery-story" data-open="cat1" aria-controls="discover">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9.8" cy="9.8" r="7.6"/><path d="m15.5 15.5 6 6M5.5 10Q5.5 6 9 5.7"/></svg>Look a little closer
-      </button>
     </div>
+    <div class="scene">
+      <figure>
+        <div class="painting first">
+          <img src="/assets/flo/cat-2.webp" alt="A toddler points at a tabby cat and turns to look up at their mother." width="726" height="732" fetchpriority="high">
+          <svg class="ink" aria-hidden="true" viewBox="0 0 360 360">
+            <text x="205" y="92" transform="rotate(-5 205 92)">Do you see it too?</text>
+            <path class="dots" d="M232 101Q226 118 207 128"/>
+          </svg>
+        </div>
+        <div class="painting together" hidden>
+          <img src="/assets/flo/cat-3.webp" alt="Parent and child now look at the cat together. The parent reaches out an open hand." width="745" height="732">
+          <svg class="ink" aria-hidden="true" viewBox="0 0 360 360">
+            <text x="196" y="76" transform="rotate(-5 196 76)">“Oh, a kitty!”</text>
+          </svg>
+        </div>
+      </figure>
+      <div class="question">
+        <div class="explain" aria-live="polite" aria-atomic="true">
+          <p>They point at the cat, then look back at you. They may be inviting you to share what they see. That shared focus is called <strong>joint attention</strong>.</p>
+          <p hidden>Follow their gaze and say <strong>“Oh, a kitty!”</strong> You’re putting words to what already has their attention. Then pause. A glance, a sound or another point can be their next turn.</p>
+        </div>
+        <button type="button" class="act start"><span class="action-label">What could I say back?</span></button>
+      </div>
+    </div>
+  </section>
+  <!-- 02 Start with something a parent has noticed -->
+  <section class="wrap questions" id="questions" tabindex="-1" aria-labelledby="questions-title">
+    <h2 id="questions-title">Have you ever wondered…</h2>
+    <div class="qa" data-set="q">
+      <h3 class="q-head" id="q-playground"><span class="toggle" data-toggle="q" data-panel="answer-playground">Why does leaving the playground end in tears?</span></h3>
+      <div class="answer is-open" id="answer-playground" role="group" aria-labelledby="q-playground">
+        <div class="answer-text">
+          <p class="category">18 months to 4 years</p>
+          <p class="moment">“Time to go,” you say. They run back to the slide.</p>
+          <p>Leaving means switching from “play” to “go” while the first plan is still running. Young children find that switch hard, and <strong>holding back an action already under way</strong> is a skill that takes years to build.</p>
+          <p><strong>Try this.</strong> Say what’s next before the end. “Two more slides, then we go home for lunch.” They may still protest, but the next step won’t come as a surprise.</p>
+          <p><strong>Keep noticing.</strong> How might you use the same idea at the end of bath time?</p>
+          <p class="source"><a href="/lens/leaving-the-playground">Play this moment, then read the research</a></p>
+        </div>
+        <figure class="note "><img src="/assets/flo/park-1.webp" alt="A child holds on to the slide and looks at a parent crouching beside them with an open hand." width="496" height="406"><svg class="ink" aria-hidden="true" viewBox="0 0 496 406"><path class="dots" d="M64 52Q58 92 46 128"/><text x="14" y="40" transform="rotate(-5 14 40)">still playing</text></svg></figure>
+      </div>
+      <h3 class="q-head" id="q-no"><span class="toggle" data-toggle="q" data-panel="answer-no">Why does my toddler say no to everything?</span></h3>
+      <div class="answer" id="answer-no" role="group" aria-labelledby="q-no">
+        <div class="answer-text">
+          <p class="category">About 18 months to 3 years</p>
+          <p class="moment">No to shoes. No to breakfast. No to the blueberries they asked for.</p>
+          <p>Toddlers are finding out that they’re a separate person with a say of their own. “No” is the quickest way to try that out. In one study of one- and two-year-olds, the children who resisted more often had <strong>more supportive mothers</strong>.</p>
+          <p><strong>Try this.</strong> Keep the limit and offer a real choice inside it. “Left shoe first, or right?” The shoes are going on either way.</p>
+          <p><strong>Keep noticing.</strong> Which part of the day brings the most no’s? What would it look like to give them a say there?</p>
+          <p class="source"><a href="/articles/toddler-no">Read about the toddler “no,” with sources</a></p>
+        </div>
+        <figure class="note "><img src="/assets/flo/park-2.webp" alt="A child stands and holds the side of a slide while a parent reaches out a hand." width="578" height="391" loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 578 391"><path class="dots" d="M190 50Q176 58 166 66"/><text x="196" y="44" transform="rotate(-6 196 44)">“No!”</text></svg></figure>
+      </div>
+      <h3 class="q-head" id="q-babble"><span class="toggle" data-toggle="q" data-panel="answer-babble">Should I answer when my baby babbles?</span></h3>
+      <div class="answer" id="answer-babble" role="group" aria-labelledby="q-babble">
+        <div class="answer-text">
+          <p class="category">Birth to 12 months</p>
+          <p class="moment">They say “ba,” then go quiet and look at you.</p>
+          <p>That quiet can be your turn. In a study of 9½-month-olds, babies whose mothers timed their replies to the babies’ sounds <strong>quickly picked up new sound patterns</strong> from those replies.</p>
+          <p><strong>Try this.</strong> Copy the sound, then wait. The pause gives them room to take another turn.</p>
+          <p><strong>Keep noticing.</strong> What do they do in the gap? A sound, a kick or a long look can all be an answer.</p>
+          <p class="source"><a href="https://pubmed.ncbi.nlm.nih.gov/18466414/">Goldstein &amp; Schwade (2008)</a> · <a href="/articles/serve-and-return">What “serve and return” means</a></p>
+        </div>
+        <figure class="note "><img src="/assets/flo/ba-1.webp" alt="A baby reaches a hand toward a parent who leans in to listen." width="581" height="596" loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 581 596"><path class="dots" d="M440 88Q452 112 456 134"/><text x="388" y="72" transform="rotate(-5 388 72)">“Ba?”</text></svg></figure>
+      </div>
+      <h3 class="q-head" id="q-book"><span class="toggle" data-toggle="q" data-panel="answer-book">Why do they want the same book every night?</span></h3>
+      <div class="answer" id="answer-book" role="group" aria-labelledby="q-book">
+        <div class="answer-text">
+          <p class="category">Toddlers and preschoolers</p>
+          <p class="moment">You know every word by heart. They still pull it off the shelf.</p>
+          <p>A book they know well may make it easier to join in. Reading together supports language on average, and for two- and three-year-olds, pausing to talk about the pictures can add to that. Most studies looked at <strong>shared reading</strong> rather than repetition itself.</p>
+          <p><strong>Try this.</strong> Stop at a page they love and wait. Let them tell you what happens next.</p>
+          <p><strong>Keep noticing.</strong> Is it the same page every time? What do they do there?</p>
+          <p class="source"><a href="/claims/shared-reading">See how strong the evidence is</a></p>
+        </div>
+        <figure class="note "><img src="/assets/flo/story-1.webp" alt="A child points into an open picture book beside a parent." width="480" height="455" loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 480 455"><path class="dots" d="M92 56Q176 168 238 286"/><text x="4" y="40" transform="rotate(-5 4 40)">this page again</text></svg></figure>
+      </div>
+      <h3 class="q-head" id="q-yesterday"><span class="toggle" data-toggle="q" data-panel="answer-yesterday">Why could they do it yesterday but not today?</span></h3>
+      <div class="answer" id="answer-yesterday" role="group" aria-labelledby="q-yesterday">
+        <div class="answer-text">
+          <p class="category">Any age under five</p>
+          <p class="moment">Yesterday they waited for a turn. Today they can’t wait for anything.</p>
+          <p>A skill that’s still new doesn’t show up every time. <strong>Sleep, hunger and a long day</strong> all change how much a young child can manage.</p>
+          <p><strong>Try this.</strong> Step in with the help they needed a few months ago. Stay close, use fewer words, and try again later.</p>
+          <p><strong>When to call.</strong> Losing a skill is different. If your child stops saying words they had, babbling, waving or walking, call their doctor and ask to be seen soon.</p>
+          <p class="source"><a href="/articles/self-regulation">How self-regulation grows</a> · <a href="/articles/milestone-worry#when-to-ask">When to ask about a milestone</a></p>
+        </div>
+        <figure class="note "><img src="/assets/img/site/wc/big-feelings-1.webp" alt="A child cries beside a block tower while a parent sits close and leans toward them." width="630" height="581" loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 630 581"><path class="dots" d="M446 106Q462 128 468 150"/><text x="388" y="92" transform="rotate(-5 388 92)">a long day</text></svg></figure>
+      </div>
+    </div>
+  </section>
 
+  <!-- 03 Help in a hard moment, before anyone has to finish a lesson -->
+  <section class="sage help" id="tools" tabindex="-1" aria-labelledby="tools-heading">
+    <div class="wrap support">
+      <div class="support-lead">
+        <div><h2 id="tools-heading">Some days, you need help right now.</h2>
+        <p>In the middle of a meltdown, start here. It takes about two minutes, one small step at a time.</p></div>
+        <a class="primary" href="/tools/right-now">Get a calm next step</a>
+      </div>
+      <ul class="needs">
+        <li><a href="/tools/regulating-yourself-first"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#b6d8c8" d="M24 8C9 8 6 22 9 31q4 10 15 10t15-10C42 22 39 8 24 8Z"/><path d="M15 25q3 3 6 0m6 0q3 3 6 0M19 33q5 3 10 0"/></svg><span><b>I’m struggling to stay calm</b><small>For you, at any age</small></span></a></li>
+        <li><a href="/tools/limits-without-escalation"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#f4c3b3" d="M24 37C-14 12 15-1 24 15 35-1 61 12 24 37Z"/><path d="M7 35q16 13 34 0"/></svg><span><b>I need to hold a limit</b><small>Toddlers and preschoolers</small></span></a></li>
+        <li><a href="/tools/whats-underneath-the-meltdown"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#f8d7b3" d="M12 29C0 29 3 14 13 15C16 3 34 5 35 16C47 15 46 29 36 29Z"/><path d="M14 34l-3 6m23-6-3 6"/><path fill="#f7bf51" d="M23 25l-5 10h5l-2 9 10-13h-6l3-6Z"/></svg><span><b>What’s behind this meltdown?</b><small>1 to 3 years</small></span></a></li>
+        <li><a href="/tools/routines-transitions-night-waking"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#f8ce78" d="M24 6C-2 11 5 46 28 42q11-2 14-14C24 36 14 18 24 6Z"/><path fill="#ffecae" d="M35 5q0 8 7 9-7 1-7 8-1-7-7-8 7-1 7-9Z"/></svg><span><b>Sleep and routines are hard</b><small>1 to 3 years</small></span></a></li>
+        <li><a href="/tools/communication-snapshot"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#b6d8c8" d="M12 29C-2 19 8 6 23 7S43 26 20 29L10 35Z"/><path fill="#fff5db" d="M24 34c-8-10 2-18 12-15s10 14 3 17l1 6-9-5q-4 0-7-3Z"/><path d="M14 16h12m-12 5h7m10 6h6"/></svg><span><b>I’m wondering about talking</b><small>6 to 36 months</small></span></a></li>
+        <li><a href="/tools/checkup-prep"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#b6d8c8" d="M6 39h12V28H6zm12 0h12V19H18zm12 0h12V10H30z"/><path d="M6 21Q9 9 21 6m-7-2 8 2-4 7"/></svg><span><b>I’m worried about development</b><small>Checkup notes, to age 5</small></span></a></li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- 04 One environment, three stages -->
+  <section class="wrap room" id="room" aria-labelledby="room-title">
+    <div class="split-head">
+      <h2 id="room-title" tabindex="-1">An ordinary room. <span class="turn-line">An extraordinary amount of learning.</span></h2>
+      <p class="lede">Pick a spot in the room, then change the age. The same object offers something new as a child grows.</p>
+    </div>
+    <div class="world">
+      <div class="stages" role="group" aria-label="Child’s stage">
+        <button type="button" data-age="0" aria-pressed="false"><b>Baby</b><small data-title>Two ears on a page</small></button>
+        <button type="button" data-age="1" aria-pressed="true"><b>Toddler</b><small data-title>They get to start the story</small></button>
+        <button type="button" data-age="2" aria-pressed="false"><b>Preschooler</b><small data-title>Two stories meet</small></button>
+      </div>
+      <div class="scene-col">
+        <div class="map"><img src="/assets/flo/room-bare.webp" width="1020" height="680" alt="A tabby sleeps on the couch near a low bookshelf, a tower of blocks and a basket of laundry." loading="lazy">
+          <div class="slips" aria-hidden="true">
+          <span class="hand" data-effect="0" data-at="0" hidden>Sniff, sniff!</span>
+          <span class="hand" data-effect="1" data-at="0" hidden>Read with me?</span>
+          <span class="hand" data-effect="2" data-at="0" hidden>Hello, neighbor!</span>
+          <span class="hand" data-effect="3" data-at="1" hidden>Tumble!</span>
+          <span class="hand" data-effect="4" data-at="1" hidden>Steady…</span>
+          <span class="hand" data-effect="5" data-at="1" hidden>Will it fit?</span>
+          <span class="hand" data-effect="6" data-at="2" hidden>Peekaboo!</span>
+          <span class="hand" data-effect="7" data-at="2" hidden>One more!</span>
+          <span class="hand" data-effect="8" data-at="2" hidden>All aboard!</span>
+          <span class="hand" data-effect="9" data-at="3" hidden>Prrrr…</span>
+          <span class="hand" data-effect="10" data-at="3" hidden>Tiny paws!</span>
+          <span class="hand" data-effect="11" data-at="3" hidden>Butterflies!</span>
+          </div>
+          <div class="pins" role="group" aria-label="Explore the picture"><button type="button" data-obj="0" style="left:15%;top:51%" aria-label="The bookshelf" aria-pressed="true"></button><button type="button" data-obj="1" style="left:46%;top:64%" aria-label="The blocks" aria-pressed="false"></button><button type="button" data-obj="2" style="left:86%;top:62%" aria-label="The laundry basket" aria-pressed="false"></button><button type="button" data-obj="3" style="left:67%;top:39%" aria-label="The sleeping cat" aria-pressed="false"></button></div></div>
+        <div class="objectlist" role="group" aria-label="Pick an object by name"><button type="button" data-obj="0" aria-pressed="true">Books</button><button type="button" data-obj="1" aria-pressed="false">Blocks</button><button type="button" data-obj="2" aria-pressed="false">Laundry</button><button type="button" data-obj="3" aria-pressed="false">Cat</button></div>
+      </div>
+      <div class="observations" aria-live="polite" aria-atomic="true">
+        <article data-case="00" hidden>
+          <div><p class="byline">The bookshelf · Baby</p>
+          <h3>Two ears on a page</h3>
+          <p class="invitation"><strong>Try it together</strong> Bring one picture close. See what catches their eye.</p>
+          <p>You hold a picture book beside your face. A tiny hand pats the rabbit, then reaches for your mouth as you make a little sniffing sound.</p></div>
+          <div class="idea"><p><strong>Shared attention.</strong> With your face beside the rabbit, a glance takes them from the picture to the person making the sound.</p></div>
+        </article>
+        <article data-case="01">
+          <div><p class="byline">The bookshelf · Toddler</p>
+          <h3>They get to start the story.</h3>
+          <p class="invitation"><strong>Try it together</strong> Leave a familiar book where they can reach it. Which page do they open to?</p>
+          <p>A favorite cover peeks out at their height. They pull the book out, cross the room and press it into your hands.</p></div>
+          <div class="idea"><p><strong>Asking without words.</strong> On a high shelf, you choose when to read. Within reach, a book gives them a way to ask for a story before they can say the words.</p></div>
+        </article>
+        <article data-case="02" hidden>
+          <div><p class="byline">The bookshelf · Preschool</p>
+          <h3>Two stories meet.</h3>
+          <p class="invitation"><strong>Try it together</strong> Put two favorite books side by side. Who might come over for dinner?</p>
+          <p>A rabbit on one cover, a fox on another. Your child decides they’re neighbors. A whole new story can start before either book opens.</p></div>
+          <div class="idea"><p><strong>Narrative thinking.</strong> Putting the covers together gives two characters who’ve never met a chance to share a story.</p></div>
+        </article>
+        <article data-case="10" hidden>
+          <div><p class="byline">The blocks · Baby</p>
+          <h3>Down it goes.</h3>
+          <p class="invitation"><strong>Try it together</strong> Build within easy reach. Look for the pause just before the tumble.</p>
+          <p>You stack two big soft blocks. A little arm sweeps through and they fall. You rebuild. This time the hand is waiting.</p></div>
+          <div class="idea"><p><strong>Cause and effect.</strong> Move the tower a few inches closer and your baby gets to make the tumble happen.</p></div>
+        </article>
+        <article data-case="11" hidden>
+          <div><p class="byline">The blocks · Toddler</p>
+          <h3>A tiny adjustment</h3>
+          <p class="invitation"><strong>Try it together</strong> Give the tower a flat spot. Before you steady it, watch what they try.</p>
+          <p>The tower leans. Your toddler nudges the block with one finger, then pulls their hand back to see if it stays.</p></div>
+          <div class="idea"><p><strong>Testing and adjusting.</strong> On a steady surface, it’s easier to see what a tiny push changes. That pause gives them a chance to find out.</p></div>
+        </article>
+        <article data-case="12" hidden>
+          <div><p class="byline">The blocks · Preschool</p>
+          <h3>A bridge for the bus</h3>
+          <p class="invitation"><strong>Try it together</strong> Set a toy beside the blocks. What kind of world do they build around it?</p>
+          <p>The bus is too tall for the bridge. Should the bridge get taller? Could the bus go around? The blocks give them a way to test both ideas.</p></div>
+          <div class="idea"><p><strong>Problem-solving.</strong> One toy gives the bridge a job. Now your child can test an idea by driving the bus underneath.</p></div>
+        </article>
+        <article data-case="20" hidden>
+          <div><p class="byline">The laundry basket · Baby</p>
+          <h3>A game in the wash</h3>
+          <p class="invitation"><strong>Try it together</strong> Repeat the game slowly. Watch for a wiggle or a sound as you lift the towel.</p>
+          <p>You lift a towel in front of your own smile and drop it again. The next time, a grin might come before the towel even moves.</p></div>
+          <div class="idea"><p><strong>Predicting what comes next.</strong> The towel hides your smile. The familiar rhythm gives them a chance to guess when it will come back.</p></div>
+        </article>
+        <article data-case="21" hidden>
+          <div><p class="byline">The laundry basket · Toddler</p>
+          <h3>An important delivery</h3>
+          <p class="invitation"><strong>Try it together</strong> Put the basket a few steps away. Let them decide what goes in next.</p>
+          <p>You’re sorting laundry. They carry one washcloth across the room, drop it into the basket and turn right back for another.</p></div>
+          <div class="idea"><p><strong>Carrying out a plan.</strong> A little distance turns dropping a washcloth into a plan. Pick it up, carry it over, let it go.</p></div>
+        </article>
+        <article data-case="22" hidden>
+          <div><p class="byline">The laundry basket · Preschool</p>
+          <h3>A basket becomes a boat.</h3>
+          <p class="invitation"><strong>Try it together</strong> Lay a towel on the floor beside the empty basket. Ask where the two of you are headed.</p>
+          <p>A towel turns into a sail. The rug is the ocean. For the next few minutes, you might need permission to come aboard.</p></div>
+          <div class="idea"><p><strong>Symbolic play.</strong> The towel can be a sail because your child gets to decide what it stands for. When you climb aboard, you’re following their idea.</p></div>
+        </article>
+        <article data-case="30" hidden>
+          <div><p class="byline">The sleeping cat · Baby</p>
+          <h3>Did you hear that?</h3>
+          <p class="invitation"><strong>Try it together</strong> From a distance, listen for a sound your child has already noticed.</p>
+          <p>A small sound comes from the couch. Your baby stills. You listen too, and softly copy the purr.</p></div>
+          <div class="idea"><p><strong>Listening together.</strong> In a quiet gap, you can both hear the same little sound. Copying it is one way to say, “I heard it too.”</p></div>
+        </article>
+        <article data-case="31" hidden>
+          <div><p class="byline">The sleeping cat · Toddler</p>
+          <h3>There’s that cat again.</h3>
+          <p class="invitation"><strong>Try it together</strong> Stay back and leave the cat to nap. What else does your child notice?</p>
+          <p>The tabby is asleep on the couch. Your child makes a tiny “mmm” and tilts their head toward her. You whisper, “Look at those little paws.”</p></div>
+          <div class="idea"><p><strong>Words for what they notice.</strong> Your child chose the subject. Your whisper gives them words for something they already wanted to share.</p></div>
+        </article>
+        <article data-case="32" hidden>
+          <div><p class="byline">The sleeping cat · Preschool</p>
+          <h3>What might she dream about?</h3>
+          <p class="invitation"><strong>Try it together</strong> Trade guesses from across the room. See how many stories one sleepy face can hold.</p>
+          <p>You notice the cat’s whiskers twitch. Your child thinks she’s chasing butterflies. You wonder whether she’s dreaming about breakfast.</p></div>
+          <div class="idea"><p><strong>Perspective-taking.</strong> From the same spot, you can see the same whiskers and imagine two different dreams. What gave each of you your idea?</p></div>
+        </article>
+      </div>
+      <details class="aside"><summary>Why does the room feel different?</summary><p>Researchers used small eye trackers to see what 13-month-olds saw as they moved. Crawlers saw more floor. Walkers looked ahead at caregivers more often. Even sitting up could bring a different part of the room into view.</p><p>These are ideas for playing together. Children find their own ways to move, communicate and take part.</p><a href="https://doi.org/10.1111/cdev.12206">Kretch, Franchak &amp; Adolph (2014)</a></details>
+    </div>
   </section>
   <!-- flo:reading:start -->
 <section class="reading-mode wrap" aria-label="Stories and activities">
 <h2>Read a little story</h2>
-<details><summary>The little point</summary><h3>A moment earlier…</h3><p>Two ears twitch at the edge of the rug. Your little one stops playing. You haven’t seen the cat yet.</p><h3>A finger points. A face turns.</h3><p>Their hand tells you where to look. Their eyes seem to ask, “Do you see it too?”</p><h3>Now you’re both in on it.</h3><p>“Oh, a kitty!” you say. With one little gesture, your child has changed what you’re looking at. And they hear a word for the very thing that caught their eye.</p><details><summary>The science of joint attention</summary><p>Researchers varied how an adult responded when a 12-month-old pointed. Babies pointed differently when the adult shared their interest. Sometimes a point can be an invitation to enjoy something together.</p><p>Watch for the ways your child brings you into something they enjoy. It might be a sound, a gesture or a device they use to communicate.</p><a href="https://pubmed.ncbi.nlm.nih.gov/15595371/">Liszkowski et al. (2004) ↗</a></details></details>
-<details><summary>A little babble</summary><h3>A little “ba” breaks the quiet.</h3><p>Your baby opens their mouth, makes a sound, then goes still. For a second, the room is quiet again.</p><h3>“Ba-ba!” you say.</h3><p>You borrow their sound, stretch it out a little and wait. In that bit of quiet, there’s room for someone else to take a turn.</p><h3>“Ba…” There it is again.</h3><p>You borrowed their sound. Now they’re playing with yours. A sound, a smile or a reaching hand can all keep this little conversation going.</p><details><summary>The science of early vocal learning</summary><p>In a study with 9½-month-olds, babies whose mothers timed their replies to the babies’ sounds quickly picked up patterns from those replies. There’s room for quiet in everyday conversation, too.</p><p>A smile, a wiggle or a pause can be a turn. You can leave room for any of them.</p><a href="https://pubmed.ncbi.nlm.nih.gov/18466414/">Goldstein &amp; Schwade (2008) ↗</a></details></details>
-<details><summary>One more story</summary><h3>The hundredth reading.</h3><p>You know every word by heart. Tonight, a little finger lands on the rabbit halfway through a sentence. Your child has found a different story.</p><h3>“Where’s she going?”</h3><p>Your child looks up. You leave the page open and wait. The rabbit in the picture is still standing there.</p><h3>“Home. Daddy’s making soup.”</h3><p>There’s no soup on this page. Your child brought that part from somewhere else. For a minute, you’re the one who gets to hear how the story goes.</p><details><summary>The science of shared reading</summary><p>Across 19 trials, programs that helped caregivers share picture books with young children supported language skills on average. A pause or a question is one way to invite your child into the story.</p><p>If your child wants to turn the page or hear the words as written, follow them there.</p><a href="https://pubmed.ncbi.nlm.nih.gov/30737957/">Dowdall et al. (2020) ↗</a></details></details>
+<details><summary>The little point</summary><h3>A moment earlier…</h3><p>Two ears twitch at the edge of the rug. Your little one stops playing. You haven’t seen the cat yet.</p><h3>A finger points. A face turns.</h3><p>Their hand tells you where to look. Their eyes seem to ask, “Do you see it too?”</p><h3>Now you’re both in on it.</h3><p>“Oh, a kitty!” you say. With one little gesture, your child has changed what you’re looking at. And they hear a word for the very thing that caught their eye.</p><details><summary>The science of joint attention</summary><p>Researchers varied how an adult responded when a 12-month-old pointed. Babies pointed differently when the adult shared their interest. Sometimes a point can be an invitation to enjoy something together.</p><p>Watch for the ways your child brings you into something they enjoy. It might be a sound, a gesture or a device they use to communicate.</p><a href="https://pubmed.ncbi.nlm.nih.gov/15595371/">Liszkowski et al. (2004)</a></details></details>
+<details><summary>A little babble</summary><h3>A little “ba” breaks the quiet.</h3><p>Your baby opens their mouth, makes a sound, then goes still. For a second, the room is quiet again.</p><h3>“Ba-ba!” you say.</h3><p>You borrow their sound, stretch it out a little and wait. In that bit of quiet, there’s room for someone else to take a turn.</p><h3>“Ba…” There it is again.</h3><p>You borrowed their sound. Now they’re playing with yours. A sound, a smile or a reaching hand can all keep this little conversation going.</p><details><summary>The science of early vocal learning</summary><p>In a study with 9½-month-olds, babies whose mothers timed their replies to the babies’ sounds quickly picked up patterns from those replies. There’s room for quiet in everyday conversation, too.</p><p>A smile, a wiggle or a pause can be a turn. You can leave room for any of them.</p><a href="https://pubmed.ncbi.nlm.nih.gov/18466414/">Goldstein &amp; Schwade (2008)</a></details></details>
+<details><summary>One more story</summary><h3>The hundredth reading.</h3><p>You know every word by heart. Tonight, a little finger lands on the rabbit halfway through a sentence. Your child has found a different story.</p><h3>“Where’s she going?”</h3><p>Your child looks up. You leave the page open and wait. The rabbit in the picture is still standing there.</p><h3>“Home. Daddy’s making soup.”</h3><p>There’s no soup on this page. Your child brought that part from somewhere else. For a minute, you’re the one who gets to hear how the story goes.</p><details><summary>The science of shared reading</summary><p>Across 19 trials, programs that helped caregivers share picture books with young children supported language skills on average. A pause or a question is one way to invite your child into the story.</p><p>If your child wants to turn the page or hear the words as written, follow them there.</p><a href="https://pubmed.ncbi.nlm.nih.gov/30737957/">Dowdall et al. (2020)</a></details></details>
 <h2>One room, three ages</h2>
-<details><summary>Books</summary><h3>The bookshelf · Baby</h3><p>You hold a picture book beside your face. A tiny hand pats the rabbit, then reaches for your mouth as you make a little sniffing sound.</p><p>With your face beside the rabbit, a glance takes them from the picture to the person making the sound.</p><p>Try it together Bring one picture close. See what catches their eye.</p><h3>The bookshelf · Toddler</h3><p>A favorite cover peeks out at their height. They pull the book out, cross the room and press it into your hands.</p><p>On a high shelf, you choose when to read. Within reach, a book gives them a way to ask for a story before they can say the words.</p><p>Try it together Leave a familiar book where they can reach it. Which page do they open to?</p><h3>The bookshelf · Preschool</h3><p>A rabbit on one cover, a fox on another. Your child decides they’re neighbors. A whole new story can start before either book opens.</p><p>Putting the covers together gives two characters who’ve never met a chance to share a story.</p><p>Try it together Put two favorite books side by side. Who might come over for dinner?</p></details>
-<details><summary>Blocks</summary><h3>The blocks · Baby</h3><p>You stack two big soft blocks. A little arm sweeps through and they fall. You rebuild. This time the hand is waiting.</p><p>Move the tower a few inches closer and your baby gets to make the tumble happen.</p><p>Try it together Build within easy reach. Look for the pause just before the tumble.</p><h3>The blocks · Toddler</h3><p>The tower leans. Your toddler nudges the block with one finger, then pulls their hand back to see if it stays.</p><p>On a steady surface, it’s easier to see what a tiny push changes. That pause gives them a chance to find out.</p><p>Try it together Give the tower a flat spot. Before you steady it, watch what they try.</p><h3>The blocks · Preschool</h3><p>The bus is too tall for the bridge. Should the bridge get taller? Could the bus go around? The blocks give them a way to test both ideas.</p><p>One toy gives the bridge a job. Now your child can test an idea by driving the bus underneath.</p><p>Try it together Set a toy beside the blocks. What kind of world do they build around it?</p></details>
-<details><summary>Laundry</summary><h3>The laundry basket · Baby</h3><p>You lift a towel in front of your own smile and drop it again. The next time, a grin might come before the towel even moves.</p><p>The towel hides your smile. The familiar rhythm gives them a chance to guess when it will come back.</p><p>Try it together Repeat the game slowly. Watch for a wiggle or a sound as you lift the towel.</p><h3>The laundry basket · Toddler</h3><p>You’re sorting laundry. They carry one washcloth across the room, drop it into the basket and turn right back for another.</p><p>A little distance turns dropping a washcloth into a plan. Pick it up, carry it over, let it go.</p><p>Try it together Put the basket a few steps away. Let them decide what goes in next.</p><h3>The laundry basket · Preschool</h3><p>A towel turns into a sail. The rug is the ocean. For the next few minutes, you might need permission to come aboard.</p><p>The towel can be a sail because your child gets to decide what it stands for. When you climb aboard, you’re following their idea.</p><p>Try it together Lay a towel on the floor beside the empty basket. Ask where the two of you are headed.</p></details>
-<details><summary>The cat</summary><h3>The sleeping cat · Baby</h3><p>A small sound comes from the couch. Your baby stills. You listen too, and softly copy the purr.</p><p>In a quiet gap, you can both hear the same little sound. Copying it is one way to say, “I heard it too.”</p><p>Try it together From a distance, listen for a sound your child has already noticed.</p><h3>The sleeping cat · Toddler</h3><p>The tabby is asleep on the couch. Your child makes a tiny “mmm” and tilts their head toward her. You whisper, “Look at those little paws.”</p><p>Your child chose the subject. Your whisper gives them words for something they already wanted to share.</p><p>Try it together Stay back and leave the cat to nap. What else does your child notice?</p><h3>The sleeping cat · Preschool</h3><p>You notice the cat’s whiskers twitch. Your child thinks she’s chasing butterflies. You wonder whether she’s dreaming about breakfast.</p><p>From the same spot, you can see the same whiskers and imagine two different dreams. What gave each of you your idea?</p><p>Try it together Trade guesses from across the room. See how many stories one sleepy face can hold.</p></details>
-<details><summary>Seven things to notice</summary><h3>Who starts the conversation?</h3><p>The next time you talk together, see if you can catch the very first turn. It might be a glance, a sound or a hand tugging your sleeve.</p><h3>Where does the story pause?</h3><p>When you share a favorite book, notice the page your child lingers on. What do you see there if you stay a little longer, too?</p><h3>What happens before “again”?</h3><p>Listen for the way your child asks to repeat a game. A little bounce or an expectant smile might be their way of asking for another round.</p><h3>What changed on the second try?</h3><p>When something falls over, notice what your child does next. Watch for a different grip, a slower movement or a look in your direction.</p><h3>What gets a second look?</h3><p>When you’re out together, notice what your child turns back toward. Spend a few seconds there with them.</p><h3>When do they know what comes next?</h3><p>During a familiar song, pause before the best bit. A grin, a movement or a sound might tell you they’re already there.</p><h3>What did they borrow from you?</h3><p>Look for a little echo of something you do. It might be a sound you make, the way you wave or how you turn a page.</p></details>
+<details><summary>Books</summary><h3>The bookshelf · Baby</h3><p>Try it together Bring one picture close. See what catches their eye.</p><p>You hold a picture book beside your face. A tiny hand pats the rabbit, then reaches for your mouth as you make a little sniffing sound.</p><p>Shared attention. With your face beside the rabbit, a glance takes them from the picture to the person making the sound.</p><h3>The bookshelf · Toddler</h3><p>Try it together Leave a familiar book where they can reach it. Which page do they open to?</p><p>A favorite cover peeks out at their height. They pull the book out, cross the room and press it into your hands.</p><p>Asking without words. On a high shelf, you choose when to read. Within reach, a book gives them a way to ask for a story before they can say the words.</p><h3>The bookshelf · Preschool</h3><p>Try it together Put two favorite books side by side. Who might come over for dinner?</p><p>A rabbit on one cover, a fox on another. Your child decides they’re neighbors. A whole new story can start before either book opens.</p><p>Narrative thinking. Putting the covers together gives two characters who’ve never met a chance to share a story.</p></details>
+<details><summary>Blocks</summary><h3>The blocks · Baby</h3><p>Try it together Build within easy reach. Look for the pause just before the tumble.</p><p>You stack two big soft blocks. A little arm sweeps through and they fall. You rebuild. This time the hand is waiting.</p><p>Cause and effect. Move the tower a few inches closer and your baby gets to make the tumble happen.</p><h3>The blocks · Toddler</h3><p>Try it together Give the tower a flat spot. Before you steady it, watch what they try.</p><p>The tower leans. Your toddler nudges the block with one finger, then pulls their hand back to see if it stays.</p><p>Testing and adjusting. On a steady surface, it’s easier to see what a tiny push changes. That pause gives them a chance to find out.</p><h3>The blocks · Preschool</h3><p>Try it together Set a toy beside the blocks. What kind of world do they build around it?</p><p>The bus is too tall for the bridge. Should the bridge get taller? Could the bus go around? The blocks give them a way to test both ideas.</p><p>Problem-solving. One toy gives the bridge a job. Now your child can test an idea by driving the bus underneath.</p></details>
+<details><summary>Laundry</summary><h3>The laundry basket · Baby</h3><p>Try it together Repeat the game slowly. Watch for a wiggle or a sound as you lift the towel.</p><p>You lift a towel in front of your own smile and drop it again. The next time, a grin might come before the towel even moves.</p><p>Predicting what comes next. The towel hides your smile. The familiar rhythm gives them a chance to guess when it will come back.</p><h3>The laundry basket · Toddler</h3><p>Try it together Put the basket a few steps away. Let them decide what goes in next.</p><p>You’re sorting laundry. They carry one washcloth across the room, drop it into the basket and turn right back for another.</p><p>Carrying out a plan. A little distance turns dropping a washcloth into a plan. Pick it up, carry it over, let it go.</p><h3>The laundry basket · Preschool</h3><p>Try it together Lay a towel on the floor beside the empty basket. Ask where the two of you are headed.</p><p>A towel turns into a sail. The rug is the ocean. For the next few minutes, you might need permission to come aboard.</p><p>Symbolic play. The towel can be a sail because your child gets to decide what it stands for. When you climb aboard, you’re following their idea.</p></details>
+<details><summary>The cat</summary><h3>The sleeping cat · Baby</h3><p>Try it together From a distance, listen for a sound your child has already noticed.</p><p>A small sound comes from the couch. Your baby stills. You listen too, and softly copy the purr.</p><p>Listening together. In a quiet gap, you can both hear the same little sound. Copying it is one way to say, “I heard it too.”</p><h3>The sleeping cat · Toddler</h3><p>Try it together Stay back and leave the cat to nap. What else does your child notice?</p><p>The tabby is asleep on the couch. Your child makes a tiny “mmm” and tilts their head toward her. You whisper, “Look at those little paws.”</p><p>Words for what they notice. Your child chose the subject. Your whisper gives them words for something they already wanted to share.</p><h3>The sleeping cat · Preschool</h3><p>Try it together Trade guesses from across the room. See how many stories one sleepy face can hold.</p><p>You notice the cat’s whiskers twitch. Your child thinks she’s chasing butterflies. You wonder whether she’s dreaming about breakfast.</p><p>Perspective-taking. From the same spot, you can see the same whiskers and imagine two different dreams. What gave each of you your idea?</p></details>
+<details><summary>Seven things to notice</summary><h3>Who starts the conversation?</h3><p>The next time you talk together, see if you can catch the very first turn. It might be a glance, a sound or a hand tugging your sleeve.</p><h3>Where does the story pause?</h3><p>When you share a favorite book, notice the page your child lingers on. What do you see there if you stay a little longer, too?</p><h3>What happens before “again”?</h3><p>Listen for the way your child asks to repeat a game. A little bounce or an expectant smile might be their way of asking for another round.</p><h3>Before you help, wait a moment.</h3><p>The next time your child is working through a small, safe challenge, pause before stepping in. Notice what changes on the second try. It might be a different grip, a slower movement or a look in your direction.</p><h3>What gets a second look?</h3><p>When you’re out together, notice what your child turns back toward. Spend a few seconds there with them.</p><h3>When do they know what comes next?</h3><p>During a familiar song, pause before the best bit. A grin, a movement or a sound might tell you they’re already there.</p><h3>What did they borrow from you?</h3><p>Look for a little echo of something you do. It might be a sound you make, the way you wave or how you turn a page.</p></details>
 <p><a href="/tools/">Free tools</a> · <a href="/classes/">Classes</a> · <a href="/nsc/class-login">Sign in</a></p></section>
 <!-- flo:reading:end -->
-  <section class="wrap" id="discover" aria-label="Look a little closer" hidden>
-    <div class="chapters">
-      <button type="button" class="exit" data-open="top" aria-label="Back home"><span aria-hidden="true">←</span> <span>Home</span></button>
-      <div role="group" aria-label="Explore">
-        <button type="button" data-open="stories">Stories</button>
-        <button type="button" data-open="room">The room</button>
-        <button type="button" data-open="today">Today’s discovery</button>
+
+  <!-- 05 Five stages on one path -->
+  <section class="wrap ages" id="ages" tabindex="-1" aria-labelledby="ages-title">
+    <h2 id="ages-title">Growing, one stage at a time.</h2>
+    <div class="path">
+      <h3 class="stage" id="age-birth"><span class="toggle" data-toggle="age" data-panel="stage-birth"><img src="/assets/img/site/wc/wc-infant.webp" alt="" width="480" height="534" loading="lazy"><span><b>Birth to 1</b><small>Faces and first turns</small></span></span></h3>
+      <div class="stage-panel" id="stage-birth" role="group" aria-labelledby="age-birth">
+        <p><b class="hand">You may notice</b>Your baby watches your face, kicks, coos, then goes quiet and waits.</p>
+        <p><b class="hand">What may be growing</b>Long before words, babies are <strong>taking turns</strong>. In still-face studies, most babies noticed within seconds when a parent stopped responding, and they worked to win the parent back.</p>
+        <p><b class="hand">Something to try</b>Copy a sound, then leave a gap. A wiggle or a long look can be their turn.</p>
+        <a class="go" href="/explore/birth-to-1">See the whole Birth to 1 guide</a>
+      </div>
+      <h3 class="stage" id="age-one"><span class="toggle" data-toggle="age" data-panel="stage-one"><img src="/assets/img/site/wc/wc-toddler.webp" alt="" width="480" height="385" loading="lazy"><span><b>1 to 2</b><small>More words than they can say</small></span></span></h3>
+      <div class="stage-panel is-open" id="stage-one" role="group" aria-labelledby="age-one">
+        <p><b class="hand">You may notice</b>You say “Where’s the big block?” They hand it to you, though they’ve never said the word.</p>
+        <p><b class="hand">What may be growing</b><strong>Understanding runs ahead of speech</strong> at this age. Looking at something together is one way words get attached to things.</p>
+        <p><b class="hand">Something to try</b>Name what already has their attention, then pause. “Block! That’s a tall one.”</p>
+        <a class="go" href="/explore/1-to-2">See the whole 1 to 2 guide</a>
+      </div>
+      <h3 class="stage" id="age-two"><span class="toggle" data-toggle="age" data-panel="stage-two"><img src="/assets/flo/park-3.webp" alt="" width="450" height="462" loading="lazy"><span><b>2 to 3</b><small>A will of their own</small></span></span></h3>
+      <div class="stage-panel" id="stage-two" role="group" aria-labelledby="age-two">
+        <p><b class="hand">You may notice</b>“No!” to leaving the park. A minute later, a hand reaches up for yours.</p>
+        <p><b class="hand">What may be growing</b>Wanting a say is part of becoming a separate person. Big feelings often outrun the brakes, because <strong>the brakes are still being built</strong>.</p>
+        <p><b class="hand">Something to try</b>Hold the limit and stay close. Fewer words and a steady hand can help more than a long explanation.</p>
+        <a class="go" href="/explore/2-to-3">See the whole 2 to 3 guide</a>
+      </div>
+      <h3 class="stage" id="age-three"><span class="toggle" data-toggle="age" data-panel="stage-three"><img src="/assets/img/site/wc/wc-preschool.webp" alt="" width="480" height="350" loading="lazy"><span><b>3 to 4</b><small>Two worlds at once</small></span></span></h3>
+      <div class="stage-panel" id="stage-three" role="group" aria-labelledby="age-three">
+        <p><b class="hand">You may notice</b>The bear gets a cup of tea. You get one too, and you’re told it’s very hot.</p>
+        <p><b class="hand">What may be growing</b>In pretend play a child holds <strong>two realities at once</strong>. The cup is empty, and it’s full of tea. They can also try out how other people think and act.</p>
+        <p><b class="hand">Something to try</b>Ask what the bear would like next, and let them run the tea party.</p>
+        <a class="go" href="/explore/3-to-4">See the whole 3 to 4 guide</a>
+      </div>
+      <h3 class="stage" id="age-four"><span class="toggle" data-toggle="age" data-panel="stage-four"><img src="/assets/img/site/wc/wc-listen.webp" alt="" width="440" height="404" loading="lazy"><span><b>4 to 5</b><small>Waiting, slowly</small></span></span></h3>
+      <div class="stage-panel" id="stage-four" role="group" aria-labelledby="age-four">
+        <p><b class="hand">You may notice</b>They burst in with the whole story while you’re in the middle of a page.</p>
+        <p><b class="hand">What may be growing</b>Waiting takes memory and impulse control. Both are <strong>still under construction</strong> at this age, across a wide and normal range.</p>
+        <p><b class="hand">Something to try</b>Give the wait a shape. “Let me finish this page, then I want to hear it.” Then turn back and ask.</p>
+        <a class="go" href="/explore/4-to-5">See the whole 4 to 5 guide</a>
       </div>
     </div>
-    <div id="stories">
+    <p class="overlap">Ages overlap, and children don’t all take the same route. If something keeps nagging at you, here’s <a href="/articles/milestone-worry#when-to-ask">when to ask about it</a>.</p>
+  </section>
+
+  <!-- 06 One observation to take into today, and three short stories -->
+  <div class="sage daily">
+    <div class="wrap">
+      <section class="today" id="today" aria-label="A little thing to notice">
+        <div class="notes" aria-live="polite" aria-atomic="true">
+        <article class="spread">
+          <div class="sketch"><img src="/assets/flo/ba-1.webp" alt="" width="581" height="596" loading="lazy"></div>
+          <div class="words"><p class="byline">A little thing to notice</p><h2 tabindex="-1">Who starts the conversation?</h2><p>The next time you talk together, see if you can catch the very first turn. It might be a glance, a sound or a hand tugging your sleeve.</p></div>
+        </article>
+        <article class="spread" hidden>
+          <div class="sketch"><img src="/assets/flo/book-1.webp" alt="" width="697" height="724" loading="lazy"></div>
+          <div class="words"><p class="byline">A little thing to notice</p><h2 tabindex="-1">Where does the story pause?</h2><p>When you share a favorite book, notice the page your child lingers on. What do you see there if you stay a little longer, too?</p></div>
+        </article>
+        <article class="spread" hidden>
+          <div class="sketch"><img src="/assets/flo/ba-3.webp" alt="" width="603" height="596" loading="lazy"></div>
+          <div class="words"><p class="byline">A little thing to notice</p><h2 tabindex="-1">What happens before “again”?</h2><p>Listen for the way your child asks to repeat a game. A little bounce or an expectant smile might be their way of asking for another round.</p></div>
+        </article>
+        <article class="spread" hidden>
+          <div class="sketch"><img src="/assets/img/site/wc/wc-toddler.webp" alt="" width="480" height="385" loading="lazy"></div>
+          <div class="words"><p class="byline">A little thing to notice</p><h2 tabindex="-1">Before you help, wait a moment.</h2><p>The next time your child is working through a small, safe challenge, pause before stepping in. Notice what changes on the second try. It might be a different grip, a slower movement or a look in your direction.</p></div>
+        </article>
+        <article class="spread" hidden>
+          <div class="sketch"><img src="/assets/flo/cat-1.webp" alt="" width="675" height="732" loading="lazy"></div>
+          <div class="words"><p class="byline">A little thing to notice</p><h2 tabindex="-1">What gets a second look?</h2><p>When you’re out together, notice what your child turns back toward. Spend a few seconds there with them.</p></div>
+        </article>
+        <article class="spread" hidden>
+          <div class="sketch"><img src="/assets/img/site/wc/wc-infant.webp" alt="" width="480" height="534" loading="lazy"></div>
+          <div class="words"><p class="byline">A little thing to notice</p><h2 tabindex="-1">When do they know what comes next?</h2><p>During a familiar song, pause before the best bit. A grin, a movement or a sound might tell you they’re already there.</p></div>
+        </article>
+        <article class="spread" hidden>
+          <div class="sketch"><img src="/assets/flo/ba-2.webp" alt="" width="570" height="596" loading="lazy"></div>
+          <div class="words"><p class="byline">A little thing to notice</p><h2 tabindex="-1">What did they borrow from you?</h2><p>Look for a little echo of something you do. It might be a sound you make, the way you wave or how you turn a page.</p></div>
+        </article>
+        </div>
+        <button class="act" type="button" id="another">Another observation</button>
+      </section>
+      <section id="stories" aria-labelledby="stories-title">
 <article class="spread" id="cat1" hidden>
-  <div class="sketch"><img src="/assets/flo/cat-1.webp" alt="A seated child turns toward a tabby cat." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><path class="dots" d="M232 171Q265 124 289 164"/><text x="241" y="109" transform="rotate(-7 241 109)">A visitor!</text></svg></div>
+  <div class="sketch"><img src="/assets/flo/cat-1.webp" width="675" height="732" alt="A seated child turns toward a tabby cat." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><path class="dots" d="M232 171Q265 124 289 164"/><text x="241" y="109" transform="rotate(-7 241 109)">A visitor!</text></svg></div>
   <div class="words">
     <p class="byline">The little point <span>1 / 3</span></p>
-    <h2 tabindex="-1">A moment <em>earlier…</em></h2>
+    <h2 tabindex="-1">A moment earlier…</h2>
     <p>Two ears twitch at the edge of the rug. Your little one stops playing. You haven’t seen the cat yet.</p>
-    <div class="turn"><button type="button" class="primary" data-open="cat2">Watch their hand</button><button type="button" class="soft" data-open="top">Back</button></div>
-
+    <div class="turn"><button type="button" class="act" data-open="cat2">Watch their hand</button><button type="button" class="back" data-open="today">Back</button></div>
   </div>
 </article><article class="spread" id="cat2" hidden>
-  <div class="sketch"><img src="/assets/flo/cat-2.webp" alt="The child points at the cat and turns toward their parent." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><path class="dots" d="M281 181Q300 131 330 171"/><text x="276" y="132" transform="rotate(-7 276 132)">Look!</text></svg></div>
+  <div class="sketch"><img src="/assets/flo/cat-2.webp" width="726" height="732" alt="The child points at the cat and turns toward their parent." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><path class="dots" d="M281 181Q300 131 330 171"/><text x="276" y="132" transform="rotate(-7 276 132)">Look!</text></svg></div>
   <div class="words">
     <p class="byline">The little point <span>2 / 3</span></p>
-    <h2 tabindex="-1">A finger points. A face <em>turns.</em></h2>
+    <h2 tabindex="-1">A finger points. A face turns.</h2>
     <p>Their hand tells you where to look. Their eyes seem to ask, “Do you see it too?”</p>
-    <div class="turn"><button type="button" class="primary" data-open="cat3">Follow their finger</button><button type="button" class="soft" data-open="cat1">Back</button></div>
-
+    <div class="turn"><button type="button" class="act" data-open="cat3">Follow their finger</button><button type="button" class="back" data-open="cat1">Back</button></div>
   </div>
 </article><article class="spread" id="cat3" hidden>
-  <div class="sketch"><img src="/assets/flo/cat-3.webp" alt="The parent opens a hand toward the cat. Both look at it." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><path class="dots" d="M191 111Q272 52 319 156"/><text x="205" y="57" transform="rotate(-7 205 57)">A kitty!</text></svg></div>
+  <div class="sketch"><img src="/assets/flo/cat-3.webp" width="745" height="732" alt="The parent opens a hand toward the cat. Both look at it." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><path class="dots" d="M191 111Q272 52 319 156"/><text x="205" y="57" transform="rotate(-7 205 57)">A kitty!</text></svg></div>
   <div class="words">
     <p class="byline">The little point <span>3 / 3</span></p>
-    <h2 tabindex="-1">Now you’re both in on <em>it.</em></h2>
+    <h2 tabindex="-1">Now you’re both in on it.</h2>
     <p>“Oh, a kitty!” you say. With one little gesture, your child has changed what you’re looking at. And they hear a word for the very thing that caught their eye.</p>
-    <div class="turn"><button type="button" class="primary" data-open="room">Explore the room <span aria-hidden="true">→</span></button><button type="button" class="soft" data-open="cat2">Back</button></div>
-    <details><summary>The science of joint attention</summary><p>Researchers varied how an adult responded when a 12-month-old pointed. Babies pointed differently when the adult shared their interest. Sometimes a point can be an invitation to enjoy something together.</p><p>Watch for the ways your child brings you into something they enjoy. It might be a sound, a gesture or a device they use to communicate.</p><a href="https://pubmed.ncbi.nlm.nih.gov/15595371/">Liszkowski et al. (2004) ↗</a></details>
+    <div class="turn"><button type="button" class="act" data-open="room">Explore the room <span aria-hidden="true">→</span></button><button type="button" class="back" data-open="cat2">Back</button></div>
+    <details><summary>The science of joint attention</summary><p>Researchers varied how an adult responded when a 12-month-old pointed. Babies pointed differently when the adult shared their interest. Sometimes a point can be an invitation to enjoy something together.</p><p>Watch for the ways your child brings you into something they enjoy. It might be a sound, a gesture or a device they use to communicate.</p><a href="https://pubmed.ncbi.nlm.nih.gov/15595371/">Liszkowski et al. (2004)</a></details>
   </div>
 </article><article class="spread" id="ba1" hidden>
-  <div class="sketch"><img src="/assets/flo/ba-1.webp" alt="A baby reaches toward a listening parent." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><path class="dots" d="M257 146Q252 108 218 118"/><text x="236" y="68" transform="rotate(-7 236 68)">Ba!</text></svg></div>
+  <div class="sketch"><img src="/assets/flo/ba-1.webp" width="581" height="596" alt="A baby reaches toward a listening parent." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><path class="dots" d="M257 146Q252 108 218 118"/><text x="236" y="68" transform="rotate(-7 236 68)">Ba!</text></svg></div>
   <div class="words">
     <p class="byline">A little babble <span>1 / 3</span></p>
-    <h2 tabindex="-1">A little “ba” breaks the <em>quiet.</em></h2>
+    <h2 tabindex="-1">A little “ba” breaks the quiet.</h2>
     <p>Your baby opens their mouth, makes a sound, then goes still. For a second, the room is quiet again.</p>
-    <div class="turn"><button type="button" class="primary" data-open="ba2">Answer their sound</button><button type="button" class="soft" data-open="top">Back</button></div>
-
+    <div class="turn"><button type="button" class="act" data-open="ba2">Answer their sound</button><button type="button" class="back" data-open="today">Back</button></div>
   </div>
 </article><article class="spread" id="ba2" hidden>
-  <div class="sketch"><img src="/assets/flo/ba-2.webp" alt="The parent answers with an open hand." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><path class="dots" d="M192 140Q224 104 251 148"/><text x="221" y="60" transform="rotate(-7 221 60)">Ba-ba!</text></svg></div>
+  <div class="sketch"><img src="/assets/flo/ba-2.webp" width="570" height="596" alt="The parent answers with an open hand." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><path class="dots" d="M192 140Q224 104 251 148"/><text x="221" y="60" transform="rotate(-7 221 60)">Ba-ba!</text></svg></div>
   <div class="words">
     <p class="byline">A little babble <span>2 / 3</span></p>
-    <h2 tabindex="-1">“Ba-ba!” you <em>say.</em></h2>
+    <h2 tabindex="-1">“Ba-ba!” you say.</h2>
     <p>You borrow their sound, stretch it out a little and wait. In that bit of quiet, there’s room for someone else to take a turn.</p>
-    <div class="turn"><button type="button" class="primary" data-open="ba3">Wait a moment</button><button type="button" class="soft" data-open="ba1">Back</button></div>
-
+    <div class="turn"><button type="button" class="act" data-open="ba3">Wait a moment</button><button type="button" class="back" data-open="ba1">Back</button></div>
   </div>
 </article><article class="spread" id="ba3" hidden>
-  <div class="sketch"><img src="/assets/flo/ba-3.webp" alt="The baby reaches both arms toward the parent." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><path class="dots" d="M228 137Q219 110 193 119"/><text x="228" y="68" transform="rotate(-7 228 68)">Ba…</text></svg></div>
+  <div class="sketch"><img src="/assets/flo/ba-3.webp" width="603" height="596" alt="The baby reaches both arms toward the parent." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><path class="dots" d="M228 137Q219 110 193 119"/><text x="228" y="68" transform="rotate(-7 228 68)">Ba…</text></svg></div>
   <div class="words">
     <p class="byline">A little babble <span>3 / 3</span></p>
-    <h2 tabindex="-1">“Ba…” There it is <em>again.</em></h2>
+    <h2 tabindex="-1">“Ba…” There it is again.</h2>
     <p>You borrowed their sound. Now they’re playing with yours. A sound, a smile or a reaching hand can all keep this little conversation going.</p>
-    <div class="turn"><button type="button" class="primary" data-open="room">Explore the room <span aria-hidden="true">→</span></button><button type="button" class="soft" data-open="ba2">Back</button></div>
-    <details><summary>The science of early vocal learning</summary><p>In a study with 9½-month-olds, babies whose mothers timed their replies to the babies’ sounds quickly picked up patterns from those replies. There’s room for quiet in everyday conversation, too.</p><p>A smile, a wiggle or a pause can be a turn. You can leave room for any of them.</p><a href="https://pubmed.ncbi.nlm.nih.gov/18466414/">Goldstein &amp; Schwade (2008) ↗</a></details>
+    <div class="turn"><button type="button" class="act" data-open="room">Explore the room <span aria-hidden="true">→</span></button><button type="button" class="back" data-open="ba2">Back</button></div>
+    <details><summary>The science of early vocal learning</summary><p>In a study with 9½-month-olds, babies whose mothers timed their replies to the babies’ sounds quickly picked up patterns from those replies. There’s room for quiet in everyday conversation, too.</p><p>A smile, a wiggle or a pause can be a turn. You can leave room for any of them.</p><a href="https://pubmed.ncbi.nlm.nih.gov/18466414/">Goldstein &amp; Schwade (2008)</a></details>
   </div>
 </article><article class="spread" id="book1" hidden>
-  <div class="sketch"><img src="/assets/flo/book-1.webp" alt="A child points into a picture book." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><path class="dots" d=""/><text x="15" y="60" transform="rotate(-7 15 60)">There!</text></svg></div>
+  <div class="sketch"><img src="/assets/flo/book-1.webp" width="697" height="724" alt="A child points into a picture book." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><text x="15" y="60" transform="rotate(-7 15 60)">There!</text></svg></div>
   <div class="words">
     <p class="byline">One more story <span>1 / 3</span></p>
-    <h2 tabindex="-1">The hundredth <em>reading.</em></h2>
+    <h2 tabindex="-1">The hundredth reading.</h2>
     <p>You know every word by heart. Tonight, a little finger lands on the rabbit halfway through a sentence. Your child has found a different story.</p>
-    <div class="turn"><button type="button" class="primary" data-open="book2">Pause on this page</button><button type="button" class="soft" data-open="top">Back</button></div>
-
+    <div class="turn"><button type="button" class="act" data-open="book2">Pause on this page</button><button type="button" class="back" data-open="today">Back</button></div>
   </div>
 </article><article class="spread" id="book2" hidden>
-  <div class="sketch"><img src="/assets/flo/book-2.webp" alt="The adult points into the book as the child looks up." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><path class="dots" d=""/><text x="12" y="40" transform="rotate(-7 12 40)">Hmm…</text></svg></div>
+  <div class="sketch"><img src="/assets/flo/book-2.webp" width="758" height="724" alt="The adult points into the book as the child looks up." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><text x="12" y="40" transform="rotate(-7 12 40)">Hmm…</text></svg></div>
   <div class="words">
     <p class="byline">One more story <span>2 / 3</span></p>
-    <h2 tabindex="-1">“Where’s she <em>going?”</em></h2>
+    <h2 tabindex="-1">“Where’s she going?”</h2>
     <p>Your child looks up. You leave the page open and wait. The rabbit in the picture is still standing there.</p>
-    <div class="turn"><button type="button" class="primary" data-open="book3">Listen to their story</button><button type="button" class="soft" data-open="book1">Back</button></div>
-
+    <div class="turn"><button type="button" class="act" data-open="book3">Listen to their story</button><button type="button" class="back" data-open="book1">Back</button></div>
   </div>
 </article><article class="spread" id="book3" hidden>
-  <div class="sketch"><img src="/assets/flo/book-3.webp" alt="The child gestures as they tell their own story." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><path class="dots" d=""/><text x="17" y="41" transform="rotate(-7 17 41)">Home!</text></svg></div>
+  <div class="sketch"><img src="/assets/flo/book-3.webp" width="717" height="724" alt="The child gestures as they tell their own story." loading="lazy"><svg class="ink" aria-hidden="true" viewBox="0 0 360 360"><text x="17" y="41" transform="rotate(-7 17 41)">Home!</text></svg></div>
   <div class="words">
     <p class="byline">One more story <span>3 / 3</span></p>
-    <h2 tabindex="-1">“Home. Daddy’s making <em>soup.”</em></h2>
+    <h2 tabindex="-1">“Home. Daddy’s making soup.”</h2>
     <p>There’s no soup on this page. Your child brought that part from somewhere else. For a minute, you’re the one who gets to hear how the story goes.</p>
-    <div class="turn"><button type="button" class="primary" data-open="room">Explore the room <span aria-hidden="true">→</span></button><button type="button" class="soft" data-open="book2">Back</button></div>
-    <details><summary>The science of shared reading</summary><p>Across 19 trials, programs that helped caregivers share picture books with young children supported language skills on average. A pause or a question is one way to invite your child into the story.</p><p>If your child wants to turn the page or hear the words as written, follow them there.</p><a href="https://pubmed.ncbi.nlm.nih.gov/30737957/">Dowdall et al. (2020) ↗</a></details>
+    <div class="turn"><button type="button" class="act" data-open="room">Explore the room <span aria-hidden="true">→</span></button><button type="button" class="back" data-open="book2">Back</button></div>
+    <details><summary>The science of shared reading</summary><p>Across 19 trials, programs that helped caregivers share picture books with young children supported language skills on average. A pause or a question is one way to invite your child into the story.</p><p>If your child wants to turn the page or hear the words as written, follow them there.</p><a href="https://pubmed.ncbi.nlm.nih.gov/30737957/">Dowdall et al. (2020)</a></details>
   </div>
-</article><div class="chooser" role="group" aria-label="Choose another story"><button type="button" data-story="cat" data-open="cat1"><svg width="43" height="43" viewBox="0 0 56 56" fill="none" stroke="#544b37" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#deb783" d="M11 17 9 5l12 7q7-2 13 0L46 5l-2 14Q55 43 28 46 0 43 11 17Z"/><path d="M10 28 18 30M12 35 17 34M45 28 38 30M44 34 39 33M23 12l1 6m5-7-1 8m6-6-2 4" stroke="#916239" stroke-width="2.5"/><path d="M18 26q2-4 5 0m9 0q2-4 5 0M25 31h5l-2 2zM28 33q-2 5-6 2m6-2q1 5 5 2M16 32 3 30m13 5L4 39m34-7 14-3m-14 6 14 3" /></svg>The little point</button><button type="button" data-story="ba" data-open="ba1"><svg width="43" height="43" viewBox="0 0 56 56" fill="none" stroke="#544b37" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#aed0be" d="M6 25Q-2 4 23 6q22 3 12 20-5 7-16 6l-9 5 1-8z"/><path fill="#f3c679" d="M23 38q-6-18 12-18 20 0 16 14-1 5-7 7l1 8-9-7q-8 1-13-4Z"/><path d="M12 19q1 0 1 1m6-1q1 0 1 1m6-1q1 0 1 1" stroke-width="2.7"/><path d="M32 30q1-6 5-1 4-6 6-1 2 3-6 8Z" fill="#fffaf1"/></svg>A little babble</button><button type="button" data-story="book" data-open="book1"><svg width="43" height="43" viewBox="0 0 56 56" fill="none" stroke="#544b37" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#629282" d="m3 13 22 5 26-6 1 31-22 3h-6L4 43Z"/><path fill="#fff1cd" d="M27 43Q17 36 6 39L5 9q14-2 22 6Q34 8 48 8v30q-13-1-21 5V15"/><path d="M11 16q7 0 11 4m-11 2q7 0 11 4m-10 2q5 0 8 3m12 1 10-3" opacity=".5"/><circle fill="#eeb04e" cx="37" cy="21" r="5"/></svg>One more story</button></div>    </div>
-    <section id="room" hidden>
-  <div class="roomtop">
-    <h2 tabindex="-1">One room, <em>three ages.</em></h2>
-    <p>Choose an age, then tap a spot in the room.</p>
-    <div class="ages" role="group" aria-label="Child’s stage"><button type="button" data-age="0">Baby</button><button type="button" data-age="1">Toddler</button><button type="button" data-age="2">Preschooler</button></div>
-  </div>
-  <div class="world">
-    <div>
-      <div class="map"><img src="/assets/flo/room-1020.webp" width="1020" height="680" alt="A tabby sleeps on the couch near a low bookshelf, a tower of blocks and a basket of laundry." loading="lazy">
-      <svg class="effects" aria-hidden="true" viewBox="0 0 600 400"><g data-effect="0" hidden>
-  <path d="M92 185 Q65 102 158 110" stroke="#714012" fill="none" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round"/>
-  <text x="158" y="92" text-anchor="middle" transform="rotate(-6 158 92)">Sniff, sniff!</text></g><g data-effect="1" hidden>
-  <path d="M92 185 Q65 105 151 113" stroke="#714012" fill="none" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round"/>
-  <text x="151" y="95" text-anchor="middle" transform="rotate(-6 151 95)">Read with me?</text></g><g data-effect="2" hidden>
-  <path d="M92 185 Q65 104 166 112" stroke="#714012" fill="none" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round"/>
-  <text x="166" y="94" text-anchor="middle" transform="rotate(-6 166 94)">Hello, neighbor!</text></g><g data-effect="3" hidden>
-  <path d="M270 215 Q243 160 319 168" stroke="#714012" fill="none" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round"/>
-  <text x="319" y="150" text-anchor="middle" transform="rotate(-6 319 150)">Tumble!</text></g><g data-effect="4" hidden>
-  <path d="M270 215 Q243 168 311 176" stroke="#714012" fill="none" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round"/>
-  <text x="311" y="158" text-anchor="middle" transform="rotate(-6 311 158)">Steady…</text></g><g data-effect="5" hidden>
-  <path d="M270 215 Q243 156 327 164" stroke="#714012" fill="none" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round"/>
-  <text x="327" y="146" text-anchor="middle" transform="rotate(-6 327 146)">Will it fit?</text></g><g data-effect="6" hidden>
-  <path d="M499 208 Q472 132 463 140" stroke="#714012" fill="none" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round"/>
-  <text x="463" y="122" text-anchor="middle" transform="rotate(-6 463 122)">Peekaboo!</text></g><g data-effect="7" hidden>
-  <path d="M499 208 Q472 143 475 151" stroke="#714012" fill="none" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round"/>
-  <text x="475" y="133" text-anchor="middle" transform="rotate(-6 475 133)">One more!</text></g><g data-effect="8" hidden>
-  <path d="M499 208 Q472 125 457 133" stroke="#714012" fill="none" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round"/>
-  <text x="457" y="115" text-anchor="middle" transform="rotate(-6 457 115)">All aboard!</text></g><g data-effect="9" hidden>
-  <path d="M399 118 Q372 96 359 104" stroke="#714012" fill="none" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round"/>
-  <text x="359" y="86" text-anchor="middle" transform="rotate(-6 359 86)">Prrrr…</text></g><g data-effect="10" hidden>
-  <path d="M399 118 Q372 89 387 97" stroke="#714012" fill="none" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round"/>
-  <text x="387" y="79" text-anchor="middle" transform="rotate(-6 387 79)">Tiny paws!</text></g><g data-effect="11" hidden>
-  <path d="M399 118 Q372 75 397 83" stroke="#714012" fill="none" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round"/>
-  <text x="397" y="65" text-anchor="middle" transform="rotate(-6 397 65)">Butterflies!</text></g></svg>
-      <div class="pins" role="group" aria-label="Explore the picture"><button type="button" data-obj="0" style="left:15%;top:51%" aria-label="The bookshelf"></button><button type="button" data-obj="1" style="left:46%;top:64%" aria-label="The blocks"></button><button type="button" data-obj="2" style="left:86%;top:62%" aria-label="The laundry basket"></button><button type="button" data-obj="3" style="left:67%;top:39%" aria-label="The sleeping cat"></button></div></div>
-      <div class="objectlist" role="group" aria-label="Pick an object by name"><button type="button" data-obj="0">Books</button><button type="button" data-obj="1">Blocks</button><button type="button" data-obj="2">Laundry</button><button type="button" data-obj="3">Cat</button></div>
+</article>
+        <div class="shelf"><h2 id="stories-title">Or read a one-minute story</h2>
+        <div class="chooser" role="group" aria-label="Choose a story"><button type="button" data-story="cat" data-open="cat1"><svg width="43" height="43" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#deb783" d="M11 17 9 5l12 7q7-2 13 0L46 5l-2 14Q55 43 28 46 0 43 11 17Z"/><path d="M10 28 18 30M12 35 17 34M45 28 38 30M44 34 39 33M23 12l1 6m5-7-1 8m6-6-2 4" stroke="#916239" stroke-width="2.5"/><path d="M18 26q2-4 5 0m9 0q2-4 5 0M25 31h5l-2 2zM28 33q-2 5-6 2m6-2q1 5 5 2M16 32 3 30m13 5L4 39m34-7 14-3m-14 6 14 3" /></svg>The little point</button><button type="button" data-story="ba" data-open="ba1"><svg width="43" height="43" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#aed0be" d="M6 25Q-2 4 23 6q22 3 12 20-5 7-16 6l-9 5 1-8z"/><path fill="#f3c679" d="M23 38q-6-18 12-18 20 0 16 14-1 5-7 7l1 8-9-7q-8 1-13-4Z"/><path d="M12 19q1 0 1 1m6-1q1 0 1 1m6-1q1 0 1 1" stroke-width="2.7"/><path d="M32 30q1-6 5-1 4-6 6-1 2 3-6 8Z" fill="#fffaf1"/></svg>A little babble</button><button type="button" data-story="book" data-open="book1"><svg width="43" height="43" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#629282" d="m3 13 22 5 26-6 1 31-22 3h-6L4 43Z"/><path fill="#fff1cd" d="M27 43Q17 36 6 39L5 9q14-2 22 6Q34 8 48 8v30q-13-1-21 5V15"/><path d="M11 16q7 0 11 4m-11 2q7 0 11 4m-10 2q5 0 8 3m12 1 10-3" opacity=".5"/><circle fill="#eeb04e" cx="37" cy="21" r="5"/></svg>One more story</button></div></div>
+      </section>
     </div>
-    <div class="observations" aria-live="polite" aria-atomic="true"><article data-case="00" hidden>
-  <div><p class="byline">The bookshelf · Baby</p>
-  <h3>Two ears on a page</h3>
-  <p>You hold a picture book beside your face. A tiny hand pats the rabbit, then reaches for your mouth as you make a little sniffing sound.</p></div>
-  <button type="button" class="try" aria-expanded="false" aria-controls="idea0"><svg width="19" height="20" aria-hidden="true" viewBox="0 0 22 22" fill="currentColor"><path d="M9 3Q9 11 17 12Q9 13 9 22Q8 13 0 12Q8 11 9 3M18 0Q18 5 22 5Q18 6 18 11Q17 6 13 5Q17 5 18 0"/></svg>Bring the picture closer</button>
-  <div id="idea0" class="idea" hidden><p>With your face beside the rabbit, a glance takes them from the picture to the person making the sound.</p><p><strong>Try it together</strong> Bring one picture close. See what catches their eye.</p></div>
-</article><article data-case="01" hidden>
-  <div><p class="byline">The bookshelf · Toddler</p>
-  <h3>They get to start the story.</h3>
-  <p>A favorite cover peeks out at their height. They pull the book out, cross the room and press it into your hands.</p></div>
-  <button type="button" class="try" aria-expanded="false" aria-controls="idea1"><svg width="19" height="20" aria-hidden="true" viewBox="0 0 22 22" fill="currentColor"><path d="M9 3Q9 11 17 12Q9 13 9 22Q8 13 0 12Q8 11 9 3M18 0Q18 5 22 5Q18 6 18 11Q17 6 13 5Q17 5 18 0"/></svg>Put the book within reach</button>
-  <div id="idea1" class="idea" hidden><p>On a high shelf, you choose when to read. Within reach, a book gives them a way to ask for a story before they can say the words.</p><p><strong>Try it together</strong> Leave a familiar book where they can reach it. Which page do they open to?</p></div>
-</article><article data-case="02" hidden>
-  <div><p class="byline">The bookshelf · Preschool</p>
-  <h3>Two stories meet.</h3>
-  <p>A rabbit on one cover, a fox on another. Your child decides they’re neighbors. A whole new story can start before either book opens.</p></div>
-  <button type="button" class="try" aria-expanded="false" aria-controls="idea2"><svg width="19" height="20" aria-hidden="true" viewBox="0 0 22 22" fill="currentColor"><path d="M9 3Q9 11 17 12Q9 13 9 22Q8 13 0 12Q8 11 9 3M18 0Q18 5 22 5Q18 6 18 11Q17 6 13 5Q17 5 18 0"/></svg>Set two books side by side</button>
-  <div id="idea2" class="idea" hidden><p>Putting the covers together gives two characters who’ve never met a chance to share a story.</p><p><strong>Try it together</strong> Put two favorite books side by side. Who might come over for dinner?</p></div>
-</article><article data-case="10" hidden>
-  <div><p class="byline">The blocks · Baby</p>
-  <h3>Down it goes.</h3>
-  <p>You stack two big soft blocks. A little arm sweeps through and they fall. You rebuild. This time the hand is waiting.</p></div>
-  <button type="button" class="try" aria-expanded="false" aria-controls="idea3"><svg width="19" height="20" aria-hidden="true" viewBox="0 0 22 22" fill="currentColor"><path d="M9 3Q9 11 17 12Q9 13 9 22Q8 13 0 12Q8 11 9 3M18 0Q18 5 22 5Q18 6 18 11Q17 6 13 5Q17 5 18 0"/></svg>Move the tower closer</button>
-  <div id="idea3" class="idea" hidden><p>Move the tower a few inches closer and your baby gets to make the tumble happen.</p><p><strong>Try it together</strong> Build within easy reach. Look for the pause just before the tumble.</p></div>
-</article><article data-case="11" hidden>
-  <div><p class="byline">The blocks · Toddler</p>
-  <h3>A tiny adjustment</h3>
-  <p>The tower leans. Your toddler nudges the block with one finger, then pulls their hand back to see if it stays.</p></div>
-  <button type="button" class="try" aria-expanded="false" aria-controls="idea4"><svg width="19" height="20" aria-hidden="true" viewBox="0 0 22 22" fill="currentColor"><path d="M9 3Q9 11 17 12Q9 13 9 22Q8 13 0 12Q8 11 9 3M18 0Q18 5 22 5Q18 6 18 11Q17 6 13 5Q17 5 18 0"/></svg>Give the tower a flat spot</button>
-  <div id="idea4" class="idea" hidden><p>On a steady surface, it’s easier to see what a tiny push changes. That pause gives them a chance to find out.</p><p><strong>Try it together</strong> Give the tower a flat spot. Before you steady it, watch what they try.</p></div>
-</article><article data-case="12" hidden>
-  <div><p class="byline">The blocks · Preschool</p>
-  <h3>A bridge for the bus</h3>
-  <p>The bus is too tall for the bridge. Should the bridge get taller? Could the bus go around? The blocks give them a way to test both ideas.</p></div>
-  <button type="button" class="try" aria-expanded="false" aria-controls="idea5"><svg width="19" height="20" aria-hidden="true" viewBox="0 0 22 22" fill="currentColor"><path d="M9 3Q9 11 17 12Q9 13 9 22Q8 13 0 12Q8 11 9 3M18 0Q18 5 22 5Q18 6 18 11Q17 6 13 5Q17 5 18 0"/></svg>Add a toy bus</button>
-  <div id="idea5" class="idea" hidden><p>One toy gives the bridge a job. Now your child can test an idea by driving the bus underneath.</p><p><strong>Try it together</strong> Set a toy beside the blocks. What kind of world do they build around it?</p></div>
-</article><article data-case="20" hidden>
-  <div><p class="byline">The laundry basket · Baby</p>
-  <h3>A game in the wash</h3>
-  <p>You lift a towel in front of your own smile and drop it again. The next time, a grin might come before the towel even moves.</p></div>
-  <button type="button" class="try" aria-expanded="false" aria-controls="idea6"><svg width="19" height="20" aria-hidden="true" viewBox="0 0 22 22" fill="currentColor"><path d="M9 3Q9 11 17 12Q9 13 9 22Q8 13 0 12Q8 11 9 3M18 0Q18 5 22 5Q18 6 18 11Q17 6 13 5Q17 5 18 0"/></svg>Pause before the peek</button>
-  <div id="idea6" class="idea" hidden><p>The towel hides your smile. The familiar rhythm gives them a chance to guess when it will come back.</p><p><strong>Try it together</strong> Repeat the game slowly. Watch for a wiggle or a sound as you lift the towel.</p></div>
-</article><article data-case="21" hidden>
-  <div><p class="byline">The laundry basket · Toddler</p>
-  <h3>An important delivery</h3>
-  <p>You’re sorting laundry. They carry one washcloth across the room, drop it into the basket and turn right back for another.</p></div>
-  <button type="button" class="try" aria-expanded="false" aria-controls="idea7"><svg width="19" height="20" aria-hidden="true" viewBox="0 0 22 22" fill="currentColor"><path d="M9 3Q9 11 17 12Q9 13 9 22Q8 13 0 12Q8 11 9 3M18 0Q18 5 22 5Q18 6 18 11Q17 6 13 5Q17 5 18 0"/></svg>Move the basket away</button>
-  <div id="idea7" class="idea" hidden><p>A little distance turns dropping a washcloth into a plan. Pick it up, carry it over, let it go.</p><p><strong>Try it together</strong> Put the basket a few steps away. Let them decide what goes in next.</p></div>
-</article><article data-case="22" hidden>
-  <div><p class="byline">The laundry basket · Preschool</p>
-  <h3>A basket becomes a boat.</h3>
-  <p>A towel turns into a sail. The rug is the ocean. For the next few minutes, you might need permission to come aboard.</p></div>
-  <button type="button" class="try" aria-expanded="false" aria-controls="idea8"><svg width="19" height="20" aria-hidden="true" viewBox="0 0 22 22" fill="currentColor"><path d="M9 3Q9 11 17 12Q9 13 9 22Q8 13 0 12Q8 11 9 3M18 0Q18 5 22 5Q18 6 18 11Q17 6 13 5Q17 5 18 0"/></svg>Turn the towel into a sail</button>
-  <div id="idea8" class="idea" hidden><p>The towel can be a sail because your child gets to decide what it stands for. When you climb aboard, you’re following their idea.</p><p><strong>Try it together</strong> Lay a towel on the floor beside the empty basket. Ask where the two of you are headed.</p></div>
-</article><article data-case="30" hidden>
-  <div><p class="byline">The sleeping cat · Baby</p>
-  <h3>Did you hear that?</h3>
-  <p>A small sound comes from the couch. Your baby stills. You listen too, and softly copy the purr.</p></div>
-  <button type="button" class="try" aria-expanded="false" aria-controls="idea9"><svg width="19" height="20" aria-hidden="true" viewBox="0 0 22 22" fill="currentColor"><path d="M9 3Q9 11 17 12Q9 13 9 22Q8 13 0 12Q8 11 9 3M18 0Q18 5 22 5Q18 6 18 11Q17 6 13 5Q17 5 18 0"/></svg>Listen together</button>
-  <div id="idea9" class="idea" hidden><p>In a quiet gap, you can both hear the same little sound. Copying it is one way to say, “I heard it too.”</p><p><strong>Try it together</strong> From a distance, listen for a sound your child has already noticed.</p></div>
-</article><article data-case="31" hidden>
-  <div><p class="byline">The sleeping cat · Toddler</p>
-  <h3>There’s that cat again.</h3>
-  <p>The tabby is asleep on the couch. Your child makes a tiny “mmm” and tilts their head toward her. You whisper, “Look at those little paws.”</p></div>
-  <button type="button" class="try" aria-expanded="false" aria-controls="idea10"><svg width="19" height="20" aria-hidden="true" viewBox="0 0 22 22" fill="currentColor"><path d="M9 3Q9 11 17 12Q9 13 9 22Q8 13 0 12Q8 11 9 3M18 0Q18 5 22 5Q18 6 18 11Q17 6 13 5Q17 5 18 0"/></svg>Follow their whisper</button>
-  <div id="idea10" class="idea" hidden><p>Your child chose the subject. Your whisper gives them words for something they already wanted to share.</p><p><strong>Try it together</strong> Stay back and leave the cat to nap. What else does your child notice?</p></div>
-</article><article data-case="32" hidden>
-  <div><p class="byline">The sleeping cat · Preschool</p>
-  <h3>What might she dream about?</h3>
-  <p>You notice the cat’s whiskers twitch. Your child thinks she’s chasing butterflies. You wonder whether she’s dreaming about breakfast.</p></div>
-  <button type="button" class="try" aria-expanded="false" aria-controls="idea11"><svg width="19" height="20" aria-hidden="true" viewBox="0 0 22 22" fill="currentColor"><path d="M9 3Q9 11 17 12Q9 13 9 22Q8 13 0 12Q8 11 9 3M18 0Q18 5 22 5Q18 6 18 11Q17 6 13 5Q17 5 18 0"/></svg>Imagine the cat’s dream</button>
-  <div id="idea11" class="idea" hidden><p>From the same spot, you can see the same whiskers and imagine two different dreams. What gave each of you your idea?</p><p><strong>Try it together</strong> Trade guesses from across the room. See how many stories one sleepy face can hold.</p></div>
-</article></div>
   </div>
-  <div class="roomend"><details><summary>Why does the room feel different?</summary><p>Researchers used small eye trackers to see what 13-month-olds saw as they moved. Crawlers saw more floor. Walkers looked ahead at caregivers more often. Even sitting up could bring a different part of the room into view.</p><p>These are ideas for playing together. Children find their own ways to move, communicate and take part.</p><a href="https://doi.org/10.1111/cdev.12206">Kretch, Franchak &amp; Adolph (2014) ↗</a></details><button type="button" class="onward" data-open="today">See today’s discovery <span aria-hidden="true">→</span></button></div>
-</section>
-    <section id="today" hidden><div aria-live="polite" aria-atomic="true"><article class="spread" hidden><div class="sketch"><img src="/assets/flo/ba-1.webp" alt="" loading="lazy"></div>
- <div class="words"><p class="byline">Today’s discovery</p><h2 tabindex="-1">Who starts the conversation?</h2><p>The next time you talk together, see if you can catch the very first turn. It might be a glance, a sound or a hand tugging your sleeve.</p></div></article><article class="spread" hidden><div class="sketch"><img src="/assets/flo/book-1.webp" alt="" loading="lazy"></div>
- <div class="words"><p class="byline">Today’s discovery</p><h2 tabindex="-1">Where does the story pause?</h2><p>When you share a favorite book, notice the page your child lingers on. What do you see there if you stay a little longer, too?</p></div></article><article class="spread" hidden><div class="sketch"><img src="/assets/flo/ba-3.webp" alt="" loading="lazy"></div>
- <div class="words"><p class="byline">Today’s discovery</p><h2 tabindex="-1">What happens before “again”?</h2><p>Listen for the way your child asks to repeat a game. A little bounce or an expectant smile might be their way of asking for another round.</p></div></article><article class="spread" hidden><div class="sketch"><img src="/assets/img/site/wc/wc-toddler.webp" alt="" loading="lazy"></div>
- <div class="words"><p class="byline">Today’s discovery</p><h2 tabindex="-1">What changed on the second try?</h2><p>When something falls over, notice what your child does next. Watch for a different grip, a slower movement or a look in your direction.</p></div></article><article class="spread" hidden><div class="sketch"><img src="/assets/flo/cat-1.webp" alt="" loading="lazy"></div>
- <div class="words"><p class="byline">Today’s discovery</p><h2 tabindex="-1">What gets a second look?</h2><p>When you’re out together, notice what your child turns back toward. Spend a few seconds there with them.</p></div></article><article class="spread" hidden><div class="sketch"><img src="/assets/img/site/wc/wc-infant.webp" alt="" loading="lazy"></div>
- <div class="words"><p class="byline">Today’s discovery</p><h2 tabindex="-1">When do they know what comes next?</h2><p>During a familiar song, pause before the best bit. A grin, a movement or a sound might tell you they’re already there.</p></div></article><article class="spread" hidden><div class="sketch"><img src="/assets/flo/ba-2.webp" alt="" loading="lazy"></div>
- <div class="words"><p class="byline">Today’s discovery</p><h2 tabindex="-1">What did they borrow from you?</h2><p>Look for a little echo of something you do. It might be a sound you make, the way you wave or how you turn a page.</p></div></article></div>
-<div class="day-controls"><button class="primary" type="button" id="another"><svg width="19" height="20" aria-hidden="true" viewBox="0 0 22 22" fill="currentColor"><path d="M9 3Q9 11 17 12Q9 13 9 22Q8 13 0 12Q8 11 9 3M18 0Q18 5 22 5Q18 6 18 11Q17 6 13 5Q17 5 18 0"/></svg>Another thing to notice</button>
-<a class="soft" href="#lessons">See what’s next ↓</a></div></section>
+  <!-- 07 The free library, with one claim read beside it -->
+  <section class="wrap band library" id="library" tabindex="-1" aria-labelledby="library-title">
+    <div class="index">
+      <h2 id="library-title">What would you like to understand?</h2>
+      <p class="lede">Everything here is free to read, with no account.</p>
+      <ul class="subjects">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#f4c3b3" d="M7 30h14v13H7z"/><path fill="#f8ce78" d="M21 30h14v13H21z"/><path fill="#b6d8c8" d="M14 17h14v13H14z"/><path d="M33 13q1-7 6-7t5 6q0 4-5 6v4m0 4v1"/></svg>
+        <div><h3>How children think</h3><p>A two-year-old who counts to ten is usually reciting a song. Knowing what “three” means comes later.</p> <a class="go" href="/articles/counting-ladder">Try a minute of counting</a></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#b6d8c8" d="M12 29C-2 19 8 6 23 7S43 26 20 29L10 35Z"/><path fill="#fff5db" d="M24 34c-8-10 2-18 12-15s10 14 3 17l1 6-9-5q-4 0-7-3Z"/><path d="M14 16h12m-12 5h7m10 6h6"/></svg>
+        <div><h3>How children communicate</h3><p>Talking with your baby builds language, and the back-and-forth looks especially important.</p> <a class="go" href="/claims/talking-to-baby">What the talking studies found</a></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#f8d7b3" d="M12 27C0 27 3 13 13 14 16 3 34 4 35 15c12-1 11 12 1 12Z"/><path d="M15 32l-2 5m11-5-2 5m11-5-2 5"/><path fill="#f4c3b3" d="M24 24c-9-5-4-11 0-7 4-4 9 2 0 7Z"/></svg>
+        <div><h3>How children feel</h3><p>Children learn to calm themselves slowly, over years of being calmed by someone else first.</p> <a class="go" href="/articles/self-regulation">How self-regulation grows</a></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle fill="#b6d8c8" cx="18" cy="17" r="8"/><circle fill="#f8ce78" cx="33" cy="23" r="5.5"/><path fill="#b6d8c8" d="M5 43q0-16 13-16 9 0 12 8"/><path fill="#f8ce78" d="M23 43q0-12 10-12t10 12Z"/></svg>
+        <div><h3>How relationships shape them</h3><p>In a study of 96 mothers and three-year-olds, pairs repaired about half of their hard moments. More repair went with better regulation later.</p> <a class="go" href="/tools/repair-after-the-hard-moment">How to repair after a hard moment</a></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#f8ce78" d="M15 43q-9 0-8-11 1-9 7-9t7 8q0 12-6 12Z"/><path d="M6 18v.5M10 15v.5M15 14v.5M20 17v.5" stroke-width="4"/><path fill="#b6d8c8" d="M33 30q-8 0-7-10 1-8 7-8t6 8q0 10-6 10Z"/><path d="M26 8v.5M30 5v.5M35 5v.5M39 8v.5" stroke-width="4"/></svg>
+        <div><h3>How children move and explore</h3><p>In studies, babies who used walkers didn’t walk any sooner. Injuries led pediatricians to call for a ban.</p> <a class="go" href="/claims/baby-walkers">Do baby walkers help?</a></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#b6d8c8" d="M17 24Q3 25 5 14 8 3 19 5q12 1 11 11-1 9-13 8Z"/><path d="M17 43V16m0 14 7-7"/><path fill="#f8ce78" d="M37 32q-7 0-6-6t7-5q6 1 5 6t-6 5Z"/><path d="M37 43V27M8 43h36"/></svg>
+        <div><h3>How you shape development</h3><p>Children borrow calm from the adults around them before they can make their own.</p> <a class="go" href="/articles/parents-nervous-system">Why your calm matters</a></div></li>
+      </ul>
+      <p class="browse">Or browse all the <a class="go" href="/articles/">articles</a>, <a class="go" href="/claims/">claims</a> and <a class="go" href="/tools/activity-library">activities</a>.</p>
+    </div>
+    <section class="check sage" id="evidence" tabindex="-1" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Where does this information come from?</h2>
+      <p>Published research. The family scenes on this page are illustrations. Here’s one claim, read step by step.</p>
+      <dl class="reading" data-claim="bilingual-confusion">
+        <div class="belief"><dt class="hand">The belief</dt><dd class="claim">“Hearing two languages will confuse my baby and delay their speech.”</dd></div>
+        <div><dt>What researchers looked at, and found</dt><dd>They tracked when babies start to babble, and how many words children know. <b class="verdict">Bilingual children babble on time, and their vocabulary is on track when you count both languages.</b></dd></div>
+        <div><dt>How we grade the belief</dt><dd><b data-grade>Contradicted by evidence</b>. The studies point the other way. How settled is that? <b data-grade>Scientific consensus</b>. <a href="/claims/#how-claims-get-graded">What the grades mean</a></dd></div>
+        <div><dt>What’s less certain</dt><dd>Whether it matters when parents mix languages. Knowing fewer words in one of the languages is expected and isn’t a delay.</dd></div>
+        <div><dt>What it means at home</dt><dd>You don’t need to drop a home language. If talking worries you, ask your pediatrician, and count words in every language.</dd></div>
+      </dl>
+      <p class="sources">Five sources, reviewed <time datetime="2026-10-15">October 15, 2026</time>: <a href="https://doi.org/10.36510/learnland.v7i1.632">Byers-Heinlein &amp; Lew-Williams (2013)</a>, <a href="https://doi.org/10.1055/s-0035-1549104">Hoff &amp; Core (2015)</a>, <a href="https://doi.org/10.1017/s0305000997003097">Oller et al. (1997)</a>, <a href="https://doi.org/10.1017/s0305000910000759">Hoff et al. (2012)</a>, <a href="https://doi.org/10.1093/chidev/aacag102">Verhoeven et al. (2026)</a>.</p>
+      <p class="more"><a class="go" href="/claims/bilingual-confusion">Read the full claim</a></p>
+    </section>
   </section>
-</div>
-<div class="flo-island">
-  <section id="lessons" tabindex="-1" aria-labelledby="lesson-title">
+
+  <!-- 09 Structured classes -->
+  <section class="band sage" id="lessons" tabindex="-1" aria-labelledby="lesson-title">
     <div class="wrap sampler" id="classes">
       <span id="class-picker" aria-hidden="true"></span>
       <div id="class-finder">
-        <h2 id="lesson-title">Try a <em>free lesson.</em></h2>
+        <h2 id="lesson-title">When you want the whole picture, take a class.</h2>
+        <p class="sample-intro">Our self-paced classes guide you through the science of your child’s development, one stage at a time. Each class is $49, paid once.</p>
         <div class="choose-years">
-          <p id="years-label">Choose your child’s age in years.</p>
+          <p id="years-label">Here’s one free lesson. For a closer match, choose your child’s age.</p>
           <div role="group" aria-labelledby="years-label" class="year-row"><button type="button" data-year-choice="0" aria-label="Under 1 year">Under 1</button><button type="button" data-year-choice="1" aria-label="1 year old">1</button><button type="button" data-year-choice="2" aria-label="2 years old">2</button><button type="button" data-year-choice="3" aria-label="3 years old">3</button><button type="button" data-year-choice="4" aria-label="4 years old">4</button><button type="button" data-year-choice="5" aria-label="5 years old">5</button></div>
           <div class="at-three" hidden>
             <p>At three, either lesson can fit. What’s on your mind?</p>
@@ -377,14 +634,15 @@
       <div class="sample-result" aria-live="polite">
       <article data-lesson="0" aria-labelledby="lesson-infant">
         <div class="sample-text">
+          <p class="byline">Free lesson · Baby class, birth to 12 months</p>
           <h3 id="lesson-infant">Serve and return</h3>
           <p>Your baby makes a sound. What happens when you copy it and wait?</p>
-          <div class="sample-actions"><a class="watch" href="/nsc/classes/infant/preview" aria-label="Watch Serve and return free"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M3 2Q3 0 5 1L16 8Q17.5 9 16 10L5 17Q3 18 3 16Z" fill="currentColor"/></svg>Watch free</a><span>No account needed</span></div>
+          <div class="sample-actions"><a class="primary watch" href="/nsc/classes/infant/preview" aria-label="Watch Serve and return free"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M3 2Q3 0 5 1L16 8Q17.5 9 16 10L5 17Q3 18 3 16Z" fill="currentColor"/></svg>Watch free</a><span>No account needed</span></div>
           <details class="full-course">
             <summary>About the baby class</summary>
-            <p>16 lessons · $49 once · Lifetime access</p>
-            <a href="/classes/birth-to-12-months">See the full class →</a>
-            <p>Free age guides &nbsp; <a href="/explore/birth-to-1">Birth to 1</a></p>
+            <p>Make sense of crying, sleep, feeding, and what babies tell us before they can talk.</p><p>16 lessons, about 3 hours. $49 once, with lifetime access.</p>
+            <a href="/classes/birth-to-12-months">See the full class</a>
+            <p>Free age guides: <a href="/explore/birth-to-1">Birth to 1</a></p>
           </details>
           <div hidden>
 <!-- explore:class:infant:start -->
@@ -392,18 +650,19 @@
 <!-- explore:class:infant:end -->
           </div>
         </div>
-        <div class="lesson-picture"><img class="lesson-paint" src="/assets/img/site/wc/wc-infant.webp" alt="" width="480" height="534" loading="eager" fetchpriority="low" decoding="async" /></div>
+        <div class="lesson-picture"><img class="lesson-paint" src="/assets/img/site/explore/strip-birth-to-1-beat.webp" alt="" width="572" height="486" loading="lazy" decoding="async" /></div>
       </article>
       <article data-lesson="1" aria-labelledby="lesson-toddler">
         <div class="sample-text">
+          <p class="byline">Free lesson · Toddler class, 1 to 3 years</p>
           <h3 id="lesson-toddler">Inside a tantrum</h3>
           <p>When feelings take over, what can your toddler still hear from you?</p>
-          <div class="sample-actions"><a class="watch" href="/nsc/classes/toddlerhood/preview" aria-label="Watch Inside a tantrum free"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M3 2Q3 0 5 1L16 8Q17.5 9 16 10L5 17Q3 18 3 16Z" fill="currentColor"/></svg>Watch free</a><span>No account needed</span></div>
+          <div class="sample-actions"><a class="primary watch" href="/nsc/classes/toddlerhood/preview" aria-label="Watch Inside a tantrum free"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M3 2Q3 0 5 1L16 8Q17.5 9 16 10L5 17Q3 18 3 16Z" fill="currentColor"/></svg>Watch free</a><span>No account needed</span></div>
           <details class="full-course">
             <summary>About the toddler class</summary>
-            <p>13 lessons · $49 once · Lifetime access</p>
-            <a href="/classes/toddlerhood">See the full class →</a>
-            <p>Free age guides &nbsp; <a href="/explore/1-to-2">1 to 2</a> · <a href="/explore/2-to-3">2 to 3</a></p>
+            <p>Understand what happens during tantrums and what helps when your toddler says “no” or has to stop playing.</p><p>13 lessons, about 2.5 hours. $49 once, with lifetime access.</p>
+            <a href="/classes/toddlerhood">See the full class</a>
+            <p>Free age guides: <a href="/explore/1-to-2">1 to 2</a> · <a href="/explore/2-to-3">2 to 3</a></p>
           </details>
           <div hidden>
 <!-- explore:class:toddler:start -->
@@ -411,18 +670,19 @@
 <!-- explore:class:toddler:end -->
           </div>
         </div>
-        <div class="lesson-picture"><img class="lesson-paint" src="/assets/img/site/wc/wc-comfort.webp" alt="" width="555" height="581" loading="eager" fetchpriority="low" decoding="async" /></div>
+        <div class="lesson-picture"><img class="lesson-paint" src="/assets/img/site/wc/wc-comfort.webp" alt="" width="555" height="581" loading="lazy" decoding="async" /></div>
       </article>
       <article data-lesson="2" aria-labelledby="lesson-preschool">
         <div class="sample-text">
+          <p class="byline">Free lesson · Preschool class, 3 to 5 years</p>
           <h3 id="lesson-preschool">Sharing, fairness, and helping</h3>
           <p>Two children want the same toy. What does “fair” mean to each of them?</p>
-          <div class="sample-actions"><a class="watch" href="/nsc/classes/preschool/preview" aria-label="Watch Sharing, fairness, and helping free"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M3 2Q3 0 5 1L16 8Q17.5 9 16 10L5 17Q3 18 3 16Z" fill="currentColor"/></svg>Watch free</a><span>No account needed</span></div>
+          <div class="sample-actions"><a class="primary watch" href="/nsc/classes/preschool/preview" aria-label="Watch Sharing, fairness, and helping free"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M3 2Q3 0 5 1L16 8Q17.5 9 16 10L5 17Q3 18 3 16Z" fill="currentColor"/></svg>Watch free</a><span>No account needed</span></div>
           <details class="full-course">
             <summary>About the preschool class</summary>
-            <p>15 lessons · $49 once · Lifetime access</p>
-            <a href="/classes/preschool">See the full class →</a>
-            <p>Free age guides &nbsp; <a href="/explore/3-to-4">3 to 4</a> · <a href="/explore/4-to-5">4 to 5</a></p>
+            <p>See how play and friendships help your child build the skills they’ll use in school.</p><p>15 lessons, about 2.5 hours. $49 once, with lifetime access.</p>
+            <a href="/classes/preschool">See the full class</a>
+            <p>Free age guides: <a href="/explore/3-to-4">3 to 4</a> · <a href="/explore/4-to-5">4 to 5</a></p>
           </details>
           <div hidden>
 <!-- explore:class:preschool:start -->
@@ -430,59 +690,28 @@
 <!-- explore:class:preschool:end -->
           </div>
         </div>
-        <div class="lesson-picture"><img class="lesson-paint" src="/assets/img/site/wc/wc-preschool.webp" alt="" width="480" height="350" loading="eager" fetchpriority="low" decoding="async" /></div>
+        <div class="lesson-picture"><img class="lesson-paint" src="/assets/img/site/wc/wc-preschool.webp" alt="" width="480" height="350" loading="lazy" decoding="async" /></div>
       </article>
       </div>
+      <div class="class-foot"><a class="act" href="/classes/">Explore all classes</a>
+        <p><a href="/classes/family-systems">Family systems</a> is a separate class about family stress, for any age. Already enrolled? <a href="/nsc/class-login">Sign in</a></p></div>
     </div>
   </section>
-</div>
-    <!-- 07 Tools and evidence -->
-    <section class="hb-section tools" id="tools" tabindex="-1" data-feature aria-labelledby="tools-heading"><div class="hb-container close-feature"><a href="#lessons">← Back to the free lesson</a></div>
-      <div class="hb-container">
-        <img class="wc wc-tools" src="/assets/img/site/wc/wc-listen.webp" alt="" width="440" height="404" loading="lazy" decoding="async" />
-        <h2 class="hb-display hb-display--l" id="tools-heading">Free tools, by what you need.</h2>
-        <div class="tools__grid">
-          <div class="tools__list">
-            <a class="tools__row tools__row--lead" href="/tools/right-now"><span class="tools__when">Something hard right now?</span><span class="tools__what"><b>It&rsquo;s hard right now</b><span>A calm next step in two minutes.</span></span><svg class="tools__go" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
-            <a class="tools__row" href="/tools/ask-the-research"><span class="tools__when">A question at bedtime</span><span class="tools__what"><b>Ask the research</b><span>A calm, research-grounded answer to a parenting question.</span></span><svg class="tools__go" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
-            <a class="tools__row" href="/milestones"><span class="tools__when">Is this typical?</span><span class="tools__what"><b>Milestone tracker</b><span>What&rsquo;s typical at each age, birth to three.</span></span><svg class="tools__go" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
-            <a class="tools__row" href="/claims/"><span class="tools__when">Is that claim true?</span><span class="tools__what"><b>Claims library</b><span>Parenting claims, graded.</span></span><svg class="tools__go" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
-            <a class="tools__row" href="/tools/communication-snapshot"><span class="tools__when">Notes for a checkup</span><span class="tools__what"><b>Communication Snapshot</b><span>Turn what you notice about talking into notes for a checkup.</span></span><svg class="tools__go" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
-            <a class="tools__row" href="/nsc"><span class="tools__when">Curious about counting?</span><span class="tools__what"><b>Tallykin</b><span>A free ten-minute counting check-in.</span></span><svg class="tools__go" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
-            <a class="tools__row" href="/tools/"><span class="tools__when">Everything else</span><span class="tools__what"><b>All tools and guides</b><span>Short guides for the moments that come up every day.</span></span><svg class="tools__go" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
-          </div>
-          <div class="grade">
-            <h3 class="grade__title" id="grade-title">Clear about what&rsquo;s known. Honest about what&rsquo;s not.</h3>
-            <p class="grade__intro">Every claim in the library is graded for evidence strength and consensus, and every page cites its sources. One of them:</p>
-            <p class="grade__claim">&ldquo;Hearing two languages will confuse my baby and delay their speech.&rdquo;</p>
-            <p class="grade__verdict">Bilingual children babble on time, and their vocabulary is on track when you count both languages.</p>
-            <p class="grade__marks"><span>Contradicted by evidence</span> <span>Scientific consensus</span></p>
-            <p class="grade__src"><a href="/claims/bilingual-confusion">See the grade and its sources</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-<div class="flo-island">
+  <!-- 10 Why this exists -->
   <section class="wrap about" id="about" tabindex="-1" aria-labelledby="about-heading">
     <img src="/assets/flo/matthew-reading.webp" alt="Watercolor of Matthew McArthur pointing to a picture in a board book as he reads with three children." width="1448" height="1086" loading="lazy">
     <div>
-      <h2 id="about-heading">Hi, I’m <em>Matthew.</em></h2>
-      <p>On a high shelf, a book waits for a grown-up. Put it within reach, and a toddler can bring it over and climb into your lap. Suddenly, they’re the one who starts story time.</p>
-      <p>I’m Matthew McArthur. I have a master’s in developmental psychology and have coached more than 100 families in early intervention. I started From Little Onward to help you notice moments like that in your own home.</p>
-      <a href="/about/">More about my work <span aria-hidden="true">→</span></a>
-
+      <h2 id="about-heading">Meet Matthew.</h2>
+      <p>Working with families in early intervention, I saw how much could change when parents understood what was happening beneath their child’s behavior. The same hard moments began to make more sense. Parents had more ideas about how to respond, and they felt more able to help.</p>
+      <p class="asked">Why should you have to go to graduate school to learn the science of raising a child?</p>
+      <p>That’s why I started From Little Onward.</p>
+      <p class="who"><b>Matthew McArthur</b> Master’s in developmental psychology, San Diego State University. Coached more than 100 families in early intervention. <a href="/about/">Read the full story</a></p>
     </div>
   </section>
-</div>
-<section class="families" id="families" tabindex="-1" aria-labelledby="notes-heading">
-    <div class="notes-title">
-      <h2 id="notes-heading">Notes from <em>families.</em></h2>
-      <svg viewBox="0 0 145 76" fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 55C51 93 79 21 52 29C34 33 64 75 102 31" stroke="currentColor" stroke-width="1.7" stroke-dasharray="4 6"/>
-        <g stroke="#7f5329" stroke-width="1.5"><path d="M87 17 140 3 120 48 109 30Z" fill="#f5d393"/><path d="M109 30 140 3 105 26 101 44Z" fill="#cf8d48"/><path d="M101 44 109 30 114 38Z" fill="#f1bc61"/></g>
-      </svg>
-    </div>
+
+  <section class="families" id="families" tabindex="-1" aria-labelledby="notes-heading">
+    <div class="wrap"><h2 id="notes-heading">What families say</h2></div>
     <!-- quotes:home:start -->
       <div class="hb-container pq pq--inline">
         <h3 class="pq__heading" id="pq-heading">From families Matthew has worked with</h3>
@@ -493,7 +722,17 @@
         </ul>
       </div>
     <!-- quotes:home:end -->
-</section>
+    <p class="wrap context">The online classes are a different format, and every family’s experience is its own.</p>
+  </section>
+
+  <!-- 11 An open invitation. Plans, with no partners implied. -->
+  <section class="sage community" id="community" tabindex="-1" aria-labelledby="community-title">
+    <div class="wrap">
+      <div><h2 id="community-title">Bringing child development education to more families</h2>
+      <p>We’d like to work with libraries, early childhood programs and community groups. What questions are families in your community asking?</p></div>
+      <p class="invite"><a class="act" href="/contact/">Interested in working together?</a> <a class="go" href="/programs/">How a program can share the classes</a></p>
+    </div>
+  </section>
   </main>
   <!-- footer:start -->
   <footer class="site-footer" role="contentinfo">
@@ -507,24 +746,27 @@
         <div>
           <h2 class="site-footer__heading">Learn</h2>
           <ul class="footer-list">
-            <li><a href="#class-finder">Free lesson</a></li>
-            <li><a href="/pricing">Pricing</a></li>
-            <li><a href="/pricing#all-three">Class bundle</a></li>
-            <li><a href="/classes/family-systems">Family systems</a></li>
+            <li><a href="#questions">Everyday questions</a></li>
+            <li><a href="/explore/">Explore by age</a></li>
+            <li><a href="/articles/">Articles</a></li>
+            <li><a href="/claims/">Claims library</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="site-footer__heading">Explore</h2>
+          <h2 class="site-footer__heading">Tools and classes</h2>
           <ul class="footer-list">
             <li><a href="#tools">Tools by need</a></li>
             <li><a href="/tools/">All free tools</a></li>
-            <li><a href="/articles/">Articles</a></li>
             <li><a href="/arcade/">Arcade</a></li>
+            <li><a href="#class-finder">Free lesson</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/pricing#all-three">Class bundle</a></li>
           </ul>
         </div>
         <div>
           <h2 class="site-footer__heading">Connect</h2>
           <ul class="footer-list">
+            <li><a href="/about/">Our story</a></li>
             <li><a href="/contact/">Contact</a></li>
             <li><a href="/faq/">FAQ</a></li>
             <li><a href="/programs/">For programs</a></li>
@@ -545,7 +787,7 @@
 
   <script src="/assets/js/chrome.js?v=bbecc68a41"></script>
   <script src="/assets/js/home.js?v=8dede58f73" defer></script>
-  <script src="/assets/js/flo-home.js?v=3afd83e26a" defer></script>
+  <script src="/assets/js/flo-home.js?v=8e229de317" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

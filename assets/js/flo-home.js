@@ -1,8 +1,7 @@
 (() => {
   const get = q => document.querySelector(q);
-  const scene=get('#moment');
   const all = q => [...document.querySelectorAll(q)];
-  const chapter=get('#discover'), pages=all('#stories article'), notes=all('#today article');
+  const pages=all('#stories article'), notes=all('#today article');
   let today=new Date().getDay(), story='cat1', age=1, object=0;
   const cur = (button, active) => {
     if(active)button.setAttribute('aria-current','true');
@@ -15,56 +14,74 @@
     today=(today+1)%notes.length;
     datePage();
   });
-  function magic(open) {
-    const selected=get('[data-case]:not([hidden])');
-    const button=selected.querySelector('button.try');
-    button.setAttribute('aria-expanded',String(open));
-    selected.querySelector('.idea').hidden=!open;
-    all('[data-effect]').forEach(n=>{
-      n.toggleAttribute('hidden',!open || +n.dataset.effect!==object*3+age);
-    });
-    get('.map').classList.toggle('alive',open);
-    if(open && window.matchMedia('(max-width: 800px)').matches){
-      const mapTop=get('.map').getBoundingClientRect().top;
-      const needed=selected.getBoundingClientRect().bottom-window.innerHeight+16;
-      // Keep the handwritten response on the picture in view while the note opens.
-      if(mapTop<0 || needed>0){
-        const shift=Math.min(mapTop-10,Math.max(0,needed));
-        window.scrollBy({top:shift,behavior:'instant'});
-      }
-    }
+  const follow = get('.start');
+  function showResponse(shared) {
+    get('.painting.first').hidden=shared;
+    get('.painting.together').hidden=!shared;
+    get('.explain p:first-child').hidden=shared;
+    get('.explain p:last-child').hidden=!shared;
+    follow.querySelector('.action-label').textContent=shared ? 'See the first glance' : 'What could I say back?';
   }
-  function roomChange(){
+  follow.addEventListener('click',()=>showResponse(get('.painting.together').hidden));
+
+  // Each question and each age is a heading with its answer below it. Here the heading becomes a
+  // button and one answer stays open. Nothing about the choice is stored or sent.
+  function disclosure(name){
+    const heads=all(`[data-toggle="${name}"]`);
+    const buttons=heads.map(head=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='toggle';
+      button.dataset.toggle=name;
+      button.setAttribute('aria-controls',head.dataset.panel);
+      button.append(...head.childNodes);
+      head.replaceWith(button);
+      return button;
+    });
+    const panel=b=>document.getElementById(b.getAttribute('aria-controls'));
+    const open=chosen=>buttons.forEach(b=>{
+      const on=b===chosen;
+      b.setAttribute('aria-expanded',on);
+      panel(b).classList.toggle('is-open',on);
+    });
+    buttons.forEach(b=>b.addEventListener('click',()=>{
+      const before=b.getBoundingClientRect().top;
+      open(b);
+      // On a phone the last answer closes above the new one. Keep the tapped question in place.
+      const moved=b.getBoundingClientRect().top-before;
+      if(moved)window.scrollBy({top:moved,behavior:'instant'});
+    }));
+    open(buttons.find(b=>panel(b).classList.contains('is-open'))||buttons[0]);
+  }
+  disclosure('q');
+  disclosure('age');
+
+  function roomChange(interactive=false){
     all('[data-age]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.age===age));
     all('[data-obj]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.obj===object));
     all('[data-case]').forEach(n=>n.hidden=n.dataset.case!==String(object)+String(age));
-    magic(false);
+    all('[data-effect]').forEach(n=>n.toggleAttribute('hidden',!interactive || +n.dataset.effect!==object*3+age));
+    // Each stage button names the idea it will show for the selected object.
+    all('[data-title]').forEach((t,stage)=>{t.textContent=get(`[data-case="${object}${stage}"] h3`).textContent.replace(/\.$/,'')});
   }
-  all('[data-age]').forEach(b=>b.addEventListener('click',()=>{age=+b.dataset.age;roomChange()}));
-  all('[data-obj]').forEach(b=>b.addEventListener('click',()=>{if(object===+b.dataset.obj){
-      magic(get('[data-case]:not([hidden]) .try').getAttribute('aria-expanded')!=='true');
-    }else{object=+b.dataset.obj;roomChange()}}));
-  all('.try').forEach(b=>b.addEventListener('click',()=>magic(b.getAttribute('aria-expanded')!=='true')));
+  all('[data-age]').forEach(b=>b.addEventListener('click',()=>{age=+b.dataset.age;roomChange(true)}));
+  all('[data-obj]').forEach(b=>b.addEventListener('click',()=>{object=+b.dataset.obj;roomChange(true)}));
+
   function display(key,focus=true) {
     const page=pages.find(p=>p.id===key);
     if(page) story=page.id;
-    const home=key==='top';
-    const section=page?'stories':key;
-    scene.hidden=!home;
-    chapter.hidden=home;
-    ['stories','room','today'].forEach(id=>get('#'+id).hidden=id!==section);
-    if (page) {
-      pages.forEach(p=>p.hidden=p!==page);
-      all('[data-story]').forEach(b=>cur(b,story.slice(0,-1)===b.dataset.story));
-    }
-    all('.chapters [data-open]').forEach(b=>cur(b,b.dataset.open===section));
-    all('#discover details').forEach(d=>d.open=false);
-
-    if (focus) {
-      const heading = home ? get('h1') : section==='room' ? get('#room h2') : get('#'+section+' article:not([hidden]) h2');
-      heading.focus({preventScroll:true});
+    pages.forEach(p=>p.hidden=p!==page);
+    all('[data-story]').forEach(b=>cur(b,!!page && story.startsWith(b.dataset.story)));
+    if(!focus)return;
+    if(key==='top'){
+      showResponse(false);
+      get('h1').focus({preventScroll:true});
       window.scrollTo({top:0,behavior:'instant'});
+      return;
     }
+    const section=page || get('#'+key);
+    section.querySelector(key==='today' ? 'article:not([hidden]) h2' : 'h2').focus({preventScroll:true});
+    section.scrollIntoView({block:'start',behavior:'instant'});
   }
   function route(hash,focus=true) {
     if(['room','stories','today','top'].includes(hash)||pages.some(p=>p.id===hash)) {
@@ -76,7 +93,6 @@
     if(location.hash!=='#'+key) {
       try{history.pushState(null,'','#'+key)}catch(e){location.hash=key}
     }
-    syncFeature(key,false);
     route(key);
   }
   all('[data-open]').forEach(b=>b.addEventListener('click',e=>{
@@ -113,22 +129,11 @@
   all('[data-age]').forEach(b=>b.addEventListener('click',()=>{if(chosenYear===null)lesson(+b.dataset.age)}));
   lesson(age);
 
-  // Expose their original URLs even when the rest of the page is collapsed.
-  const features=all('[data-feature]');
-  function syncFeature(id,focus){
-    const target=document.getElementById(id);
-    const match=target?.closest('[data-feature]');
-    for(const panel of features)panel.hidden=match!==panel;
-    if(!match)return;
-    if(focus)match.focus({preventScroll:true});
-    requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
-  }
   const navigate=(focus=true)=>{
     const fragment=location.hash.slice(1);
     const id=fragment==='class-picker'?'lessons':fragment;
-    syncFeature(id,focus);
     route(id,focus);
-    if(['lessons','about','families','main','classes','class-finder'].includes(id)){
+    if(['lessons','about','families','main','classes','class-finder','questions','tools','ages','library','evidence','community'].includes(id)){
       const el=get('#'+(['class-finder','classes'].includes(id)?'lessons':id));
       if(focus)el.focus({preventScroll:true});
       el.scrollIntoView({block:'start',behavior:'instant'});
@@ -142,10 +147,15 @@
   window.addEventListener('hashchange',()=>navigate());
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape'||e.target.closest('.site-header'))return;
-    const active=e.target.closest('[data-feature]');
-    if(active)active.querySelector('.close-feature a')?.click();
-    else if(!chapter.hidden && chapter.contains(e.target))go('top');
+    if(e.target.closest('#stories article'))go('today');
   });
+  // If a picture fails, hide the labels drawn over it so its description can be read.
+  const noArt=img=>{const over=img.parentElement;if(over.matches('.note,.map,.painting,.sketch'))over.classList.add('no-art')};
+  all('main img').forEach(img=>{
+    if(img.complete&&!img.naturalWidth&&img.currentSrc)noArt(img);
+    img.addEventListener('error',()=>noArt(img));
+  });
+
   roomChange();
   datePage();
   document.documentElement.classList.add('ready');
