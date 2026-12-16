@@ -74,7 +74,7 @@ function jsonLd(entry, url, published, modified) {
     headline: entry.question, description: entry.shortAnswer,
     inLanguage: "en", isAccessibleForFree: true,
     author: { "@type": "Person", name: "Matthew McArthur", jobTitle: "Child Development Specialist", url: `${ORIGIN}/about` },
-    publisher: { "@type": "Organization", name: "From Little Onward", url: ORIGIN, logo: { "@type": "ImageObject", url: `${ORIGIN}/assets/img/brand/icon-512.png` } },
+    publisher: { "@type": "Organization", name: "From Little Onward", url: ORIGIN, logo: { "@type": "ImageObject", url: `${ORIGIN}/assets/flo/icon-512.png` } },
     mainEntityOfPage: { "@type": "WebPage", "@id": url }, url,
     ...(published ? { datePublished: published } : {}), ...(modified ? { dateModified: modified } : {}),
   };
@@ -120,22 +120,22 @@ function shell({ title, description, canonical, draft, body, extraHead = "" }) {
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */try{var t=localStorage.getItem('gms-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
   <title>${esc(title)} | From Little Onward</title>
   <meta name="description" content="${escAttr(description)}" />
-  <meta name="theme-color" content="#F8F9FB" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />${robots}
-  <link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/assets/img/brand/favicon-32.png" type="image/png" sizes="32x32" />
-  <link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon-180.png" />
+  <link rel="icon" href="/assets/flo/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/flo/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/flo/apple-touch-icon-180.png" />
   <link rel="canonical" href="${canonical}" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="${canonical}" />
   <meta property="og:title" content="${escAttr(title)} | From Little Onward" />
   <meta property="og:description" content="${escAttr(description)}" />
-  <meta property="og:image" content="${ORIGIN}/assets/img/og/site-brand.png" />
+  <meta property="og:image" content="${ORIGIN}/assets/flo/site-brand.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="${ORIGIN}/assets/img/og/site-brand.png" />
+  <meta name="twitter:image" content="${ORIGIN}/assets/flo/site-brand.png" />
 ${extraHead}
-  <link rel="preload" href="/assets/fonts/newsreader-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/inter-v20-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
@@ -143,6 +143,7 @@ ${extraHead}
   <link rel="stylesheet" href="/assets/css/hubs.css?v=3db580b242" />
   <link rel="stylesheet" href="/assets/css/article.css?v=d02cf8b69b" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=584c12dedf" />
 </head>
 <body class="fg fg--page hub art">
   ${header}
@@ -153,7 +154,7 @@ ${body}
 
   ${footer}
 
-  <script src="/assets/js/chrome.js?v=d5fdf5ae8e"></script>
+  <script src="/assets/js/chrome.js?v=bbecc68a41"></script>
   <script src="/assets/js/main.js?v=b5c8e48c2d" defer></script>
   <script src="/assets/js/home.js?v=8dede58f73" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>

@@ -87,8 +87,8 @@ export function Ladder({
                   : isNear
                     ? "bg-rung-glow/50 text-ink-deep ring-1 ring-teal/50"
                     : done
-                      ? "bg-sea-glass/50 text-ink"
-                      : "bg-surface text-ink-muted",
+                      ? "bg-rung-glow/60 text-ink"
+                      : "bg-tint text-ink-muted",
                 isCurrent && animate ? "motion-safe:animate-rung-arrive" : "",
               ].join(" ")}
             >

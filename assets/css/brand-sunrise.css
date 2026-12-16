@@ -1,0 +1,131 @@
+/* The homepage brand for inner pages: sunrise signature, Lora and DM Sans, white and sage.
+   Loaded last. It resets the shared settings in tokens-field-guide.css, so page layouts and
+   type sizes stay as they are. Values match flo-home.css. */
+
+@font-face{font-family:Lora;src:url(/assets/flo/Lora_400Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lora;src:url(/assets/flo/Lora_400Regular_Italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:DM;src:url(/assets/flo/DMSans_400Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:DM;src:url(/assets/flo/DMSans_700Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --font-display:Lora,Georgia,"Times New Roman",serif;
+  --font-body:DM,"Helvetica Neue",Arial,sans-serif;
+
+  --paper:#ffffff;--paper-2:#eff6f5;--surface:#ffffff;--surface-2:#e4efed;
+  --ink:#123f3b;--ink-soft:#405951;--ink-muted:#4f665f;
+  --forest:#154e48;--forest-deep:#316e59;--on-forest:#ffffff;--leaf:#316e59;
+  --sage:#c9dfda;--sage-deep:#a9cbc3;--on-sage:#123f3b;--sage-mist:#eff6f5;--sage-mist-2:#dbeae7;
+  --field-ink:#123f3b;--field-ink-2:#1c4f4a;
+  --on-ink:#f6fbf9;--on-ink-soft:#d4e0d7;--on-ink-muted:#b1c9bf;
+  --note-warm:#cc8329;--note-amber:#e3a036;--note-on-ink:#f3b855;--clay-text:#8d5413;
+  --border:#cbdcd9;--border-soft:#dde8e6;--amber-tint:#eff6f5;
+
+  --radius-lg:14px;--radius-xl:14px;
+}
+html[data-theme="dark"]{
+  --paper:#142522;--paper-2:#1b302b;--surface:#1b302b;--surface-2:#263f38;
+  --ink:#fffbf3;--ink-soft:#d4e0d7;--ink-muted:#a9beb3;
+  --forest:#a6d5bc;--forest-deep:#b1d7bb;--on-forest:#123f3b;--leaf:#b1d7bb;
+  --sage:#2a4a42;--sage-deep:#3b6156;--on-sage:#fffbf3;--sage-mist:#223b35;--sage-mist-2:#2a4a42;
+  --field-ink:#0d1b18;--field-ink-2:#172b27;
+  --on-ink:#fffbf3;--on-ink-soft:#d4e0d7;--on-ink-muted:#a9beb3;
+  --note-warm:#f3b855;--note-amber:#f3b855;--note-on-ink:#f3b855;--clay-text:#fbd394;
+  --border:#496458;--border-soft:#31493f;--amber-tint:#1b302b;
+}
+
+/* Lora ships in one weight here. Never let the browser fake a bold one. */
+body{font-synthesis-weight:none}
+
+/* Everything below starts with :root so it wins over the page stylesheets it follows. */
+
+/* Bands: the page is white, so every second band is sage. A box inside a band
+   takes the next step up, so it never melts into it. From .cs-card on, these are cards that
+   used to be white on a tinted page. */
+:root{--band:#eff6f5}
+:root[data-theme="dark"]{--band:#1b302b}
+:root :is(.section--alt,.hub-sec--white,.hub-sec--mist,.pq:not(.pq--inline),.signup,.lp-lens,.cs-card,.nv-card,.summary-card,.scenario-output,.decoder-output,.pattern-output,.stage-output,.rp-card,.lesson-sample__text){background:var(--band);--sage-mist:#dbeae7;--sage-mist-2:#c9dfda}
+:root[data-theme="dark"] :is(.section--alt,.hub-sec--white,.hub-sec--mist,.pq:not(.pq--inline),.signup,.lp-lens,.cs-card,.nv-card,.summary-card,.scenario-output,.decoder-output,.pattern-output,.stage-output,.rp-card,.lesson-sample__text){--surface:#263f38;--paper-2:#263f38;--sage-mist:#2a4a42;--sage-mist-2:#35594f}
+
+/* Where two bands would meet, the second one is white. */
+:root :is(.pq + .hub-sec--white,.hub-sec--white:not([hidden],.pq + .hub-sec--white) + .hub-sec--mist,.section--alt + .signup){background:var(--paper);--surface:#eff6f5;--sage-mist:#eff6f5;--sage-mist-2:#dbeae7}
+:root[data-theme="dark"] :is(.pq + .hub-sec--white,.hub-sec--white:not([hidden],.pq + .hub-sec--white) + .hub-sec--mist,.section--alt + .signup){--surface:#1b302b;--paper-2:#1b302b;--sage-mist:#223b35;--sage-mist-2:#2a4a42}
+
+/* The marker under a parent's words sits lower in Lora, so it never crosses the letters. */
+:root .pq__mark{background-position:0 100%}
+
+/* Buttons and one-line choices are round, like the homepage. Taller choices get soft corners. */
+:root body :is(.btn,.hb-btn),:root body .site-header .nav .btn,:root body .site-header .btn.btn--primary{font-weight:700}
+:root body :is(.btn,.hb-btn,.act:not(.act--say),.chip,.cs-chip,.nv-chip,.al-chip,.rp-chip,.gms-action,.gms-chip,.gms-arcade-choice,.tab-btn,.lens__tab,.chat-tool-btn,.chat-send,.access-btn,.topic-sheet__close,.hb-crisis__line),:root body .site-header .nav .btn{border-radius:999px}
+:root body.fg :is(.act--say,.topic-tab,.topic-card,.scenario-btn,.decoder-btn,.pattern-btn,.stage-btn,.nv-domain,.nv-answer,.gms-topic){border-radius:14px}
+
+/* Header */
+:root .site-header,:root .site-header.is-scrolled{background:var(--paper);border-bottom:1px solid var(--border)}
+:root .site-header .brand{width:clamp(196px,18vw,236px);flex:none}
+.brand img{display:block;width:100%;height:auto}
+:root .sunrise-inverse{display:none}
+:root[data-theme="dark"] .sunrise{display:none}
+:root[data-theme="dark"] .sunrise-inverse{display:block}
+@media print{:root[data-theme] .sunrise{display:block}:root[data-theme] .sunrise-inverse{display:none}}
+:root .rn-bar .brand{width:clamp(184px,22vw,236px);flex:none}
+:root .site-header .theme-toggle{border-radius:50%}
+:root .site-header .theme-toggle:not(:hover){background:transparent;border:1px solid var(--leaf)}
+
+/* The open menu sits on a white page, so it needs an edge and the homepage's shadow. Desktop only; on phones it folds inside the menu. */
+@media(min-width:1001px){:root .site-header .nav__menu{border:1px solid var(--border);border-top:3px solid var(--forest);box-shadow:0 18px 40px #0c2b2824}}
+
+/* Footer: pale sage, as on the homepage. The name still closes the page, now as the signature is set. */
+:root body .site-footer{background:var(--band);border-top:1px solid var(--border);color:var(--ink-soft)}
+:root .site-footer .brand{width:232px;max-width:100%}
+:root .site-footer :is(.site-footer__line,.site-footer__heading,.site-footer__wordmark){color:var(--ink)}
+:root .site-footer .site-footer__wordmark{font-weight:400}
+:root .site-footer .site-footer__wordmark em{color:var(--leaf)}
+:root .site-footer :is(.site-footer__tag,.footer-ig,.footer-list a,.footer-bottom,.footer-bottom a){color:var(--ink-soft)}
+:root .site-footer :is(.footer-ig,.footer-list a,.footer-bottom a):hover,:root .site-footer .footer-list a[aria-current="page"]{color:var(--ink);text-decoration:underline}
+:root .site-footer .footer-bottom{border-color:var(--border)}
+:root .site-footer :focus-visible{outline-color:var(--forest)}
+
+/* Paper is white: pages opened in the dark theme print in the light colours, so the milestone
+   report and the articles stay readable. */
+@media print{
+  html[data-theme="dark"]:root{
+    color-scheme:light;
+    --amber-tint:#eff6f5;
+    --border:#cbdcd9;
+    --border-soft:#dde8e6;
+    --clay-text:#8d5413;
+    --contour:#9DB0A8;
+    --danger:#A6371F;
+    --field-ink:#123f3b;
+    --field-ink-2:#1c4f4a;
+    --forest:#154e48;
+    --forest-deep:#316e59;
+    --ink:#123f3b;
+    --ink-700:#2A3F3B;
+    --ink-800:#1B2A27;
+    --ink-900:#141F1C;
+    --ink-muted:#4f665f;
+    --ink-soft:#405951;
+    --leaf:#316e59;
+    --note-amber:#e3a036;
+    --note-on-ink:#f3b855;
+    --note-warm:#cc8329;
+    --on-forest:#ffffff;
+    --on-ink:#f6fbf9;
+    --on-ink-muted:#b1c9bf;
+    --on-ink-soft:#d4e0d7;
+    --on-sage:#123f3b;
+    --paper:#ffffff;
+    --paper-2:#eff6f5;
+    --research:#426B91;
+    --sage:#c9dfda;
+    --sage-deep:#a9cbc3;
+    --sage-mist:#eff6f5;
+    --sage-mist-2:#dbeae7;
+    --shadow-md:0 18px 40px -24px rgba(32, 50, 47, 0.35);
+    --success:#2F6B4A;
+    --surface:#ffffff;
+    --surface-2:#e4efed;
+    --water:#C6D6D2;
+    --band:#eff6f5;
+  }
+}
