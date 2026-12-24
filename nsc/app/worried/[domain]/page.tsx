@@ -37,6 +37,8 @@ export async function generateMetadata({
   return {
     title: `${label}: should I be worried? | From Little Onward`,
     description: `A calm, citation-backed check on ${label.toLowerCase()} for your child's age, with the exact words to say to your pediatrician and how free early intervention works.`,
+    // Out of search results until this topic is published.
+    ...(getTree(domain) ? {} : { robots: { index: false } }),
   };
 }
 

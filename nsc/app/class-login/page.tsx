@@ -34,7 +34,6 @@ export default async function ClassLoginPage({ searchParams }: {
         : enrolling
           ? undefined
           : "Classes you enrolled in on this site, and your lesson progress, live in your From Little Onward account."}
-      wordmarkHref={`/class-login?next=${encodeURIComponent(destination)}`}
       footer={
         <p>New here?{" "}
           <Link href={`/class-signup?next=${encodeURIComponent(destination)}`} className="inline-flex min-h-11 items-center font-semibold text-teal underline underline-offset-4">Create an account</Link>
