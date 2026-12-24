@@ -1,4 +1,4 @@
-// Run with node scripts/smoke-flo-home.cjs (playwright-core and Chrome).
+// Run with node scripts/smoke-flo-home.cjs (playwright-core, and Chromium from CHROMIUM_PATH or an installed Chrome).
 // Serve only local files. Keep app requests and telemetry offline.
 const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
@@ -147,6 +147,7 @@ async function run(browser) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome' });
+  const exe = process.env.CHROMIUM_PATH;
+  const browser = await chromium.launch(exe ? { executablePath: exe, args: ['--no-sandbox'] } : { channel: 'chrome' });
   try { await run(browser); } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

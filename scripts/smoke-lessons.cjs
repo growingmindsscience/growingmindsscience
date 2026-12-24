@@ -1,12 +1,12 @@
 /* Browser checks for the two lessons a parent can play:
    lens/leaving-the-playground and articles/counting-ladder.
-   Run from the repo root: node scripts/smoke-lessons.cjs
+   Run from the repo root: node scripts/smoke-lessons.cjs (Chromium from CHROMIUM_PATH, or an installed Chrome)
    Serves the repo itself on a spare local port and blocks every other address. */
 const {chromium}=require('playwright-core');const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const ROOT=path.resolve(__dirname,'..');const TYPE={'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg'};
 const server=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(new URL(q.url,'http://x').pathname));if(!f.startsWith(ROOT)){r.writeHead(403);return r.end()}if(f.endsWith(path.sep))f+='index.html';if(!fs.existsSync(f)&&fs.existsSync(f+'.html'))f+='.html';if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':TYPE[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});
 let bad=0,n=0;const ok=(name,c,x='')=>{n++;if(!c)bad++;console.log(c?'PASS':'FAIL',name,c?'':x)};
-(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const B='http://127.0.0.1:'+server.address().port;const b=await chromium.launch({channel:'chrome'});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const B='http://127.0.0.1:'+server.address().port;const exe=process.env.CHROMIUM_PATH;const b=await chromium.launch(exe?{executablePath:exe,args:['--no-sandbox']}:{channel:'chrome'});
  const mk=async(w,h,o={})=>{const c=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',...o.context});const p=await c.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>ok('no page error',false,e.message));await p.route('**/*',r=>{const u=new URL(r.request().url());return u.origin!==B||u.pathname.startsWith('/_vercel')||(o.block&&o.block.test(u.pathname))?r.abort():r.continue()});return p};
  const on=p=>p.evaluate(()=>document.querySelector('.card.is-on').dataset.card);
  const ring=p=>p.evaluate(()=>{const e=document.activeElement,s=getComputedStyle(e);return e.closest('.moment')&&e.matches('button,a')?s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>=2:true});
