@@ -180,7 +180,10 @@ try {
   }
   {
     /* A phone has no hover: a tap picks a stroke, a tap elsewhere puts the plate back. */
-    const page = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, { settle: 0 });
+    const paintingVisible = await page.locator('.hero__piece').evaluateAll(pieces => pieces.every(piece => getComputedStyle(piece).opacity === '1' && piece.getAnimations().length === 0));
+    check(paintingVisible, 'mobile paint: the artwork is visible immediately while the annotations draw in');
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.hero__name')).opacity === '1');
     await page.tap('.hero__note[data-s="2"]'); await page.waitForTimeout(300);
     const picked = await page.evaluate(() => ({ step: document.querySelector('[data-hero-plate]').getAttribute('data-step'), colours: [...document.querySelectorAll('.hero__note')].map(n => getComputedStyle(n).color) }));
     check(picked.step === '2' && picked.colours[1] !== picked.colours[0] && picked.colours[0] === picked.colours[2], 'tap: tapping the second note picks out its stroke and quiets the other two notes');
