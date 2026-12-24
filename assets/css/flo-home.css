@@ -38,7 +38,9 @@ html[data-theme="dark"]{
   --ground:var(--paper);--bg:var(--paper);--paper-2:var(--fl-sage);--bg-alt:var(--paper);
   --ink:var(--title);--ink-soft:var(--text);--forest:var(--button);--on-forest:var(--label);
   --forest-deep:var(--leaf);--teal:var(--button);--btn-primary-ink:var(--label);
+  --surface:var(--paper);--ink-muted:#4f665f;--field-ink:#123f3b;--on-ink:#f6fbf9;
 }
+html[data-theme="dark"]{--surface:var(--fl-sage);--ink-muted:#a9beb3;--field-ink:#0d1b18;--on-ink:#fffbf3}
 
 /* ---------- Base ---------- */
 .flo main{font:400 var(--t-body)/1.58 var(--font-body);color:var(--text);overflow-x:clip}
