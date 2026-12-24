@@ -7,6 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+const { KNOWLEDGE } = await import("../../api/_knowledge-data.js");
 
 const PAGE = readFileSync(fileURLToPath(new URL("../../tools/ask-the-research.html", import.meta.url)), "utf8");
 const SCRIPT = PAGE.slice(PAGE.indexOf("const TOPICS"));
@@ -58,6 +59,12 @@ test("renderer: only verified source hosts become links", () => {
   }
   assert.equal(renderMarkdown("[free gift](https://evil.example/)"), "<p>free gift</p>");
   assert.equal(safeUrl("javascript:alert(1)"), null);
+  // Every study a claim review can list as further reading must survive the
+  // page's host allowlist, or the link silently disappears.
+  for (const s of KNOWLEDGE.flatMap((c) => c.studies || [])) {
+    assert.ok(safeUrl(s.url), s.url);
+    assert.ok(s.label.length <= 160, s.label);
+  }
 });
 
 test("renderer: help lines and 911/988 become tap-to-call links; other numbers do not", () => {

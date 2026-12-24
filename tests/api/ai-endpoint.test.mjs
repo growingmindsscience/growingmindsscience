@@ -4,6 +4,7 @@ import { anthropicSse, freshIp, json, jsonRequest, mockFetch, overloaded, sseEve
 
 process.env.ANTHROPIC_API_KEY = "test-key-never-sent";
 process.env.GMS_AI_ACCESS_CODE = "Class-Code-7f3a9c";
+process.env.STRIPE_SECRET_KEY = "sk_test_never_sent";
 process.env.GMS_SESSION_SECRET = "test-session-secret-0123456789abcdef";
 
 const { default: handler } = await import("../../api/growing-minds-ai.js");
@@ -12,12 +13,14 @@ const { base64UrlEncode, hmacSha256 } = await import("../../api/_security.js");
 
 const URL_AI = "https://www.fromlittleonward.com/api/growing-minds-ai";
 const ANTHROPIC = "https://api.anthropic.com/";
+const SUBSCRIPTION = "https://api.stripe.com/v1/subscriptions/sub_1ExampleActive";
 const ENTITLEMENTS = "https://www.fromlittleonward.com/nsc/api/entitlements/me";
 
 // Default network: a short answer from the model, a signed-out entitlement check.
-function network(anthropic = () => anthropicSse([textDelta("A calm answer."), stop()])) {
+function network(anthropic = () => anthropicSse([textDelta("A calm answer."), stop()]), stripe = () => json({ status: "active" })) {
   return mockFetch([
     [ANTHROPIC, anthropic],
+    [SUBSCRIPTION, stripe],
     [ENTITLEMENTS, () => json({ authenticated: false, unlimitedAi: false })],
   ]);
 }
@@ -238,20 +241,46 @@ test("membership has no daily cap", async () => {
   } finally { net.restore(); }
 });
 
-test("a valid subscriber token gets past the free tier; a session cookie is not a subscriber token", async () => {
-  const net = network();
+async function subscriberToken() {
+  const claims = {
+    email: "a@example.com",
+    exp: Math.floor(Date.now() / 1000) + 3600,
+    type: "subscriber",
+    sub: "sub_1ExampleActive",
+  };
+  const payload = base64UrlEncode(new TextEncoder().encode(JSON.stringify(claims)));
+  return `${payload}.${base64UrlEncode(await hmacSha256(process.env.GMS_SESSION_SECRET, payload))}`;
+}
+
+test("an AI Pro token grants paid access only while its subscription is active", async () => {
+  let status = "active";
+  const net = network(undefined, () => status === "unavailable"
+    ? json({ error: {} }, 503)
+    : json({ status }));
   try {
-    const payload = base64UrlEncode(new TextEncoder().encode(JSON.stringify({ email: "a@example.com", exp: Math.floor(Date.now() / 1000) + 3600, type: "subscriber" })));
-    const token = `${payload}.${base64UrlEncode(await hmacSha256(process.env.GMS_SESSION_SECRET, payload))}`;
+    const token = await subscriberToken();
     const ip = freshIp();
     for (let i = 0; i < 7; i += 1) {
       const res = await ask({ question: `q${i}`, subscriberToken: token }, ip, { cookie: "sb-session=present" });
       assert.equal(res.status, 200);
       await res.text();
     }
-    assert.equal(net.count(ENTITLEMENTS), 0, "no entitlement hop for token holders");
+    assert.equal(net.count(SUBSCRIPTION), 7);
+    assert.equal(net.count(ENTITLEMENTS), 0, "no session lookup for a confirmed subscription");
 
-    // Without a token, the same cookie does trigger the entitlement check.
+    // Cancellation and provider errors both fall back to the free allowance.
+    for (const state of ["canceled", "unavailable"]) {
+      status = state;
+      const freeIp = freshIp();
+      for (let i = 0; i < 5; i += 1) {
+        assert.equal((await ask({ question: "q", subscriberToken: token }, freeIp)).status, 200);
+      }
+      const res = await ask({ question: "q", subscriberToken: token }, freeIp);
+      assert.equal(res.status, 429);
+      assert.equal(res.headers.get("X-AI-Subscription"), state === "canceled" ? "inactive" : null);
+      assert.equal((await sseEvents(res))[0].code, "free_limit_reached");
+    }
+
     await (await ask({ question: "q" }, freshIp(), { cookie: "sb-session=present" })).text();
     assert.equal(net.count(ENTITLEMENTS), 1);
   } finally { net.restore(); }

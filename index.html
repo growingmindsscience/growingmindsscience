@@ -33,9 +33,9 @@
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
   <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/site/hero/shared-attention-people-680.webp 680w, /assets/img/site/hero/shared-attention-people-1020.webp 1020w, /assets/img/site/hero/shared-attention-people-1360.webp 1360w" imagesizes="(min-width: 1400px) 500px, (min-width: 901px) 35vw, 66vw" fetchpriority="high" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=ee0161fdd8" />
-  <link rel="stylesheet" href="/assets/css/home.css?v=35997e892a" />
-  <link rel="stylesheet" href="/assets/css/home-lens.css?v=f50abf8e55" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=d83a2ba776" />
+  <link rel="stylesheet" href="/assets/css/home.css?v=8b1891001e" />
+  <link rel="stylesheet" href="/assets/css/home-lens.css?v=47414485d8" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
 
   <script type="application/ld+json">
@@ -86,6 +86,7 @@
                 <ul class="nav__submenu">
                   <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">A calm, research-grounded answer to a parenting question.</span></a></li>
                   <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
                   <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication Snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
                   <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A free ten-minute counting check-in.</span></a></li>
                   <li><a class="nav__submenu-link" href="/explore/"><span class="nav__submenu-title">Explore by age</span><span class="nav__submenu-desc">Guides, tools and articles for each age, birth to five.</span></a></li>
@@ -124,8 +125,8 @@
         <h1 class="hb-display hero__title" id="hero-title"><span>Understand their world.</span> <span>Find your next step.</span></h1>
         <p class="hb-lead hero__lead">Practical guidance for understanding your child from birth to five. Short classes and free tools, built from <span class="hero__nowrap">peer-reviewed</span> research.</p>
         <div class="hero__actions">
-          <a class="hb-btn hero__go" href="/tools/right-now" data-track-cta="hero-help">Find help for this moment</a>
-          <a class="hero__more" href="#class-picker" data-track-cta="hero-classes">Find a class by age <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
+          <a class="hb-btn hero__go" href="#class-finder" data-track-cta="hero-classes">Find a class by age</a>
+          <a class="hero__more" href="/tools/right-now" data-track-cta="hero-help">Help with a hard moment <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
         </div>
       </div>
 
@@ -164,12 +165,18 @@
       <a class="hero__next" href="#lens" data-track-cta="hero-next">That was an easy moment. Here is a harder one. <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6" /></svg></a>
     </section>
 
-    <section class="hb-section hb-section--tight class-finder" aria-labelledby="class-finder-heading">
+    <section class="hb-section hb-section--tight class-finder" id="class-finder" aria-labelledby="class-finder-heading">
       <div class="hb-container class-finder__grid">
         <div>
           <h2 class="hb-display hb-display--m" id="class-finder-heading">Find a class for your child’s age.</h2>
-          <p class="hb-soft">Choose their age to see a class and try a full lesson free.</p>
-          <p class="class-finder__trust">Created by Matthew McArthur, M.A. in Developmental Psychology, drawing on two years coaching families in early intervention. <a href="/about/">Meet Matthew</a></p>
+          <p class="hb-soft">Three classes, one for each stage. Choose their age to see which fits, and try a full lesson free.</p>
+          <ul class="finder-classes" aria-label="The three classes">
+            <li data-class-id="infant"><a href="/classes/birth-to-12-months" data-track-cta="finder-class-infant"><span class="finder-classes__name">Birth to 12 months</span><span class="finder-classes__meta">16 lessons · $49</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a></li>
+            <li data-class-id="toddler"><a href="/classes/toddlerhood" data-track-cta="finder-class-toddler"><span class="finder-classes__name">Toddler years, 1 to 3</span><span class="finder-classes__meta">13 lessons · $49</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a></li>
+            <li data-class-id="preschool"><a href="/classes/preschool" data-track-cta="finder-class-preschool"><span class="finder-classes__name">Preschool years, 3 to 5</span><span class="finder-classes__meta">15 lessons · $49</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a></li>
+          </ul>
+          <p class="finder-free">Not ready for a class? <a href="#tools" data-track-cta="finder-tools">Start with the free tools</a></p>
+          <p class="class-finder__trust">Matthew McArthur · M.A. in Developmental Psychology · Two years in early intervention. <a href="/about/">Meet Matthew</a></p>
         </div>
           <div class="agepick" id="class-picker" data-agepick>
             <p class="agepick__q" id="agepick-q">How old is your child?</p>
@@ -249,30 +256,12 @@
       </div>
     </section>
 
-    <!-- 05 Mission: why this exists, just before the classes -->
-    <section class="hb-section mission" id="mission" aria-labelledby="mission-heading">
-      <div class="hb-container mission__inner">
-        <h2 class="hb-display hb-display--l" id="mission-heading" data-rise style="--i:0">Why this exists.</h2>
-        <div class="mission__body">
-          <p class="mission__thesis" data-rise style="--i:1">When parents understood what was happening developmentally, hard moments made more sense.</p>
-          <p class="mission__line" data-rise style="--i:2">That pattern held across more than 100 families in early intervention, and it left parents with more ideas for what to try next.</p>
-          <p class="mission__line" data-rise style="--i:3">Children build the adults they become one ordinary day at a time, and understanding that work makes it lighter to carry.</p>
-          <p class="mission__by" data-rise style="--i:4"><img src="/assets/img/matthew-photo-400.jpg" width="400" height="499" alt="" loading="lazy" decoding="async" /><span><strong>Matthew McArthur</strong>, M.A. in Developmental Psychology. Two years coaching families in state-funded early intervention. <a href="/about/">How we teach</a></span></p>
-        </div>
-      </div>
-    </section>
-
     <!-- 06 Classes -->
     <section class="hb-section classes" id="classes" aria-labelledby="classes-heading">
       <div class="hb-container classes__grid">
         <div class="classes__side">
           <h2 class="hb-display hb-display--l" id="classes-heading" data-rise style="--i:0">The first five years, understood.</h2>
           <p class="hb-soft classes__intro" data-rise style="--i:1">Understand your child&rsquo;s stage, at your own pace.</p>
-          <div class="classadd" data-rise style="--i:3">
-            <h3 class="classadd__title">What does a class add?</h3>
-            <p class="classadd__text"><strong>A free guide covers one situation,</strong> like leaving the playground.</p>
-            <p class="classadd__text"><strong>A class connects them</strong> into a path you can work through and return to: the shape of a tantrum, preparing for a transition, responding in the middle of big feelings, reconnecting afterward.</p>
-          </div>
         </div>
         <div class="menu" data-rise style="--i:2">
           <div class="menu__item menu__item--class" data-class-id="infant" data-short="first-year class" data-sample-href="/nsc/classes/infant/preview" data-sample-label="Watch a lesson free"><img class="wc wc-class" src="/assets/img/site/wc/wc-infant.webp" alt="" width="480" height="534" loading="lazy" decoding="async" /><h3><a href="/classes/birth-to-12-months">Birth to 12 months</a></h3><span class="price">$49<small>once</small></span><p>How connection builds security, sleep changes, and language begins before the first word.</p><span class="meta menu__facts">16 lessons, about 3 hours</span>
@@ -290,7 +279,7 @@
             <div class="range" aria-hidden="true"><div class="range__track" style="--from:60%;--to:100%"><i></i></div><small><span>birth</span><span>5 years</span></small></div>
 <!-- explore:class:preschool:end -->
             <span class="menu__go" aria-hidden="true">See the class</span><a class="menu__preview" href="/nsc/classes/preschool/preview" aria-label="Watch a lesson free: Sharing, fairness, and helping">Watch a lesson free</a></div>
-          <a class="menu__item menu__item--bundle" href="/pricing#all-three"><span class="menu__pick">Our pick if your child is under one</span><h3>Three age-based classes</h3><span class="price">$119 <s class="price__was"><span class="u-visually-hidden">instead of </span>$147</s><small>once</small></span><p>All three classes in one enrollment, ready as your child grows from birth to five.</p><span class="meta menu__bundle-facts"><span><strong>44 lessons</strong> from birth to age 5</span><strong>Save 19% ($28)</strong></span><span class="menu__go">See the bundle</span></a>
+          <a class="menu__item menu__item--bundle" href="/pricing#all-three"><h3>Three age-based classes</h3><span class="price">$119 <s class="price__was"><span class="u-visually-hidden">instead of </span>$147</s><small>once</small></span><span class="menu__pick">Our pick if your child is under one</span><p>All three classes in one enrollment, ready as your child grows from birth to five.</p><span class="meta menu__bundle-facts"><span><strong>44 lessons</strong> from birth to age 5</span><strong>Save 19% ($28)</strong></span><span class="menu__go">See the bundle</span></a>
           <a class="menu__item" href="/classes/family-systems"><h3>The whole family, any age</h3><span class="price">$49<small>once</small></span><p>How family stress affects children, and which everyday supports make a difference.</p><span class="meta menu__facts">13 lessons, about 2 hours 10 minutes, not part of the $119 bundle</span><span class="menu__go">See the class</span></a>
           <a class="menu__item" href="/pricing#all-four"><h3>All four classes</h3><span class="price">$159 <s class="price__was"><span class="u-visually-hidden">instead of </span>$196</s><small>once</small></span><p>The three age-based classes plus the family class in one enrollment, ready as your child grows from birth to five.</p><span class="meta menu__bundle-facts"><span><strong>57 lessons</strong> across four classes</span><strong>Save $37</strong></span><span class="menu__go">See the bundle</span></a>
           <p class="classes__terms"><strong>Lifetime access. No subscription.</strong><span>Captions and a written version of every lesson.</span><span>Full refund within 14 days if you have watched four lessons or fewer. <a href="/terms-of-sale/">Refund terms</a></span></p>
@@ -305,20 +294,20 @@
         <h2 class="hb-display hb-display--l" id="tools-heading" data-rise style="--i:0">Free tools, by what you need.</h2>
         <div class="tools__grid">
           <div class="tools__list" data-rise style="--i:1">
-            <a class="tools__row" href="/tools/right-now"><span class="tools__when">Something hard right now?</span><span class="tools__what"><b>It&rsquo;s hard right now</b><span>A calm next step in two minutes.</span></span></a>
-            <a class="tools__row" href="/tools/ask-the-research"><span class="tools__when">A question at bedtime</span><span class="tools__what"><b>Ask the research</b><span>A calm, research-grounded answer to a parenting question.</span></span></a>
-            <a class="tools__row" href="/milestones"><span class="tools__when">Is this typical?</span><span class="tools__what"><b>Milestone tracker</b><span>What&rsquo;s typical at each age, birth to three.</span></span></a>
-            <a class="tools__row" href="/claims/"><span class="tools__when">Is that claim true?</span><span class="tools__what"><b>Claims library</b><span>Parenting claims, graded.</span></span></a>
-            <a class="tools__row" href="/tools/communication-snapshot"><span class="tools__when">Notes for a checkup</span><span class="tools__what"><b>Communication Snapshot</b><span>Turn what you notice about talking into notes for a checkup.</span></span></a>
-            <a class="tools__row" href="/nsc"><span class="tools__when">Curious about counting?</span><span class="tools__what"><b>Tallykin</b><span>A free ten-minute counting check-in.</span></span></a>
-            <a class="tools__row" href="/tools/"><span class="tools__when">Everything else</span><span class="tools__what"><b>All tools and guides</b><span>Short guides for the moments that come up every day.</span></span></a>
+            <a class="tools__row tools__row--lead" href="/tools/right-now"><span class="tools__when">Something hard right now?</span><span class="tools__what"><b>It&rsquo;s hard right now</b><span>A calm next step in two minutes.</span></span><svg class="tools__go" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
+            <a class="tools__row" href="/tools/ask-the-research"><span class="tools__when">A question at bedtime</span><span class="tools__what"><b>Ask the research</b><span>A calm, research-grounded answer to a parenting question.</span></span><svg class="tools__go" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
+            <a class="tools__row" href="/milestones"><span class="tools__when">Is this typical?</span><span class="tools__what"><b>Milestone tracker</b><span>What&rsquo;s typical at each age, birth to three.</span></span><svg class="tools__go" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
+            <a class="tools__row" href="/claims/"><span class="tools__when">Is that claim true?</span><span class="tools__what"><b>Claims library</b><span>Parenting claims, graded.</span></span><svg class="tools__go" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
+            <a class="tools__row" href="/tools/communication-snapshot"><span class="tools__when">Notes for a checkup</span><span class="tools__what"><b>Communication Snapshot</b><span>Turn what you notice about talking into notes for a checkup.</span></span><svg class="tools__go" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
+            <a class="tools__row" href="/nsc"><span class="tools__when">Curious about counting?</span><span class="tools__what"><b>Tallykin</b><span>A free ten-minute counting check-in.</span></span><svg class="tools__go" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
+            <a class="tools__row" href="/tools/"><span class="tools__when">Everything else</span><span class="tools__what"><b>All tools and guides</b><span>Short guides for the moments that come up every day.</span></span><svg class="tools__go" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
           </div>
           <div class="grade" data-rise style="--i:2">
             <h3 class="grade__title" id="grade-title">Clear about what&rsquo;s known. Honest about what&rsquo;s not.</h3>
             <p class="grade__intro">Every claim in the library is graded for evidence strength and consensus, and every page cites its sources. One of them:</p>
             <p class="grade__claim">&ldquo;Hearing two languages will confuse my baby and delay their speech.&rdquo;</p>
             <p class="grade__verdict">Bilingual children babble on time, and their vocabulary is on track when you count both languages.</p>
-            <p class="grade__marks"><span>Contradicted by evidence</span> <span aria-hidden="true">&middot;</span> <span>Scientific consensus</span></p>
+            <p class="grade__marks"><span>Contradicted by evidence</span> <span>Scientific consensus</span></p>
             <p class="grade__src"><a href="/claims/bilingual-confusion">See the grade and its sources</a></p>
           </div>
         </div>
@@ -328,11 +317,12 @@
     <!-- 08 Why trust From Little Onward -->
     <section class="hb-section trust" id="about" aria-labelledby="about-heading">
       <div class="hb-container trust__grid">
-        <figure class="trust__photo" data-rise style="--i:0"><img src="/assets/img/site/matthew-reading.jpg" srcset="/assets/img/site/matthew-reading-1000.jpg 1000w, /assets/img/site/matthew-reading.jpg 2000w" sizes="(min-width: 761px) 50vw, 100vw" width="2000" height="1500" alt="Matthew McArthur sits on a rug reading a board book with three young children; one toddler reaches for the page he is pointing to." loading="lazy" /></figure>
+        <figure class="trust__photo" data-rise style="--i:0"><img src="/assets/img/site/matthew-reading.jpg" srcset="/assets/img/site/matthew-reading-1000.jpg 1000w, /assets/img/site/matthew-reading.jpg 2000w" sizes="(min-width: 1440px) 624px, (min-width: 861px) 44vw, 92vw" width="2000" height="1500" alt="Matthew McArthur sits on a rug reading a board book with three young children; one toddler reaches for the page he is pointing to." loading="lazy" /></figure>
         <div>
           <h2 class="hb-display hb-display--l" id="about-heading" data-rise style="--i:1">The person behind the classes.</h2>
-          <p class="trust__para" data-rise style="--i:2">Matthew McArthur holds an M.A. in Developmental Psychology from San Diego State University, where he studied how the home shapes early development, after working with developmental researchers at UCLA. With Dr. Margaret Friend, he wrote <a class="trust__src" href="https://doi.org/10.3389/frym.2024.1426649">&ldquo;Why Early Chatter Matters&rdquo;</a> for Frontiers for Young Minds, a journal reviewed by young readers. He then spent two years in state-funded early intervention, coaching more than 100 families of children under three.</p>
-          <p class="trust__facts" data-rise style="--i:3"><span>Sources cited on every page</span><span>Educational, not clinical</span><a href="/about/">More about Matthew</a></p>
+          <p class="trust__thesis" data-rise style="--i:2">When parents understood what was happening developmentally, hard moments made more sense.</p>
+          <p class="trust__para" data-rise style="--i:3">Matthew McArthur, M.A. in Developmental Psychology, has coached more than 100 families in early intervention. He turns developmental research into practical guidance for everyday parenting.</p>
+          <p class="trust__facts" data-rise style="--i:4"><span>Sources cited on every page</span><span>Educational, not clinical</span><a href="/about/">More about Matthew</a></p>
         </div>
       </div>
     <!-- quotes:home:start -->
@@ -349,10 +339,10 @@
 
     <!-- 09 Close -->
     <section class="close" aria-labelledby="close-heading">
-      <img src="/assets/img/site/walk-home.jpg" srcset="/assets/img/site/walk-home-1000.jpg 1000w, /assets/img/site/walk-home.jpg 2000w" sizes="100vw" width="2000" height="1125" alt="The same parent and toddler walk away from the playground hand in hand, the toddler glancing back at the slide." loading="lazy" decoding="async" />
       <div class="hb-container close__inner">
+        <figure class="close__plate"><img src="/assets/img/site/playground/move-together-1440.webp" srcset="/assets/img/site/playground/move-together-720.webp 720w, /assets/img/site/playground/move-together-1440.webp 1440w, /assets/img/site/playground/move-together-2160.webp 2160w" sizes="(min-width: 801px) 56vw, 100vw" width="1440" height="960" alt="A parent and toddler walk on together, hand in hand, with the playground slide behind them." loading="lazy" decoding="async" /></figure>
         <div class="close__text">
-          <h2 class="hb-display" id="close-heading" data-rise style="--i:0">Love your child. Learn the science.</h2>
+          <h2 class="hb-display" id="close-heading" data-rise style="--i:0">Every <span class="hero__nowrap">grown-up</span> starts little.</h2>
           <p data-rise style="--i:1">One self-paced class for each window from birth to five, built from peer-reviewed research and taught for an ordinary Tuesday. Open to any parent who seeks it.</p>
           <a class="hb-btn hb-btn--paper" href="/classes/" data-track-cta="close-classes" data-rise style="--i:2">See the classes</a>
           <p class="close__terms" data-rise style="--i:3">$49 per class, the three age-based classes for $119, or all four classes for $159. Lifetime access, no subscription. Full refund within 14 days if you have watched four lessons or fewer.</p>
@@ -389,7 +379,9 @@
             <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
             <li><a href="/tools/ask-the-research">Ask the research</a></li>
             <li><a href="/milestones">Milestone tracker</a></li>
+            <li><a href="/claims/">Claims library</a></li>
             <li><a href="/tools/communication-snapshot">Communication Snapshot</a></li>
+            <li><a href="/nsc">Tallykin</a></li>
             <li><a href="/tools/">All tools and guides</a></li>
           </ul>
         </div>
@@ -424,8 +416,8 @@
 <!-- footer:end -->
 
   <script src="/assets/js/chrome.js?v=d5fdf5ae8e"></script>
-  <script src="/assets/js/home.js?v=8eec995235" defer></script>
-  <script src="/assets/js/home-lens.js?v=587931cdd8" defer></script>
+  <script src="/assets/js/home.js?v=9c27975f60" defer></script>
+  <script src="/assets/js/home-lens.js?v=18577da58e" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

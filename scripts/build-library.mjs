@@ -139,9 +139,9 @@ ${extraHead}
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=ee0161fdd8" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=05c4490964" />
-  <link rel="stylesheet" href="/assets/css/article.css?v=ff71e419fa" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=d83a2ba776" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=3db580b242" />
+  <link rel="stylesheet" href="/assets/css/article.css?v=d02cf8b69b" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
 </head>
 <body class="fg fg--page hub art">
@@ -155,7 +155,7 @@ ${body}
 
   <script src="/assets/js/chrome.js?v=d5fdf5ae8e"></script>
   <script src="/assets/js/main.js?v=b5c8e48c2d" defer></script>
-  <script src="/assets/js/home.js?v=8eec995235" defer></script>
+  <script src="/assets/js/home.js?v=9c27975f60" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

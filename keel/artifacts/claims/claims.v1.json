@@ -43,23 +43,28 @@
       "sources": [
         {
           "citation": "Byers-Heinlein K, Lew-Williams C. Bilingualism in the early years: what the science says. LEARNing Landscapes. 2013;7(1):95-112.",
-          "role": "Research review: no confusion; code-mixing follows rules; total vocabulary"
+          "role": "Research review: no confusion; code-mixing follows rules; total vocabulary",
+          "url": "https://doi.org/10.36510/learnland.v7i1.632"
         },
         {
           "citation": "Hoff E, Core C. What clinicians need to know about bilingual development. Seminars in Speech and Language. 2015;36(2):89-99.",
-          "role": "Clinical guidance: count total vocabulary; do not discourage the home language"
+          "role": "Clinical guidance: count total vocabulary; do not discourage the home language",
+          "url": "https://doi.org/10.1055/s-0035-1549104"
         },
         {
           "citation": "Oller DK, Eilers RE, Urbano R, Cobo-Lewis AB. Development of precursors to speech in infants exposed to two languages. Journal of Child Language. 1997;24(2):407-425.",
-          "role": "Longitudinal study of 73 infants: babbling begins at similar ages in bilingual and monolingual infants"
+          "role": "Longitudinal study of 73 infants: babbling begins at similar ages in bilingual and monolingual infants",
+          "url": "https://doi.org/10.1017/s0305000997003097"
         },
         {
           "citation": "Hoff E, Core C, Place S, et al. Dual language exposure and early bilingual development. Journal of Child Language. 2012;39(1):1-27.",
-          "role": "Behind in single-language comparisons, comparable in total vocabulary"
+          "role": "Behind in single-language comparisons, comparable in total vocabulary",
+          "url": "https://doi.org/10.1017/s0305000910000759"
         },
         {
           "citation": "Verhoeven E, Oudgenoeg-Paz O, van Witteloostuijn M, et al. The relation between parental language mixing and children's vocabulary outcomes: an evidence synthesis. Child Development. 2026. doi:10.1093/chidev/aacag102.",
-          "role": "Evidence synthesis: parental mixing mostly unrelated to vocabulary"
+          "role": "Evidence synthesis: parental mixing mostly unrelated to vocabulary",
+          "url": "https://doi.org/10.1093/chidev/aacag102"
         }
       ],
       "related_tools": [
@@ -78,23 +83,28 @@
       "sources": [
         {
           "citation": "Siegel AC, Burton RV. Effects of baby walkers on motor and mental development in human infants. Journal of Developmental & Behavioral Pediatrics. 1999;20(5):355-361.",
-          "role": "Observational comparison: walker infants sat, crawled, and walked later"
+          "role": "Observational comparison: walker infants sat, crawled, and walked later",
+          "url": "https://doi.org/10.1097/00004703-199910000-00010"
         },
         {
           "citation": "American Academy of Pediatrics, Committee on Injury and Poison Prevention. Injuries associated with infant walkers. Pediatrics. 2001;108(3):790-792.",
-          "role": "Injury data and the AAP's call for a ban"
+          "role": "Injury data and the AAP's call for a ban",
+          "url": "https://doi.org/10.1542/peds.108.3.790"
         },
         {
           "citation": "Sims A, Chounthirath T, Yang J, Hodges NL, Smith GA. Infant walker-related injuries in the United States. Pediatrics. 2018;142(4):e20174332.",
-          "role": "US injury data 1990 to 2014 and the decline after the 2010 safety standard"
+          "role": "US injury data 1990 to 2014 and the decline after the 2010 safety standard",
+          "url": "https://doi.org/10.1542/peds.2017-4332"
         },
         {
           "citation": "Pin T, Eldridge B, Galea MP. A review of the effects of sleep position, play position, and equipment use on motor development in infants. Developmental Medicine & Child Neurology. 2007;49(11):858-867.",
-          "role": "Systematic review of 19 studies on positioning and equipment: generally poor quality; motor delays mostly temporary"
+          "role": "Systematic review of 19 studies on positioning and equipment: generally poor quality; motor delays mostly temporary",
+          "url": "https://doi.org/10.1111/j.1469-8749.2007.00858.x"
         },
         {
           "citation": "Canada Consumer Product Safety Act, S.C. 2010, c. 21, Schedule 2, item 3 (baby walkers).",
-          "role": "The current Canadian ban (first imposed in 2004 under the Hazardous Products Act)"
+          "role": "The current Canadian ban (first imposed in 2004 under the Hazardous Products Act)",
+          "url": "https://laws-lois.justice.gc.ca/eng/acts/c-1.68/"
         }
       ],
       "related_tools": [
@@ -114,19 +124,23 @@
       "sources": [
         {
           "citation": "Hewitt L, Kerr E, Stanley RM, Okely AD. Tummy time and infant health outcomes: a systematic review. Pediatrics. 2020;145(6):e20192168.",
-          "role": "Systematic review, 16 studies: linked to better gross motor development and less flattening across the back of the head; findings for one-sided flattening unclear"
+          "role": "Systematic review, 16 studies: linked to better gross motor development and less flattening across the back of the head; findings for one-sided flattening unclear",
+          "url": "https://doi.org/10.1542/peds.2019-2168"
         },
         {
           "citation": "World Health Organization. Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age. Geneva: World Health Organization; 2019.",
-          "role": "At least 30 minutes of awake prone time a day for babies not yet mobile"
+          "role": "At least 30 minutes of awake prone time a day for babies not yet mobile",
+          "url": "https://iris.who.int/handle/10665/311664"
         },
         {
           "citation": "Moon RY, Carlin RF, Hand I; Task Force on Sudden Infant Death Syndrome and the Committee on Fetus and Newborn. Sleep-related infant deaths: updated 2022 recommendations for reducing infant deaths in the sleep environment. Pediatrics. 2022;150(1):e2022057990.",
-          "role": "Current AAP safe-sleep policy: supervised, awake tummy time"
+          "role": "Current AAP safe-sleep policy: supervised, awake tummy time",
+          "url": "https://doi.org/10.1542/peds.2022-057990"
         },
         {
           "citation": "American Academy of Pediatrics. Back to Sleep, Tummy to Play. HealthyChildren.org. Last updated September 8, 2026.",
-          "role": "Parent guidance: 3 to 5 minutes, two or three times a day, working up to 15 to 30 minutes by 7 weeks"
+          "role": "Parent guidance: 3 to 5 minutes, two or three times a day, working up to 15 to 30 minutes by 7 weeks",
+          "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Back-to-Sleep-Tummy-to-Play.aspx"
         }
       ],
       "related_tools": [
@@ -146,27 +160,33 @@
       "sources": [
         {
           "citation": "Madigan S, McArthur BA, Anhorn C, Eirich R, Christakis DA. Associations between screen use and child language skills: a systematic review and meta-analysis. JAMA Pediatrics. 2020;174(7):665-675.",
-          "role": "Meta-analysis: more screen time and background TV linked to weaker language; co-viewing linked to stronger"
+          "role": "Meta-analysis: more screen time and background TV linked to weaker language; co-viewing linked to stronger",
+          "url": "https://doi.org/10.1001/jamapediatrics.2020.0327"
         },
         {
           "citation": "Madigan S, Browne D, Racine N, Mori C, Tough S. Association between screen time and children's performance on a developmental screening test. JAMA Pediatrics. 2019;173(3):244-250.",
-          "role": "Longitudinal: more screen hours preceded lower scores on a whole-development screen"
+          "role": "Longitudinal: more screen hours preceded lower scores on a whole-development screen",
+          "url": "https://doi.org/10.1001/jamapediatrics.2018.5056"
         },
         {
           "citation": "Kirkorian HL, Pempek TA, Murphy LA, Schmidt ME, Anderson DR. The impact of background television on parent-child interaction. Child Development. 2009;80(5):1350-1359.",
-          "role": "Lab study: background TV reduced the quantity and quality of parent-child interaction"
+          "role": "Lab study: background TV reduced the quantity and quality of parent-child interaction",
+          "url": "https://doi.org/10.1111/j.1467-8624.2009.01337.x"
         },
         {
           "citation": "Brushe ME, Haag DG, Melhuish EC, Reilly S, Gregory T. Screen time and parent-child talk when children are aged 12 to 36 months. JAMA Pediatrics. 2024;178(4):369-375.",
-          "role": "Day-long home recordings: more screen time, fewer adult words and conversational turns"
+          "role": "Day-long home recordings: more screen time, fewer adult words and conversational turns",
+          "url": "https://doi.org/10.1001/jamapediatrics.2023.6790"
         },
         {
           "citation": "Strouse GA, Samson JE. Learning from video: a meta-analysis of the video deficit in children ages 0 to 6 years. Child Development. 2021;92(1):e20-e38.",
-          "role": "Meta-analysis of the video deficit, smaller with age"
+          "role": "Meta-analysis of the video deficit, smaller with age",
+          "url": "https://doi.org/10.1111/cdev.13429"
         },
         {
           "citation": "Myers LJ, LeWitt RB, Gallo RE, Maselli NM. Baby FaceTime: can toddlers learn from online video chat? Developmental Science. 2017;20(4):e12430.",
-          "role": "Small experiment (60 toddlers): live video chat led to partner recognition and more pattern learning than prerecorded video; more word learning only in the oldest"
+          "role": "Small experiment (60 toddlers): live video chat led to partner recognition and more pattern learning than prerecorded video; more word learning only in the oldest",
+          "url": "https://doi.org/10.1111/desc.12430"
         }
       ],
       "related_tools": [
@@ -186,23 +206,28 @@
       "sources": [
         {
           "citation": "Burr S, Harding S, Wren Y, Deave T. The relationship between feeding and non-nutritive sucking behaviours and speech sound development: a systematic review. Folia Phoniatrica et Logopaedica. 2021;73(2):75-88.",
-          "role": "Systematic review: evidence inconsistent and inconclusive; long sucking habits the most consistent signal"
+          "role": "Systematic review: evidence inconsistent and inconclusive; long sucking habits the most consistent signal",
+          "url": "https://doi.org/10.1159/000505266"
         },
         {
           "citation": "Strutt C, Khattab G, Willoughby J. Does the duration and frequency of dummy (pacifier) use affect the development of speech? International Journal of Language & Communication Disorders. 2021;56(3):512-527.",
-          "role": "Most speech outcomes unrelated; frequent daytime use linked to atypical errors in younger children"
+          "role": "Most speech outcomes unrelated; frequent daytime use linked to atypical errors in younger children",
+          "url": "https://doi.org/10.1111/1460-6984.12605"
         },
         {
           "citation": "Sexton S, Natale R. Risks and benefits of pacifiers. American Family Physician. 2009;79(8):681-685.",
-          "role": "Clinical review: ear infections, SIDS, and dental effects"
+          "role": "Clinical review: ear infections, SIDS, and dental effects",
+          "url": "https://www.aafp.org/pubs/afp/issues/2009/0415/p681.html"
         },
         {
           "citation": "Nelson AM. A comprehensive review of evidence and current recommendations related to pacifier usage. Journal of Pediatric Nursing. 2012;27(6):690-699.",
-          "role": "Review of benefits and risks: soothing, SIDS, ear infections, breastfeeding, teeth"
+          "role": "Review of benefits and risks: soothing, SIDS, ear infections, breastfeeding, teeth",
+          "url": "https://doi.org/10.1016/j.pedn.2012.01.004"
         },
         {
           "citation": "Moon RY, Carlin RF, Hand I; Task Force on Sudden Infant Death Syndrome and the Committee on Fetus and Newborn. Sleep-related infant deaths: updated 2022 recommendations for reducing infant deaths in the sleep environment. Pediatrics. 2022;150(1):e2022057990.",
-          "role": "Current AAP safe-sleep policy: offer a pacifier at sleep"
+          "role": "Current AAP safe-sleep policy: offer a pacifier at sleep",
+          "url": "https://doi.org/10.1542/peds.2022-057990"
         }
       ],
       "related_tools": [
@@ -221,31 +246,38 @@
       "sources": [
         {
           "citation": "Anderson NJ, Graham SA, Prime H, Jenkins JM, Madigan S. Linking quality and quantity of parental linguistic input to child language skills: a meta-analysis. Child Development. 2021;92(2):484-501.",
-          "role": "Meta-analysis: both quantity and quality of parent talk linked to language; quality more strongly"
+          "role": "Meta-analysis: both quantity and quality of parent talk linked to language; quality more strongly",
+          "url": "https://doi.org/10.1111/cdev.13508"
         },
         {
           "citation": "Dailey S, Bergelson E. Language input to infants of different socioeconomic statuses: a quantitative meta-analysis. Developmental Science. 2022;25(3):e13192.",
-          "role": "Meta-analysis: the word gap is smaller than the original figure and depends on what is counted"
+          "role": "Meta-analysis: the word gap is smaller than the original figure and depends on what is counted",
+          "url": "https://doi.org/10.1111/desc.13192"
         },
         {
           "citation": "Gilkerson J, Richards JA, Warren SF, et al. Language experience in the second year of life and language outcomes in late childhood. Pediatrics. 2018;142(4):e20174276.",
-          "role": "Longitudinal: conversational turns at 18 to 24 months predicted language and IQ about a decade later"
+          "role": "Longitudinal: conversational turns at 18 to 24 months predicted language and IQ about a decade later",
+          "url": "https://doi.org/10.1542/peds.2017-4276"
         },
         {
           "citation": "Romeo RR, Leonard JA, Robinson ST, et al. Beyond the 30-million-word gap: children's conversational exposure is associated with language-related brain function. Psychological Science. 2018;29(5):700-710.",
-          "role": "Cross-sectional, 36 children aged 4 to 6: conversational turns and language-area brain activity"
+          "role": "Cross-sectional, 36 children aged 4 to 6: conversational turns and language-area brain activity",
+          "url": "https://doi.org/10.1177/0956797617742725"
         },
         {
           "citation": "Ferjan Ramírez N, Lytle SR, Kuhl PK. Parent coaching increases conversational turns and advances infant language development. Proceedings of the National Academy of Sciences. 2020;117(7):3484-3491.",
-          "role": "Randomized trial from 6 months: coaching raised turn-taking and language growth"
+          "role": "Randomized trial from 6 months: coaching raised turn-taking and language growth",
+          "url": "https://doi.org/10.1073/pnas.1921653117"
         },
         {
           "citation": "Donnelly S, Kidd E. The longitudinal relationship between conversational turn-taking and vocabulary growth in early language development. Child Development. 2021;92(2):609-625.",
-          "role": "Independent longitudinal study: turn-taking and vocabulary growth predict each other"
+          "role": "Independent longitudinal study: turn-taking and vocabulary growth predict each other",
+          "url": "https://doi.org/10.1111/cdev.13511"
         },
         {
           "citation": "Cristia A, Lavechin M, Scaff C, et al. A thorough evaluation of the Language Environment Analysis (LENA) system. Behavior Research Methods. 2021;53(2):467-486.",
-          "role": "Independent evaluation of the automated home-recording counts these studies use: useful, with real accuracy limits"
+          "role": "Independent evaluation of the automated home-recording counts these studies use: useful, with real accuracy limits",
+          "url": "https://doi.org/10.3758/s13428-020-01393-5"
         }
       ],
       "related_tools": [
@@ -265,23 +297,28 @@
       "sources": [
         {
           "citation": "Massignan C, Cardoso M, Porporatti AL, et al. Signs and symptoms of primary tooth eruption: a meta-analysis. Pediatrics. 2016;137(3):e20153501.",
-          "role": "Meta-analysis: eruption brings a slight temperature rise, not characterized as fever"
+          "role": "Meta-analysis: eruption brings a slight temperature rise, not characterized as fever",
+          "url": "https://doi.org/10.1542/peds.2015-3501"
         },
         {
           "citation": "Macknin ML, Piedmonte M, Jacobs J, Skibinski C. Symptoms associated with infant teething: a prospective study. Pediatrics. 2000;105(4 Pt 1):747-752.",
-          "role": "Day-by-day study of 125 infants: mild rise, no link with high fever; warns against blaming illness on teeth"
+          "role": "Day-by-day study of 125 infants: mild rise, no link with high fever; warns against blaming illness on teeth",
+          "url": "https://doi.org/10.1542/peds.105.4.747"
         },
         {
           "citation": "Nemezio MA, de Oliveira KMH, Romualdo PC, et al. Association between fever and primary tooth eruption: a systematic review and meta-analysis. International Journal of Clinical Pediatric Dentistry. 2017;10(3):293-298.",
-          "role": "Meta-analysis: no overall link with fever; a possible link with rectal readings"
+          "role": "Meta-analysis: no overall link with fever; a possible link with rectal readings",
+          "url": "https://doi.org/10.5005/jp-journals-10005-1453"
         },
         {
           "citation": "American Academy of Pediatrics. Teething Pain. HealthyChildren.org. Updated July 2025.",
-          "role": "The AAP's parent guidance: teething does not cause fever"
+          "role": "The AAP's parent guidance: teething does not cause fever",
+          "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Teething-Pain.aspx"
         },
         {
           "citation": "Markman L. Teething: facts and fiction. Pediatrics in Review. 2009;30(8):e59-e64.",
-          "role": "Clinical review of teething beliefs"
+          "role": "Clinical review of teething beliefs",
+          "url": "https://doi.org/10.1542/pir.30.8.e59"
         }
       ],
       "related_tools": [
@@ -301,27 +338,33 @@
       "sources": [
         {
           "citation": "Taylor RW, Williams SM, Fangupo LJ, et al. Effect of a baby-led approach to complementary feeding on infant growth and overweight: a randomized clinical trial. JAMA Pediatrics. 2017;171(9):838-846.",
-          "role": "The BLISS trial (a modified baby-led approach): no clear difference in growth at 12 and 24 months"
+          "role": "The BLISS trial (a modified baby-led approach): no clear difference in growth at 12 and 24 months",
+          "url": "https://doi.org/10.1001/jamapediatrics.2017.1284"
         },
         {
           "citation": "Fangupo LJ, Heath AM, Williams SM, et al. A baby-led approach to eating solids and risk of choking. Pediatrics. 2016;138(4):e20160772.",
-          "role": "BLISS choking outcome: no group difference; 35% of all infants choked at least once between 6 and 8 months"
+          "role": "BLISS choking outcome: no group difference; 35% of all infants choked at least once between 6 and 8 months",
+          "url": "https://doi.org/10.1542/peds.2016-0772"
         },
         {
           "citation": "Daniels L, Taylor RW, Williams SM, et al. Impact of a modified version of baby-led weaning on iron intake and status: a randomised controlled trial. BMJ Open. 2018;8(6):e019036.",
-          "role": "Iron intake and status similar with advice to offer iron-rich food at each meal"
+          "role": "Iron intake and status similar with advice to offer iron-rich food at each meal",
+          "url": "https://doi.org/10.1136/bmjopen-2017-019036"
         },
         {
           "citation": "Dogan E, Yilmaz G, Caylan N, et al. Baby-led complementary feeding: randomized controlled study. Pediatrics International. 2018;60(12):1073-1080.",
-          "role": "Second trial (280 infants): baby-led infants about 0.7 kg lighter at 12 months"
+          "role": "Second trial (280 infants): baby-led infants about 0.7 kg lighter at 12 months",
+          "url": "https://doi.org/10.1111/ped.13671"
         },
         {
           "citation": "Márquez-Díaz RR, Ruíz-Fernández MD, Arcas-Rueda M, et al. Baby-led weaning vs traditional spoon-feeding: a systematic review of infant growth, choking risk, and iron status among infants aged 6-12 months. Nutrition Reviews. 2026. doi:10.1093/nutrit/nuaf288.",
-          "role": "Systematic review of the trials: choking and iron no worse; growth evidence limited and conflicting"
+          "role": "Systematic review of the trials: choking and iron no worse; growth evidence limited and conflicting",
+          "url": "https://doi.org/10.1093/nutrit/nuaf288"
         },
         {
           "citation": "Brown A, Jones SW, Rowan H. Baby-led weaning: the evidence to date. Current Nutrition Reports. 2017;6(2):148-156.",
-          "role": "Review of the early, mostly observational evidence: possible benefits, but weak conclusions"
+          "role": "Review of the early, mostly observational evidence: possible benefits, but weak conclusions",
+          "url": "https://doi.org/10.1007/s13668-017-0201-2"
         }
       ],
       "related_tools": [
@@ -340,23 +383,28 @@
       "sources": [
         {
           "citation": "Dowdall N, Melendez-Torres GJ, Murray L, et al. Shared picture book reading interventions for child language development: a systematic review and meta-analysis. Child Development. 2020;91(2):e383-e399.",
-          "role": "Meta-analysis of 19 randomized trials: larger effects on expressive than receptive language"
+          "role": "Meta-analysis of 19 randomized trials: larger effects on expressive than receptive language",
+          "url": "https://doi.org/10.1111/cdev.13225"
         },
         {
           "citation": "Whitehurst GJ, Falco FL, Lonigan CJ, et al. Accelerating language development through picture book reading. Developmental Psychology. 1988;24(4):552-559.",
-          "role": "The original dialogic reading experiment"
+          "role": "The original dialogic reading experiment",
+          "url": "https://doi.org/10.1037/0012-1649.24.4.552"
         },
         {
           "citation": "Mol SE, Bus AG, de Jong MT, Smeets DJH. Added value of dialogic parent-child book readings: a meta-analysis. Early Education and Development. 2008;19(1):7-26.",
-          "role": "Meta-analysis (16 studies): dialogic reading added most for 2- and 3-year-olds, less for 4- and 5-year-olds and children at risk for language problems"
+          "role": "Meta-analysis (16 studies): dialogic reading added most for 2- and 3-year-olds, less for 4- and 5-year-olds and children at risk for language problems",
+          "url": "https://doi.org/10.1080/10409280701838603"
         },
         {
           "citation": "Noble C, Sala G, Peter M, et al. The impact of shared book reading on children's language skills: a meta-analysis. Educational Research Review. 2019;28:100290.",
-          "role": "Meta-analysis: smaller effects than earlier reviews; near zero against active control groups"
+          "role": "Meta-analysis: smaller effects than earlier reviews; near zero against active control groups",
+          "url": "https://doi.org/10.1016/j.edurev.2019.100290"
         },
         {
           "citation": "Klass P, Mendelsohn AL, Hutton JS, et al. Literacy promotion: an essential component of primary care pediatric practice: technical report. Pediatrics. 2024;154(6):e2024069091.",
-          "role": "Current AAP technical report on reading with young children"
+          "role": "Current AAP technical report on reading with young children",
+          "url": "https://doi.org/10.1542/peds.2024-069091"
         }
       ],
       "related_tools": [

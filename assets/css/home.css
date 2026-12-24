@@ -142,6 +142,10 @@
   }
 }
 @keyframes hero-settle { from { opacity: 0; transform: translateY(var(--hero-rise, 16px)); } }
+/* Paint the mobile hero image as soon as it decodes. Its annotations still draw in. */
+@media (max-width: 760px) and (min-height: 540px) {
+  html.anim .hero__piece { animation: none; }
+}
 @keyframes hero-draw { from { stroke-dashoffset: 1; opacity: 0; } 3% { opacity: 1; } }
 @keyframes hero-set { from { opacity: 0; transform: translateY(5px); } }
 @keyframes hero-drift { to { translate: 0 28px; } }
@@ -214,12 +218,11 @@ html:not(.anim) .label { transition: none; }
   .hero__plate { width: min(100%, 78svh * 1040 / 588); margin-inline: auto; }
   .hero__legend { padding-inline: 0; }
 }
-}
 
 /* ---------- 02 The Lens: the plate again, step by step ---------- */
 .lens-section { background: var(--sage-mist); }
 /* In-page links land flush under the header, with no sliver of the band above showing. */
-#lens, #classes { scroll-margin-top: var(--header-h); }
+#class-finder, #lens, #classes, #tools { scroll-margin-top: var(--header-h); }
 .lens-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: clamp(28px, 4vw, 48px); }
 .lens-head p { max-width: 42ch; }
 .lens__meta { margin-top: 10px; color: var(--ink-muted); font-size: 15px; }
@@ -318,23 +321,6 @@ html:not(.anim) .label { transition: none; }
   .seq__track, .seq__text, .seq__photo .plate__fig, .seq__dots i { transition: none; }
 }
 
-/* ---------- Why this exists: the mission on the ink field ---------- */
-/* Its own dark band, so it never reads as part of the classes heading below it. */
-.mission { background: var(--field-ink); color: var(--on-ink); }
-.mission .hb-display { color: var(--on-ink); }
-.fg .mission__body a { color: var(--on-ink); }
-.fg .mission__body a:hover { color: var(--on-ink); text-decoration-thickness: 2px; }
-.mission__inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(16px, 5vw, 80px); align-items: baseline; }
-/* The heading stays small; the founder's thesis is the statement, set at the title step. */
-.mission h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1.1; }
-.fg .mission__thesis { font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); line-height: 1.18; letter-spacing: -0.02em; max-width: 30ch; color: var(--on-ink); text-wrap: pretty; }
-.fg .mission__line + .mission__line { margin-top: 14px; }
-.fg .mission__line { margin-top: 24px; max-width: 46ch; color: var(--on-ink-soft); font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); line-height: 1.55; }
-.fg .mission__by { display: flex; align-items: center; gap: 16px; margin-top: 32px; max-width: 46ch; color: var(--on-ink-soft); font-size: 1rem; line-height: 1.5; }
-.mission__by img { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; }
-.fg .mission__by strong { color: var(--on-ink); font-weight: 600; }
-.mission__body a { display: inline-block; padding-block: 12px; margin-block: -12px; }
-@media (max-width: 900px) { .mission__inner { grid-template-columns: 1fr; } }
 
 /* ---------- 06 Classes: prices like a menu ---------- */
 .classes { background: var(--paper); }
@@ -356,10 +342,11 @@ html:not(.anim) .label { transition: none; }
 .classes .menu__bundle-facts { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 /* Bundle: the full price it is measured against, and the one recommended default. */
 .classes .price__was { margin-left: 6px; color: var(--ink-muted); font-weight: 400; text-decoration-thickness: 1px; }
-.classes .menu__pick { grid-column: 1 / -1; justify-self: start; margin-bottom: 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: var(--forest); }
+.classes .menu__pick { grid-column: 1 / -1; justify-self: start; margin-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: var(--forest); }
 .classes .menu__item .menu__go { margin-top: 20px; }
-.classes .menu__go { grid-column: 1 / -1; justify-self: start; font-size: 15px; font-weight: 500; color: var(--forest); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-.classes .menu__item:hover .menu__go { color: var(--forest-deep); text-decoration-thickness: 2px; }
+/* Desktop: a quiet outlined button, so the row's way in reads as an action (phones fill it forest below). */
+.classes .menu__go { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: var(--radius); box-shadow: inset 0 0 0 1.5px var(--forest); font-size: 15px; font-weight: 500; color: var(--forest); transition: background-color 200ms var(--ease-out); }
+.classes .menu__item:hover .menu__go { background: var(--sage-mist); color: var(--forest-deep); }
 /* A class row: the title link stretches over the row, so the whole row still opens the class,
    while the age windows inside it stay their own links to the Explore pages. */
 .classes .menu__item--class { position: relative; }
@@ -408,8 +395,14 @@ html:not(.anim) .label { transition: none; }
 /* The index of tools first, under the heading; one graded claim beside it as the proof. */
 .tools__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: start; margin-top: clamp(32px, 4vw, 56px); }
 /* A row: the situation in Inter, then the tool's name in Newsreader with one line of purpose. */
-.fg .tools__row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4px 16px; padding: 20px 0; color: var(--ink); text-decoration: none; min-height: 48px; align-items: baseline; }
-.fg .tools__row:first-child { padding-top: 0; }
+.fg .tools__row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr) auto; gap: 4px 16px; padding: 20px 0; border-top: 1px solid var(--border-soft); color: var(--ink); text-decoration: none; min-height: 48px; align-items: baseline; }
+.fg .tools__row:first-child { padding-top: 0; border-top: 0; }
+/* The lead row: the tool for a hard moment, which the hero no longer carries, named a size up. */
+.fg .tools__row--lead { padding-bottom: 28px; }
+.fg .tools__row--lead .tools__what b { font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem); }
+.tools__go { align-self: center; flex: none; fill: none; stroke: var(--forest); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms var(--ease-out); }
+.tools__row:hover .tools__go { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .tools__go { transition: none; } }
 .tools__when { color: var(--ink-muted); font-size: 15px; }
 .tools__what { display: grid; gap: 4px; }
 .tools__what b { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem); line-height: 1.15; letter-spacing: -0.01em; }
@@ -421,13 +414,17 @@ html:not(.anim) .label { transition: none; }
 .fg .grade__intro { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--ink-soft); max-width: 46ch; }
 .fg .grade__claim { margin-top: 24px; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
 .fg .grade__verdict { margin-top: 10px; font-family: var(--font-display); font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem); line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); text-wrap: pretty; }
-.fg .grade__marks { margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--ink); }
-.fg .grade__marks span[aria-hidden] { margin-inline: 4px; color: var(--ink-muted); font-weight: 400; }
+/* The two marks sit on one line with a dot between them. The dot is drawn in the gap before the
+   second mark, so when that mark wraps to its own line the dot falls outside the box and is
+   clipped: a line never ends or starts on a separator. */
+.fg .grade__marks { display: flex; flex-wrap: wrap; column-gap: 18px; overflow: hidden; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.fg .grade__marks span + span { position: relative; }
+.fg .grade__marks span + span::before { content: "\00B7"; position: absolute; left: -11px; color: var(--ink-muted); font-weight: 400; }
 .fg .grade__src { margin-top: 14px; font-size: 15px; }
 .fg .grade__src a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; font-weight: 500; color: var(--research); }
 .fg .grade__src a:hover { color: var(--research); text-decoration-thickness: 2px; }
 @media (max-width: 860px) { .tools__grid { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .fg .tools__row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 12px; } .tools__when { font-size: 14px; } }
+@media (max-width: 560px) { .fg .tools__row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; column-gap: 12px; } .tools__when { font-size: 14px; } }
 
 /* ---------- 08 Trust ---------- */
 .trust { background: var(--paper-2); }
@@ -436,7 +433,9 @@ html:not(.anim) .label { transition: none; }
 .trust__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 /* The reading photograph beside the words, not across the page. */
 .trust__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 32px clamp(32px, 5vw, 80px); align-items: center; }
-.fg .trust__para { font-family: var(--font-display); font-size: clamp(1.25rem, 1rem + 1.1vw, 1.625rem); line-height: 1.35; max-width: 40ch; margin-top: 20px; }
+/* The finding the classes grew from states (Newsreader); the bio under it explains (Inter). */
+.fg .trust__thesis { font-family: var(--font-display); font-size: clamp(1.25rem, 1rem + 1.1vw, 1.625rem); line-height: 1.35; max-width: 32ch; margin-top: 20px; color: var(--ink); }
+.fg .trust__para { max-width: 46ch; margin-top: 16px; color: var(--ink-soft); font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem); line-height: 1.6; }
 .fg .trust__facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; margin-top: 24px; color: var(--ink-soft); font-size: 15px; }
 .trust__facts a { display: inline-block; padding-block: 12px; margin-block: -12px; font-weight: 500; }
 /* The article is a source, so it is research blue (DESIGN, The Research Blue Rule). */
@@ -444,26 +443,28 @@ html:not(.anim) .label { transition: none; }
 .fg .trust__src:hover { color: var(--research); text-decoration-thickness: 2px; }
 @media (max-width: 860px) { .trust__grid { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- 09 Close: last photograph, text beside ---------- */
-.close { position: relative; min-height: 80svh; display: grid; align-items: end; background: var(--field-ink); color: var(--on-ink); }
-/* The walk home: anchored right so the pair sits in the left half and the statement on the right stays clear of the parent. */
-.close img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; filter: brightness(0.8); }
-/* The foliage behind the statement is busy, so an ink wash deepens toward the words and leaves the pair in daylight. */
-.close::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(25 60 57 / 0) 30%, rgb(25 60 57 / 0.62) 58%, rgb(25 60 57 / 0.86) 100%); pointer-events: none; }
-.close__inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-block: clamp(64px, 10vw, 140px) clamp(48px, 7vw, 96px); }
+/* ---------- 09 Close: the story's last beat as a plate on the ink field, text beside ---------- */
+/* field-guide.css gives .close a tall grid with deep padding; here the inner grid sets the size. */
+.close { display: block; min-height: 0; padding-block: 0; background: var(--field-ink); color: var(--on-ink); }
+/* The watercolor is painted on a ground a little lighter than Haze; drawn with darken over a true
+   Haze sheet (as .pg-cam does) the ground disappears into the sheet. */
+.fg .close__plate { margin: 0; border-radius: var(--radius-lg); overflow: hidden; background: #F8F9FB; isolation: isolate; }
+.close__plate img { display: block; width: 100%; height: auto; mix-blend-mode: darken; }
+.close__inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding-block: clamp(64px, 9vw, 128px); }
 .close__text { grid-column: 2; }
 .close h2 { color: #FFFFFF; font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4rem); line-height: 0.98; letter-spacing: -0.025em; }
 .close p { margin-top: 20px; max-width: 36ch; color: #EEF3F0; }
 .close .hb-btn { margin-top: 28px; }
 .close .close__terms { margin-top: 16px; font-size: 15px; }
-/* Phones: the photo stacks above the words, so drop field-guide.css's .close padding (it showed as an empty band) and frame the pair and the slide instead of anchoring right. */
-@media (max-width: 800px) { .close { min-height: 0; padding-block: 0; } .close img { position: relative; height: auto; aspect-ratio: 4 / 3; object-position: 25% 50%; filter: none; } .close::after { content: none; } .close__inner { display: block; padding-top: 32px; } }
+/* Phones: the plate stacks above the words. */
+@media (max-width: 800px) { .close__inner { grid-template-columns: minmax(0, 1fr); } .close__text { grid-column: 1; } }
 
 /* Age picker: one question, five ages; picking one marks the class that covers it */
 .agepick { margin-top: clamp(28px, 3vw, 40px); }
 .agepick__q { font-family: var(--font-display); font-size: clamp(1.25rem, 1.1rem + 0.4vw, 1.375rem); line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
-.agepick__list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.fg .agepick__opt { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--border); color: var(--ink); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; text-decoration: none; transition: background-color 160ms ease, box-shadow 160ms ease, color 160ms ease; }
+/* Six ages as two even rows of three at every width, so no age is left alone on a second line. */
+.agepick__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.fg .agepick__opt { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; text-align: center; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--border); color: var(--ink); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; text-decoration: none; transition: background-color 160ms ease, box-shadow 160ms ease, color 160ms ease; }
 .fg .agepick__opt:hover { background: var(--sage-mist); box-shadow: inset 0 0 0 1.5px var(--ink-muted); color: var(--ink); }
 .fg .agepick__opt[aria-pressed="true"] { background: var(--forest); box-shadow: none; color: var(--on-forest); }
 .fg .agepick__opt:active { transform: translateY(1px); }
@@ -475,6 +476,8 @@ html:not(.anim) .label { transition: none; }
 .agepick__links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; font-size: 15px; font-weight: 500; }
 .fg .agepick__fit { margin-top: 10px; font-size: 15px; color: var(--ink); }
 .agepick__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 16px; }
+/* The fine print follows the buttons here, not the class name, so it needs air above it. */
+.agepick__actions + .agepick__line { margin-top: 16px; }
 .fg .agepick__sample { display: inline-flex; align-items: center; min-height: 44px; color: var(--forest); font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 .fg .agepick__sample:hover { color: var(--forest-deep); text-decoration-thickness: 2px; }
 .agepick__note .agepick__links { flex-direction: column; align-items: flex-start; gap: 0; margin-top: 12px; font-size: 14px; font-weight: 400; }
@@ -486,8 +489,8 @@ html:not(.anim) .label { transition: none; }
 .classes .menu__item--class.is-match:first-child { padding-top: clamp(24px, 3vw, 36px); }
 @media (prefers-reduced-motion: reduce) { .fg .agepick__opt, .classes .menu__item--class { transition: none; } }
 @media (max-width: 640px) {
-  .agepick__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .fg .agepick__opt { width: 100%; justify-content: center; padding: 6px 4px; font-size: 14px; text-align: center; line-height: 1.2; }
+  .agepick__list { gap: 6px; }
+  .fg .agepick__opt { padding: 6px 4px; font-size: 14px; line-height: 1.2; }
   .classes .menu__item--class.is-match { margin-inline: 0; padding-inline: 20px; }
   /* On a phone the chosen class comes first, so the recommendation is the next thing read. */
   .classes .menu.has-match .menu__item--class.is-match { order: -1; }
@@ -525,10 +528,30 @@ html:not(.anim) .label { transition: none; }
 
 /* An early, compact route to the class that fits the family. */
 .class-finder__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-.class-finder .agepick { margin-top: 0; }
+/* The three classes, readable before an age is chosen: rows under quiet rules. Choosing an age
+   marks its class here too (home.js toggles .is-match on every [data-class-id]). */
+.finder-classes { margin-top: 24px; padding: 0; list-style: none; border-top: 1px solid var(--border-soft); max-width: 34rem; }
+.finder-classes li { border-bottom: 1px solid var(--border-soft); }
+.fg .finder-classes a { display: flex; align-items: center; gap: 4px 16px; min-height: 56px; padding: 12px 10px; margin-inline: -10px; border-radius: 6px; color: var(--ink); text-decoration: none; transition: background-color 200ms var(--ease-out); }
+.finder-classes__name { flex: 1 1 auto; font-family: var(--font-display); font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); line-height: 1.25; }
+.finder-classes__meta { flex: none; color: var(--ink-muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.finder-classes svg { flex: none; fill: none; stroke: var(--forest); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms var(--ease-out); }
+.fg .finder-classes a:hover .finder-classes__name { color: var(--forest); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.finder-classes a:hover svg { transform: translateX(3px); }
+.finder-classes li.is-match a { background: var(--sage-mist); }
+.fg .finder-free { margin-top: 16px; font-size: 15px; color: var(--ink-soft); }
+.fg .finder-free a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; color: var(--forest); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .fg .finder-classes a, .finder-classes svg { transition: none; } }
+.class-finder .agepick { margin-top: 0; max-width: 34rem; }
 .class-finder .hb-soft { margin-top: 16px; }
 .class-finder__trust { margin-top: 24px; max-width: 48ch; color: var(--ink-muted); font-size: 15px; line-height: 1.6; }
-@media (max-width: 760px) {
+/* One column at 860px and under, like every other split (DESIGN, Layout): at tablet width two
+   columns left the class names and the age choices too little room. */
+@media (max-width: 860px) {
   .class-finder__grid { grid-template-columns: 1fr; gap: 24px; }
   .class-finder__trust { margin-top: 16px; }
 }
+
+/* The closing band already says the catchphrase, so the footer drops its copy on the homepage. */
+.fg--home .site-footer .site-footer__line { display: none; }
+.fg--home .site-footer .site-footer__line + .site-footer__tag { margin-top: 1.1rem; }

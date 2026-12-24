@@ -29,12 +29,14 @@
 .hb-note--research { color: var(--research); }
 :is(.fg--home, .fg--page) p { max-width: none; }
 
-/* Controls: one shape, flat, calm corners */
+/* Controls: one shape, flat, calm corners. A one-line label still sits in the 48px minimum
+   (20px of text plus 20px of padding); a label that wraps in a narrow column keeps that
+   padding above and below and centres its lines instead of touching the edges. */
 .fg .hb-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
-  min-height: 48px; padding: 0 1.25rem;
+  min-height: 48px; padding: 0.625rem 1.25rem;
   background: var(--forest); color: var(--on-forest);
-  font-weight: 500; font-size: 1rem; text-decoration: none; border-radius: var(--radius);
+  font-weight: 500; font-size: 1rem; line-height: 1.25; text-align: center; text-decoration: none; border-radius: var(--radius);
   transition: background-color 160ms ease, transform 160ms ease;
 }
 .fg .hb-btn:hover { background: var(--forest-deep); color: var(--on-forest); }
@@ -50,9 +52,11 @@
    action fill instead, hover included. */
 [data-theme="dark"] .fg .hub-close .hb-btn--paper,
 [data-theme="dark"] .fg .fg-ink-field .hb-btn--paper,
+[data-theme="dark"] .fg .cl-free-section .hb-btn--paper,
 [data-theme="dark"] .fg--home .close .hb-btn--paper { background: var(--forest); color: var(--on-forest); }
 [data-theme="dark"] .fg .hub-close .hb-btn--paper:hover,
 [data-theme="dark"] .fg .fg-ink-field .hb-btn--paper:hover,
+[data-theme="dark"] .fg .cl-free-section .hb-btn--paper:hover,
 [data-theme="dark"] .fg--home .close .hb-btn--paper:hover { background: var(--forest-deep); color: var(--on-forest); }
 
 /* Action rows: the buttons under a title or in a close, 12px apart. Under 640px every button in a
@@ -111,9 +115,12 @@
 .fg .hb-next__name:focus-visible::after { outline: 2.5px solid var(--forest); outline-offset: 2px; }
 .fg .hb-next__line { color: var(--ink-soft); max-width: 60ch; }
 .fg .hb-next__meta { font-size: 14px; color: var(--ink-muted); }
+/* Two-up: the first row is as tall as the name and the second takes what the description needs,
+   so the meta line stays under its name instead of drifting down beside a longer description. */
 @container (min-width: 620px) {
-  .hb-next__row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 28px; align-items: baseline; }
+  .hb-next__row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: 28px; align-items: baseline; }
   .hb-next__name, .hb-next__meta { grid-column: 1; }
+  .fg .hb-next__meta { align-self: start; margin-top: 2px; }
   .hb-next__line { grid-column: 2; grid-row: 1 / span 2; }
 }
 /* The split variant: heading in a 4-column track beside the rows, like a hub section. */

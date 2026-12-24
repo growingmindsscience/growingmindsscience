@@ -1,6 +1,7 @@
 "use server";
 
 import { timingSafeEqual } from "node:crypto";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAuth } from "@/lib/auth";
@@ -73,7 +74,8 @@ export async function redeemAccessCode(formData: FormData) {
   // shared code can't be found by guessing.
   let attempt: AccessCodeAttempt = "unavailable";
   try {
-    attempt = await takeAccessCodeAttemptWith(createServiceClient(), user.id);
+    const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim();
+    attempt = await takeAccessCodeAttemptWith(createServiceClient(), user.id, new Date(), ip);
   } catch (err) {
     console.error(`[account] access-code counter unavailable: ${(err as Error).message}`);
   }

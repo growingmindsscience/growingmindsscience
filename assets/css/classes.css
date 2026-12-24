@@ -37,7 +37,7 @@
 .cl-stage__meta { margin-top: 8px; font-size: 14px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 /* Age shortcuts: one ruled row, three answers, always side by side. */
 .cl-jump { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--border-soft); }
-.cl-jump a { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 64px; padding: 12px 10px 12px 12px; color: var(--ink); text-decoration: none; }
+.cl-jump a { display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; min-height: 64px; padding: 12px 10px 12px 12px; color: var(--ink); text-decoration: none; }
 .cl-jump a + a { border-left: 1px solid var(--border-soft); }
 .cl-jump b { font-family: var(--font-display); font-weight: 400; font-size: 1.1875rem; line-height: 1.15; letter-spacing: -0.01em; }
 .cl-jump span { font-size: 13px; line-height: 1.3; color: var(--ink-muted); }
@@ -182,7 +182,9 @@
 .cp-more > :not(summary) { margin-bottom: 20px; }
 .cp-more--small { border: 0; margin-top: 8px; }
 .cp-more--small > summary { min-height: 44px; padding-block: 0; grid-template-columns: auto auto; justify-content: start; gap: 10px; font-size: 15px; color: var(--forest); text-decoration: underline; text-underline-offset: 0.2em; }
-.cp-more--small > summary::after { color: var(--forest); }
+/* The underline belongs to the words: the glyph is taken out of flow so it does not inherit it. */
+.cp-more--small > summary { position: relative; display: inline-flex; padding-right: 22px; }
+.cp-more--small > summary::after { position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--forest); }
 .cp-more .fig--plate { margin-top: 4px; }
 .cp-more .sources { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
 .cp-more .sources__title, .cp-more .sources__lede, .cp-more .sources-list { grid-column: 1; grid-row: auto; }
@@ -336,7 +338,9 @@
 .cp .form-help, .cp .form-status { font-size: 14px; color: var(--ink-soft); }
 .cp .form-status:empty { display: none; }
 @media (min-width: 861px) {
-  .cp .signup__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 5vw, 80px); }
+  /* The form spans both rows; the second row takes its spare height, so the heading and the
+     line under it stay together. */
+  .cp .signup__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; gap: 32px clamp(32px, 5vw, 80px); }
   .cp .signup__head { grid-column: 1; }
   .cp .signup__form { grid-column: 2; grid-row: 1 / span 2; }
   .cp .signup__body { grid-column: 1; }
@@ -364,7 +368,12 @@
   box-shadow: inset 0 0 0 1.5px var(--ink);
 }
 .cp .cp-hero__copy .hero__ctas .hb-btn--quiet:hover { background: var(--sage-mist); }
-.cp .cp-hero__photo { max-width: 485px; width: 100%; justify-self: center; }
+/* The same quiet button anywhere else on a class page (the sample's "Watch the full lesson free"):
+   .cp .btn above would otherwise fill it like the primary beside it. */
+.cp .hb-btn--quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.cp .hb-btn--quiet:hover { background: var(--sage-mist); color: var(--ink); }
+/* The photograph ends on the page's right edge, with the header and every section below. */
+.cp .cp-hero__photo { max-width: 485px; width: 100%; justify-self: end; }
 .cp .cp-hero__photo img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
 .cp .cp-science .hb-fig { margin: 20px 0; }
 .cp details > summary:focus-visible, .cl-hub details > summary:focus-visible {
@@ -383,7 +392,13 @@
     align-items: start;
   }
   .cl-hub .cl-stage__image { aspect-ratio: 1; grid-row: span 2; }
-  .cl-hub .cl-stage__act .hb-btn { min-height: 44px; }
+  .cl-hub .cl-stage__act .hb-btn { min-height: 44px; white-space: normal; text-align: center; }
+}
+/* On the narrowest phones the column beside the thumbnail is narrower than the longest label
+   ("See the Preschool class"), which ran off the right edge; there the action takes the full row. */
+@media (max-width: 360px) {
+  .cl-hub .cl-stage__image { grid-row: auto; }
+  .cl-hub .cl-stage .cl-stage__act { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .cl-hub .cl-stage { padding-block: 20px; }
@@ -397,7 +412,7 @@
 .cp main > .cp-moment { padding-block: 0 clamp(36px, 5vw, 72px); }
 .cp .cp-moment h2 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); margin-bottom: 14px; }
 .cp-moment__steps { list-style: none; padding: 0; margin: 0; display: grid; border-top: 2px solid var(--ink); }
-.cp-moment__steps li { display: grid; gap: 4px; padding-block: 16px; border-top: 1px solid var(--border-soft); }
+.cp-moment__steps li { display: grid; align-content: start; gap: 4px; padding-block: 16px; border-top: 1px solid var(--border-soft); }
 .cp-moment__steps li:first-child { border-top: 0; }
 .cp-moment__label { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--forest); }
 .cp-moment__steps p { font-family: var(--font-display); font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem); line-height: 1.4; color: var(--ink); max-width: 36ch; }

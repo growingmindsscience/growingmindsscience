@@ -107,22 +107,16 @@ body {
   line-height: 1.6;
 }
 
-/* Classes area. `.class-theme` wraps every class page (sign-in, catalog,
-   classroom, lessons) and paints its own ground. Tallykin has no dark
-   design, so dark applies only to a page that holds `.class-theme`, and to the
-   whole of it, header and footer included. Values mirror the main site's
-   [data-theme="dark"] field-guide tokens; the attribute is set before paint by
-   the script in app/layout.tsx. */
+/* Classes and the public Tallykin pages share the main site's dark tokens,
+   including in the header and footer. */
 .class-theme {
   background: var(--color-ground);
   color: var(--color-ink);
 }
-/* Only class pages have a dark design, so the theme toggle shows only where a
-   page can follow it; elsewhere it would set the attribute and change nothing. */
-body:not(:has(.class-theme)) [data-theme-toggle] {
+body:not(:has(.class-theme, .tallykin-public)) [data-theme-toggle] {
   display: none;
 }
-html[data-theme="dark"] body:has(.class-theme) {
+html[data-theme="dark"] body:has(.class-theme, .tallykin-public) {
   color-scheme: dark;
   --color-ground: #141f1c;
   --color-surface: #1e2c28;
@@ -138,6 +132,7 @@ html[data-theme="dark"] body:has(.class-theme) {
   --color-teal-soft: #a8d5c3;
   --color-teal-hover: #a8d5c3;
   --color-on-teal: #0e1a16;
+  --color-research: #9dbbdd;
   --color-amber: #8fc4ae;
   --color-amber-bright: #a8d5c3;
   --color-amber-deep: #8fc4ae;
@@ -258,11 +253,11 @@ html[data-theme="dark"] body:has(.class-theme) {
   color: var(--color-on-dark);
 }
 .site-footer .site-mark,
-html[data-theme="dark"] body:has(.class-theme) .site-header .site-mark {
+html[data-theme="dark"] body:has(.class-theme, .tallykin-public) .site-header .site-mark {
   color: #a9c3b2;
 }
 .site-footer .site-mark__leaf,
-html[data-theme="dark"] body:has(.class-theme) .site-header .site-mark__leaf {
+html[data-theme="dark"] body:has(.class-theme, .tallykin-public) .site-header .site-mark__leaf {
   fill: #cfdfd6;
 }
 .site-menu[open] > summary {

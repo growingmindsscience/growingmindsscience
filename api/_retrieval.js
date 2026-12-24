@@ -87,6 +87,16 @@ const INDEX = KNOWLEDGE.map((card) => {
   return { card, titleTokens, tagTokens, bodyFreq };
 });
 
+// How specific each word is: words in many cards ("use", "speech") say little
+// about which card fits; rare ones ("pacifier", "walker") say a lot.
+const DOC_FREQ = new Map();
+for (const { titleTokens, tagTokens, bodyFreq } of INDEX) {
+  for (const t of new Set([...titleTokens, ...tagTokens, ...bodyFreq.keys()])) {
+    DOC_FREQ.set(t, (DOC_FREQ.get(t) || 0) + 1);
+  }
+}
+const idf = (t) => Math.log((INDEX.length + 1) / ((DOC_FREQ.get(t) || 0) + 1));
+
 const BY_ID = new Map(KNOWLEDGE.map((card) => [card.id, card]));
 
 // ── Pinned guidance ───────────────────────────────────────────────────────
@@ -144,24 +154,26 @@ const MIN_COVERAGE = 0.5;
  * Return the top-k most relevant knowledge cards for a question.
  * @param {string} question
  * @param {number} k
- * @returns {Array<{card: object, score: number, matched: number, pinned?: boolean}>}
+ * @returns {Array<{card: object, score: number, matched: number, specificity: number, pinned?: boolean}>}
  */
 export function retrieve(question, k = 4) {
   const qTokens = [...new Set(tokenize(question))];
   if (!qTokens.length) return [];
   const ageBands = inferAgeBands(question);
+  const queryWeight = qTokens.reduce((sum, t) => sum + idf(t), 0);
 
   const scored = [];
   for (const { card, titleTokens, tagTokens, bodyFreq } of INDEX) {
     let score = 0;
     let matched = 0;
+    let matchedWeight = 0;
     for (const t of qTokens) {
       let hit = false;
       if (titleTokens.has(t)) { score += 5; hit = true; }
       if (tagTokens.has(t)) { score += 4; hit = true; }
       const bf = bodyFreq.get(t);
       if (bf) { score += Math.min(3, 1 + Math.log2(bf)); hit = true; }
-      if (hit) matched++;
+      if (hit) { matched++; matchedWeight += idf(t); }
     }
     if (!matched) continue;
     // Reward covering more of the distinct query terms.
@@ -170,13 +182,16 @@ export function retrieve(question, k = 4) {
     if (ageBands.size && (card.ageBands || []).some((b) => ageBands.has(b))) {
       score *= 1.25;
     }
-    scored.push({ card, score, matched });
+    scored.push({ card, score, matched, specificity: queryWeight ? matchedWeight / queryWeight : 0 });
   }
 
   scored.sort((a, b) => b.score - a.score);
   const pins = pinnedFor(question);
   // A card must cover enough of the question, not just one of its words.
-  const covering = scored.filter((r) => r.matched >= 2 || r.matched / qTokens.length >= MIN_COVERAGE);
+  // One matching word is enough only in a short question, and only when it is
+  // the question's telling word ("walker"), not a common one ("use").
+  const covering = scored.filter((r) => r.matched >= 2 ||
+    (r.matched / qTokens.length >= MIN_COVERAGE && r.specificity >= MIN_COVERAGE));
   const best = covering.length ? covering[0].score : 0;
   const relevant = covering.filter((r) => r.score >= Math.max(MIN_SCORE, best * MIN_SHARE));
   if (!pins.length) return relevant.slice(0, k);
@@ -196,7 +211,13 @@ export function formatContext(results) {
     const src = card.source?.url
       ? `${card.source.label} (${card.source.url})`
       : card.source?.label || "From Little Onward knowledge base";
-    return `[${i + 1}] ${card.title}\nSource: ${src}\n${card.text}`;
+    // A claim review lists the studies behind it, each with its own link.
+    const studies = (card.studies || []).length
+      ? "\nStudies behind this review:\n" + card.studies
+        .map((s) => `- ${s.citation}${s.role ? ` [${s.role}]` : ""}${s.url ? ` ${s.url}` : ""}`)
+        .join("\n")
+      : "";
+    return `[${i + 1}] ${card.title}\nSource: ${src}${studies}\n${card.text}`;
   });
   return blocks.join("\n\n");
 }
