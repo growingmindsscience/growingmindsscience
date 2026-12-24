@@ -129,3 +129,11 @@ body{font-synthesis-weight:none}
     --band:#eff6f5;
   }
 }
+
+/* Big prices. Lora's fixed-width digits leave wide gaps around each 1, so "$119"
+   read as "$ 1 1 9". Prices are right-aligned and don't need fixed widths. */
+.pl-index__price, .pl-row__price, .price-row__amount, .classes__price { font-variant-numeric: lining-nums proportional-nums; }
+/* Step numbers beside a list are the opposite case: they need one width, so the words
+   after 1, 2 and 3 line up. DM Sans has no fixed-width digits, so .model__n gets a box. */
+.g-now-glance__n, .g-now__n { font-variant-numeric: lining-nums tabular-nums; }
+.model__n { display: inline-block; min-width: 0.7em; }

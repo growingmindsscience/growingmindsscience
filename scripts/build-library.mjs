@@ -143,7 +143,7 @@ ${extraHead}
   <link rel="stylesheet" href="/assets/css/hubs.css?v=3db580b242" />
   <link rel="stylesheet" href="/assets/css/article.css?v=d02cf8b69b" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=584c12dedf" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=8614660123" />
 </head>
 <body class="fg fg--page hub art">
   ${header}
