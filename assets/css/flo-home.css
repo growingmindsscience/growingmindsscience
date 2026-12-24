@@ -1,0 +1,550 @@
+/* From Little Onward homepage. Loaded last, and only by index.html.
+   Order: fonts, tokens, base, header, then one block per section in reading order.
+   The homepage is a lesson, so its one visual signature is the field note: a watercolor,
+   a handwritten label that points at something painted there, and a plain explanation beside it. */
+
+@font-face{font-family:Lora;src:url(/assets/flo/Lora_400Regular.woff2);font-display:swap}
+@font-face{font-family:Lora;src:url(/assets/flo/Lora_400Regular_Italic.woff2);font-style:italic;font-display:swap}
+@font-face{font-family:DM;src:url(/assets/flo/DMSans_400Regular.woff2);font-display:swap}
+@font-face{font-family:DM;src:url(/assets/flo/DMSans_700Bold.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Caveat;src:url(/assets/flo/Caveat_400Regular.woff2);font-display:swap}
+
+:root{
+  --paper:#ffffff;--fl-sage:#eff6f5;--title:#123f3b;--text:#405951;--leaf:#316e59;--line:#cbdcd9;
+  --gold:#e3a036;--note:#8d5413;--button:#154e48;--label:#ffffff;--focus:#ac510f;
+
+  /* Type: nine steps. Display, section, sub, lede, body, small, meta, plus two sizes of handwriting. */
+  --t-display:clamp(2.125rem,1.26rem + 3.1vw,3.5rem);
+  --t-section:clamp(1.75rem,1.36rem + 1.6vw,2.5rem);
+  --t-sub:clamp(1.3125rem,1.2rem + .5vw,1.5625rem);
+  --t-lede:clamp(1.0625rem,1rem + .32vw,1.25rem);
+  --t-body:1.0625rem;
+  --t-small:.9375rem;
+  --t-meta:.875rem;
+  --t-hand:clamp(1.3125rem,1.2rem + .5vw,1.625rem);
+
+  /* Space: 4 8 12 16 24 32 48 64 96 */
+  --gutter:clamp(20px,5vw,64px);
+  --band:clamp(38px,5vw,68px);
+  --radius:14px;
+}
+html[data-theme="dark"]{
+  --paper:#142522;--fl-sage:#1b302b;--title:#fffbf3;--text:#d4e0d7;--leaf:#b1d7bb;--line:#496458;
+  --button:#a6d5bc;--label:#123f3b;--gold:#f3b855;--note:#fbd394;--focus:#fbc762;
+}
+/* The shared shell reads these names. */
+:root,html[data-theme="dark"]{
+  --font-display:Lora,Georgia,serif;--font-body:DM,"Helvetica Neue",Arial,sans-serif;
+  --ground:var(--paper);--bg:var(--paper);--paper-2:var(--fl-sage);--bg-alt:var(--paper);
+  --ink:var(--title);--ink-soft:var(--text);--forest:var(--button);--on-forest:var(--label);
+  --forest-deep:var(--leaf);--teal:var(--button);--btn-primary-ink:var(--label);
+}
+
+/* ---------- Base ---------- */
+.flo main{font:400 var(--t-body)/1.58 var(--font-body);color:var(--text);overflow-x:clip}
+.flo [hidden]{display:none!important}
+.flo .wrap{width:min(100% - 2*var(--gutter),1192px);margin-inline:auto}
+.flo .band{padding-block:var(--band)}
+.flo .sage{background:var(--fl-sage)}
+.flo main :is(h1,h2,h3){font-family:var(--font-display);font-weight:400;color:var(--title);text-wrap:balance}
+.flo main h1{font-size:var(--t-display);line-height:1.1;letter-spacing:-.028em}
+.flo main h2{font-size:var(--t-section);line-height:1.16;letter-spacing:-.022em}
+.flo main h3{font-size:var(--t-sub);line-height:1.25;letter-spacing:-.014em}
+/* Six sections teach and take the large heading. The short passages between them take the small one. */
+.flo main :is(.help,.today,#stories,.check,.families,.community) h2{font-size:var(--t-sub);line-height:1.25;letter-spacing:-.014em}
+.flo main p{max-width:62ch;text-wrap:pretty}
+.flo main p + p{margin-top:12px}
+.flo main strong{color:var(--title)}
+.flo main :is(a,button,summary){color:var(--title);cursor:pointer;touch-action:manipulation}
+.flo main a{text-underline-offset:.22em}
+.flo main :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.flo main [tabindex="-1"]:focus{outline:none}
+.flo main section{scroll-margin-top:var(--header-h)}
+.flo main :is(#today,#stories){scroll-margin-top:calc(var(--header-h) + 24px)}
+.flo main img{border-radius:0}
+.flo .lede{font-size:var(--t-lede);line-height:1.5;max-width:46ch}
+.flo .hand{font:400 var(--t-hand)/1.15 Caveat,cursive;color:var(--note)}
+html[data-theme="dark"] .flo main img{filter:brightness(.9) saturate(1.04)}
+
+/* A heading with its short explanation beside it on wide screens. */
+.flo .split-head{display:grid;gap:12px clamp(28px,4vw,56px);margin-bottom:clamp(20px,2.4vw,32px)}
+@media(min-width:801px){.flo .split-head{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);align-items:end}}
+
+/* Actions. One filled button per decision, an outline for an action in place, a plain link for the rest. */
+.flo main .primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;
+  border-radius:60px;background:var(--button);color:var(--label);font-weight:700;text-decoration:none;text-align:center}
+.flo main .primary:hover{background:var(--leaf);color:var(--paper)}
+.flo main .act{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 20px;
+  border:1.5px solid var(--leaf);border-radius:60px;color:var(--title);font-weight:700;font-size:1rem;line-height:1.25;text-align:center;text-decoration:none}
+.flo main .act:hover{border-color:var(--title);background:var(--fl-sage)}
+.flo .sage .act:hover{background:var(--paper)}
+.flo main .go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--leaf);text-decoration:underline;text-decoration-thickness:1.5px}
+.flo main .go:hover{color:var(--title);text-decoration-thickness:2.5px}
+.flo main .source{font-size:var(--t-small)}
+.flo main .source a{color:var(--leaf);display:inline-block;padding-block:5px}
+
+/* ---------- Header and footer, homepage only ---------- */
+.flo .site-header,.flo .site-header.is-scrolled{background:var(--paper);border-bottom:1px solid var(--line)}
+.flo .site-header .site-header__inner,.flo .site-footer > .container{width:min(100% - 2*var(--gutter),1192px);max-width:none;padding-inline:0}
+.flo .site-header .site-header__inner{gap:12px}
+.flo .site-header .brand{width:clamp(196px,18vw,256px);margin-right:auto}
+.flo .brand img{width:100%;height:auto}
+.flo .brand .sunrise-inverse{display:none}
+.flo .brand .sunrise{display:block}
+html[data-theme="dark"] .flo .brand .sunrise{display:none}
+html[data-theme="dark"] .flo .brand .sunrise-inverse{display:block}
+.flo .quick-help{display:flex;align-items:center;min-height:44px;white-space:nowrap;font:700 var(--t-small)/1.2 var(--font-body);text-decoration:none;color:var(--leaf)}
+.flo .quick-help:hover{text-decoration:underline;text-underline-offset:.3em}
+.flo .site-header .nav__link{font-size:var(--t-small);padding-inline:10px}
+.flo .site-header .nav__link::after{left:10px;right:10px}
+.flo .site-header .nav__auth{margin-left:4px}
+.flo .site-header .nav__auth .nav__link{color:var(--leaf)}
+.flo .site-header .theme-toggle{border-radius:50%}
+.flo .site-header .theme-toggle:not(:hover){background:transparent;color:var(--title);border:1px solid var(--leaf)}
+.flo .site-header .nav__submenu-link{min-height:44px;align-content:center}
+html:not(.ready) .flo .nav-toggle,html:not(.ready) .flo .theme-toggle{display:none}
+@media(min-width:1001px){
+  /* If someone enlarges only the text, the menu takes a second row and stays on screen. */
+  .flo .site-header .site-header__inner{height:auto;min-height:var(--header-h);flex-wrap:wrap}
+  .flo .site-header .nav{min-width:0;max-width:100%}
+  .flo .site-header .nav__list{flex-wrap:wrap;justify-content:flex-end}
+  .flo .site-header .nav__menu{border:1px solid var(--line);border-top:0;box-shadow:0 18px 40px #0c2b2824;width:300px;max-height:calc(100dvh - var(--header-h) - 16px);overflow-y:auto}
+  .flo .site-header .nav__item:nth-last-child(-n+3) .nav__menu{left:auto;right:0;transform:none;animation-name:chrome-menu-in-end}
+}
+@media(min-width:1001px) and (max-width:1180px){
+  .flo .site-header .wide{display:none}
+  .flo .site-header .cap{display:inline-block}
+  .flo .site-header .cap::first-letter{text-transform:uppercase}
+  .flo .site-header .nav__link{padding-inline:7px}
+  .flo .site-header .nav__link::after{left:7px;right:7px}
+}
+@media(max-width:1000px){
+  .flo .site-header .site-header__inner{gap:4px}
+  .flo .site-header .brand{width:min(52%,230px)}
+  .flo .site-header .nav__list{padding-inline:var(--gutter)}
+}
+@media(max-width:360px){
+  .flo .site-header .brand{width:46%}
+  .flo .quick-help{font-size:var(--t-meta)}
+}
+
+.flo #lens:not(:target){display:none}
+.flo #lens:target{max-width:none;padding:16px var(--gutter);background:var(--fl-sage);scroll-margin-top:var(--header-h)}
+
+/* ---------- 01 Opening: the mission, and a lesson already under way ---------- */
+.flo .opening{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(24px,3vw,44px) clamp(40px,4.4vw,60px)}
+.flo .category{font-size:var(--t-small);font-weight:700;color:var(--leaf)}
+.flo .opening h1{margin:16px 0 20px;outline:none}
+.flo .inked{position:relative;white-space:nowrap}
+.flo .keep{white-space:nowrap}
+.flo .inked svg{position:absolute;left:0;bottom:-.015em;width:100%;height:.15em;overflow:visible}
+.flo .inked path{fill:var(--gold)}
+.flo .welcome-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:28px}
+.flo .scene{display:grid;justify-items:center}
+.flo .scene figure{position:relative;width:min(100%,clamp(300px,33vw,460px),54svh);aspect-ratio:1}
+.flo .painting,.flo .painting img,.flo .ink{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.flo .ink{overflow:visible}
+.flo .ink text{font:400 23px Caveat,cursive;fill:var(--note)}
+.flo .dots{stroke:var(--note);stroke-width:1.6;fill:none;stroke-dasharray:1.2 5.6;stroke-linecap:round}
+/* Both explanations hold the same space, so the answer never moves the page. */
+.flo .question{display:grid;justify-items:start;gap:16px;max-width:54ch}
+.flo .explain{display:grid}
+.flo .explain > p{grid-area:1/1;margin:0}
+.flo .explain > p[hidden]{display:block!important;visibility:hidden}
+html:not(.js) .flo .explain{gap:12px}
+html:not(.js) .flo .explain > p{grid-area:auto;visibility:visible!important}
+html:not(.js) .flo .start{display:none}
+@media(max-width:800px){
+  .flo .opening{grid-template-columns:minmax(0,1fr);row-gap:8px;padding-block:18px 44px}
+  .flo .opening h1{margin:10px 0 12px}
+  .flo .welcome-actions{margin-top:18px;gap:4px 22px}
+  .flo .welcome-actions .primary{padding-inline:20px}
+  /* The painting has clear margins of its own. Pull the words up into them. */
+  .flo .scene figure{width:min(72%,30svh,330px);margin-block:-14px -10px}
+  .flo .question{max-width:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .flo .painting{animation:settle .34s ease-out both}
+  .flo .ink text{animation:settle .4s .2s ease-out both}
+  .flo main .primary,.flo main .act{transition:background-color .2s,border-color .2s}
+  @keyframes settle{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+}
+
+/* ---------- Disclosure sets: questions and ages ----------
+   Headings ship as plain text with every answer readable. The page script turns each heading
+   into a button. On wide screens the answers share one grid cell, so the panel is always as tall
+   as its longest answer and nothing below it moves. */
+.flo main .toggle{display:block;width:100%;text-align:left;font:inherit;letter-spacing:inherit;color:inherit}
+
+/* ---------- 02 Questions ---------- */
+.flo .questions{padding-block:clamp(28px,3vw,40px) clamp(32px,3.6vw,52px);outline:none}
+.flo .qa{margin-top:clamp(16px,2vw,28px)}
+.flo .q-head{border-top:1px solid var(--line)}
+.flo .q-head > *{padding:14px 0}
+.flo .answer{display:grid;gap:8px 40px;padding-bottom:28px}
+.flo .moment{font:400 var(--t-sub)/1.35 var(--font-display);color:var(--title);margin-top:6px}
+.flo .answer .source{margin-top:10px}
+.flo .note{position:relative;width:100%;max-width:340px;justify-self:center;align-self:center}
+.flo .note img{width:100%}
+.flo .note .ink text{font-size:calc(1px*var(--ink-size,38))}
+.flo .note .dots{stroke-width:2.6;stroke-dasharray:1.5 8.5}
+.js .flo .q-head .toggle{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.js .flo .q-head .toggle::after{content:"";flex:none;width:13px;height:13px;align-self:center;
+  background:linear-gradient(currentColor,currentColor) 50%/100% 1.8px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.8px 100% no-repeat;color:var(--leaf)}
+.js .flo .q-head .toggle[aria-expanded="true"]::after{visibility:hidden}
+.js .flo .q-head .toggle[aria-expanded="true"]{cursor:default}
+.js .flo .q-head .toggle:not([aria-expanded="true"]):hover{color:var(--leaf);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em}
+@media(max-width:800px){
+  .js .flo .answer:not(.is-open){display:none}
+  .flo .note{max-width:min(70%,250px);order:-1;justify-self:start}
+}
+@media(min-width:801px){
+  .js .flo .qa{display:grid;grid-template-columns:minmax(0,.43fr) minmax(0,1fr);grid-template-rows:repeat(5,auto) 1fr;column-gap:clamp(36px,5vw,72px)}
+  .js .flo .q-head{grid-column:1;font-size:1.1875rem;line-height:1.35}
+  .js .flo .answer{grid-column:2;grid-row:1/-1;padding:0;align-content:start}
+  .js .flo .answer:not(.is-open){visibility:hidden}
+  .js .flo .q-head .toggle{position:relative}
+  /* A chevron on every row says it can be chosen. The open one points at its answer. */
+  .js .flo .q-head .toggle::after{width:9px;height:9px;margin-right:4px;background:none;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg;color:var(--leaf)}
+  .js .flo .q-head .toggle[aria-expanded="true"]::after{visibility:visible;color:var(--gold);border-width:3px 3px 0 0}
+  /* A drawn line from the chosen question to its answer. */
+  .js .flo .q-head .toggle[aria-expanded="true"]{color:var(--title)}
+  .js .flo .q-head .toggle:not([aria-expanded="true"]){color:var(--text)}
+  .js .flo .q-head .toggle[aria-expanded="true"]::before{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;border-radius:3px;background:var(--gold)}
+}
+@media(min-width:801px) and (max-width:1080px){
+  .js .flo .qa{grid-template-columns:minmax(0,.66fr) minmax(0,1fr)}
+  .flo .note{order:-1;justify-self:start;max-width:260px}
+}
+@media(min-width:1081px){.flo .answer{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+
+/* ---------- 03 Support: one row, straight after the questions ---------- */
+.flo .help{padding-block:clamp(28px,3vw,40px)}
+.flo .support{display:grid;gap:20px}
+.flo .support-lead{display:grid;gap:14px 32px;justify-items:start}
+.flo .support-lead p{margin-top:4px}
+.flo .needs{margin:0;display:grid;border-top:1px solid var(--line);padding-top:6px}
+.flo main .needs a{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:center;height:100%;min-height:58px;padding:5px 0;text-decoration:none}
+.flo .needs svg{display:block;width:36px;height:36px;fill:none;stroke:#544b37;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* On dark green the line work turns pale and the fills step back, so each mark still reads. */
+html[data-theme="dark"] .flo :is(.needs,.subjects,.chooser) svg{stroke:#f0e6cb}
+html[data-theme="dark"] .flo :is(.needs,.subjects,.chooser) svg [fill]:not([fill="none"]){fill-opacity:.34}
+.flo .needs b{display:block;font-weight:700;line-height:1.3;text-wrap:balance}
+.flo .needs small{display:block;font-size:var(--t-meta);line-height:1.4;color:var(--text);margin-top:3px}
+.flo main .needs a:hover b{text-decoration:underline;text-underline-offset:.22em}
+@media(min-width:700px){
+  .flo .support-lead{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .flo .needs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 28px;padding-top:12px}
+  .flo main .needs a{display:block;padding:8px 0 10px}
+  .flo .needs svg{width:38px;height:38px;margin-bottom:8px}
+}
+@media(min-width:1001px){.flo .needs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* ---------- 04 The room ---------- */
+.flo .room{padding-top:var(--band)}
+/* The room is the page's signature, so its heading is as large as the opening. */
+.flo main .room h2{font-size:var(--t-display);line-height:1.1;letter-spacing:-.028em}
+.flo .room .split-head{grid-template-columns:minmax(0,1fr)}
+.flo .room .lede{max-width:58ch}
+.flo .turn-line{display:inline-block}
+.flo .stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.flo main .stages button{position:relative;min-height:52px;padding:10px 4px 12px;text-align:left;color:var(--text)}
+.flo .stages b{display:block;font:400 1.1875rem/1.3 var(--font-display)}
+.flo .stages small{display:none;font-size:var(--t-meta);line-height:1.35}
+.flo main .stages button::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;border-radius:3px;background:transparent}
+.flo main .stages button[aria-pressed="true"]{color:var(--title)}
+.flo main .stages button[aria-pressed="true"]::after{background:var(--gold)}
+.flo main .stages button:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em}
+.flo .map{position:relative;aspect-ratio:3/2}
+.flo .map img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius)}
+.flo .pins button{position:absolute;width:44px;height:44px;translate:-50% -50%;display:grid;place-items:center}
+.flo .pins button::before{content:"";width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(#154e48,#154e48) 50%/11px 2.4px no-repeat,linear-gradient(#154e48,#154e48) 50%/2.4px 11px no-repeat,#fff;border:2.5px solid #154e48;box-shadow:0 1px 4px #123f3b59}
+.flo .pins button:hover::before{background-color:#d8ebe4}
+.flo .pins button[aria-pressed="true"]::before{border:3px solid #fff;background:radial-gradient(circle,#f3b855 0 5px,#154e48 5.6px)}
+.flo .pins button:focus-visible{outline-color:#ac510f;background:#fff;border-radius:50%}
+.flo .slips .hand{position:absolute;translate:-50% -100%;padding:3px 12px 5px;background:#fffdf7;color:#714012;border-radius:3px;box-shadow:0 1px 5px #123f3b40;rotate:-3deg;white-space:nowrap}
+.flo .slips [data-at="0"]{left:19%;top:43%}
+.flo .slips [data-at="1"]{left:46%;top:52%}
+.flo .slips [data-at="2"]{left:84%;top:50%}
+.flo .slips [data-at="3"]{left:65%;top:32%}
+.flo .objectlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
+.flo main .objectlist button{min-height:44px;font-size:1rem;color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:.4em}
+.flo main .objectlist button:hover{text-decoration-color:var(--leaf)}
+.flo main .objectlist button[aria-pressed="true"]{font-weight:700;color:var(--title);text-decoration-color:var(--gold);text-decoration-thickness:3px}
+/* The twelve explanations share one cell, so changing the age never moves the picture. */
+.flo .observations{display:grid;align-content:start}
+.js .flo .observations article{grid-area:1/1}
+.js .flo .observations article[hidden]{display:block!important;visibility:hidden}
+.flo .byline{font-size:var(--t-meta);font-weight:700;color:var(--leaf)}
+.flo .observations h3{margin:4px 0 12px}
+.flo .invitation{padding:10px 0 12px 16px;border-left:3px solid var(--gold);margin-bottom:14px}
+.flo .idea{margin-top:12px}
+.flo .aside{margin-top:20px;max-width:62ch}
+.flo main summary{display:list-item;min-height:44px;padding-block:9px;color:var(--leaf);font-weight:700}
+.flo main summary:hover{color:var(--title)}
+.flo main details p + a,.flo main details a{display:inline-block;margin-top:8px;padding-block:6px;color:var(--leaf)}
+html:not(.js) .flo .room :is(.lede,.stages,.pins,.objectlist,[data-case],[data-effect],.lesson,.aside){display:none!important}
+html:not(.js) .flo .world{display:block!important}
+@media(max-width:800px){.flo .stages{margin-bottom:14px}.flo .observations{margin-top:20px}}
+@media(min-width:801px){
+  .flo .world{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:24px clamp(28px,4vw,56px);grid-template-rows:auto auto 1fr}
+  .flo .stages{grid-column:1/-1;column-gap:24px}
+  .flo .scene-col{grid-row:2/span 2}
+  .flo .world .aside{margin-top:0}
+  .flo main .stages button{padding-inline:0}
+  .flo .stages small{display:block;margin-top:1px}
+}
+@media(max-width:480px){.flo .slips .hand{font-size:1.1875rem;padding:1px 9px 3px}}
+@media(prefers-reduced-motion:no-preference){
+  .flo .slips .hand:not([hidden]){animation:settle .28s ease-out both}
+}
+
+/* ---------- 05 Ages: one path with five stops, the same on every screen ---------- */
+.flo .ages{padding-block:var(--band);outline:none}
+.flo .path{margin-top:clamp(16px,2vw,24px)}
+.flo .stage .toggle{display:flex;align-items:center;gap:16px;padding-top:16px}
+.flo .stage .toggle > span{display:block}
+.flo .stage b{display:block;font-weight:400}
+.flo .stage small{display:block;font:400 var(--t-meta)/1.35 var(--font-body);letter-spacing:0;color:var(--text);margin-top:2px}
+.flo .stage img{width:96px;height:84px;object-fit:contain}
+.flo .stage-panel p{max-width:48ch}
+.flo .stage-panel .hand{display:block;font-weight:400;margin-bottom:2px}
+.flo .overlap{font-size:var(--t-small)}
+.js .flo .path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:clamp(8px,1.2vw,16px)}
+.js .flo .stage{grid-row:1;display:grid}
+.js .flo .stage .toggle{display:grid;align-items:normal;align-content:end;gap:10px;height:100%;padding-top:0;padding-bottom:26px;position:relative}
+.js .flo .stage img{width:100%;height:clamp(58px,10vw,124px);object-position:0 100%}
+.js .flo .stage .toggle:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em}
+/* The path itself: a dotted line with one stop per stage. */
+.js .flo .stage .toggle::after{content:"";position:absolute;left:0;right:calc(-1*clamp(8px,1.2vw,16px));bottom:8px;height:2px;background:radial-gradient(circle,var(--leaf) 1px,transparent 1.4px) 0 50%/9px 2px repeat-x}
+.js .flo .stage:last-of-type .toggle::after{right:0}
+.js .flo .stage .toggle::before{content:"";position:absolute;z-index:1;left:0;bottom:1px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--leaf)}
+.js .flo .stage .toggle[aria-expanded="true"]::before{background:var(--gold);border-color:var(--title)}
+.js .flo .stage-panel{grid-row:2;grid-column:1/-1;display:grid;gap:10px clamp(24px,3.4vw,48px);align-content:start;padding-top:18px}
+.js .flo .stage-panel:not(.is-open){visibility:hidden}
+.flo .stage-panel p + p{margin-top:0}
+.flo .stage-panel .go{justify-self:start}
+@media(max-width:800px){
+  .js .flo .stage b{font-size:1rem;line-height:1.25}
+  .js .flo .stage small{display:none}
+  .flo .overlap{margin-top:8px}
+}
+@media(min-width:801px){
+  .js .flo .stage small{min-height:2.7em}
+  .js .flo .stage-panel{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .js .flo .stage-panel .go{grid-column:1/-1}
+  .js .flo .overlap{max-width:62ch;margin:-50px 0 0 calc(33.333% + clamp(24px,3.4vw,48px)/3);position:relative}
+}
+
+/* ---------- 06 Today and the stories, in one short band ---------- */
+.flo .daily{padding-block:clamp(28px,3vw,40px)}
+.flo .spread{display:grid;gap:12px clamp(28px,4vw,56px);align-items:center}
+.flo .sketch{position:relative}
+.flo .sketch img{width:100%}
+.flo .spread h2{margin:2px 0 6px;outline:none}
+.flo .words > p:not(.byline){max-width:62ch}
+.flo .today .spread{grid-template-columns:minmax(0,.4fr) minmax(0,1fr);gap:8px 16px;align-items:start}
+.flo .today .sketch img{height:100%;max-height:170px;object-fit:contain;object-position:0 50%}
+.flo .notes{display:grid}
+.js .flo .notes article{grid-area:1/1}
+.js .flo .notes article[hidden]{display:grid!important;visibility:hidden}
+.flo #another{margin-top:12px}
+.flo #stories{margin-top:20px;border-top:1px solid var(--line)}
+.flo #stories .sketch{width:min(74%,270px)}
+.flo #stories .spread{padding-top:28px}
+.flo main #stories .spread h2{font-size:var(--t-section);line-height:1.16;letter-spacing:-.022em;margin-bottom:12px}
+.flo .turn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:18px}
+.flo main .back{min-height:44px;padding-inline:4px;font-weight:700;color:var(--leaf);text-decoration:underline;text-underline-offset:.22em}
+.flo .words .byline span{font-weight:400;color:var(--text);margin-left:8px}
+.flo .words details{margin-top:14px;max-width:62ch}
+.flo .shelf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 32px;padding-top:16px}
+.flo .chooser{display:flex;flex-wrap:wrap;gap:4px 28px}
+.flo main .chooser button{display:inline-flex;align-items:center;gap:10px;min-height:48px;font-weight:700;text-align:left}
+.flo .chooser svg{color:#544b37}
+.flo main .chooser button:hover{text-decoration:underline;text-underline-offset:.22em}
+.flo main .chooser button[aria-current]{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:.4em}
+.flo #stories .ink text{font-size:26px}
+html:not(.js) .flo :is(#stories,#another){display:none}
+html:not(.js) .flo .today article[hidden]{display:none!important}
+@media(max-width:560px){
+  .flo .chooser{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+  .flo main .chooser button{display:grid;justify-items:start;align-content:start;gap:4px;max-width:6.4em;font-size:1rem;line-height:1.25}
+}
+@media(min-width:801px){
+  .flo .today{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+  .flo #another{margin-top:0}
+  .flo .today .spread{grid-template-columns:200px minmax(0,1fr);gap:40px}
+  .flo .today .sketch{height:150px}
+  .flo .today .sketch img{height:150px}
+  .flo #stories .spread{grid-template-columns:minmax(0,22rem) minmax(0,1fr)}
+  .flo #stories .sketch{width:100%}
+}
+
+/* ---------- Reading version: shown only when the page script has not run ---------- */
+.js .flo .reading-mode{display:none}
+.flo .reading-mode{padding-block:32px}
+.flo .reading-mode h2{margin-block:24px 8px}
+.flo .reading-mode h3{margin-top:16px}
+
+/* ---------- 07 Library, with one claim read beside it ---------- */
+.flo .library{outline:none;display:grid;grid-template-columns:minmax(0,1fr);gap:36px clamp(36px,5vw,72px)}
+.flo .library .lede{margin-top:10px}
+.flo .subjects{margin:20px 0 0}
+.flo .subjects li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 16px;padding:14px 0 6px;border-top:1px solid var(--line)}
+.flo .subjects svg{width:40px;height:40px;margin-top:2px;fill:none;stroke:#544b37;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.flo .subjects h3{font-size:1.1875rem;margin-bottom:2px}
+.flo .subjects p{font-size:1rem;line-height:1.5}
+.flo .subjects .go,.flo .browse .go{font-size:1rem}
+.flo .browse{border-top:1px solid var(--line);padding-top:8px}
+.flo .check{outline:none;padding:clamp(20px,2.2vw,30px);border-radius:var(--radius);align-self:start}
+.flo main .check p,.flo .check dd{font-size:1rem;line-height:1.5}
+.flo .check h2 + p{margin-top:8px}
+.flo .reading{margin:14px 0 0}
+.flo .reading > div{padding:8px 0 10px;border-top:1px solid var(--line)}
+.flo .reading dt:not(.hand){font-size:var(--t-small);font-weight:700;color:var(--leaf)}
+.flo .reading dd{margin:2px 0 0}
+.flo .reading dd a{color:var(--leaf)}
+.flo main .check .claim{font:400 1.1875rem/1.35 var(--font-display);color:var(--title);text-wrap:balance}
+.flo .verdict{display:block;margin-block:4px;color:var(--title)}
+.flo .check b{color:var(--title)}
+.flo main .check .sources{border-top:1px solid var(--line);padding-top:12px;font-size:var(--t-meta);line-height:1.75}
+.flo .sources a{color:var(--leaf)}
+.flo main .check .more{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px}
+@media(min-width:801px){
+  .flo .subjects li{grid-template-columns:48px minmax(0,1fr) minmax(0,15em);gap:2px 20px;padding:16px 0}
+  .flo .subjects svg{width:46px;height:46px}
+  .flo .subjects li > div{display:contents}
+  .flo .subjects h3{grid-column:2;align-self:end}
+  .flo .subjects p{grid-column:2;max-width:46ch}
+  .flo .subjects svg{grid-row:1/span 2;grid-column:1}
+  .flo .subjects .go{grid-column:3;grid-row:1/span 2;align-self:center}
+  .flo .reading > div{display:grid;grid-template-columns:minmax(0,.34fr) minmax(0,1fr);gap:24px}
+}
+@media(min-width:1081px){
+  .flo .library{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);column-gap:clamp(36px,4vw,56px)}
+  .flo .subjects li{grid-template-columns:48px minmax(0,1fr) minmax(0,9.5em)}
+  .flo .reading > div{display:block}
+}
+
+/* ---------- 09 Classes ---------- */
+.flo #lessons{outline:none}
+.flo #class-picker{position:absolute}
+.flo .sample-intro{margin-top:14px;font-size:var(--t-lede);line-height:1.5;max-width:46ch;text-wrap:pretty}
+.flo .choose-years{margin-top:24px}
+/* A light tint shows which ages the lesson on screen was made for. Choosing an age fills the button. */
+.flo .sampler:not(:has(.year-row [aria-pressed="true"])):has([data-lesson="0"]:not([hidden])) [data-year-choice="0"],
+.flo .sampler:not(:has(.year-row [aria-pressed="true"])):has([data-lesson="1"]:not([hidden])) :is([data-year-choice="1"],[data-year-choice="2"]),
+.flo .sampler:not(:has(.year-row [aria-pressed="true"])):has([data-lesson="2"]:not([hidden])) :is([data-year-choice="3"],[data-year-choice="4"],[data-year-choice="5"]){background:color-mix(in srgb,var(--leaf) 20%,transparent)}
+.flo .choose-years p{max-width:34ch;font-weight:700;color:var(--title);margin-bottom:10px}
+.flo .year-row{display:grid;grid-template-columns:1.9fr repeat(5,1fr);gap:6px;max-width:26rem}
+.flo .at-three > div{display:flex;flex-wrap:wrap;gap:8px}
+.flo main :is(.year-row,.at-three) button{min-height:48px;padding:8px 4px;white-space:nowrap;border:1.5px solid var(--leaf);border-radius:60px;font-weight:700}
+.flo main :is(.year-row,.at-three) button:hover{background:var(--fl-sage)}
+.flo main :is(.year-row,.at-three) button[aria-pressed="true"]{background:var(--button);border-color:var(--button);color:var(--label)}
+.flo main .at-three button{padding-inline:18px}
+.flo .at-three{margin-top:18px}
+.flo .sample-result{display:grid;margin-top:32px}
+.js .flo .sample-result article{grid-area:1/1}
+.js .flo .sample-result article[hidden],.js:not(.ready) .flo .sample-result article:not([data-lesson="1"]){display:grid!important;visibility:hidden}
+.flo .sample-result article{display:grid;gap:20px 32px;align-items:center;align-content:start}
+.flo .sample-text h3{font-size:var(--t-section);letter-spacing:-.022em;margin:4px 0 8px}
+.flo .sample-text > p:not(.byline){font-size:var(--t-lede);line-height:1.45}
+.flo .sample-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:18px 0 8px}
+.flo .sample-actions span{font-size:var(--t-small)}
+.flo .watch svg{flex:none}
+.flo .full-course{max-width:48ch}
+.flo .full-course > a{font-weight:700}
+.flo .lesson-picture img{width:min(70%,260px)}
+.flo .class-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.flo .class-foot a:not(.act){display:inline-block;padding-block:4px}
+html:not(.js) .flo .choose-years{display:none}
+@media(max-width:800px){
+  /* The scene sits beside the lesson title instead of taking a row of its own. */
+  .flo .sample-result article{position:relative}
+  .flo .lesson-picture{position:absolute;top:0;right:0;width:116px}
+  .flo .lesson-picture img{width:100%;height:auto}
+  .flo .sample-text > :is(.byline,h3,h3 + p){max-width:calc(100% - 128px)}
+  /* On a phone each subject ends with its link, in the same line of reading. */
+  .flo .subjects li{padding:12px 0}
+  .flo .subjects p{display:inline}
+  .flo :is(.subjects,.browse) .go{display:inline;padding-block:6px}
+}
+@media(min-width:801px){
+  .flo .sampler{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:clamp(36px,5vw,72px);align-items:start}
+  .flo .sample-result{margin-top:0}
+  .flo .sample-result article{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+  .flo .lesson-picture{display:grid;min-height:320px;align-items:center}
+  .flo .lesson-picture img{width:100%;max-height:340px;object-fit:contain}
+  .flo .class-foot{grid-column:1/-1}
+}
+
+/* ---------- 10 Matthew and the families ---------- */
+.flo .about{display:grid;grid-template-columns:minmax(0,1fr);gap:20px clamp(32px,5vw,72px);align-items:center;padding-block:var(--band) clamp(28px,3vw,40px);outline:none}
+.flo .about h2{margin-bottom:14px}
+.flo .about .asked{font:400 var(--t-sub)/1.35 var(--font-display);color:var(--title);margin-block:14px;padding-left:16px;border-left:3px solid var(--gold);max-width:32ch;text-wrap:balance}
+.flo .about .who{font-size:var(--t-small);margin-top:20px}
+.flo .about .who b{display:block;color:var(--title)}
+.flo .about .who a{display:inline-block;padding-block:5px;font-weight:700;color:var(--leaf)}
+.flo .about > *{min-width:0}
+.flo .about img{width:100%;height:auto;aspect-ratio:1448/1086}
+@media(max-width:800px){.flo .about img{width:min(80%,340px)}}
+@media(min-width:801px){.flo .about{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.flo .no-art :is(svg,.pins,.slips){display:none}
+.flo .sample-intro{text-wrap:balance}
+/* The quotes come from the shared, generated block. The highlighted line already does the job
+   of the pulled headline, so the homepage shows the words once. */
+.flo .families{outline:none;padding-bottom:var(--band)}
+.flo .families .wrap:first-child{padding-top:clamp(24px,2.6vw,32px);border-top:1px solid var(--line)}
+.flo .families .pq{margin:0 auto;padding:0;width:min(100% - 2*var(--gutter),1192px);max-width:none}
+/* The section heading and the permission line already say this. It stays for screen readers. */
+.flo .pq__heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.flo .pq__intro{font-size:var(--t-small);margin-top:0}
+.flo .families .pq__list{margin-top:20px;border:0;gap:24px clamp(36px,5vw,72px)}
+.flo .families .pq__li{padding:0;border:0;background:none}
+.flo .pq__pull{display:none}
+.flo .pq__text{margin-top:0;font:400 var(--t-body)/1.58 var(--font-body)}
+.flo .pq__li:first-child .pq__text{font-size:var(--t-lede);line-height:1.55}
+.flo .pq__mark{background-size:100% 1.3em;background-position:0 50%}
+.flo .pq__who{font-size:var(--t-small);margin-top:12px}
+.flo .pq__role{font-weight:700}
+.flo .pq__ctx{color:var(--text)}
+.flo .families .context{margin-top:20px;font-size:var(--t-small);max-width:min(100% - 2*var(--gutter),1192px)}
+@media(min-width:860px){.flo .families .pq__list{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;align-items:start}}
+
+/* ---------- 11 Community: a closing line above the footer ---------- */
+.flo .community{outline:none;padding-block:clamp(28px,3vw,40px);border-bottom:1px solid var(--line)}
+.flo .community .wrap{display:grid;gap:16px clamp(32px,5vw,72px);align-items:center}
+.flo .community h2 + p{margin-top:6px}
+.flo main .invite{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin:0}
+.flo .invite a{font-size:1rem}
+@media(min-width:801px){.flo .community .wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+
+/* ---------- Footer, homepage only: same edges as the page, no empty band ---------- */
+.flo .site-footer{display:block;min-height:0;padding-block:0;background:var(--fl-sage)}
+html[data-theme="dark"] .flo .site-footer{background:var(--fl-sage)}
+.flo .site-footer > .container{margin-inline:auto}
+.flo .site-footer__inner{padding-block:36px 16px}
+.flo .site-footer .brand{width:232px;max-width:100%;margin-left:0}
+.flo .site-footer :is(.site-footer__brand,.site-footer__nav,.site-footer__nav > div){min-width:0;overflow-wrap:anywhere}
+.flo .site-footer .familylink{display:flex;width:fit-content;align-items:center;min-height:44px;margin-top:8px;color:var(--leaf)}
+.flo .site-footer .site-footer__nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.flo .site-footer .site-footer__heading{font:700 var(--t-small)/1.3 var(--font-body);letter-spacing:0;color:var(--title)}
+.flo .footer-list{margin:4px 0 0;padding:0;list-style:none}
+.flo .footer-list li{margin:0}
+.flo .footer-list a{display:inline-flex;align-items:center;min-height:44px}
+.flo .site-footer :is(.footer-list a,.footer-bottom,.footer-bottom a,p){color:var(--text)}
+.flo .site-footer a:hover{color:var(--title);text-decoration:underline}
+.flo .footer-bottom a{display:inline-block;padding-block:6px}
+.flo .site-footer__close{padding-block:12px 24px;border-top:1px solid var(--line)}
+@media(max-width:699px){.flo .site-footer__nav > :nth-child(2){grid-row:span 2}}
+@media(min-width:700px){.flo .site-footer .site-footer__nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---------- System settings ---------- */
+@media(forced-colors:active){
+  .flo main :is(.stages,.year-row,.at-three,.objectlist) button[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-2px}
+  .flo .q-head .toggle[aria-expanded="true"],.flo .stage .toggle[aria-expanded="true"]{border-left:4px solid Highlight;padding-left:8px}
+  .flo .pins button::before{forced-color-adjust:none}
+  .flo main .primary{border:2px solid ButtonText}
+  .flo main :focus-visible{outline-color:Highlight}
+}

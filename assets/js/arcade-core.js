@@ -1101,8 +1101,8 @@
     ["border", "border", "#CCD3DC"], ["border-soft", "borderSoft", "#DFE4EA"],
     ["field-ink", "fieldInk", "#193C39"], ["on-ink", "onInk", "#EEF3F0"], ["on-ink-muted", "onInkMuted", "#9FAEA8"]
   ];
-  var FONT_DISPLAY = '"Newsreader", "Newsreader Fallback", Georgia, "Times New Roman", serif';
-  var FONT_BODY = '"Inter", "DM Sans", "DM Sans Fallback", "Helvetica Neue", Arial, sans-serif';
+  var FONT_DISPLAY = 'Lora, Georgia, "Times New Roman", serif';
+  var FONT_BODY = 'DM, "Helvetica Neue", Arial, sans-serif';
 
   function parseHex(hex) {
     var s = String(hex || "").trim();
@@ -1220,8 +1220,8 @@
 
   // ---------- Drawing kit: the field-guide illustration grammar ----------
   // Fills are flat. Outlines are ink at 1.25 to 1.5 logical px. Shadows are
-  // an offset copy in low-alpha ink, never a blur. Text is Newsreader for
-  // anything a reader would call a title and Inter for numbers and labels.
+  // an offset copy in low-alpha ink, never a blur. Text is Lora for
+  // anything a reader would call a title and DM Sans for numbers and labels.
   function pathRoundRect(ctx, x, y, w, h, r) {
     r = Math.max(0, Math.min(r || 0, Math.min(w, h) / 2));
     ctx.beginPath();

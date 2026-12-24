@@ -1,0 +1,108 @@
+/* Lessons a parent can do in about a minute.
+   One shell, two kinds: a story you tap through, and a try-it you do with your hands.
+   Without scripts the same cards read down the page as a short illustrated passage. */
+@font-face{font-family:Caveat;src:url(/assets/flo/Caveat_400Regular.woff2);font-display:swap}
+@property --bloom{syntax:"<number>";inherits:true;initial-value:1}
+
+.moment{--note:var(--clay-text);overflow-x:clip;padding-block:clamp(20px,3.2vw,44px) clamp(44px,6vw,88px)}
+.moment h1{font-size:clamp(2.125rem,1.45rem + 2.9vw,4rem);line-height:1;letter-spacing:-.022em}
+.moment__intro{margin-top:clamp(8px,1vw,14px);max-width:52ch;font-size:clamp(1.0625rem,1rem + .3vw,1.25rem);line-height:1.45;color:var(--ink-soft);text-wrap:pretty}
+.moment__cards{list-style:none;margin:clamp(14px,2.2vw,30px) 0 0;padding:0}
+.moment__after{margin-top:18px;font-size:var(--step-small);line-height:1.5;color:var(--ink-muted);max-width:68ch}
+
+/* ---- one card: a scene, then a few words, then what you can do ---- */
+.card{display:grid;gap:10px clamp(28px,5vw,76px);outline:none}
+.card + .card{margin-top:40px}
+.scene{position:relative;width:100%;max-width:620px;aspect-ratio:6/5;container-type:inline-size;background:var(--paper)}
+.scene img{display:block;width:100%;height:100%;object-fit:contain}
+.words{display:flex;flex-direction:column;align-items:flex-start;max-width:30rem}
+.moment__intro + .words,.moment__cards + .words,.try + .words{margin-top:clamp(22px,3vw,34px);max-width:36rem}
+.words .line{font:400 clamp(1.4375rem,1.2rem + 1.05vw,2.125rem)/1.2 var(--font-display);letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.words .sub{margin-top:10px;font-size:clamp(1.0625rem,1rem + .25vw,1.1875rem);line-height:1.5;color:var(--ink-soft);text-wrap:pretty}
+.words .how{margin-top:10px;font-size:var(--step-small);line-height:1.5;color:var(--ink-muted)}
+.words .how a{color:inherit;text-underline-offset:3px;padding-block:6px}
+.say,.mark{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;width:max-content;max-width:58cqw;margin:0;font:400 clamp(1.1875rem,6.9cqw,2.375rem)/1 Caveat,cursive;color:var(--note);text-align:center;text-wrap:balance}
+.mark{font-size:clamp(1.125rem,6cqw,2rem)}
+.moment .ink{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--note);stroke-width:.7;stroke-linecap:round}
+.nb{white-space:nowrap}
+
+.acts{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;padding-top:20px}
+.act{appearance:none;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:11px 22px;border:1.5px solid var(--forest);border-radius:var(--radius);background:var(--forest);color:var(--on-forest);font:600 1.0625rem/1.3 var(--font-body);text-align:center;text-decoration:none;text-wrap:balance;cursor:pointer;transition:background-color var(--t-hover) var(--ease-out),transform var(--t-press) var(--ease-out)}
+.act:hover{background:var(--forest-deep);border-color:var(--forest-deep);color:var(--on-forest)}
+.act:active{transform:scale(.985)}
+/* a reply is something you say, so it is set as speech */
+.act--say{background:transparent;color:var(--ink);font:400 1.3125rem/1.25 var(--font-display)}
+.act--say:hover{background:var(--sage-mist);color:var(--ink);border-color:var(--forest)}
+.act--quiet{min-height:44px;padding-block:6px;background:transparent;border-color:transparent;color:var(--forest);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.act--quiet:hover{background:var(--sage-mist);border-color:transparent;color:var(--forest-deep)}
+.moment :focus-visible{outline:2.5px solid var(--forest);outline-offset:3px;border-radius:var(--radius)}
+
+/* ---- live: every card shares one place, so nothing below ever moves ---- */
+.moment:not(.is-live) :is(.acts button,.moment__bar,.live-only),.moment.is-live .read-only{display:none}
+.is-live .moment__cards{display:grid}
+.is-live .card{grid-area:1/1;grid-template-rows:auto 1fr;margin:0;visibility:hidden}
+.is-live .card.is-on,.is-live .card.is-leaving{visibility:visible}
+.is-live .card.is-on{z-index:2}
+.is-live .card.is-leaving .words{visibility:hidden}
+.is-live .scene{width:min(100%,48svh);margin-inline:auto}
+.is-live .words{max-width:none}
+.moment__bar{display:flex;align-items:center;gap:14px;min-height:44px;margin-top:clamp(2px,.8vw,10px)}
+.moment__ticks{display:flex;flex:1;max-width:560px;gap:6px}
+.moment__ticks i{flex:1;height:4px;border-radius:2px;background:var(--border)}
+.moment__ticks i.is-done{background:var(--forest)}
+.moment__back{appearance:none;min-height:44px;margin-right:-8px;padding:6px 8px;border:0;background:none;color:var(--forest);font:600 .9375rem/1 var(--font-body);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.moment__back::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;rotate:45deg}
+.moment__back[hidden]{display:inline-flex;visibility:hidden}
+.is-live .moment__cards{margin-top:4px}
+
+/* the next scene paints in through a wet, uneven edge that spreads from whoever just spoke */
+.card.is-painting .scene{mask-image:url(/assets/img/site/moments/bloom.webp);mask-repeat:no-repeat;animation:bloom .95s cubic-bezier(.3,.1,.3,1) both;
+  mask-size:calc(var(--bloom)*var(--w)*3.6) calc(var(--bloom)*var(--w)*3.6);
+  mask-position:calc(var(--bx,50)*var(--w)/100 - var(--bloom)*var(--w)*1.8) calc(var(--by,45)*var(--w)/100 - var(--bloom)*var(--w)*1.8)}
+@keyframes bloom{from{--bloom:.02}to{--bloom:1}}
+.card.is-on .words > *,.card.is-on :is(.say,.mark,.ink){animation:arrive .5s var(--ease-out) both;animation-delay:calc(var(--i,0)*70ms + 120ms)}
+.card.is-on .words > :nth-child(2){--i:1}.card.is-on .words > :nth-child(3){--i:2}.card.is-on .words > .acts{--i:3}
+.card.is-on.is-painting :is(.say,.mark,.ink){animation-delay:620ms}
+.card.is-on .mark + .mark{animation-delay:420ms}
+@keyframes arrive{from{opacity:0;filter:blur(5px);transform:translateY(6px)}}
+
+/* ---- the try-it: ten blocks and a place to put them ---- */
+.try{display:grid;gap:10px clamp(28px,5vw,76px)}
+.tray{position:relative;width:min(100%,50svh,620px);margin-inline:auto;aspect-ratio:6/5.3;container-type:inline-size}
+.tray__mat{position:absolute;inset:36cqw -8cqw auto;height:57cqw;background:var(--sage-mist);mask:url(/assets/img/site/moments/bloom.webp) center/120% 120% no-repeat}
+.tray__hint{position:absolute;left:50%;top:64cqw;translate:-50% -50%;margin:0;font:400 clamp(1.375rem,7cqw,2.125rem)/1 Caveat,cursive;color:var(--note);transition:opacity .2s}
+.tray.has-some .tray__hint{opacity:0}
+.block{appearance:none;position:absolute;left:0;top:0;width:17.5cqw;height:17.5cqw;padding:0;border:0;background:none;cursor:pointer;transform:translate(calc(var(--x)*1cqw),calc(var(--y)*1cqw)) rotate(var(--turn,0deg));transition:transform .62s linear(0,.009,.037 2.1%,.153 4.6%,.776 14.2%,1.004 19.2%,1.083 22%,1.128 25.2%,1.139 27.2%,1.134 29.6%,1.022 41%,.985 47.6%,.979 52%,1.002 69%,1);transition-delay:var(--wait,0ms)}
+.block img{display:block;width:100%;height:100%;pointer-events:none;transition:transform var(--t-hover) var(--ease-out)}
+@media(hover:hover){.block:hover img{transform:translateY(-1.2cqw)}}
+.block[aria-pressed="true"]{z-index:1}
+.block b{position:absolute;left:50%;bottom:calc(100% - 3.4cqw);translate:-50% 0;font:400 clamp(1.375rem,7.2cqw,2.25rem)/1 Caveat,cursive;color:var(--note);pointer-events:none}
+.block b:not(:empty){animation:pop .42s var(--ease-out) both;animation-delay:calc(var(--n)*110ms)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.6)}}
+.tray.is-done .block{cursor:default}
+.tray.is-done .block:not([aria-pressed="true"]){opacity:.35}
+.is-live .tries{display:grid;list-style:none;margin:0;padding:0}
+.is-live .tries > .card{grid-template-rows:1fr}
+.answer{min-height:1.5em;margin-top:8px;font-size:1.0625rem;line-height:1.5;color:var(--clay-text);font-weight:600}
+
+@media(min-width:860px){
+  .card,.try{grid-template-columns:minmax(0,11fr) minmax(0,9fr);align-items:center}
+  .is-live .card{grid-template-rows:auto}
+  .is-live .tries > .card{grid-template-columns:minmax(0,1fr)}
+  .is-live .scene,.tray{width:min(100%,64svh,620px);margin-inline:0}
+  .is-live .words{max-width:27rem;min-height:25rem;justify-content:center}
+  .is-live .acts{padding-top:26px}
+  .acts{align-items:flex-start}
+  .act{min-width:15rem}
+  .act--say{justify-content:flex-start;text-align:left;width:100%}
+  .act--quiet{min-width:0;margin-left:-22px}
+}
+@media(max-width:859px){.is-live .words{padding-top:4px}}
+@media(max-height:700px) and (max-width:859px){.is-live .scene,.tray{width:min(100%,44svh)}}
+[data-theme="dark"] .moment .scene img,[data-theme="dark"] .moment .block img{filter:brightness(.93)}
+
+@media(prefers-reduced-motion:reduce){
+  .moment *,.moment *::before,.moment *::after{animation:none!important;transition:none!important}
+}
+@media(forced-colors:active){.moment__ticks i{border:1px solid}.moment__ticks i.is-done{background:Highlight}.card.is-painting .scene{mask:none}.tray__mat{border:1px solid;mask:none}}
+@media print{.is-live .card{visibility:visible;grid-area:auto;margin-bottom:24px}.is-live .moment__cards,.is-live .tries{display:block}.moment__bar,.acts button,.tray{display:none}}

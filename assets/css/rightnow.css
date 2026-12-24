@@ -1,6 +1,5 @@
 /* Right Now: a little steadiness for the hard moment.
    Narrated advice stays in #router-data, independent of interface labels. */
-:root:not([data-theme="dark"]) .rn-body { --paper: #F8F9FB; }
 .fg.rn-body { background: var(--paper); }
 .rn-body { scrollbar-color: var(--ink-muted) var(--paper); }
 .rn-body [hidden] { display: none !important; }

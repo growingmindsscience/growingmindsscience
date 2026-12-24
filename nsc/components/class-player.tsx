@@ -231,7 +231,7 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
               videoTitle={title}
               // The control bar always sits over the video, so the accent is
               // verdigris in its on-dark form (the dark theme's teal), not amber.
-              accentColor="#8FC4AE"
+              accentColor="#A6D5BC"
               onPlay={() => {
                 setStarted(true);
                 if (preview && !previewTracked.current) {
