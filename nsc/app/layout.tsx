@@ -38,8 +38,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${newsreader.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
-        {/* Apply the saved or system theme before paint, with the main site's
-            key. Only the classes area styles it (see .class-theme). */}
+        {/* Apply the saved or system theme before paint using the main site's key. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="flex min-h-screen flex-col antialiased">

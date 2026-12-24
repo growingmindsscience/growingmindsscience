@@ -4,6 +4,11 @@ import { getCitations } from "@/lib/content.server";
 import { Card, EnrichmentFooter, LinkButton } from "@/components/ui";
 import { Ladder, LadderGloss } from "@/components/ladder";
 import { brand } from "@/lib/config/brand";
+import { DEFAULT_SITE_ORIGIN } from "@/lib/site";
+
+export const metadata = {
+  alternates: { canonical: `${DEFAULT_SITE_ORIGIN}/nsc` },
+};
 
 const PRICE = process.env.NEXT_PUBLIC_NSC_PRICE_DISPLAY ?? "$34";
 
@@ -48,7 +53,7 @@ export default async function Home() {
   const start = user ? "/app" : "/signup";
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-20 px-6 py-16">
+    <main className="tallykin-public mx-auto flex min-h-screen max-w-3xl flex-col gap-20 px-6 py-16">
       {/* Hero */}
       <section className="flex flex-col items-center gap-6 text-center">
         <h1 className="text-4xl font-semibold text-ink-deep sm:text-5xl">
