@@ -94,8 +94,8 @@ const SPOKEN = [
 ];
 
 export function narration(text) {
-  // Pages mix straight and curly quotes; SPOKEN is written with straight ones.
-  let t = normalize(text).replace(/[“”]/g, '"');
+  // Pages use curly quotes; SPOKEN is written with straight ones.
+  let t = normalize(text).replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
   for (const [from, to] of SPOKEN) t = t.split(from).join(to);
   return t
     .replace(/[“”"]/g, '')
