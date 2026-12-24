@@ -13,7 +13,7 @@ export const CLASS_PREVIEW_CONFIGS: Record<ClassCourseSlug, ClassPreviewConfig> 
     modulesSentence: "the newborn brain, reading your baby\u2019s cues, attachment, and language, movement, and play.",
     leadIns: {
       "serve-and-return":
-        "You are joining at lesson 3, which is why it opens with \u201cwelcome back.\u201d Lessons 1 and 2 showed that babies arrive built to connect with the people around them, and that the brain wires itself from ordinary family life; this lesson names the pattern inside that everyday life.",
+        "You are joining at lesson 3. Lessons 1 and 2 showed that babies arrive built to connect with the people around them, and that the brain wires itself from ordinary family life; this lesson names the pattern inside that everyday life.",
     },
   },
   toddlerhood: {

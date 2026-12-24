@@ -65,7 +65,7 @@ export default async function EditClassLesson({ params, searchParams }: {
           </label>
           <label className="flex items-start gap-3 text-sm text-ink">
             <input type="checkbox" name="is_free_preview" defaultChecked={lesson.is_free_preview === true} className="mt-1" />
-            Free preview: anyone can watch this lesson on the class&rsquo;s public preview page. One per class; checking it here unchecks any other. Only shows once published.
+            Free preview: anyone can watch this lesson on the class&rsquo;s public preview page. One lesson per class; checking it here unchecks any other. If the lesson has two parts, check Part 1 and Part 2 is free with it. Only shows once published.
           </label>
           <Field label="Visibility" htmlFor="status">
             <select id="status" name="status" defaultValue={lesson.status} className="rounded-xl border border-line bg-surface px-4 py-3 text-ink">

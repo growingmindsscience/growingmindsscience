@@ -98,6 +98,10 @@
 .topic-jump a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .topic { padding-top: 56px; }
 .topic:first-of-type { padding-top: 0; }
+/* The 2px ink rule every index opens with, so the topic reads as a heading and not as its first guide. */
+.topic .rows { margin-top: 4px; border-top: 2px solid var(--ink); }
+.topic .rows > .row:first-child { padding-top: 22px; }
+.topic .rows > .row--link:first-child::before { top: 0; }
 .topic h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.1; letter-spacing: -0.015em; color: var(--ink); padding-bottom: 10px; }
 .hub-sec [data-gms-profile] { margin-top: 24px; }
 

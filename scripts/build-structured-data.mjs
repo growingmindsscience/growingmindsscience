@@ -3,8 +3,10 @@
 // Idempotent: rewrites the block between the STRUCTURED-DATA markers, so it is
 // safe to re-run after editing or adding an article. Run:
 //   node scripts/build-structured-data.mjs
-// Dates are pulled from git history (first commit = datePublished, last =
-// dateModified) so the markup never claims a date the repo cannot back up.
+// datePublished is the article's first commit. dateModified is the date the
+// article shows its readers, in its own <time data-updated>, so the two always
+// agree. (Git cannot supply that one: a stylesheet stamp or a footer link
+// changes every page without changing an article.)
 
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { execSync } from "node:child_process";
@@ -54,60 +56,21 @@ const abs = (u) => {
   return `${ORIGIN}/${u.replace(/^\.?\//, "")}`;
 };
 
-function gitDate(file, first) {
-  try {
-    const args = first ? "--reverse --format=%aI" : "-1 --format=%aI";
-    const out = execSync(`git log ${args} -- "${file}"`, { cwd: ROOT })
-      .toString()
-      .trim();
-    return (first ? out.split("\n")[0] : out) || null;
-  } catch {
-    return null;
-  }
+// In a partial clone every file seems to begin at the oldest commit fetched.
+// That is how all eight articles once claimed to be published on October 16.
+if (execSync("git rev-parse --is-shallow-repository", { cwd: ROOT }).toString().trim() === "true") {
+  console.error("This is a partial clone, so publish dates would be wrong. Run: git fetch --unshallow");
+  process.exit(1);
 }
+
+const publishedDate = (file) =>
+  execSync(`git log --reverse --format=%aI -- "${file}"`, { cwd: ROOT }).toString().split("\n")[0].trim() || null;
+
+const updatedDate = (html) => pick(html, /<time datetime="([^"]+)" data-updated>/);
 
 // Matches the whole generated block, markers included.
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const markerRe = () => new RegExp(`\\s*${reEsc(START)}[\\s\\S]*?${reEsc(END)}`);
-
-// Strip the generated block so two revisions can be compared on their real
-// content alone.
-const stripGenerated = (s) => s.replace(markerRe(), "").replace(/\s+/g, " ").trim();
-
-function gitShow(ref) {
-  try {
-    return execSync(`git show ${ref}`, { cwd: ROOT, stdio: ["ignore", "pipe", "ignore"] }).toString();
-  } catch {
-    return null; // path absent at that revision (e.g. the commit that added it)
-  }
-}
-
-/**
- * dateModified = the newest commit that changed the article's ACTUAL content.
- *
- * Naively using `git log -1` makes this script non-idempotent: writing the block
- * creates a commit, which changes the date, which rewrites the block, forever.
- * So we walk the history newest-first and skip commits whose only effect on this
- * file was inside the generated markers.
- */
-function contentModifiedDate(relPath) {
-  try {
-    const shas = execSync(`git log --format=%H -- "${relPath}"`, { cwd: ROOT })
-      .toString().trim().split("\n").filter(Boolean);
-    for (const sha of shas) {
-      const cur = gitShow(`${sha}:${relPath}`);
-      if (cur === null) continue;
-      const prev = gitShow(`${sha}^:${relPath}`);
-      // No parent version => the commit that introduced the file: real change.
-      if (prev === null || stripGenerated(cur) !== stripGenerated(prev)) {
-        return execSync(`git log -1 --format=%aI ${sha}`, { cwd: ROOT }).toString().trim() || null;
-      }
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
 
 function buildArticleLd(file, html) {
   const rawTitle = decode(pick(html, /<title>([^<]*)<\/title>/i) || "");
@@ -116,9 +79,8 @@ function buildArticleLd(file, html) {
   const canonicalPath = pick(html, /<link\s+rel="canonical"\s+href="([^"]*)"/i);
   const url = abs(canonicalPath);
   const image = abs(pick(html, /<meta\s+property="og:image"\s+content="([^"]*)"/i));
-  const rel = `articles/${file}`;
-  const published = gitDate(rel, true);
-  const modified = contentModifiedDate(rel);
+  const published = publishedDate(`articles/${file}`);
+  const modified = updatedDate(html);
 
   const article = {
     "@context": "https://schema.org",

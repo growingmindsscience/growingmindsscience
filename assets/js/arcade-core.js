@@ -46,7 +46,7 @@
   }
   function sanitizeInitials(value) {
     var s = String(value == null ? "" : value).toUpperCase().replace(/[^A-Z0-9]/g, "");
-    if (!s) s = "GMS";
+    if (!s) s = "FLO";
     return s.slice(0, 3);
   }
 
