@@ -5,7 +5,7 @@ import {
   TODDLER_COURSE, TODDLER_MODULE_LESSON_COUNTS, infantSalesGate, ownsToddlerClass, preschoolSalesGate, toddlerSalesGate,
   type ClassCourseSlug, type ClassLesson,
 } from "@/lib/classes";
-import { freePreviewLessonWith, type FreePreviewLesson } from "@/lib/class-preview";
+import { freePreviewPartsWith, type FreePreviewLesson } from "@/lib/class-preview";
 import type { JourneyProgressRow } from "@/lib/class-journey";
 
 export async function hasClassAccess(userId: string, courseSlug: ClassCourseSlug = TODDLER_COURSE.slug): Promise<boolean> {
@@ -45,9 +45,9 @@ export async function publishedLessons(courseSlug: ClassCourseSlug = TODDLER_COU
   return (data ?? []) as ClassLesson[];
 }
 
-/** The class's free sample lesson, if it has a published one with a video. */
-export function freePreviewLesson(courseSlug: ClassCourseSlug): Promise<FreePreviewLesson | null> {
-  return freePreviewLessonWith(createServiceClient(), courseSlug);
+/** The class's free sample lesson, every part of it in order; empty when none is published with a video. */
+export function freePreviewParts(courseSlug: ClassCourseSlug): Promise<FreePreviewLesson[]> {
+  return freePreviewPartsWith(createServiceClient(), courseSlug);
 }
 
 /** A published lesson's title, for the browser tab; null when there is none. */

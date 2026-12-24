@@ -14,6 +14,7 @@ import { startClassCheckout } from "./toddlerhood/actions";
 import { startBundleCheckout } from "./bundle/actions";
 import { CLASS_REFUND_POLICY } from "@/lib/refund-policy";
 import { bundleOffered, classJourney, journeyActionLabel, splitCatalog } from "@/lib/class-journey";
+import { rowNoun } from "@/lib/class-parts";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "My classes" };
@@ -108,7 +109,7 @@ export default async function MyClassesPage({ searchParams }: {
                       >
                         <div className="h-full rounded-sm bg-teal" style={{ width: `${percent}%` }} />
                       </div>
-                      <p className="shrink-0 text-sm text-ink-muted">{complete} of {total} done</p>
+                      <p className="shrink-0 text-sm text-ink-muted">{complete} of {total} {rowNoun(lessons)} done</p>
                     </div>
                   )}
                   <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5">
