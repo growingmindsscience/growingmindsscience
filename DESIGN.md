@@ -272,7 +272,7 @@ The brand is From Little Onward, with the sunrise signature. The values at the t
 | The dark ink footer | Pale sage, with the signature |
 | Photographs only, no illustration | The homepage uses the watercolors, with handwritten notes in Caveat. Class pages keep their photographs |
 
-**Where it lives.** Inner pages load `assets/css/brand-sunrise.css` last; it resets the shared values and leaves page layouts alone. The homepage loads `assets/css/flo-home.css` instead. The class app keeps the same values in `nsc/app/globals.css`. A color change goes in all three.
+**Where it lives.** Inner pages load `assets/css/brand-sunrise.css` last; it resets the shared values and leaves page layouts alone. The homepage loads `assets/css/flo-home.css` instead. The class app keeps the same values in `nsc/app/globals.css`. A color change goes in all three. The homepage has the same header and footer as every other page, and `flo-home.css` repeats how `brand-sunrise.css` styles them, so a change to either goes in both.
 
 **In the dark theme** the ground is `#142522`, bands are `#1B302B`, type is `#FFFBF3` and the action color lifts to `#A6D5BC`.
 

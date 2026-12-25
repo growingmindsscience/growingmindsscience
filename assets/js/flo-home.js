@@ -102,7 +102,8 @@
   }));
   // A room stage suggests a lesson without inferring the child's exact age.
   const years=all('[data-year-choice]'),topics=all('[data-three]');
-  // The room can suggest a stage until the visitor chooses a specific lesson.
+  // The room can suggest a stage until the visitor chooses a specific lesson or opens a class's
+  // details. The lesson sits above the room, so closing those would also move the room under a tap.
   // Keep this preference only in memory while this page remains open.
   let chosenYear=null, chosenStage=null;
   function pick(stage,year){
@@ -126,7 +127,7 @@
     pick(stage,year);
   }));
   topics.forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.three,3)));
-  all('[data-age]').forEach(b=>b.addEventListener('click',()=>{if(chosenYear===null)lesson(+b.dataset.age)}));
+  all('[data-age]').forEach(b=>b.addEventListener('click',()=>{if(chosenYear===null&&!get('.full-course[open]'))lesson(+b.dataset.age)}));
   lesson(age);
 
   const navigate=(focus=true)=>{
@@ -161,8 +162,8 @@
   document.documentElement.classList.add('ready');
   // Direct links and reloads need the same focus target as in-page navigation.
   navigate(Boolean(location.hash));
-  // A reload can restore the scroll offset of a taller story above the sampler.
-  // Realign lesson bookmarks once the browser has restored that old position.
+  // A reload can restore an old scroll position after this has run.
+  // Realign lesson bookmarks once the browser has done that.
   const initialHash = location.hash;
   if (['#classes', '#class-finder', '#class-picker', '#lessons'].includes(initialHash)) {
     window.addEventListener('pageshow', () => requestAnimationFrame(() => {

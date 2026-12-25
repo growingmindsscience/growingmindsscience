@@ -33,7 +33,20 @@ async function run(browser) {
   await page.click('.start');
   assert.ok(await page.isVisible('.painting.first'));
   assert.match(await page.innerText('#moment .category'), /parents and caregivers.*Birth to five/);
-  assert.deepEqual(await page.locator('.welcome-actions a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['#questions', '/classes/']);
+  assert.deepEqual(await page.locator('.welcome-actions a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['#questions', '/classes/', '/tools/right-now']);
+
+  // The classes and their price come straight after the opening.
+  assert.equal(await page.evaluate(() => document.querySelector('#moment').nextElementSibling.id), 'lessons');
+  assert.match(await page.innerText('#lessons .sample-intro'), /\$49, paid once/);
+
+  // One header and one footer on every page, apart from the mark on the current page.
+  const chrome = file => {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    return ['header', 'footer'].map(name => html.match(new RegExp(`<${name} class="site-${name}"[\\s\\S]*?</${name}>`))[0]
+      .replace(/ aria-current="page"/g, ''));
+  };
+  assert.deepEqual(chrome('index.html'), chrome('pricing.html'));
+  console.log('Passed opening links, class prices near the top, and the shared header and footer');
 
   // One useful answer is already open. Choosing another is one click, and one stays open.
   for (const [name, count] of [['q', 5], ['age', 5]]) {
@@ -64,11 +77,40 @@ async function run(browser) {
   console.log('Passed evidence wording, sources and review date against the claim record');
 
   // Help stays in reach on a phone while the menu is closed.
-  assert.ok(await page.isVisible('.site-header a[href="/tools/right-now"]'));
+  const menuLink = page.locator('.site-header .nav__cta a');
+  assert.ok(await page.isVisible('#moment a[href="/tools/right-now"]'));
+  assert.ok(!(await menuLink.isVisible()));
   await page.click('.nav-toggle');
-  await page.click('.site-header summary:has-text("Learn")');
-  await page.click('.site-header a[href="#room"]');
+  await menuLink.waitFor();
+  assert.match(await menuLink.innerText(), /\$49/);
+  await page.click('.site-header summary:has-text("Tools")');
+  assert.ok(await page.isVisible('.site-header a[href="/milestones"]'));
+  await page.click('.nav-toggle');
+  await menuLink.waitFor({ state: 'hidden' });
+
+  await page.goto(base + '#room');
   await focused('#room h2');
+  // The lessons sit above the room. Choosing an age here suggests one without moving the page,
+  // and leaves a class that is open for reading alone. Chrome would hide a jump, Safari would not.
+  await page.addStyleTag({ content: '*{overflow-anchor:none!important}' });
+  const roomTop = () => page.evaluate(() => Math.round(document.querySelector('#room h2').getBoundingClientRect().top));
+  const shownLesson = () => page.locator('[data-lesson]:not([hidden])').getAttribute('data-lesson');
+  const place = await roomTop();
+  for (const stage of ['0', '2', '1']) {
+    await page.click(`[data-age="${stage}"]`);
+    assert.equal(await shownLesson(), stage);
+    assert.equal(await roomTop(), place);
+  }
+  const details = page.locator('[data-lesson="1"] .full-course');
+  await details.locator('summary').click();
+  await page.evaluate(() => document.querySelector('#room h2').scrollIntoView());
+  const reading = await roomTop();
+  await page.click('[data-age="2"]');
+  assert.equal(await shownLesson(), '1');
+  assert.ok(await details.evaluate(d => d.open));
+  assert.equal(await roomTop(), reading);
+  await details.locator('summary').click();
+  console.log('Passed the shared menu, and room choices that never move the page');
   for (const stage of [0, 1, 2]) {
     await page.click(`[data-age="${stage}"]`);
     for (const group of ['.pins', '.objectlist']) {

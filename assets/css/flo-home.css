@@ -38,11 +38,13 @@ html[data-theme="dark"]{
   --ground:var(--paper);--bg:var(--paper);--paper-2:var(--fl-sage);--bg-alt:var(--paper);
   --ink:var(--title);--ink-soft:var(--text);--forest:var(--button);--on-forest:var(--label);
   --forest-deep:var(--leaf);--teal:var(--button);--btn-primary-ink:var(--label);
-  --surface:var(--paper);--ink-muted:#4f665f;--field-ink:#123f3b;--on-ink:#f6fbf9;
+  --surface:var(--paper);--surface-2:#e4efed;--sage-mist:var(--fl-sage);--ink-muted:#4f665f;--field-ink:#123f3b;--on-ink:#f6fbf9;
 }
-html[data-theme="dark"]{--surface:var(--fl-sage);--ink-muted:#a9beb3;--field-ink:#0d1b18;--on-ink:#fffbf3}
+html[data-theme="dark"]{--surface:var(--fl-sage);--surface-2:#263f38;--sage-mist:#223b35;--ink-muted:#a9beb3;--field-ink:#0d1b18;--on-ink:#fffbf3}
 
 /* ---------- Base ---------- */
+/* Lora and Caveat ship in one weight here. Never let the browser fake a bold one. */
+.flo{font-synthesis-weight:none}
 .flo main{font:400 var(--t-body)/1.58 var(--font-body);color:var(--text);overflow-x:clip}
 .flo [hidden]{display:none!important}
 .flo .wrap{width:min(100% - 2*var(--gutter),1192px);margin-inline:auto}
@@ -85,50 +87,38 @@ html[data-theme="dark"] .flo main img{filter:brightness(.9) saturate(1.04)}
 .flo main .source{font-size:var(--t-small)}
 .flo main .source a{color:var(--leaf);display:inline-block;padding-block:5px}
 
-/* ---------- Header and footer, homepage only ---------- */
+/* ---------- Header and footer ----------
+   The same menu and footer as every other page. brand-sunrise.css dresses them there, and the
+   values here match it. The two sizes line them up with this page's own edges. */
+.flo{--fg-chrome-gutter:var(--gutter);--fg-chrome-max:calc(1192px + 2*var(--gutter))}
 .flo .site-header,.flo .site-header.is-scrolled{background:var(--paper);border-bottom:1px solid var(--line)}
-.flo .site-header .site-header__inner,.flo .site-footer > .container{width:min(100% - 2*var(--gutter),1192px);max-width:none;padding-inline:0}
-.flo .site-header .site-header__inner{gap:12px}
-.flo .site-header .brand{width:clamp(196px,18vw,256px);margin-right:auto}
-.flo .brand img{width:100%;height:auto}
+.flo .site-header{--radius:6px}
+.flo .site-header .brand{width:clamp(196px,18vw,236px);flex:none}
+.flo .brand img{display:block;width:100%;height:auto}
 .flo .brand .sunrise-inverse{display:none}
-.flo .brand .sunrise{display:block}
 html[data-theme="dark"] .flo .brand .sunrise{display:none}
 html[data-theme="dark"] .flo .brand .sunrise-inverse{display:block}
-.flo .quick-help{display:flex;align-items:center;min-height:44px;white-space:nowrap;font:700 var(--t-small)/1.2 var(--font-body);text-decoration:none;color:var(--leaf)}
-.flo .quick-help:hover{text-decoration:underline;text-underline-offset:.3em}
-.flo .site-header .nav__link{font-size:var(--t-small);padding-inline:10px}
-.flo .site-header .nav__link::after{left:10px;right:10px}
-.flo .site-header .nav__auth{margin-left:4px}
-.flo .site-header .nav__auth .nav__link{color:var(--leaf)}
+.flo .site-header .nav__cta .btn{border-radius:999px;font-weight:700}
 .flo .site-header .theme-toggle{border-radius:50%}
-.flo .site-header .theme-toggle:not(:hover){background:transparent;color:var(--title);border:1px solid var(--leaf)}
-.flo .site-header .nav__submenu-link{min-height:44px;align-content:center}
-html:not(.ready) .flo .nav-toggle,html:not(.ready) .flo .theme-toggle{display:none}
+.flo .site-header .theme-toggle:not(:hover){background:transparent;border:1px solid var(--leaf)}
+/* chrome.js sets aria-pressed once the menu and theme buttons work. Until then they hold their
+   place out of sight, so nothing beside them moves and no dead button shows. */
+.flo .nav:not(:has(.theme-toggle[aria-pressed])) :is(.nav-toggle,.theme-toggle){visibility:hidden}
 @media(min-width:1001px){
   /* If someone enlarges only the text, the menu takes a second row and stays on screen. */
   .flo .site-header .site-header__inner{height:auto;min-height:var(--header-h);flex-wrap:wrap}
   .flo .site-header .nav{min-width:0;max-width:100%}
   .flo .site-header .nav__list{flex-wrap:wrap;justify-content:flex-end}
-  .flo .site-header .nav__menu{border:1px solid var(--line);border-top:0;box-shadow:0 18px 40px #0c2b2824;width:300px;max-height:calc(100dvh - var(--header-h) - 16px);overflow-y:auto}
-  .flo .site-header .nav__item:nth-last-child(-n+3) .nav__menu{left:auto;right:0;transform:none;animation-name:chrome-menu-in-end}
+  .flo .site-header .nav__menu{border:1px solid var(--line);border-top:3px solid var(--forest);box-shadow:0 18px 40px #0c2b2824;max-height:calc(100dvh - var(--header-h) - 16px);overflow-y:auto}
 }
-@media(min-width:1001px) and (max-width:1180px){
-  .flo .site-header .wide{display:none}
-  .flo .site-header .cap{display:inline-block}
-  .flo .site-header .cap::first-letter{text-transform:uppercase}
-  .flo .site-header .nav__link{padding-inline:7px}
-  .flo .site-header .nav__link::after{left:7px;right:7px}
-}
-@media(max-width:1000px){
-  .flo .site-header .site-header__inner{gap:4px}
-  .flo .site-header .brand{width:min(52%,230px)}
-  .flo .site-header .nav__list{padding-inline:var(--gutter)}
-}
-@media(max-width:360px){
-  .flo .site-header .brand{width:46%}
-  .flo .quick-help{font-size:var(--t-meta)}
-}
+.flo .site-footer{background:var(--fl-sage);border-top:1px solid var(--line);color:var(--text)}
+.flo .site-footer .brand{width:232px;max-width:100%}
+.flo .site-footer :is(.site-footer__line,.site-footer__heading,.site-footer__wordmark){color:var(--title)}
+.flo .site-footer .site-footer__wordmark{font-weight:400}
+.flo .site-footer .site-footer__wordmark em{color:var(--leaf)}
+.flo .site-footer :is(.site-footer__tag,.footer-list a,.footer-bottom,.footer-bottom a){color:var(--text)}
+.flo .site-footer :is(.footer-list,.footer-bottom) a:hover{color:var(--title);text-decoration:underline}
+.flo .site-footer :focus-visible{outline-color:var(--forest)}
 
 .flo #lens:not(:target){display:none}
 .flo #lens:target{max-width:none;padding:16px var(--gutter);background:var(--fl-sage);scroll-margin-top:var(--header-h)}
@@ -142,6 +132,8 @@ html:not(.ready) .flo .nav-toggle,html:not(.ready) .flo .theme-toggle{display:no
 .flo .inked svg{position:absolute;left:0;bottom:-.015em;width:100%;height:.15em;overflow:visible}
 .flo .inked path{fill:var(--gold)}
 .flo .welcome-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:28px}
+/* The two links stay together, so neither ends up alone on a second row. */
+.flo .welcome-links{display:flex;flex-wrap:wrap;gap:4px 28px}
 .flo .scene{display:grid;justify-items:center}
 .flo .scene figure{position:relative;width:min(100%,clamp(300px,33vw,460px),54svh);aspect-ratio:1}
 .flo .painting,.flo .painting img,.flo .ink{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
@@ -159,7 +151,8 @@ html:not(.js) .flo .start{display:none}
 @media(max-width:800px){
   .flo .opening{grid-template-columns:minmax(0,1fr);row-gap:8px;padding-block:18px 44px}
   .flo .opening h1{margin:10px 0 12px}
-  .flo .welcome-actions{margin-top:18px;gap:4px 22px}
+  .flo .welcome-actions{margin-top:18px}
+  .flo :is(.welcome-actions,.welcome-links){gap:4px 22px}
   .flo .welcome-actions .primary{padding-inline:20px}
   /* The painting has clear margins of its own. Pull the words up into them. */
   .flo .scene figure{width:min(72%,30svh,330px);margin-block:-14px -10px}
@@ -172,14 +165,62 @@ html:not(.js) .flo .start{display:none}
   @keyframes settle{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
 }
 
+/* ---------- 02 Classes, with the price ---------- */
+.flo #lessons{outline:none}
+.flo #class-picker{position:absolute}
+.flo .sample-intro{margin-top:14px;font-size:var(--t-lede);line-height:1.5;max-width:46ch;text-wrap:balance}
+.flo .choose-years{margin-top:24px}
+/* A light tint shows which ages the lesson on screen was made for. Choosing an age fills the button. */
+.flo .sampler:not(:has(.year-row [aria-pressed="true"])):has([data-lesson="0"]:not([hidden])) [data-year-choice="0"],
+.flo .sampler:not(:has(.year-row [aria-pressed="true"])):has([data-lesson="1"]:not([hidden])) :is([data-year-choice="1"],[data-year-choice="2"]),
+.flo .sampler:not(:has(.year-row [aria-pressed="true"])):has([data-lesson="2"]:not([hidden])) :is([data-year-choice="3"],[data-year-choice="4"],[data-year-choice="5"]){background:color-mix(in srgb,var(--leaf) 20%,transparent)}
+.flo .choose-years p{max-width:34ch;font-weight:700;color:var(--title);margin-bottom:10px}
+.flo .year-row{display:grid;grid-template-columns:1.9fr repeat(5,1fr);gap:6px;max-width:26rem}
+.flo .at-three > div{display:flex;flex-wrap:wrap;gap:8px}
+.flo main :is(.year-row,.at-three) button{min-height:48px;padding:8px 4px;white-space:nowrap;border:1.5px solid var(--leaf);border-radius:60px;font-weight:700}
+.flo main :is(.year-row,.at-three) button:hover{background:var(--fl-sage)}
+.flo main :is(.year-row,.at-three) button[aria-pressed="true"]{background:var(--button);border-color:var(--button);color:var(--label)}
+.flo main .at-three button{padding-inline:18px}
+.flo .at-three{margin-top:18px}
+.flo .sample-result{display:grid;margin-top:32px}
+.js .flo .sample-result article{grid-area:1/1}
+.js .flo .sample-result article[hidden],.js:not(.ready) .flo .sample-result article:not([data-lesson="1"]){display:grid!important;visibility:hidden}
+.flo .sample-result article{display:grid;gap:20px 32px;align-items:center;align-content:start}
+.flo .sample-text h3{font-size:var(--t-section);letter-spacing:-.022em;margin:4px 0 8px}
+.flo .sample-text > p:not(.byline){font-size:var(--t-lede);line-height:1.45}
+.flo .sample-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:18px 0 8px}
+.flo .sample-actions span{font-size:var(--t-small)}
+.flo .watch svg{flex:none}
+.flo .full-course{max-width:48ch}
+.flo .full-course > a{font-weight:700}
+.flo .lesson-picture img{width:min(70%,260px)}
+.flo .class-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.flo .class-foot a:not(.act){display:inline-block;padding-block:4px}
+html:not(.js) .flo .choose-years{display:none}
+@media(max-width:800px){
+  /* The scene sits beside the lesson title instead of taking a row of its own. */
+  .flo .sample-result article{position:relative}
+  .flo .lesson-picture{position:absolute;top:0;right:0;width:116px}
+  .flo .lesson-picture img{width:100%;height:auto}
+  .flo .sample-text > :is(.byline,h3,h3 + p){max-width:calc(100% - 128px)}
+}
+@media(min-width:801px){
+  .flo .sampler{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:clamp(36px,5vw,72px);align-items:start}
+  .flo .sample-result{margin-top:0}
+  .flo .sample-result article{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+  .flo .lesson-picture{display:grid;min-height:320px;align-items:center}
+  .flo .lesson-picture img{width:100%;max-height:340px;object-fit:contain}
+  .flo .class-foot{grid-column:1/-1}
+}
+
 /* ---------- Disclosure sets: questions and ages ----------
    Headings ship as plain text with every answer readable. The page script turns each heading
    into a button. On wide screens the answers share one grid cell, so the panel is always as tall
    as its longest answer and nothing below it moves. */
 .flo main .toggle{display:block;width:100%;text-align:left;font:inherit;letter-spacing:inherit;color:inherit}
 
-/* ---------- 02 Questions ---------- */
-.flo .questions{padding-block:clamp(28px,3vw,40px) clamp(32px,3.6vw,52px);outline:none}
+/* ---------- 03 Questions ---------- */
+.flo .questions{padding-block:var(--band) clamp(32px,3.6vw,52px);outline:none}
 .flo .qa{margin-top:clamp(16px,2vw,28px)}
 .flo .q-head{border-top:1px solid var(--line)}
 .flo .q-head > *{padding:14px 0}
@@ -220,7 +261,7 @@ html:not(.js) .flo .start{display:none}
 }
 @media(min-width:1081px){.flo .answer{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
 
-/* ---------- 03 Support: one row, straight after the questions ---------- */
+/* ---------- 04 Support: one row, straight after the questions ---------- */
 .flo .help{padding-block:clamp(28px,3vw,40px)}
 .flo .support{display:grid;gap:20px}
 .flo .support-lead{display:grid;gap:14px 32px;justify-items:start}
@@ -242,7 +283,7 @@ html[data-theme="dark"] .flo :is(.needs,.subjects,.chooser) svg [fill]:not([fill
 }
 @media(min-width:1001px){.flo .needs{grid-template-columns:repeat(6,minmax(0,1fr))}}
 
-/* ---------- 04 The room ---------- */
+/* ---------- 05 The room ---------- */
 .flo .room{padding-top:var(--band)}
 /* The room is the page's signature, so its heading is as large as the opening. */
 .flo main .room h2{font-size:var(--t-display);line-height:1.1;letter-spacing:-.028em}
@@ -302,7 +343,7 @@ html:not(.js) .flo .world{display:block!important}
   .flo .slips .hand:not([hidden]){animation:settle .28s ease-out both}
 }
 
-/* ---------- 05 Ages: one path with five stops, the same on every screen ---------- */
+/* ---------- 06 Ages: one path with five stops, the same on every screen ---------- */
 .flo .ages{padding-block:var(--band);outline:none}
 .flo .path{margin-top:clamp(16px,2vw,24px)}
 .flo .stage .toggle{display:flex;align-items:center;gap:16px;padding-top:16px}
@@ -339,7 +380,7 @@ html:not(.js) .flo .world{display:block!important}
   .js .flo .overlap{max-width:62ch;margin:-50px 0 0 calc(33.333% + clamp(24px,3.4vw,48px)/3);position:relative}
 }
 
-/* ---------- 06 Today and the stories, in one short band ---------- */
+/* ---------- 07 Today and the stories, in one short band ---------- */
 .flo .daily{padding-block:clamp(28px,3vw,40px)}
 .flo .spread{display:grid;gap:12px clamp(28px,4vw,56px);align-items:center}
 .flo .sketch{position:relative}
@@ -389,7 +430,7 @@ html:not(.js) .flo .today article[hidden]{display:none!important}
 .flo .reading-mode h2{margin-block:24px 8px}
 .flo .reading-mode h3{margin-top:16px}
 
-/* ---------- 07 Library, with one claim read beside it ---------- */
+/* ---------- 08 Library, with one claim read beside it ---------- */
 .flo .library{outline:none;display:grid;grid-template-columns:minmax(0,1fr);gap:36px clamp(36px,5vw,72px)}
 .flo .library .lede{margin-top:10px}
 .flo .subjects{margin:20px 0 0}
@@ -413,6 +454,12 @@ html:not(.js) .flo .today article[hidden]{display:none!important}
 .flo main .check .sources{border-top:1px solid var(--line);padding-top:12px;font-size:var(--t-meta);line-height:1.75}
 .flo .sources a{color:var(--leaf)}
 .flo main .check .more{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px}
+@media(max-width:800px){
+  /* On a phone each subject ends with its link, in the same line of reading. */
+  .flo .subjects li{padding:12px 0}
+  .flo .subjects p{display:inline}
+  .flo :is(.subjects,.browse) .go{display:inline;padding-block:6px}
+}
 @media(min-width:801px){
   .flo .subjects li{grid-template-columns:48px minmax(0,1fr) minmax(0,15em);gap:2px 20px;padding:16px 0}
   .flo .subjects svg{width:46px;height:46px}
@@ -429,59 +476,7 @@ html:not(.js) .flo .today article[hidden]{display:none!important}
   .flo .reading > div{display:block}
 }
 
-/* ---------- 09 Classes ---------- */
-.flo #lessons{outline:none}
-.flo #class-picker{position:absolute}
-.flo .sample-intro{margin-top:14px;font-size:var(--t-lede);line-height:1.5;max-width:46ch;text-wrap:pretty}
-.flo .choose-years{margin-top:24px}
-/* A light tint shows which ages the lesson on screen was made for. Choosing an age fills the button. */
-.flo .sampler:not(:has(.year-row [aria-pressed="true"])):has([data-lesson="0"]:not([hidden])) [data-year-choice="0"],
-.flo .sampler:not(:has(.year-row [aria-pressed="true"])):has([data-lesson="1"]:not([hidden])) :is([data-year-choice="1"],[data-year-choice="2"]),
-.flo .sampler:not(:has(.year-row [aria-pressed="true"])):has([data-lesson="2"]:not([hidden])) :is([data-year-choice="3"],[data-year-choice="4"],[data-year-choice="5"]){background:color-mix(in srgb,var(--leaf) 20%,transparent)}
-.flo .choose-years p{max-width:34ch;font-weight:700;color:var(--title);margin-bottom:10px}
-.flo .year-row{display:grid;grid-template-columns:1.9fr repeat(5,1fr);gap:6px;max-width:26rem}
-.flo .at-three > div{display:flex;flex-wrap:wrap;gap:8px}
-.flo main :is(.year-row,.at-three) button{min-height:48px;padding:8px 4px;white-space:nowrap;border:1.5px solid var(--leaf);border-radius:60px;font-weight:700}
-.flo main :is(.year-row,.at-three) button:hover{background:var(--fl-sage)}
-.flo main :is(.year-row,.at-three) button[aria-pressed="true"]{background:var(--button);border-color:var(--button);color:var(--label)}
-.flo main .at-three button{padding-inline:18px}
-.flo .at-three{margin-top:18px}
-.flo .sample-result{display:grid;margin-top:32px}
-.js .flo .sample-result article{grid-area:1/1}
-.js .flo .sample-result article[hidden],.js:not(.ready) .flo .sample-result article:not([data-lesson="1"]){display:grid!important;visibility:hidden}
-.flo .sample-result article{display:grid;gap:20px 32px;align-items:center;align-content:start}
-.flo .sample-text h3{font-size:var(--t-section);letter-spacing:-.022em;margin:4px 0 8px}
-.flo .sample-text > p:not(.byline){font-size:var(--t-lede);line-height:1.45}
-.flo .sample-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:18px 0 8px}
-.flo .sample-actions span{font-size:var(--t-small)}
-.flo .watch svg{flex:none}
-.flo .full-course{max-width:48ch}
-.flo .full-course > a{font-weight:700}
-.flo .lesson-picture img{width:min(70%,260px)}
-.flo .class-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-.flo .class-foot a:not(.act){display:inline-block;padding-block:4px}
-html:not(.js) .flo .choose-years{display:none}
-@media(max-width:800px){
-  /* The scene sits beside the lesson title instead of taking a row of its own. */
-  .flo .sample-result article{position:relative}
-  .flo .lesson-picture{position:absolute;top:0;right:0;width:116px}
-  .flo .lesson-picture img{width:100%;height:auto}
-  .flo .sample-text > :is(.byline,h3,h3 + p){max-width:calc(100% - 128px)}
-  /* On a phone each subject ends with its link, in the same line of reading. */
-  .flo .subjects li{padding:12px 0}
-  .flo .subjects p{display:inline}
-  .flo :is(.subjects,.browse) .go{display:inline;padding-block:6px}
-}
-@media(min-width:801px){
-  .flo .sampler{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:clamp(36px,5vw,72px);align-items:start}
-  .flo .sample-result{margin-top:0}
-  .flo .sample-result article{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
-  .flo .lesson-picture{display:grid;min-height:320px;align-items:center}
-  .flo .lesson-picture img{width:100%;max-height:340px;object-fit:contain}
-  .flo .class-foot{grid-column:1/-1}
-}
-
-/* ---------- 10 Matthew and the families ---------- */
+/* ---------- 09 Matthew and the families ---------- */
 .flo .about{display:grid;grid-template-columns:minmax(0,1fr);gap:20px clamp(32px,5vw,72px);align-items:center;padding-block:var(--band) clamp(28px,3vw,40px);outline:none}
 .flo .about h2{margin-bottom:14px}
 .flo .about .asked{font:400 var(--t-sub)/1.35 var(--font-display);color:var(--title);margin-block:14px;padding-left:16px;border-left:3px solid var(--gold);max-width:32ch;text-wrap:balance}
@@ -493,7 +488,6 @@ html:not(.js) .flo .choose-years{display:none}
 @media(max-width:800px){.flo .about img{width:min(80%,340px)}}
 @media(min-width:801px){.flo .about{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
 .flo .no-art :is(svg,.pins,.slips){display:none}
-.flo .sample-intro{text-wrap:balance}
 /* The quotes come from the shared, generated block. The highlighted line already does the job
    of the pulled headline, so the homepage shows the words once. */
 .flo .families{outline:none;padding-bottom:var(--band)}
@@ -514,33 +508,13 @@ html:not(.js) .flo .choose-years{display:none}
 .flo .families .context{margin-top:20px;font-size:var(--t-small);max-width:min(100% - 2*var(--gutter),1192px)}
 @media(min-width:860px){.flo .families .pq__list{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;align-items:start}}
 
-/* ---------- 11 Community: a closing line above the footer ---------- */
-.flo .community{outline:none;padding-block:clamp(28px,3vw,40px);border-bottom:1px solid var(--line)}
+/* ---------- 10 Community: a closing line above the footer ---------- */
+.flo .community{outline:none;padding-block:clamp(28px,3vw,40px)}
 .flo .community .wrap{display:grid;gap:16px clamp(32px,5vw,72px);align-items:center}
 .flo .community h2 + p{margin-top:6px}
 .flo main .invite{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin:0}
 .flo .invite a{font-size:1rem}
 @media(min-width:801px){.flo .community .wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
-
-/* ---------- Footer, homepage only: same edges as the page, no empty band ---------- */
-.flo .site-footer{display:block;min-height:0;padding-block:0;background:var(--fl-sage)}
-html[data-theme="dark"] .flo .site-footer{background:var(--fl-sage)}
-.flo .site-footer > .container{margin-inline:auto}
-.flo .site-footer__inner{padding-block:36px 16px}
-.flo .site-footer .brand{width:232px;max-width:100%;margin-left:0}
-.flo .site-footer :is(.site-footer__brand,.site-footer__nav,.site-footer__nav > div){min-width:0;overflow-wrap:anywhere}
-.flo .site-footer .familylink{display:flex;width:fit-content;align-items:center;min-height:44px;margin-top:8px;color:var(--leaf)}
-.flo .site-footer .site-footer__nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
-.flo .site-footer .site-footer__heading{font:700 var(--t-small)/1.3 var(--font-body);letter-spacing:0;color:var(--title)}
-.flo .footer-list{margin:4px 0 0;padding:0;list-style:none}
-.flo .footer-list li{margin:0}
-.flo .footer-list a{display:inline-flex;align-items:center;min-height:44px}
-.flo .site-footer :is(.footer-list a,.footer-bottom,.footer-bottom a,p){color:var(--text)}
-.flo .site-footer a:hover{color:var(--title);text-decoration:underline}
-.flo .footer-bottom a{display:inline-block;padding-block:6px}
-.flo .site-footer__close{padding-block:12px 24px;border-top:1px solid var(--line)}
-@media(max-width:699px){.flo .site-footer__nav > :nth-child(2){grid-row:span 2}}
-@media(min-width:700px){.flo .site-footer .site-footer__nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* ---------- System settings ---------- */
 @media(forced-colors:active){
