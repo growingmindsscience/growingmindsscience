@@ -51,14 +51,14 @@ export function classPreviewMetadata(config: ClassPreviewConfig, parts: readonly
   const course = CLASS_COURSES[config.courseSlug];
   if (!parts.length) {
     return {
-      title: "Free lesson coming soon · From Little Onward Classes",
+      title: "Free lesson coming soon · From Little Onward",
       description: `A free lesson from the ${course.shortTitle} class is coming soon.`,
       robots: { index: false },
     };
   }
   const { title, whole } = previewLesson(parts);
   return {
-    title: `Free lesson: ${title} · From Little Onward Classes`,
+    title: `Free lesson: ${title} · From Little Onward`,
     description: `Watch ${title}, ${whole ? "a full lesson" : "part of a lesson"} from the ${course.shortTitle} class, free. No account needed.`,
     alternates: { canonical: sitePath(`/nsc${CLASS_PREVIEW_PATHS[config.courseSlug]}`) },
   };
@@ -139,12 +139,17 @@ export async function ClassPreviewPage({ config, parts }: { config: ClassPreview
                   courseSlug={course.slug}
                   preview
                   previewPart={index + 1}
+                  revealOnEnd={index === parts.length - 1 ? OFFER_ACTION_ID : undefined}
                   posterLabel={`Free lesson · Module ${lesson.module_number}, lesson ${lessonNumber} of ${lessonCount}`}
                   posterMinutes={minutes(part.duration_seconds)}
                 />
               ))}
             </div>
           </div>
+          <PreviewOffer
+            config={config} salesOpen={salesOpen} lessonNumber={lessonNumber} lessonCount={lessonCount}
+            nextHref={nextHref} nextLabel={nextLabel}
+          />
           {/* After the video, so the player arrives on the first screen; the lesson itself still stands on its own. */}
           {leadIn && (
             <p className="-mt-3 max-w-[60ch] rounded-card bg-tint px-5 py-4 text-[0.9375rem] text-ink [text-wrap:pretty]">
@@ -153,10 +158,6 @@ export async function ClassPreviewPage({ config, parts }: { config: ClassPreview
             </p>
           )}
           <ClassThisWeek courseSlug={course.slug} lessonSlug={lesson.slug} paragraphs={paragraphs} />
-          <PreviewOffer
-            config={config} salesOpen={salesOpen} lessonNumber={lessonNumber} lessonCount={lessonCount}
-            nextHref={nextHref} nextLabel={nextLabel}
-          />
           <ClassLessonText courseSlug={course.slug} lessonSlug={lesson.slug} paragraphs={paragraphs} partStarts={partStarts} />
           {/* The written lesson runs long: a short way back up, not a second sales block. */}
           <nav aria-label="After this lesson" className="-mt-2 flex flex-wrap gap-x-5 border-t border-line pt-4 text-sm font-semibold">
@@ -174,10 +175,14 @@ export async function ClassPreviewPage({ config, parts }: { config: ClassPreview
 
 const JUMP_LINK = "inline-flex min-h-11 items-center rounded-sm text-teal underline underline-offset-4 hover:text-teal-hover";
 
+/** The top of the offer, which the last video brings on screen when it ends. */
+const OFFER_ACTION_ID = "class-offer-action";
+
 /**
- * The page's one offer, right under the free lesson: where it sits in the
- * class, the price and terms when sales are open, and one primary action
- * (signup-then-enroll, or the class page while sales are closed).
+ * The page's one offer, straight under the video. Where the lesson sits in the
+ * class, the price, and one primary action (signup-then-enroll, or the class
+ * page while sales are closed) come first, so they are what a parent sees as
+ * the lesson ends; what the class covers and the terms follow.
  */
 function PreviewOffer({ config, salesOpen, lessonNumber, lessonCount, nextHref, nextLabel }: {
   config: ClassPreviewConfig;
@@ -189,22 +194,24 @@ function PreviewOffer({ config, salesOpen, lessonNumber, lessonCount, nextHref, 
 }) {
   const course = CLASS_COURSES[config.courseSlug];
   return (
-    <section id="class-offer" aria-labelledby="class-heading" className="scroll-mt-6 rounded-card border border-line bg-surface p-5 sm:p-6">
-      <h2 id="class-heading" className="text-xl text-ink-deep sm:text-2xl">
-        This is lesson {lessonNumber} of {lessonCount}
-      </h2>
-      <p className="mt-2 max-w-[60ch] text-ink [text-wrap:pretty]">
-        {salesOpen
-          ? <>The full class is <strong className="font-semibold text-ink-deep">{course.priceDisplay} once</strong>, with lifetime access to all {lessonCount} lessons.</>
-          : "The class page has the full outline and the latest on enrollment."}
-      </p>
-      <p className="mt-2 max-w-[60ch] text-sm text-ink-soft [text-wrap:pretty]">
-        It walks through {config.span} in four modules: {config.modulesSentence} Every lesson has captions and a written version.
-      </p>
-      {salesOpen && <p className="mt-2 max-w-[60ch] text-sm text-ink-soft [text-wrap:pretty]">{CLASS_REFUND_POLICY}</p>}
-      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
-        <LinkButton href={nextHref} className="w-full sm:w-auto">{nextLabel}</LinkButton>
-        <a href={sitePath(`${course.detailsPath}#syllabus`)} className={JUMP_LINK}>See the syllabus</a>
+    <section id="class-offer" aria-labelledby="class-heading" className="-mt-4 scroll-mt-6 rounded-card border border-line bg-surface p-5 sm:-mt-6 sm:p-6">
+      <div id={OFFER_ACTION_ID} className="flex scroll-mb-5 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+        <div>
+          <h2 id="class-heading" className="text-xl text-ink-deep sm:text-2xl">
+            This is lesson {lessonNumber} of {lessonCount}
+          </h2>
+          <p className="mt-1.5 max-w-[60ch] text-ink [text-wrap:pretty]">
+            {salesOpen
+              ? <>The full class is <strong className="font-semibold text-ink-deep">{course.priceDisplay} once</strong>, with lifetime access to all {lessonCount} lessons.</>
+              : "The class page has the full outline and the latest on enrollment."}
+          </p>
+        </div>
+        <LinkButton href={nextHref} className="w-full shrink-0 sm:w-auto">{nextLabel}</LinkButton>
+      </div>
+      <div className="mt-5 flex max-w-[68ch] flex-col gap-2 border-t border-line-soft pt-4 text-sm text-ink-soft [text-wrap:pretty]">
+        <p>It walks through {config.span} in four modules: {config.modulesSentence} Every lesson has captions and a written version.</p>
+        {salesOpen && <p>{CLASS_REFUND_POLICY}</p>}
+        <p><a href={sitePath(`${course.detailsPath}#syllabus`)} className={`${JUMP_LINK} font-semibold`}>See the syllabus</a></p>
       </div>
     </section>
   );
