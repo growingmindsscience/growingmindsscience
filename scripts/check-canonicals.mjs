@@ -180,12 +180,13 @@ PREVIOUS_ORIGINS.forEach((old, i) => {
   if (!ok) problems.push(`vercel.json: redirects[${i}] should send host ${host} to ${ORIGIN}/:path* (permanent)`);
 });
 
-// A page served from a .html file has no folder behind it, so /pricing/ needs a redirect to /pricing.
+// A page served from a .html file, or by the class app, has no folder behind it,
+// so /pricing/ needs a redirect to /pricing.
 const dropSlash = redirects.filter((r) => r.source.endsWith("/") && !r.has)
-  .map((r) => new RegExp(`^${r.source.replace(/:\w+(\([^)]*\))?/g, (_, only) => only || "[^/]+")}$`));
+  .map((r) => new RegExp(`^${r.source.replace(/\/:\w+\*/g, "(?:/.+)?").replace(/:\w+(\([^)]*\))?/g, (_, only) => only || "[^/]+")}$`));
 for (const { source, destination } of rewrites) {
-  if (!destination.endsWith(".html") || destination.endsWith("/index.html")) continue;
-  const address = `${source.replace(/:\w+/g, "any")}/`;
+  if (destination.endsWith("/index.html") || !/\.html$|^https:/.test(destination)) continue;
+  const address = `${source.replace(/:\w+\*?/g, "any")}/`;
   if (!dropSlash.some((re) => re.test(address))) problems.push(`vercel.json: no redirect from ${address} to ${source}`);
 }
 
