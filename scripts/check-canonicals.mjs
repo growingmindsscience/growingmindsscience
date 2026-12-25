@@ -23,6 +23,8 @@
 //   - sitemap.xml or robots.txt not on SITE_ORIGIN
 //   - nsc/lib/site.ts DEFAULT_SITE_ORIGIN disagreeing with SITE_ORIGIN
 //   - vercel.json not redirecting each previous origin to SITE_ORIGIN first
+//   - a page address that would show the not-found page with a slash typed after it
+//   - a page in sitemap.xml whose title or description is too long for a search result
 //   - a link to a previous Instagram handle, or a homepage JSON-LD sameAs
 //     without INSTAGRAM_URL
 
@@ -169,7 +171,7 @@ if (!sameAs.includes(`"${INSTAGRAM_URL}"`)) problems.push(`index.html: JSON-LD s
 
 // Old hosts must redirect, path and query intact, before any other rule runs
 // (redirects run before rewrites, so /nsc and /api are covered too).
-const redirects = JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8")).redirects || [];
+const { redirects = [], rewrites = [] } = JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8"));
 PREVIOUS_ORIGINS.forEach((old, i) => {
   const host = new URL(old).host;
   const r = redirects[i];
@@ -178,6 +180,27 @@ PREVIOUS_ORIGINS.forEach((old, i) => {
   if (!ok) problems.push(`vercel.json: redirects[${i}] should send host ${host} to ${ORIGIN}/:path* (permanent)`);
 });
 
+// A page served from a .html file has no folder behind it, so /pricing/ needs a redirect to /pricing.
+const dropSlash = redirects.filter((r) => r.source.endsWith("/") && !r.has)
+  .map((r) => new RegExp(`^${r.source.replace(/:\w+(\([^)]*\))?/g, (_, only) => only || "[^/]+")}$`));
+for (const { source, destination } of rewrites) {
+  if (!destination.endsWith(".html") || destination.endsWith("/index.html")) continue;
+  const address = `${source.replace(/:\w+/g, "any")}/`;
+  if (!dropSlash.some((re) => re.test(address))) problems.push(`vercel.json: no redirect from ${address} to ${source}`);
+}
+
+// Google shows about 65 letters of a title and 160 of a description, then cuts.
+const listed = new Set([...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]));
+const letters = (s) => s.replace(/&(?:#x?[0-9a-f]+|[a-z]+);/gi, "x").trim().length;
+for (const file of pages) {
+  const html = readFileSync(file, "utf8");
+  if (!listed.has(html.match(CANONICAL_RE)?.[2])) continue;
+  const title = letters(html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? "");
+  const desc = letters(metaContent(html, "description") ?? "");
+  if (!title || title > 65) problems.push(`${relative(ROOT, file)}: title is ${title} letters (1 to 65)`);
+  if (!desc || desc > 160) problems.push(`${relative(ROOT, file)}: description is ${desc} letters (1 to 160)`);
+}
+
 if (FIX) console.log(`\n${fixed} file(s) rewritten.`);
 
 if (problems.length) {
@@ -185,7 +208,7 @@ if (problems.length) {
   for (const p of problems) console.log(`    ${p}`);
   console.log(`\nRelative or off-host canonicals let mirrors (netlify.app, *.vercel.app previews)`);
   console.log(`self-canonicalise and compete with ${ORIGIN}.`);
-  console.log(`Run: node scripts/check-canonicals.mjs --fix`);
+  console.log(`For those, run: node scripts/check-canonicals.mjs --fix`);
   process.exit(1);
 }
 console.log(`✓ ${pages.length} page(s) checked: canonicals and social URLs are on ${ORIGIN}, and no old origin is left in ${files.length} deployed file(s).`);

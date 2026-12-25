@@ -292,8 +292,9 @@ const fill = (html, main) => html.replace(MARK, (_, a) => a + main + "\n<!-- exp
 const outputs = [["explore/index.html", fill(template, gate())]];
 for (const s of d.stages) {
   const name = `${s.name}, ${s.years.toLowerCase()}`;
-  // The search description. Google shows about 155 letters, so the summary leaves room for one short line.
-  const desc = `${s.summary} Guides, tools and articles for this age.`;
+  // The search description. Google shows about 160 letters, so the short line only goes on when it fits.
+  const more = `${s.summary} Guides, tools and articles for this age.`;
+  const desc = more.length <= 160 ? more : s.summary;
   let html = fill(template, stagePage(s))
     .replace("l.href='/assets/flo/world/swing'", (a) => (STRIPS[s.slug] ? a.replace("swing", "hills") : a))
     .replace(/<title>.*?<\/title>/, `<title>${esc(name)} | Explore | From Little Onward</title>`)
