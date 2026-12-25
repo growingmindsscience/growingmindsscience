@@ -208,7 +208,7 @@ html:not(.js) .flo .sample-result{gap:28px}
 .flo .year-row [data-year-choice="5"]{--y:88}
 @media(hover:hover){.flo .year-row button:hover{--len:68px}.flo .year-row [data-year-choice="0"]:hover{--len:40px}}
 .flo .year-row span{position:relative;padding-inline:3px}
-.flo .penciled{position:absolute;left:20px;bottom:calc(50% + 3px);font:400 min(1.15rem,23px)/1 Caveat,cursive;rotate:-3deg;transform-origin:0 100%}
+.flo .penciled{position:absolute;left:13px;bottom:calc(50% + 3px);font:400 min(1.15rem,23px)/1 Caveat,cursive;rotate:-3deg;transform-origin:0 100%}
 .flo [data-year-choice="0"] .penciled{left:14px;bottom:calc(50% + 15px)}
 @media(prefers-reduced-motion:no-preference){.flo .penciled{animation:flo-write 420ms steps(9) 240ms both}}
 @keyframes flo-write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -10% -20% 0)}}
@@ -244,6 +244,7 @@ html:not(.js) .flo .sample-result{gap:28px}
   .flo .year-row{left:10px;width:124px}
   .flo main .year-row button{--len:48px;padding-left:15px;gap:7px}
   .flo .year-row [data-year-choice="0"]{--len:24px!important}
+  .flo .penciled{left:9px}
   .flo .door__who{left:148px;width:min(182px,100% - 154px)}
 }
 @media(min-width:1001px){
