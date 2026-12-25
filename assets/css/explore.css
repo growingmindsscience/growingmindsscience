@@ -19,7 +19,7 @@
 .ex-line { margin-top: clamp(32px, 4vw, 56px); padding-block: clamp(24px, 3vw, 40px); background: var(--sage); color: var(--on-sage); }
 /* The axis sits under the periods, as a scale: each period is 12 months, so the year marks fall
    on the rules between the columns. */
-.ex-line__track { position: relative; height: 34px; margin-top: 14px; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--on-sage); border-top: 1px solid rgba(25, 60, 57, 0.28); }
+.ex-line__track { position: relative; height: 34px; margin-top: 14px; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--on-sage); border-top: 1px solid rgba(18, 63, 59, 0.28); }
 .ex-line__track span { position: absolute; top: 10px; transform: translateX(-50%); }
 .ex-line__track span::before { content: ""; position: absolute; left: 50%; top: -10px; width: 1px; height: 6px; background: currentColor; opacity: 0.5; }
 .ex-line__track span:nth-child(1) { left: 0; transform: none; }
@@ -31,7 +31,7 @@
 .ex-line__track span:last-child { left: auto; right: 0; transform: none; }
 .ex-line__track span:last-child::before { left: auto; right: 0; }
 .ex-line__stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
-.ex-line__stage { display: grid; align-content: start; gap: 6px; padding: 14px 16px 18px; border-left: 1px solid rgba(25, 60, 57, 0.28); color: var(--ink); text-decoration: none; transition: background-color 160ms ease; }
+.ex-line__stage { display: grid; align-content: start; gap: 6px; padding: 14px 16px 18px; border-left: 1px solid rgba(18, 63, 59, 0.28); color: var(--ink); text-decoration: none; transition: background-color 160ms ease; }
 .ex-line__stage:first-child { border-left: 0; }
 /* Ink stays ink on the sage-deep hover (forest on sage-deep is 3:1). */
 .explore .ex-line__stage:hover { background: var(--sage-deep); color: var(--ink); }
@@ -47,16 +47,16 @@
 .ex-line--nav .ex-line__stage strong { font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem); }
 .ex-line__stage.is-current { background: var(--ink); color: var(--on-ink); }
 .explore .ex-line__stage.is-current:hover { background: var(--ink); color: var(--on-ink); }
-[data-theme="dark"] .ex-line__stage { border-left-color: rgba(237, 235, 227, 0.2); color: var(--on-sage); }
+[data-theme="dark"] .ex-line__stage { border-left-color: rgba(255, 251, 243, 0.2); color: var(--on-sage); }
 [data-theme="dark"] .explore .ex-line__stage:hover { color: var(--on-sage); }
 [data-theme="dark"] .explore .ex-line__stage.is-current:hover { background: var(--paper); color: var(--ink); }
-[data-theme="dark"] .ex-line__track { border-top-color: rgba(237, 235, 227, 0.2); }
+[data-theme="dark"] .ex-line__track { border-top-color: rgba(255, 251, 243, 0.2); }
 [data-theme="dark"] .ex-line__stage.is-current { background: var(--paper); color: var(--ink); }
 @media (max-width: 900px) {
   .ex-line__stages { grid-template-columns: minmax(0, 1fr); }
-  .ex-line__stage { padding: 14px 0; border-left: 0; border-top: 1px solid rgba(25, 60, 57, 0.28); }
+  .ex-line__stage { padding: 14px 0; border-left: 0; border-top: 1px solid rgba(18, 63, 59, 0.28); }
   .ex-line__stage:first-child { border-top: 0; }
-  [data-theme="dark"] .ex-line__stage { border-top-color: rgba(237, 235, 227, 0.2); }
+  [data-theme="dark"] .ex-line__stage { border-top-color: rgba(255, 251, 243, 0.2); }
   /* Stacked, the periods are a list of doors: each carries the rows' trailing arrow, and the
      scale (which only reads across) steps aside. */
   .ex-line:not(.ex-line--nav) .ex-line__stage { position: relative; padding-right: 40px; }
@@ -69,7 +69,7 @@
   .ex-line:not(.ex-line--nav) .ex-line__stage:hover::after { right: calc(4px + var(--hb-gutter, 16px)); }
   .ex-line__track { display: none; }
   .ex-line--nav .ex-line__stages { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .ex-line--nav .ex-line__stage { border-top: 0; border-left: 1px solid rgba(25, 60, 57, 0.28); min-height: 44px; padding: 8px 6px 10px; align-content: center; text-align: center; }
+  .ex-line--nav .ex-line__stage { border-top: 0; border-left: 1px solid rgba(18, 63, 59, 0.28); min-height: 44px; padding: 8px 6px 10px; align-content: center; text-align: center; }
   .ex-line--nav .ex-line__stage:first-child { border-left: 0; }
   .ex-line--nav .ex-line__stage strong { display: none; }
   .ex-line--nav .ex-line__years { font-size: 13px; }
@@ -105,9 +105,9 @@
 .ex-lens__plate img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* One of the Lens's own Observe labels, set on the plate as the Lens sets it (fixed light
    colors: it sits on a photograph). */
-.ex-lens__label { position: absolute; left: 12%; top: 60%; max-width: 22ch; margin: 0; padding: 10px 12px; border-radius: var(--radius); background: #F8F9FB; color: #193C39; font-size: 14px; line-height: 1.35; }
+.ex-lens__label { position: absolute; left: 12%; top: 60%; max-width: 22ch; margin: 0; padding: 10px 12px; border-radius: var(--radius); background: #FFFFFF; color: #123F3B; font-size: 14px; line-height: 1.35; }
 .ex-lens__label b { display: block; font-weight: 600; margin-bottom: 2px; }
-.ex-lens__label::before { content: ""; position: absolute; left: -18px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: #D2A453; box-shadow: 0 0 0 2px #F8F9FB; }
+.ex-lens__label::before { content: ""; position: absolute; left: -18px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: #E3A036; box-shadow: 0 0 0 2px #FFFFFF; }
 .ex-lens__body { display: grid; gap: 14px; justify-items: start; padding: clamp(8px, 2vw, 24px) clamp(4px, 1.5vw, 20px); }
 .ex-lens__title { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem); line-height: 1.02; letter-spacing: -0.02em; }
 .explore .ex-lens__meta { margin-top: -4px; font-size: 15px; color: var(--ink-muted); }

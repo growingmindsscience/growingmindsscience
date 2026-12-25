@@ -5,13 +5,13 @@
 //
 //   node scripts/build-og-cards.mjs
 //
-// Design intent (PRODUCT.md): calm, editorial, warm — a masthead, not a SaaS
-// gradient. Cream ground, brand wordmark, teal kicker, big Bricolage title,
-// coral hairline, author line.
+// Design intent: the homepage's sharing card without the picture. Cream ground,
+// the sunrise signature, a Lora title, and the sun coming up in the corner.
+// Fonts and marks are the site's own files in assets/flo, so nothing is fetched.
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { SITE_ORIGIN } from "./site.mjs";
@@ -44,55 +44,38 @@ const esc = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const pick = (html, re) => (html.match(re) || [])[1] || null;
 
+const flo = (f) => pathToFileURL(join(ROOT, "assets", "flo", f)).href;
+// Page titles carry straight quotes; on a card they are set as type.
+const curl = (t) => t.replace(/(^|[\s(\[])'/g, "$1\u2018").replace(/'/g, "\u2019").replace(/(^|[\s(\[])"/g, "$1\u201c").replace(/"/g, "\u201d");
+
 function cardHtml({ title, kicker }) {
-  // Size the title down as it gets longer so long headlines still fit 3–4 lines.
+  // Size the title down as it gets longer so long headlines still fit 3-4 lines.
   const len = title.length;
-  const titleSize = len > 78 ? 62 : len > 56 ? 72 : len > 38 ? 84 : 96;
+  const titleSize = len > 78 ? 60 : len > 56 ? 66 : len > 34 ? 76 : 88;
   return `<!doctype html><html><head><meta charset="utf-8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Source+Serif+4:opsz,wght@8..60,500..600&display=swap">
 <style>
+  @font-face { font-family:Lora; src:url(${flo("Lora_400Regular.woff2")}) format("woff2"); }
+  @font-face { font-family:DM; src:url(${flo("DMSans_400Regular.woff2")}) format("woff2"); }
+  @font-face { font-family:DM; font-weight:700; src:url(${flo("DMSans_700Bold.woff2")}) format("woff2"); }
   * { margin:0; padding:0; box-sizing:border-box; }
   html,body { width:1200px; height:630px; }
-  body {
-    background:
-      radial-gradient(1200px 700px at 88% -12%, #E4EFEA 0%, rgba(228,239,234,0) 55%),
-      #F0F5F3;
-    color:#15393C;
-    font-family:"Bricolage Grotesque","Avenir Next",sans-serif;
-    padding:72px 76px;
-    display:flex; flex-direction:column; justify-content:space-between;
-    position:relative; overflow:hidden;
-  }
-  .edge { position:absolute; left:0; top:0; bottom:0; width:12px; background:#DE7356; }
-  .top { display:flex; align-items:center; gap:16px; }
-  .mark { width:44px; height:44px; }
-  .word { font-weight:700; font-size:26px; letter-spacing:.02em; color:#15393C; }
-  .kicker {
-    margin-top:44px; font-size:22px; font-weight:700; letter-spacing:.16em;
-    text-transform:uppercase; color:#1E5F62;
-  }
-  .title {
-    margin-top:20px; font-weight:600; font-size:${titleSize}px; line-height:1.04;
-    letter-spacing:-0.01em; color:#15393C; max-width:20ch;
-    display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden;
-  }
-  .foot { display:flex; align-items:center; gap:20px; }
-  .rule { height:3px; width:64px; background:#DE7356; border-radius:2px; }
-  .author { font-family:"Source Serif 4",Georgia,serif; font-size:24px; color:#3D5A5A; }
+  body { position:relative; overflow:hidden; padding:62px 68px 60px; background:#fffbf3; color:#123f3b;
+    display:flex; flex-direction:column; justify-content:space-between; font-family:DM,sans-serif; }
+  .sign { display:block; width:344px; height:auto; }
+  .kicker { margin-top:52px; font-size:25px; font-weight:700; color:#316e59; }
+  .title { margin-top:14px; padding-bottom:.24em; max-width:18.5em; font:400 ${titleSize}px/1.13 Lora,Georgia,serif; letter-spacing:-.018em; text-wrap:balance;
+    display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+  .author { font-size:24px; color:#405951; }
+  .sun { position:absolute; right:-26px; bottom:-74px; width:410px; height:auto; }
 </style></head>
 <body>
-  <div class="edge"></div>
+  <svg class="sun" viewBox="0 0 56 50" aria-hidden="true"><path fill="#e9ac45" d="M11 35a17 17 0 0 1 34 0Z"/><g stroke="#cc8329" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M28 12l.6-9M17 14l-3-6m25 6 4-7M9 22l-6-4m44 5 6-4"/></g><path fill="#427464" d="M1 33Q27 30 48 42C29 52 12 46 1 33"/><path fill="#205851" d="M19 46Q37 28 55 32Q43 51 19 46"/></svg>
   <div>
-    <div class="top">
-      <img class="mark" src="file://${join(ROOT, "assets/img/brand/mark-small.svg")}" alt="">
-      <div class="word">From Little Onward</div>
-    </div>
+    <img class="sign" src="${flo("signature-color.svg")}" alt="">
     <div class="kicker">${esc(kicker)}</div>
-    <div class="title">${esc(title)}</div>
+    <div class="title">${esc(curl(title))}</div>
   </div>
-  <div class="foot"><div class="rule"></div><div class="author">${esc(AUTHOR)}</div></div>
+  <div class="author">${esc(AUTHOR)}</div>
 </body></html>`;
 }
 
@@ -107,7 +90,7 @@ function render(html, outPng) {
       "--hide-scrollbars",
       "--force-device-scale-factor=1",
       "--window-size=1200,630",
-      "--virtual-time-budget=2500", // let Google Fonts load before capture
+      "--virtual-time-budget=2500", // let the fonts load before capture
       `--screenshot=${outPng}`,
       `file://${tmp}`,
     ],
