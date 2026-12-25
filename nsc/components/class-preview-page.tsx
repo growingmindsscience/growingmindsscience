@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getUser } from "@/lib/auth";
@@ -127,18 +128,21 @@ export async function ClassPreviewPage({ config, parts }: { config: ClassPreview
             <ClassLessonNav courseSlug={course.slug} lessonSlug={lesson.slug} always />
             <div id="watch" className="flex scroll-mt-6 flex-col gap-4">
               {parts.map((part, index) => (
-                <ClassPlayer
-                  key={part.id}
-                  lessonId={part.id}
-                  title={part.title}
-                  startTime={0}
-                  courseSlug={course.slug}
-                  preview
-                  previewPart={index + 1}
-                  revealOnEnd={index === parts.length - 1 ? OFFER_ACTION_ID : undefined}
-                  posterLabel={`Free lesson: Module ${lesson.module_number}, lesson ${lessonNumber} of ${lessonCount}`}
-                  posterMinutes={minutes(part.duration_seconds)}
-                />
+                <Fragment key={part.id}>
+                  <ClassPlayer
+                    lessonId={part.id}
+                    title={part.title}
+                    startTime={0}
+                    courseSlug={course.slug}
+                    preview
+                    previewPart={index + 1}
+                    revealOnEnd={index === parts.length - 1 ? OFFER_ACTION_ID : undefined}
+                    posterLabel={`Free lesson: Module ${lesson.module_number}, lesson ${lessonNumber} of ${lessonCount}`}
+                    posterMinutes={minutes(part.duration_seconds)}
+                  />
+                  {/* Beside the first play button, where a parent first hears the voice. */}
+                  {index === 0 && <p className="-mt-2 text-sm text-ink-muted [text-wrap:balance]">Written by Matthew, narrated with an AI model of his voice.</p>}
+                </Fragment>
               ))}
             </div>
           </div>

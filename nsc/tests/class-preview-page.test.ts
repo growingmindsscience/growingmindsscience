@@ -36,8 +36,8 @@ const parts = [
     transcript: "So here is the short list of when to call.\n\nTantrums are typical and short." }),
 ];
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
-const render = async (list: FreePreviewLesson[]) =>
-  renderToStaticMarkup(await ClassPreviewPage({ config: CLASS_PREVIEW_CONFIGS.toddlerhood, parts: list }));
+const render = async (list: FreePreviewLesson[], config = CLASS_PREVIEW_CONFIGS.toddlerhood) =>
+  renderToStaticMarkup(await ClassPreviewPage({ config, parts: list }));
 
 describe("the free lesson page", () => {
   beforeEach(() => { state.owner = false; state.salesOpen = true; state.players.length = 0; });
@@ -50,6 +50,21 @@ describe("the free lesson page", () => {
       ["p1", "Inside a Tantrum, Part 1", 1, 7, true],
       ["p2", "Inside a Tantrum, Part 2", 2, 6, true],
     ]);
+  });
+
+  it("says in every class, right under the first video, whose words and whose voice it is", async () => {
+    const line = "Written by Matthew, narrated with an AI model of his voice.";
+    const configs = Object.values(CLASS_PREVIEW_CONFIGS);
+    expect(configs).toHaveLength(4);
+    for (const config of configs) {
+      const html = await render(parts, config);
+      expect(html.split(line)).toHaveLength(2);
+      const at = ['data-player="p1"', line, 'data-player="p2"', 'id="class-offer"'].map((mark) => html.indexOf(mark));
+      expect(at).not.toContain(-1);
+      expect(at).toEqual([...at].sort((a, b) => a - b));
+      expect(await render(parts.slice(0, 1), config)).toContain(line);
+    }
+    expect(await render([])).not.toContain(line);
   });
 
   it("counts lessons the way the class page sells them", async () => {
