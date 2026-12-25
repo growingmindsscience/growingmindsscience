@@ -183,11 +183,13 @@ PREVIOUS_ORIGINS.forEach((old, i) => {
 // A page served from a .html file, or by the class app, has no folder behind it,
 // so /pricing/ needs a redirect to /pricing.
 const dropSlash = redirects.filter((r) => r.source.endsWith("/") && !r.has)
-  .map((r) => new RegExp(`^${r.source.replace(/\/:\w+\*/g, "(?:/.+)?").replace(/:\w+(\([^)]*\))?/g, (_, only) => only || "[^/]+")}$`));
+  .map((r) => new RegExp(`^${r.source.replace(/:\w+[+*]/g, ".+").replace(/:\w+(\([^)]*\))?/g, (_, only) => only || "[^/]+")}$`));
+// With an empty :path*, Vercel sends /nsc/ back to /nsc/ forever. Use :path+ and a rule for /nsc/ itself.
+for (const { source } of redirects) if (source.endsWith("*/")) problems.push(`vercel.json: ${source} loops when its last part is empty`);
 for (const { source, destination } of rewrites) {
   if (destination.endsWith("/index.html") || !/\.html$|^https:/.test(destination)) continue;
-  const address = `${source.replace(/:\w+\*?/g, "any")}/`;
-  if (!dropSlash.some((re) => re.test(address))) problems.push(`vercel.json: no redirect from ${address} to ${source}`);
+  const address = `${source.replace(/:\w+[+*]?/g, "any")}/`;
+  if (!dropSlash.some((re) => re.test(address))) problems.push(`vercel.json: no redirect from ${address} to ${address.slice(0, -1)}`);
 }
 
 // Google shows about 65 letters of a title and 160 of a description, then cuts.
