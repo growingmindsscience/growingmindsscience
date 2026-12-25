@@ -55,7 +55,10 @@
     { "source": "/explore/3-to-4.html",                         "destination": "/explore/3-to-4",                         "permanent": true },
     { "source": "/explore/4-to-5.html",                         "destination": "/explore/4-to-5",                         "permanent": true },
     { "source": "/claims/teething-fever.html",                   "destination": "/claims/teething-fever",                   "permanent": true },
-    { "source": "/claims/tummy-time.html",                       "destination": "/claims/tummy-time",                       "permanent": true }
+    { "source": "/claims/tummy-time.html",                       "destination": "/claims/tummy-time",                       "permanent": true },
+    { "source": "/:page(pricing|milestones|login|account|thank-you|from-instagram)/", "destination": "/:page",          "permanent": true },
+    { "source": "/:section(articles|claims|classes|explore|lens|tools)/:page/",       "destination": "/:section/:page", "permanent": true },
+    { "source": "/nsc/:path*/",                                                       "destination": "/nsc/:path*",     "permanent": true }
   ],
   "rewrites": [
     { "source": "/pricing",        "destination": "/pricing.html" },
