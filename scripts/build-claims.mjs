@@ -392,6 +392,28 @@ const NEXT_STEP = {
   },
 };
 
+// What each claim page is called in search results and browser tabs: the claim as the question a
+// parent types. Google shows about 60 letters of a title, and most claims word for word run past
+// that. The claim itself stays the page's heading.
+const SEARCH_TITLES = {
+  "bilingual-confusion": "Will two languages confuse my baby?",
+  "baby-walkers": "Do baby walkers help babies walk sooner?",
+  "tummy-time": "Does tummy time really matter?",
+  "screen-time-language": "Does screen time harm toddler language?",
+  "pacifiers-speech": "Do pacifiers delay speech?",
+  "talking-to-baby": "Does talking to my baby build language?",
+  "teething-fever": "Does teething cause fevers?",
+  "baby-led-weaning": "Is baby-led weaning better than purées?",
+  "shared-reading": "Does reading to toddlers build language?",
+};
+
+// The search description: the grade, then the verdict. Google shows about 155 letters, so where the
+// two together run longer the verdict goes alone, and its last words are not cut off.
+const searchDescription = (c) => {
+  const graded = `${a.strength_labels[c.grade_strength]}, ${a.consensus_labels[c.grade_consensus].toLowerCase()}: ${c.verdict_label}`;
+  return graded.length <= 155 ? graded : c.verdict_label;
+};
+
 function claimPage(c) {
   const jsonld = {
     "@context": "https://schema.org",
@@ -502,8 +524,8 @@ ${rows.join("\n")}
       </div>
     </section>` : ""}`;
   return shell({
-    title: `${c.claim_text.replace(/\.$/, "")} (graded)`,
-    description: `${a.strength_labels[c.grade_strength]}, ${a.consensus_labels[c.grade_consensus].toLowerCase()}: ${c.verdict_label}`,
+    title: SEARCH_TITLES[c.slug] ?? `${c.claim_text.replace(/\.$/, "")} (graded)`,
+    description: searchDescription(c),
     canonicalPath: `/claims/${c.slug}`,
     extraHead: `  <script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n`,
     body,

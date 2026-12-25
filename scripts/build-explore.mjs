@@ -289,7 +289,8 @@ const fill = (html, main) => html.replace(MARK, (_, a) => a + main + "\n<!-- exp
 const outputs = [["explore/index.html", fill(template, gate())]];
 for (const s of d.stages) {
   const name = `${s.name}, ${s.years.toLowerCase()}`;
-  const desc = `${s.summary} The guides, tools, articles and graded claims for this period, by moment and by topic.`;
+  // The search description. Google shows about 155 letters, so the summary leaves room for one short line.
+  const desc = `${s.summary} Guides, tools and articles for this age.`;
   let html = fill(template, stagePage(s))
     .replace(/<title>.*?<\/title>/, `<title>${esc(name)} | Explore | From Little Onward</title>`)
     .replace(/(<meta name="description" content=")[^"]*"/, (_, a) => `${a}${esc(desc)}"`)
