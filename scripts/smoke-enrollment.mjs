@@ -176,6 +176,23 @@ for (const page of PAGES_LINKING_TO_BUNDLE) {
   });
 }
 
+/** What is wrong with one signed video from a playback endpoint; empty when it is fine. */
+function signedVideoFails({ playbackId, token, expiresAt }) {
+  const fails = [];
+  if (typeof playbackId !== 'string' || !playbackId) fails.push('playbackId missing');
+  if (typeof token !== 'string' || !token) fails.push('token missing');
+  if (!Number.isInteger(expiresAt)) fails.push('expiresAt missing or not whole seconds');
+  if (fails.length) return fails;
+  const minutes = Math.round((expiresAt * 1000 - Date.now()) / 60000);
+  if (minutes < MIN_TOKEN_MINUTES) fails.push(`token expires in ${minutes} min, expected at least ${MIN_TOKEN_MINUTES}`);
+  const segments = token.split('.');
+  const claims = segments.length === 3 ? parseJson(Buffer.from(segments[1], 'base64url').toString()) : null;
+  if (!claims) return [...fails, 'token is not a JWT'];
+  if (claims.sub !== playbackId) fails.push('token subject does not match playbackId');
+  if (claims.exp !== expiresAt) fails.push('token exp does not match expiresAt');
+  return fails;
+}
+
 for (const c of CLASSES) {
   check(`free preview page ${c.previewPage}`, async () => {
     const fails = [];
@@ -193,20 +210,12 @@ for (const c of CLASSES) {
     if (!/no-store/i.test(res.headers.get('cache-control') || '')) fails.push('Cache-Control does not include no-store');
     const data = parseJson(res.body);
     if (!data) return [...fails, 'body is not JSON'];
-    const { playbackId, token, expiresAt } = data;
-    if (typeof playbackId !== 'string' || !playbackId) fails.push('playbackId missing');
-    if (typeof token !== 'string' || !token) fails.push('token missing');
-    if (!Number.isInteger(expiresAt)) fails.push('expiresAt missing or not whole seconds');
-    if (fails.length) return fails;
-    const minutes = Math.round((expiresAt * 1000 - Date.now()) / 60000);
-    if (minutes < MIN_TOKEN_MINUTES) fails.push(`token expires in ${minutes} min, expected at least ${MIN_TOKEN_MINUTES}`);
-    const parts = token.split('.');
-    const claims = parts.length === 3 ? parseJson(Buffer.from(parts[1], 'base64url').toString()) : null;
-    if (!claims) fails.push('token is not a JWT');
-    else {
-      if (claims.sub !== playbackId) fails.push('token subject does not match playbackId');
-      if (claims.exp !== expiresAt) fails.push('token exp does not match expiresAt');
-    }
+    // Lessons come in two parts and the whole free lesson is free: one signed video per part.
+    const videos = Array.isArray(data.parts) ? data.parts : [data];
+    if (videos.length !== 2) fails.push(`${videos.length} part(s) of the free lesson, expected 2`);
+    if (new Set(videos.map((video) => video.playbackId)).size !== videos.length) fails.push('two parts share one video');
+    if (data.token !== videos[0]?.token) fails.push('the first part is not repeated at the top level, where older open pages look');
+    videos.forEach((video, i) => fails.push(...signedVideoFails(video).map((fail) => `part ${i + 1}: ${fail}`)));
     return fails;
   });
 }

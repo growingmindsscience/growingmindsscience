@@ -129,7 +129,7 @@ export interface ClassLesson {
   mux_playback_id: string | null;
   duration_seconds: number | null;
   captions_ready: boolean;
-  /** The one lesson of its class anyone may watch free (migration 0017). */
+  /** Marks the one lesson of its class anyone may watch free (migration 0017). Its other part is free with it; see lib/class-preview.ts. */
   is_free_preview?: boolean;
   status: "draft" | "published";
 }
@@ -141,6 +141,9 @@ export function isCourseSlug(slug: string): slug is typeof TODDLER_COURSE.slug {
 export function lessonPath(slug: string, courseSlug: ClassCourseSlug = TODDLER_COURSE.slug): string {
   return `/app/classes/${courseSlug}/lessons/${slug}`;
 }
+
+/** Every lesson is published as two short videos, so the counts below, which count published rows, are twice the lessons sold. */
+export const PARTS_PER_LESSON = 2;
 
 /** Published lessons each infant module must have before sales open (2026-11-25: the 16 lessons are each two parts, so 32). */
 export const INFANT_MODULE_LESSON_COUNTS = [10, 8, 6, 8] as const;

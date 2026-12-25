@@ -1,22 +1,25 @@
 import { NextResponse } from "next/server";
 import type { ClassCourseSlug } from "@/lib/classes";
-import { freePreviewLesson } from "@/lib/classes.server";
+import { freePreviewParts } from "@/lib/classes.server";
 import { signedPlaybackToken } from "@/lib/mux.server";
 
 /**
  * Playback for one class's free lesson, open to anyone. Each route passes a
- * fixed class and reads nothing from the request: the only video it can sign
- * is that class's published lesson flagged is_free_preview, and a Mux token is
+ * fixed class and reads nothing from the request: the only videos it can sign
+ * are the parts of that class's published free lesson, and a Mux token is
  * bound to one playback id, so no token for another lesson can come out of it.
+ * `parts` holds one entry per part, in order; the first is repeated at the top
+ * level, where a page opened before the lesson had parts still looks for it.
  */
 export async function freePreviewPlayback(courseSlug: ClassCourseSlug) {
-  const lesson = await freePreviewLesson(courseSlug);
-  if (!lesson?.mux_playback_id) {
+  const videos = (await freePreviewParts(courseSlug)).flatMap((part) =>
+    part.mux_playback_id ? [{ playbackId: part.mux_playback_id, seconds: part.duration_seconds }] : []);
+  if (!videos.length) {
     return NextResponse.json({ error: "Video unavailable" }, { status: 404 });
   }
   try {
-    const signed = signedPlaybackToken(lesson.mux_playback_id, lesson.duration_seconds);
-    return NextResponse.json({ playbackId: lesson.mux_playback_id, ...signed }, {
+    const parts = videos.map(({ playbackId, seconds }) => ({ playbackId, ...signedPlaybackToken(playbackId, seconds) }));
+    return NextResponse.json({ ...parts[0], parts }, {
       headers: { "Cache-Control": "private, no-store" },
     });
   } catch {

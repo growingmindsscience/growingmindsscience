@@ -25,7 +25,6 @@ export default async function ClassSignupPage({ searchParams }: {
       context={enrolling && <EnrollContext course={enrolling} step="sign-up" />}
       back={enrolling ? enrollBack(enrolling) : undefined}
       title={enrolling ? "Create your account to enroll" : "Create your class account"}
-      wordmarkHref={`/class-signup?next=${encodeURIComponent(destination)}`}
       lede={enrolling ? undefined : "One place for the classes you own, your lesson progress, and everything else in your account."}
       footer={
         <p>Already have an account?{" "}

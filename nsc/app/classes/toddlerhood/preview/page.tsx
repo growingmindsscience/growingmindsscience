@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { cache } from "react";
-import { freePreviewLesson } from "@/lib/classes.server";
+import { freePreviewParts } from "@/lib/classes.server";
 import { CLASS_PREVIEW_CONFIGS } from "@/lib/class-preview-configs";
 import { ClassPreviewPage, classPreviewMetadata } from "@/components/class-preview-page";
 
@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 const CONFIG = CLASS_PREVIEW_CONFIGS.toddlerhood;
 // Metadata and the page both need the lesson; read it once per request.
-const loadPreview = cache(() => freePreviewLesson(CONFIG.courseSlug));
+const loadPreview = cache(() => freePreviewParts(CONFIG.courseSlug));
 
 export async function generateMetadata(): Promise<Metadata> {
   return classPreviewMetadata(CONFIG, await loadPreview());
@@ -16,5 +16,5 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** The toddler class's free lesson; see components/class-preview-page.tsx. */
 export default async function ToddlerPreviewPage() {
-  return <ClassPreviewPage config={CONFIG} lesson={await loadPreview()} />;
+  return <ClassPreviewPage config={CONFIG} parts={await loadPreview()} />;
 }

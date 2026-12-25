@@ -140,8 +140,8 @@ ${extraHead}
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
   <link rel="stylesheet" href="/assets/css/fg-base.css?v=d83a2ba776" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=3db580b242" />
-  <link rel="stylesheet" href="/assets/css/article.css?v=d02cf8b69b" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=de6aec6793" />
+  <link rel="stylesheet" href="/assets/css/article.css?v=dd74789e55" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
 </head>
 <body class="fg fg--page hub art">

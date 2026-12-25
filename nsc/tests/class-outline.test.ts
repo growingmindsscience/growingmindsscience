@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { ClassOutline } from "@/components/class-outline";
+import { ClassOutline, ClassResume } from "@/components/class-outline";
 import type { ClassLesson } from "@/lib/classes";
 
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
@@ -69,5 +69,16 @@ describe("ClassOutline module index", () => {
     expect(nav).toMatch(/Module 3 Third module/);
     // Every lesson route is still linked from the outline itself.
     for (const slug of ["a", "b", "c", "d"]) expect(html).toContain(`href="/app/classes/infant/lessons/${slug}"`);
+  });
+});
+
+describe("ClassResume", () => {
+  const progress = [{ lesson_id: "a", position_seconds: 300, completed_at: "2026-11-01T00:00:00Z", updated_at: "2026-11-01T00:00:00Z" }];
+  const line = (list: ClassLesson[]) => text(renderToStaticMarkup(createElement(ClassResume, { modules, lessons: list, progress, courseSlug: "infant" })));
+
+  it("counts parts when lessons come in parts, so the line matches the rows below it", () => {
+    expect(line(lessons)).toContain("1 of 4 lessons done");
+    const halves = lessons.map((row, index) => ({ ...row, title: `Lesson ${Math.ceil((index + 1) / 2)}, Part ${(index % 2) + 1}` }));
+    expect(line(halves)).toContain("1 of 4 parts done");
   });
 });

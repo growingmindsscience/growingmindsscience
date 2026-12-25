@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { type ClassCourseSlug, type ClassLesson, lessonPath } from "@/lib/classes";
 import { classJourney, journeyActionLabel, type JourneyProgressRow } from "@/lib/class-journey";
+import { rowNoun } from "@/lib/class-parts";
 import { Card, LinkButton } from "@/components/ui";
 import { sitePath } from "@/lib/site";
 
@@ -34,7 +35,7 @@ export function ClassResume({ lessons, progress, courseSlug, modules }: {
       >
         <div className="h-full rounded-sm bg-teal" style={{ width: `${Math.round((complete / total) * 100)}%` }} />
       </div>
-      <p className="shrink-0 text-sm text-ink-muted">{complete} of {total} lessons done</p>
+      <p className="shrink-0 text-sm text-ink-muted">{complete} of {total} {rowNoun(lessons)} done</p>
     </div>
   );
   if (!next) {

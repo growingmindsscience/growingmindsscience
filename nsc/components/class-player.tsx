@@ -4,10 +4,13 @@ import { track } from "@/components/track";
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentRef, type MouseEvent } from "react";
 import MuxPlayer from "@mux/mux-player-react";
 import type { ClassCourseSlug } from "@/lib/classes";
+import { lessonPart } from "@/lib/class-parts";
 import { sitePath } from "@/lib/site";
 import { Button, LinkButton, buttonClasses } from "@/components/ui";
 
 interface PlaybackInfo { playbackId: string; token: string; expiresAt: number }
+/** The preview route answers with every part of the free lesson, in order. */
+type PlaybackResponse = PlaybackInfo & { parts?: PlaybackInfo[] };
 
 /** Why the first playback request failed; decides what the parent can do next. */
 type LoadError = "signed-out" | "unavailable";
@@ -23,9 +26,13 @@ export interface NextLesson { href: string; title: string; minutes?: number | nu
  * with its own subtitle, and a play button centered on the video covered
  * that subtitle, so the first frame is never shown.
  */
-function LessonPoster({ label, title, minutes, resume, loading, onPlay }: {
+function LessonPoster({ label, title, unit, note, minutes, resume, loading, onPlay }: {
   label?: string;
   title: string;
+  /** What the button plays: "lesson", or "Part 1" when the lesson comes in parts. */
+  unit: string;
+  /** Line beside the button on wider screens. */
+  note?: string;
   minutes?: number | null;
   resume: boolean;
   loading: boolean;
@@ -54,20 +61,18 @@ function LessonPoster({ label, title, minutes, resume, loading, onPlay }: {
               <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" className="mr-2.5 shrink-0" fill="currentColor">
                 <path d="M3.5 1.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2a.8.8 0 0 0-1.2.7Z" />
               </svg>
-              {resume ? "Resume lesson" : "Play lesson"}
+              {resume ? "Resume" : "Play"} {unit}
               {minutes ? <span className="ml-2 font-normal opacity-80">· {minutes} min</span> : null}
             </>
           )}
         </button>
-        <p className="hidden max-w-[30ch] text-right text-sm text-on-dark-muted sm:block">
-          The written lesson is below the video.
-        </p>
+        {note && <p className="hidden max-w-[30ch] text-right text-sm text-on-dark-muted sm:block">{note}</p>}
       </div>
     </div>
   );
 }
 
-export function ClassPlayer({ lessonId, title, startTime, completed = false, courseSlug = "toddlerhood", next, preview = false, posterLabel, posterMinutes }: {
+export function ClassPlayer({ lessonId, title, startTime, completed = false, courseSlug = "toddlerhood", next, preview = false, previewPart = 1, posterLabel, posterMinutes }: {
   lessonId: string;
   title: string;
   startTime: number;
@@ -81,6 +86,8 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
    * progress note or completion control.
    */
   preview?: boolean;
+  /** Which part of the free lesson this player shows, counting from 1. */
+  previewPart?: number;
   /** Line above the title on the poster, e.g. "Module 1 · Lesson 3 of 16". */
   posterLabel?: string;
   /** Length shown on the Play button. */
@@ -107,6 +114,11 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
   const previewTracked = useRef(false);
   const lastSaved = useRef(0);
   const position = useRef(startTime);
+  const { title: lessonTitle, part } = lessonPart(title);
+  const laterPart = previewPart > 1;
+  const upcoming = next ? lessonPart(next.title) : null;
+  // The other half of this lesson, rather than a new lesson.
+  const nextPart = part !== null && upcoming?.part && upcoming.title === lessonTitle ? upcoming.part : null;
   const endpoint = `/nsc/api/classes/${courseSlug}/lessons/${lessonId}`;
   const playbackUrl = preview ? `/nsc/api/classes/${courseSlug}/preview/playback` : `${endpoint}/playback`;
 
@@ -123,16 +135,16 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
     async function load() {
       try {
         const response = await fetch(playbackUrl, { credentials: "same-origin", cache: "no-store" });
+        const answer = response.ok ? await response.json() as PlaybackResponse : null;
         if (!live) return;
-        if (!response.ok) {
+        const result = preview && previewPart > 1 ? answer?.parts?.[previewPart - 1] : answer;
+        if (!result) {
           // A token refresh that fails must not take a playing video away:
           // keep the player mounted and try again shortly.
           if (loaded && response.status !== 401) { timer = setTimeout(load, 30_000); return; }
           setLoadError(response.status === 401 ? "signed-out" : "unavailable");
           return;
         }
-        const result = await response.json() as PlaybackInfo;
-        if (!live) return;
         if (loaded) setResumeAt(position.current);
         loaded = true;
         setPlayback(result);
@@ -146,7 +158,7 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
     }
     void load();
     return () => { live = false; clearTimeout(timer); };
-  }, [playbackUrl, attempt]);
+  }, [playbackUrl, preview, previewPart, attempt]);
 
   async function save(positionSeconds: number, complete = false): Promise<boolean> {
     if (preview || !Number.isFinite(positionSeconds)) return false;
@@ -216,11 +228,13 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
   } else {
     // One 16:9 box for the poster and the player, so the page does not jump
     // when the video arrives or starts. The player is inert until Play, so a
-    // keyboard cannot land on controls hidden behind the poster.
+    // keyboard cannot land on controls hidden behind the poster. On wider
+    // screens a later part waits as a short strip under the first, and opens
+    // to full size when it is played.
     media = (
-      <div className="relative aspect-video w-full overflow-hidden rounded-card bg-ink-800">
+      <div className={`relative aspect-video w-full overflow-hidden rounded-card bg-ink-800${laterPart && !started ? " sm:aspect-auto sm:h-64" : ""}`}>
         {playback && (
-          <div ref={playerRegion} role="group" aria-label="Lesson video" tabIndex={-1} inert={!started} className="size-full focus-visible:-outline-offset-4 focus-visible:outline-on-dark">
+          <div ref={playerRegion} role="group" aria-label={`Video: ${title}`} tabIndex={-1} inert={!started} className="size-full focus-visible:-outline-offset-4 focus-visible:outline-on-dark">
             <MuxPlayer
               ref={player}
               className="block aspect-video w-full overflow-hidden rounded-card"
@@ -228,15 +242,22 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
               tokens={{ playback: playback.token }}
               poster=""
               startTime={resumeAt}
+              // A later part waits for its own Play, so a visitor only downloads what they watch.
+              preload={laterPart ? "none" : undefined}
               videoTitle={title}
               // The control bar always sits over the video, so the accent is
               // verdigris in its on-dark form (the dark theme's teal), not amber.
               accentColor="#8FC4AE"
-              onPlay={() => {
+              onPlay={(event) => {
                 setStarted(true);
+                // Both parts of a free lesson share a page; starting one stops the other.
+                for (const other of document.querySelectorAll<HTMLMediaElement>("mux-player")) {
+                  if (other !== event.target && !other.paused) other.pause();
+                }
                 if (preview && !previewTracked.current) {
                   previewTracked.current = true;
-                  track("Preview Started", { class: courseSlug });
+                  // Part 2 has its own name, so "Preview Started" still counts one start per lesson.
+                  track(laterPart ? `Preview Part ${previewPart} Started` : "Preview Started", { class: courseSlug });
                 }
               }}
               onTimeUpdate={(event) => {
@@ -264,6 +285,8 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
           <LessonPoster
             label={posterLabel}
             title={title}
+            unit={part ? `Part ${part}` : "lesson"}
+            note={laterPart ? undefined : "The written lesson is below the video."}
             minutes={posterMinutes}
             resume={startTime >= 5}
             loading={!playback}
@@ -284,7 +307,7 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
       {done ? (
         <div role="status" className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-card border border-line bg-surface p-5">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-teal"><span aria-hidden="true" className="mr-1.5">✓</span>Lesson complete</p>
+            <p className="text-sm font-semibold text-teal"><span aria-hidden="true" className="mr-1.5">✓</span>{part ? `Part ${part}` : "Lesson"} complete</p>
             {next ? (
               <p className="mt-1 text-ink-deep">
                 Next: <strong className="font-semibold">{next.title}</strong>
@@ -295,7 +318,7 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
             )}
           </div>
           {next
-            ? <LinkButton href={next.href}>Next lesson</LinkButton>
+            ? <LinkButton href={next.href}>{nextPart ? `Go to Part ${nextPart}` : "Next lesson"}</LinkButton>
             : <LinkButton href="/app/classes">Back to My classes</LinkButton>}
         </div>
       ) : (
@@ -318,7 +341,7 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
             )}
           </div>
           <Button variant="ghost" size="sm" className="mt-3" disabled={saving} onClick={() => void markComplete()}>
-            {saving ? "Saving…" : "Mark lesson complete"}
+            {saving ? "Saving…" : `Mark ${part ? `Part ${part}` : "lesson"} complete`}
           </Button>
           {saveFailed && (
             <p role="alert" className="mt-2 text-sm text-danger">

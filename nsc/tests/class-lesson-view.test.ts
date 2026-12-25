@@ -53,6 +53,23 @@ describe("ClassLessonView", () => {
     expect(html.indexOf("data-player")).toBeLessThan(html.indexOf('aria-label="Previous and next lessons"'));
   });
 
+  it("counts whole lessons, and calls the other half of a lesson a part", () => {
+    const halves = [
+      lesson("a1", 1, "", { title: "Serve and Return, Part 1" }), lesson("a2", 1, "", { title: "Serve and Return, Part 2" }),
+      lesson("b1", 2, "", { title: "Temperament, Part 1" }), lesson("b2", 2, "", { title: "Temperament, Part 2" }),
+    ];
+    const first = render("infant", halves, 0);
+    expect(text(first)).toContain("Lesson 1 of 2");
+    expect(playerProps[0].posterLabel).toBe("Module 1 · Lesson 1 of 2");
+    expect(text(nav(first, "Previous and next lessons"))).toContain("Next part → Serve and Return, Part 2");
+    const second = render("infant", halves, 1);
+    expect(text(second)).toContain("Lesson 1 of 2");
+    const pager = text(nav(second, "Previous and next lessons"));
+    expect(pager).toContain("Previous part Serve and Return, Part 1");
+    expect(pager).toContain("Next lesson · Module 2 → Temperament, Part 1");
+    expect(text(render("infant", halves, 3))).toContain("Lesson 2 of 2");
+  });
+
   it("first lesson has no previous link; last lesson leads back to My classes", () => {
     const first = nav(render("preschool", lessons, 0), "Previous and next lessons");
     expect(first).not.toContain("Previous lesson");

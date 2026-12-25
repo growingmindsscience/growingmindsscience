@@ -152,7 +152,7 @@ try {
     } });
   });
   await page.getByRole('button', { name: 'Copy words', exact: true }).click();
-  ok(await page.evaluate(() => window.__copiedPhrase === "I'm here. You're safe. We can wait."), 'right-now: copy uses the original spoken phrase');
+  ok(await page.evaluate(() => window.__copiedPhrase === "I’m here. You’re safe. We can wait."), 'right-now: copy uses the original spoken phrase');
   await page.locator('button', { hasText: 'Something else is happening' }).click();
   await page.waitForTimeout(150);
   ok(await page.locator('.rn-choice').count() === 6, 'right-now: back returns to choices');
@@ -164,7 +164,7 @@ try {
   ok(/Repair/.test(await page.locator('.rn-answer__title').innerText()), 'right-now: #repair opens that answer directly');
 
   // Recorded narration is keyed by the exact original script, not UI labels.
-  const recordedScripts = { meltdown: '3ce62fb1', limit: 'c185f0fd', sleep: '61d656e5', patience: '0fa9b2fd', repair: 'acde4214' };
+  const recordedScripts = { meltdown: '00b846bd', limit: '42a2a31d', sleep: '9a756689', patience: '07ea2608', repair: 'a317b53c' };
   for (const [id, hash] of Object.entries(recordedScripts)) {
     await page.goto(`${BASE}/tools/right-now.html#${id}`, { waitUntil: 'networkidle' });
     const actual = await page.evaluate(() => GMS.listenHash(GMS._listenSeen.find(item => item.row.isConnected).text));
