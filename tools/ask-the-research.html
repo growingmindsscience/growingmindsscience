@@ -7,24 +7,24 @@
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */try{var t=localStorage.getItem('gms-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
   <title>Ask the research: ask a developmental science question | From Little Onward</title>
   <meta name="description" content="Ask the research answers your parenting questions with developmental science, not judgment and not generic advice. 5 free questions a day, no account needed." />
-  <meta name="theme-color" content="#F8F9FB" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.fromlittleonward.com/tools/ask-the-research" />
   <meta property="og:title" content="Ask the research" />
   <meta property="og:description" content="Ask a developmental science question. Get a calm, research-grounded answer." />
-  <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/site-brand.png" />
+  <meta property="og:image" content="https://www.fromlittleonward.com/assets/flo/site-brand.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/og/site-brand.png" />
+  <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/flo/site-brand.png" />
 
-  <link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/assets/img/brand/favicon-32.png" type="image/png" sizes="32x32" />
-  <link rel="apple-touch-icon" href="/assets/img/brand/apple-touch-icon-180.png" />
+  <link rel="icon" href="/assets/flo/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/flo/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/flo/apple-touch-icon-180.png" />
   <link rel="canonical" href="https://www.fromlittleonward.com/tools/ask-the-research" />
 
-  <link rel="preload" href="/assets/fonts/newsreader-v26-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/fonts/inter-v20-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
@@ -34,67 +34,67 @@
     /* ── Tokens: the page's own names, the field guide's values (tokens-field-guide.css) ── */
     :root {
       color-scheme: light;
-      --ground:      #F8F9FB;   /* haze */
-      --surface:     #FFFFFF;   /* soft white */
-      --tint:        #E0EBE5;   /* sage mist */
-      --line:        #CCD3DC;
-      --line-soft:   #DFE4EA;
-      --ink:         #193C39;   /* forest ink */
-      --ink-soft:    #35504C;
-      --ink-muted:   #546965;
-      --ink-800:     #193C39;   /* the inverted field */
-      --ink-900:     #12302D;
-      --teal:        #245F58;   /* deep verdigris: actions */
-      --teal-soft:   #1C4D47;
-      --teal-light:  #A9C3B2;   /* sage on the inverted field */
-      --teal-wash:   #E0EBE5;
-      --action-hover: #1C4D47;
-      --amber:       #A9C3B2;   /* the accent on ink is sage; the field guide has no amber */
-      --amber-deep:  #9E5236;   /* clay for small text */
-      --amber-tint:  #E0EBE5;
-      --amber-line:  rgba(25, 60, 57, 0.18);
-      --on-dark:      #EEF3F0;
-      --on-dark-soft: #C9D0CB;
-      --on-dark-line: rgba(238, 243, 240, 0.2);
+      --ground:      #FFFFFF;   /* white page */
+      --surface:     #FFFFFF;
+      --tint:        #EFF6F5;   /* pale sage */
+      --line:        #CBDCD9;
+      --line-soft:   #DDE8E6;
+      --ink:         #123F3B;   /* forest ink */
+      --ink-soft:    #405951;
+      --ink-muted:   #4F665F;
+      --ink-800:     #123F3B;   /* the inverted field */
+      --ink-900:     #0C2B28;
+      --teal:        #154E48;   /* forest: actions */
+      --teal-soft:   #316E59;
+      --teal-light:  #A9CBC3;   /* sage on the inverted field */
+      --teal-wash:   #E4EFED;
+      --action-hover: #316E59;
+      --amber:       #A9CBC3;   /* the accent on ink is sage */
+      --amber-deep:  #8D5413;   /* warm brown for small text */
+      --amber-tint:  #EFF6F5;
+      --amber-line:  rgba(18, 63, 59, 0.18);
+      --on-dark:      #F6FBF9;
+      --on-dark-soft: #D4E0D7;
+      --on-dark-line: rgba(246, 251, 249, 0.2);
       --btn-primary-ink: #FFFFFF;
       --danger:      #A6371F;
-      --focus:       #245F58;
+      --focus:       #154E48;
       --avatar-ring: transparent;
-      --backdrop:    rgba(25, 60, 57, 0.45);
+      --backdrop:    rgba(18, 63, 59, 0.45);
       --shadow-sm:    none;
-      --shadow-sheet: 0 -16px 40px -12px rgba(25, 60, 57, 0.28);
+      --shadow-sheet: 0 -16px 40px -12px rgba(18, 63, 59, 0.28);
       --radius-sm: 4px;
       --radius:    6px;
-      --radius-lg: 10px;
-      --radius-xl: 10px;
-      --font-display: "Newsreader", Georgia, "Times New Roman", serif;
-      --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+      --radius-lg: 14px;
+      --radius-xl: 14px;
+      --font-display: Lora, Georgia, "Times New Roman", serif;
+      --font-body: DM, "Helvetica Neue", Arial, sans-serif;
     }
     [data-theme="dark"] {
       color-scheme: dark;
-      --ground:      #141F1C;
-      --surface:     #1E2C28;
-      --tint:        #22362F;
-      --line:        #35463F;
-      --line-soft:   #2B3A34;
-      --ink:         #EDEBE3;
-      --ink-soft:    #CDD3CC;
-      --ink-muted:   #9FAEA8;
-      --ink-800:     #0B1210;
-      --ink-900:     #070C0B;
-      --teal:        #8FC4AE;
-      --teal-soft:   #A8D5C3;
-      --teal-light:  #8FC4AE;
-      --teal-wash:   #22362F;
-      --action-hover: #A8D5C3;
-      --amber:       #8FC4AE;
-      --amber-deep:  #E0A48E;
-      --amber-tint:  #22362F;
-      --amber-line:  rgba(237, 235, 227, 0.18);
-      --btn-primary-ink: #0E1A16;
+      --ground:      #142522;
+      --surface:     #1B302B;
+      --tint:        #223B35;
+      --line:        #496458;
+      --line-soft:   #31493F;
+      --ink:         #FFFBF3;
+      --ink-soft:    #D4E0D7;
+      --ink-muted:   #A9BEB3;
+      --ink-800:     #0D1B18;
+      --ink-900:     #091311;
+      --teal:        #A6D5BC;
+      --teal-soft:   #B1D7BB;
+      --teal-light:  #A6D5BC;
+      --teal-wash:   #263F38;
+      --action-hover: #B1D7BB;
+      --amber:       #A6D5BC;
+      --amber-deep:  #FBD394;
+      --amber-tint:  #223B35;
+      --amber-line:  rgba(255, 251, 243, 0.18);
+      --btn-primary-ink: #123F3B;
       --danger:      #F0907E;
-      --focus:       #8FC4AE;
-      --avatar-ring: #35463F;
+      --focus:       #A6D5BC;
+      --avatar-ring: #496458;
       --backdrop:    rgba(3, 8, 7, 0.62);
       --shadow-sm:    none;
       --shadow-sheet: 0 -16px 40px -12px rgba(0, 0, 0, 0.6);
@@ -559,6 +559,7 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=8614660123" />
 </head>
 <body class="fg fg--page gm-ai">
 
@@ -567,10 +568,7 @@
 
   <header class="site-header" role="banner">
     <div class="container site-header__inner">
-      <a class="brand" href="/" aria-label="From Little Onward, home">
-        <svg class="brand__mark" viewBox="8 -6 96 96" width="32" height="32" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="11.0" stroke-linecap="round" stroke-linejoin="round"><path d="M16.00,88.00 L16.00,82.00 A44.00,44.00 0 0 1 50.85,38.96"/><path d="M39.00,91.00 L39.00,88.00 A27.00,27.00 0 0 1 66.00,61.00 L78.00,61.00"/></g><path class="brand__leaf" d="M49.35,39.96 C43.58,16.28 74.29,-4.99 95.31,1.39 C94.25,18.80 69.07,42.93 49.35,39.96 Z"/></svg>
-        <span class="brand__name">from little</span><span class="brand__desc">Onward</span>
-      </a>
+      <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
 
       <nav class="nav" aria-label="Primary">
         <button class="nav-toggle" type="button" aria-controls="primary-nav-list" aria-expanded="false" aria-label="Open menu">
@@ -761,10 +759,7 @@
   <footer class="site-footer" role="contentinfo">
     <div class="container site-footer__inner">
       <div class="site-footer__brand">
-        <a class="brand" href="/" aria-label="From Little Onward, home">
-          <svg class="brand__mark" viewBox="8 -6 96 96" width="32" height="32" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="11.0" stroke-linecap="round" stroke-linejoin="round"><path d="M16.00,88.00 L16.00,82.00 A44.00,44.00 0 0 1 50.85,38.96"/><path d="M39.00,91.00 L39.00,88.00 A27.00,27.00 0 0 1 66.00,61.00 L78.00,61.00"/></g><path class="brand__leaf" d="M49.35,39.96 C43.58,16.28 74.29,-4.99 95.31,1.39 C94.25,18.80 69.07,42.93 49.35,39.96 Z"/></svg>
-          <span class="brand__name">from little</span><span class="brand__desc">Onward</span>
-        </a>
+        <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
         <p class="site-footer__line">Every grown-up starts little.</p>
         <p class="site-footer__tag">Science-backed parent education, open to any parent who seeks it.</p>
       </div>
@@ -811,7 +806,7 @@
       </nav>
     </div>
     <div class="container site-footer__close">
-      <p class="site-footer__wordmark" aria-hidden="true">from little <span class="site-footer__wordmark-desc">onward</span></p>
+      <p class="site-footer__wordmark" aria-hidden="true">From Little <em>Onward</em></p>
       <div class="footer-bottom">
         <p>&copy; <span data-year>2026</span> From Little Onward</p><!-- TODO legal: confirm entity name and structure with attorney -->
         <p><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms of use</a> &middot; <a href="/terms-of-sale/">Terms of sale</a></p>
@@ -821,7 +816,7 @@
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=d5fdf5ae8e"></script>
+  <script src="/assets/js/chrome.js?v=bbecc68a41"></script>
 
   <script>
   (function () {

@@ -161,11 +161,11 @@
 /* Typeset labels, used by the Lens plates (lens/ pages). */
 .plate__fig { margin-top: 10px; font-size: 14px; color: var(--ink-muted); }
 .plate__fig b { color: var(--research); font-weight: 600; }
-.label { position: absolute; max-width: 26ch; background: #F8F9FB; color: #193C39; border-radius: var(--radius); padding: 10px 12px; font-size: 14px; line-height: 1.35; pointer-events: auto; opacity: 0; transform: translateY(6px); transition: opacity 360ms ease, transform 360ms ease; transition-delay: calc(var(--i, 0) * 140ms); }
+.label { position: absolute; max-width: 26ch; background: #FFFFFF; color: #123F3B; border-radius: var(--radius); padding: 10px 12px; font-size: 14px; line-height: 1.35; pointer-events: auto; opacity: 0; transform: translateY(6px); transition: opacity 360ms ease, transform 360ms ease; transition-delay: calc(var(--i, 0) * 140ms); }
 html:not(.anim) .label { transition: none; }
 .label b { display: block; font-weight: 600; margin-bottom: 2px; }
-.label::before { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #D2A453; box-shadow: 0 0 0 2px #F8F9FB; left: -18px; top: 12px; }
-.label--note { background: #193C39; color: #EEF3F0; }
+.label::before { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #E3A036; box-shadow: 0 0 0 2px #FFFFFF; left: -18px; top: 12px; }
+.label--note { background: #123F3B; color: #F6FBF9; }
 .label--note::before { display: none; }
 
 @media (max-width: 900px) {
@@ -551,7 +551,3 @@ html:not(.anim) .label { transition: none; }
   .class-finder__grid { grid-template-columns: 1fr; gap: 24px; }
   .class-finder__trust { margin-top: 16px; }
 }
-
-/* The closing band already says the catchphrase, so the footer drops its copy on the homepage. */
-.fg--home .site-footer .site-footer__line { display: none; }
-.fg--home .site-footer .site-footer__line + .site-footer__tag { margin-top: 1.1rem; }

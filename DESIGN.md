@@ -1,119 +1,120 @@
 ---
-name: Growing Minds Science
-description: A developmental-science education for parents of children 0 to 5, set as a living field guide. Cool haze, forest ink, one verdigris action color, sage mist for explanation, research blue for sources, and ordinary moments annotated on request.
+name: From Little Onward
+description: A developmental-science education for parents of children 0 to 5, set as a living field guide. White and pale sage grounds, forest ink, one deep green action color, research blue for sources, a sunrise signature, and watercolor moments with handwritten notes.
 colors:
-  paper: "#F8F9FB"
-  paper-2: "#EDF0F4"
+  paper: "#FFFFFF"
+  paper-2: "#EFF6F5"
   surface: "#FFFFFF"
-  surface-2: "#E6EAF0"
-  ink: "#193C39"
-  ink-soft: "#35504C"
-  ink-muted: "#546965"
+  surface-2: "#E4EFED"
+  ink: "#123F3B"
+  ink-soft: "#405951"
+  ink-muted: "#4F665F"
   ink-700: "#2A3F3B"
-  forest: "#245F58"
-  forest-deep: "#1C4D47"
+  forest: "#154E48"
+  forest-deep: "#316E59"
   on-forest: "#FFFFFF"
-  sage: "#A9C3B2"
-  sage-deep: "#8DAE9A"
-  sage-mist: "#E0EBE5"
-  sage-mist-2: "#CFDFD6"
-  field-ink: "#193C39"
-  field-ink-2: "#214744"
-  on-ink: "#EEF3F0"
-  on-ink-soft: "#C9D0CB"
-  on-ink-muted: "#9FAEA8"
+  sage: "#C9DFDA"
+  sage-deep: "#A9CBC3"
+  sage-mist: "#EFF6F5"
+  sage-mist-2: "#DBEAE7"
+  field-ink: "#123F3B"
+  field-ink-2: "#1C4F4A"
+  on-ink: "#F6FBF9"
+  on-ink-soft: "#D4E0D7"
+  on-ink-muted: "#B1C9BF"
   research: "#426B91"
-  note-warm: "#C46C4D"
-  clay-text: "#9E5236"
-  note-amber: "#D2A453"
-  border: "#CCD3DC"
-  border-soft: "#DFE4EA"
+  note-warm: "#CC8329"
+  clay-text: "#8D5413"
+  note-amber: "#E3A036"
+  border: "#CBDCD9"
+  border-soft: "#DDE8E6"
   danger: "#A6371F"
   success: "#2F6B4A"
 typography:
   display:
-    fontFamily: "Newsreader, Newsreader Fallback, Georgia, Times New Roman, serif"
+    fontFamily: "Lora, Georgia, Times New Roman, serif"
     fontSize: "clamp(3.25rem, 2rem + 5.2vw, 7rem)"
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 0.96
     letterSpacing: "-0.025em"
   headline:
-    fontFamily: "Newsreader, Newsreader Fallback, Georgia, Times New Roman, serif"
+    fontFamily: "Lora, Georgia, Times New Roman, serif"
     fontSize: "clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem)"
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 0.98
     letterSpacing: "-0.025em"
   title:
-    fontFamily: "Newsreader, Newsreader Fallback, Georgia, Times New Roman, serif"
+    fontFamily: "Lora, Georgia, Times New Roman, serif"
     fontSize: "clamp(2.125rem, 1.4rem + 2.8vw, 3.75rem)"
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 1.02
     letterSpacing: "-0.02em"
   subhead:
-    fontFamily: "Newsreader, Newsreader Fallback, Georgia, Times New Roman, serif"
+    fontFamily: "Lora, Georgia, Times New Roman, serif"
     fontSize: "clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem)"
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 1.1
     letterSpacing: "-0.02em"
   row-name:
-    fontFamily: "Newsreader, Newsreader Fallback, Georgia, Times New Roman, serif"
+    fontFamily: "Lora, Georgia, Times New Roman, serif"
     fontSize: "clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem)"
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 1.15
     letterSpacing: "-0.01em"
   statement:
-    fontFamily: "Newsreader, Newsreader Fallback, Georgia, Times New Roman, serif"
+    fontFamily: "Lora, Georgia, Times New Roman, serif"
     fontSize: "clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)"
     fontWeight: 400
     lineHeight: 1.3
     letterSpacing: "-0.01em"
   lead:
-    fontFamily: "Inter, DM Sans Fallback, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "DM Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(1.125rem, 1rem + 0.5vw, 1.375rem)"
     fontWeight: 400
     lineHeight: 1.45
     letterSpacing: "normal"
   body:
-    fontFamily: "Inter, DM Sans Fallback, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "DM Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem)"
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: "normal"
   article:
-    fontFamily: "Inter, DM Sans Fallback, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "DM Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.7
     letterSpacing: "normal"
   meta:
-    fontFamily: "Inter, DM Sans Fallback, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "DM Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "normal"
   label:
-    fontFamily: "Inter, DM Sans Fallback, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "DM Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "15px"
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.4
     letterSpacing: "0"
   small:
-    fontFamily: "Inter, DM Sans Fallback, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "DM Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.45
     letterSpacing: "normal"
   button:
-    fontFamily: "Inter, DM Sans Fallback, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "DM Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "1rem"
-    fontWeight: 500
+    fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "normal"
 rounded:
   none: "0"
   sm: "4px"
   md: "6px"
-  lg: "10px"
+  lg: "14px"
+  full: "999px"
 spacing:
   gutter: "clamp(16px, 4vw, 56px)"
   container: "1320px"
@@ -130,7 +131,7 @@ components:
     backgroundColor: "{colors.forest}"
     textColor: "{colors.on-forest}"
     typography: "{typography.button}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.full}"
     padding: "0 1.25rem"
     height: "48px"
   button-primary-hover:
@@ -140,7 +141,7 @@ components:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
     typography: "{typography.button}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.full}"
     padding: "0 1.25rem"
     height: "48px"
   button-paper-hover:
@@ -150,7 +151,7 @@ components:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
     typography: "{typography.button}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.full}"
     padding: "0 1.25rem"
     height: "48px"
   button-quiet-hover:
@@ -171,7 +172,7 @@ components:
   chip:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.full}"
     padding: "8px 14px"
     height: "44px"
   input:
@@ -236,7 +237,7 @@ components:
   crisis-line:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.full}"
     padding: "6px 14px"
     height: "44px"
   confirm:
@@ -252,7 +253,28 @@ components:
     backgroundColor: "{colors.ink}"
 ---
 
-# Design System: Growing Minds Science
+# Design System: From Little Onward
+
+## The sunrise brand (December 2026): read this first
+
+The brand is From Little Onward, with the sunrise signature. The values at the top of this file are current. The sections below were written for the look before it, and their layout, spacing, components and rules still hold. Where one of them names an older value, use this one:
+
+| Where a section says | Use |
+| --- | --- |
+| Growing Minds Science, the leaf mark, the "from little ONWARD" lockup | From Little Onward and the sunrise signature: `assets/flo/signature-color.svg`, `signature-dark.svg` on dark |
+| Newsreader | Lora. It ships in one weight, 400 (and italic), so headings are never bold |
+| Inter | DM Sans, at 400 and 700. A 500 shows as 400 and a 600 as 700 |
+| Haze ground | White, with pale sage (`#EFF6F5`) for every second band |
+| Verdigris | Forest (`#154E48`), with leaf (`#316E59`) on hover |
+| Clay and ochre marks | Gold (`#E3A036`), and brown (`#8D5413`) for small warm text |
+| 6px buttons and chips | Fully round. Taller choices take 14px |
+| 10px panels and photographs | 14px |
+| The dark ink footer | Pale sage, with the signature |
+| Photographs only, no illustration | The homepage uses the watercolors, with handwritten notes in Caveat. Class pages keep their photographs |
+
+**Where it lives.** Inner pages load `assets/css/brand-sunrise.css` last; it resets the shared values and leaves page layouts alone. The homepage loads `assets/css/flo-home.css` instead. The class app keeps the same values in `nsc/app/globals.css`. A color change goes in all three. The homepage has the same header and footer as every other page, and `flo-home.css` repeats how `brand-sunrise.css` styles them, so a change to either goes in both.
+
+**In the dark theme** the ground is `#142522`, bands are `#1B302B`, type is `#FFFBF3` and the action color lifts to `#A6D5BC`.
 
 ## Overview
 
@@ -262,7 +284,7 @@ The site reads like a well-made field guide to the first five years. An ordinary
 
 The ground is haze, a near-white with a faint cool blue cast, and every word is forest ink. One deep verdigris green does all the acting (buttons, links, chosen options, focus), sage mist holds anything that explains, and a single inverted ink field closes each page with one statement and one action before the footer continues on the same field. Nothing lifts. Surfaces separate by a tone step or a 1px rule, corners are calm (6px on controls, 10px on panels and photographs), and the warm accents (clay, ochre) appear only at the size of an annotation mark.
 
-The tone is calm and collegiate, warm but not sentimental. Photographs are observational and real or absent; there is no stock imagery and no decorative illustration filling space. The visual test, from the brand guidelines: the page should still read as Growing Minds Science with the logo removed.
+The tone is calm and collegiate, warm but not sentimental. Photographs are observational and real or absent; there is no stock imagery and no decorative illustration filling space. The visual test, from the brand guidelines: the page should still read as From Little Onward with the logo removed.
 
 **Key Characteristics:**
 - Haze ground, forest ink type, one verdigris action color, sage mist for explanatory panels.

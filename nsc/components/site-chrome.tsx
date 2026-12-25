@@ -7,26 +7,19 @@ import { ThemeToggle } from "@/components/theme-toggle";
  * as one site. Links point at the main site through `sitePath`.
  */
 
-/** The mark: arcs in currentColor, the leaf in its own fill (brand-mark.md). */
-export function SiteMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="8 -6 96 96" width={32} height={32} aria-hidden="true" focusable="false" className={`site-mark ${className ?? ""}`}>
-      <g fill="none" stroke="currentColor" strokeWidth={11.0} strokeLinecap="round" strokeLinejoin="round">
-        <path d="M16.00,88.00 L16.00,82.00 A44.00,44.00 0 0 1 50.85,38.96" />
-        <path d="M39.00,91.00 L39.00,88.00 A27.00,27.00 0 0 1 66.00,61.00 L78.00,61.00" />
-      </g>
-      <path className="site-mark__leaf" d="M49.35,39.96 C43.58,16.28 74.29,-4.99 95.31,1.39 C94.25,18.80 69.07,42.93 49.35,39.96 Z" />
-    </svg>
-  );
-}
-
-/** The wordmark lockup: the mark, "from little" in Newsreader, a tracked ONWARD in Inter. */
+/**
+ * The sunrise signature, the same two files as the main site's header and
+ * footer: one for light grounds, one for the dark theme (globals.css shows the
+ * right one). Plain <img>: Next does not add the basePath to it, so the path
+ * carries /nsc.
+ */
 export function SiteWordmark({ href, label = "From Little Onward, home" }: { href: string; label?: string }) {
   return (
-    <a href={href} aria-label={label} className="site-wordmark inline-flex min-h-11 items-center gap-[0.6em] no-underline">
-      <SiteMark className="size-8 shrink-0" />
-      <span className="font-display text-[1.35rem] font-medium leading-none tracking-[-0.01em]">from little</span>
-      <span className="site-wordmark__desc relative top-[0.22em] font-body text-[11px] font-medium uppercase tracking-[0.32em]">Onward</span>
+    <a href={href} aria-label={label} className="site-wordmark inline-flex min-h-11 w-[clamp(196px,18vw,236px)] shrink-0 items-center no-underline">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/nsc/brand/signature-color.svg" alt="" width={294} height={46} className="site-wordmark__light h-auto w-full" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/nsc/brand/signature-dark.svg" alt="" width={294} height={46} className="site-wordmark__dark h-auto w-full" />
     </a>
   );
 }
@@ -86,20 +79,20 @@ const LEGAL_LINKS: [string, string][] = [
 ];
 
 const FOOTER_LINK =
-  "inline-flex min-h-11 items-center text-on-dark-soft underline decoration-transparent decoration-1 underline-offset-[0.35em] transition-colors hover:text-on-dark hover:decoration-current";
+  "inline-flex min-h-11 items-center text-ink-soft underline decoration-transparent decoration-1 underline-offset-[0.35em] transition-colors hover:text-ink-deep hover:decoration-current";
 
-/** The site footer: the inverted field, the wordmark, the main site's sections, and the one disclaimer. */
+/** The site footer: a pale sage band, the wordmark, the main site's sections, and the one disclaimer. */
 export function SiteFooter() {
   return (
-    <footer className="site-footer ink-band bg-ink-900 text-on-dark-soft print:hidden">
+    <footer className="site-footer border-t border-line bg-band text-ink-soft print:hidden">
       <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
         <div className="flex flex-col gap-4">
           <SiteWordmark href={sitePath("/")} />
           <div className="flex flex-col gap-1.5">
-            <p className="max-w-[30ch] font-display text-[1.1875rem] leading-snug text-on-dark">
+            <p className="max-w-[30ch] font-display text-[1.1875rem] leading-snug text-ink-deep">
               Every grown-up starts little.
             </p>
-            <p className="max-w-[30ch] text-[0.9375rem] text-on-dark-soft">
+            <p className="max-w-[30ch] text-[0.9375rem] text-ink-soft">
               Science-backed parent education, open to any parent who seeks it.
             </p>
           </div>
@@ -107,7 +100,7 @@ export function SiteFooter() {
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3">
           {FOOTER_COLS.map(([heading, links]) => (
             <div key={heading}>
-              <h2 className="font-body text-[0.9375rem] font-semibold tracking-normal text-on-dark">{heading}</h2>
+              <h2 className="font-body text-[0.9375rem] font-semibold tracking-normal text-ink-deep">{heading}</h2>
               <ul className="mt-2">
                 {links.map(([label, path]) => (
                   <li key={path}><a href={sitePath(path)} className={FOOTER_LINK}>{label}</a></li>
@@ -117,7 +110,7 @@ export function SiteFooter() {
           ))}
         </nav>
       </div>
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-white/15 px-4 py-4 text-xs text-on-dark-muted sm:px-6">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line px-4 py-4 text-xs text-ink-muted sm:px-6">
         {/* TODO legal: confirm entity name and structure with attorney */}
         <p>&copy; 2026 From Little Onward &middot; Educational content only. Not medical or psychological advice.</p>
         <p className="flex flex-wrap gap-x-4">
