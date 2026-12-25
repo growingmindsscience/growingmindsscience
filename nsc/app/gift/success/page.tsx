@@ -17,7 +17,7 @@ export default async function GiftSuccessPage({
     <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-8 px-6 py-16 text-center">
       <div>
         <h1 className="text-3xl font-semibold text-ink-deep">
-          Thank you &mdash; the gift is ready
+          Thank you. The gift is ready.
         </h1>
       </div>
 
@@ -29,7 +29,7 @@ export default async function GiftSuccessPage({
           </p>
           <p className="mt-4 text-ink">
             We&rsquo;ve emailed it to you as well. Print a card to hand over, or
-            just pass along the code &mdash; the family redeems it whenever
+            just pass along the code. The family redeems it whenever
             they&rsquo;re ready.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
@@ -47,7 +47,7 @@ export default async function GiftSuccessPage({
       ) : (
         <Card>
           <p className="text-ink">
-            Your payment went through. The code is being created &mdash; check
+            Your payment went through. The code is being created. Check
             your email in a moment, or refresh this page.
           </p>
         </Card>

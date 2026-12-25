@@ -519,27 +519,6 @@
   background: #0A1016;
 }
 .site-footer :focus-visible { outline-color: #7FC4BC; }
-/* The name returns at full width to close the page: a designed end, not a sitemap. */
-.site-footer .site-footer__wordmark {
-  margin: clamp(2.5rem, 7vw, 5rem) 0 0;
-  max-width: none;
-  font-family: var(--chrome-display);
-  font-weight: 600;
-  font-size: clamp(2.4rem, 7.4vw, 7.4rem);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-  color: #FFFFFF;
-  text-wrap: balance;
-}
-.site-footer .site-footer__wordmark-desc {
-  display: block;
-  font-family: var(--chrome-body);
-  font-weight: 500;
-  font-size: clamp(0.8rem, 1.6vw, 1.4rem);
-  letter-spacing: 0.42em;
-  text-transform: uppercase;
-  margin-top: 0.5em;
-}
 .site-footer .site-footer__inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
@@ -628,6 +607,7 @@
   line-height: 1.5;
 }
 .site-footer .footer-bottom p { margin: 0; color: inherit; font-size: inherit; max-width: none; }
+.site-footer .footer-legal { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 .site-footer .footer-bottom a {
   color: var(--chrome-on-dark-soft);
   text-decoration: underline;

@@ -60,7 +60,7 @@ const RIGHT_NOW = "/tools/right-now";
 function verdict(it) {
   if (it.type !== "claim") return "";
   const c = claimOf(it);
-  return `<p class="ex-verdict"><span class="ex-grade ${gradeClass(c.grade_strength)}">${txt(claimsArtifact.strength_labels[c.grade_strength])}</span> <span aria-hidden="true">&middot;</span> ${txt(c.verdict_label)}</p>`;
+  return `<p class="ex-verdict"><span class="ex-grade ${gradeClass(c.grade_strength)}">${txt(claimsArtifact.strength_labels[c.grade_strength])}.</span> ${txt(c.verdict_label)}</p>`;
 }
 // The compact form, for the topic index: the grade stays beside the type, the verdict sentence
 // waits on the claim's own page.
@@ -68,7 +68,8 @@ function links(items, pad) {
   const grade = (it) => {
     if (it.type !== "claim") return "";
     const c = claimOf(it);
-    return ` <span aria-hidden="true">&middot;</span> <span class="ex-grade ${gradeClass(c.grade_strength)}">${txt(claimsArtifact.strength_labels[c.grade_strength])}</span>`;
+    const label = claimsArtifact.strength_labels[c.grade_strength];
+    return `: <span class="ex-grade ${gradeClass(c.grade_strength)}">${txt(label.charAt(0).toLowerCase() + label.slice(1))}</span>`;
   };
   return `${I(pad)}<ul class="ex-links">\n` + sorted(items).map((it) =>
     `${I(pad + 2)}<li><a href="${esc(it.href)}">${title(it)}</a><span class="ex-type">${txt(d.types[it.type])}${grade(it)}</span></li>`
@@ -120,7 +121,7 @@ function gate() {
       <div class="hb-container">
         <div class="ex-title__head" data-rise>
           <h1 class="hb-display">How old is your child?</h1>
-          <p class="hb-lead">A lot of what helps depends on age. Pick a period, and you will find the moments and topics that matter in it.</p>
+          <p class="hb-lead">A lot of what helps depends on age. Pick one to see the moments and topics that go with it.</p>
         </div>
       </div>
 ${ageLine(null)}
@@ -129,13 +130,13 @@ ${ageLine(null)}
       <div class="hb-container ex-row">
         <div class="ex-row__head" data-rise>
           <h2 class="hb-display" id="any-heading">For any age</h2>
-          <p>Pages written for every period, from birth to five.</p>
+          <p>These work at every age, from birth to five.</p>
         </div>
 ${list(allAges, 8)}
       </div>
     </section>
-${close("Go deeper, one age at a time.",
-  "The classes explain the why. Four classes are open, one for each window of the first five years and one for the whole family, $49 each with lifetime access.",
+${close("If you want to go deeper",
+  "The classes spend more time on why children do what they do at each age. There&rsquo;s one for babies, one for toddlers, one for preschoolers and one for the whole family. Each is $49, with lifetime access.",
   `<a class="hb-btn hb-btn--paper" href="/classes/">Browse the classes</a><a class="hb-btn hb-btn--quiet" href="${RIGHT_NOW}">It&rsquo;s hard right now</a>`)}`;
 }
 
@@ -179,8 +180,8 @@ ${rows}
 // Lens page's own (lens/leaving-the-playground.html): the meta line, the lead, the four steps and
 // their questions, and one of its Observe labels on the plate. Keep them in step with that page.
 const LENS = {
-  meta: "A Developmental Lens &middot; 18 months to 4 years",
-  lead: "An ordinary moment every parent of a toddler knows, read through the Developmental Lens: what we see, what may be developing, what that changes, and what to notice next time.",
+  meta: "For 18 months to 4 years",
+  lead: "Go through one hard moment step by step: what you see, what may be developing, what you could do, and what to notice next time.",
   steps: [
     ["Observe", "What are we actually seeing?"],
     ["Understand", "What might be developing beneath the surface?"],
@@ -258,7 +259,7 @@ ${lens ? lensDoor(lens) + "\n" : ""}    <section class="hub-sec hub-sec--white e
       <div class="hb-container">
         <div class="ex-sec__head" data-rise>
           <h2 class="hb-display ex-sec__title" id="moments-heading">Moments at this age</h2>
-          <p class="ex-sec__lede">Situations you would recognize, and the pages that start from them. In the middle of one now? <a href="${RIGHT_NOW}">It&rsquo;s hard right now</a> gives a calm next step in two minutes.</p>
+          <p class="ex-sec__lede">Situations you&rsquo;ll probably recognize, and pages that help with them. If you&rsquo;re in the middle of one now, <a href="${RIGHT_NOW}">It&rsquo;s hard right now</a> gives you a next step in two minutes.</p>
         </div>
 ${momentRows}
       </div>
@@ -267,15 +268,15 @@ ${momentRows}
       <div class="hb-container">
         <div class="ex-sec__head" data-rise>
           <h2 class="hb-display ex-sec__title" id="topics-heading">More by topic</h2>
-          <p class="ex-sec__lede">One thread at a time, for this period, without the pages above.</p>
+          <p class="ex-sec__lede">Everything else for this age.</p>
         </div>
         <div class="ex-topics">
 ${topicRows.join("\n")}
         </div>
       </div>
     </section>` : ""}
-${close("Go deeper into this age.",
-  `The class for this period, ${txt(cls.title.replace(/,.*$/, ""))}, explains the why in short, self-paced lessons built from the research. $49 one time, with lifetime access.`,
+${close("If you want to go deeper",
+  `The class for this age, ${txt(cls.title.replace(/,.*$/, ""))}, explains why in short, self-paced lessons based on the research. It&rsquo;s $49 once, with lifetime access.`,
   `<a class="hb-btn hb-btn--paper" href="${esc(s.class)}">See the class</a><a class="hb-btn hb-btn--quiet" href="${RIGHT_NOW}">It&rsquo;s hard right now</a>`)}`;
 }
 

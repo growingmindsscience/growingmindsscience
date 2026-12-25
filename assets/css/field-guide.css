@@ -169,12 +169,9 @@ html:has(> body.fg) { scrollbar-color: var(--sage-deep) var(--paper); }
   .fg .site-header .nav__list { border-bottom: 0; background: var(--paper); height: calc(100dvh - var(--header-h)); padding: 0.5rem var(--fg-chrome-gutter) calc(1.5rem + env(safe-area-inset-bottom)); }
 }
 
-/* Footer: columns above, the wordmark below, on the same ink field as the close. */
+/* Footer: the logo and columns, then one line of fine print. */
 .fg .site-footer {
-  display: grid; grid-template-rows: auto 1fr auto;
-  /* A gap between the links and the wordmark when the links outgrow the 70svh floor (phones). */
-  row-gap: clamp(2.5rem, 6vw, 4rem);
-  min-height: 70svh;
+  display: grid; row-gap: clamp(2rem, 4vw, 3rem);
   padding: 2.5rem 0 1.5rem;
   background: var(--field-ink);
   color: var(--on-ink);
@@ -191,36 +188,21 @@ html:has(> body.fg) { scrollbar-color: var(--sage-deep) var(--paper); }
 .fg .site-footer .footer-list a { font-family: var(--font-body); font-size: var(--step-body); }
 .fg .site-footer .footer-list a { color: var(--on-ink-soft); }
 .fg .site-footer .footer-list a:hover { color: var(--on-ink); }
-.fg .site-footer .site-footer__close { grid-row: 3; align-self: end; }
-.fg .site-footer .site-footer__wordmark {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--step-display);
-  line-height: 0.95;
-  letter-spacing: var(--display-tracking);
-  color: var(--on-ink);
-  white-space: nowrap;
-  margin-left: -0.04em;
-}
 .fg .site-footer .site-footer__nav > div { min-width: 0; }
 .fg .site-footer .footer-list a { overflow-wrap: anywhere; }
 .fg .site-footer .footer-bottom {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem;
-  margin-top: 1.25rem; padding-top: 0; border-top: 0;
+  margin-top: 0; padding-top: 0; border-top: 0;
   color: var(--on-ink-muted); font-family: var(--font-body); font-size: var(--step-small); /* fine print is Inter (the Two Hands Rule) */
 }
 .fg .site-footer .footer-bottom p { margin: 0; }
 .fg .site-footer :focus-visible { outline-color: var(--on-ink); }
-/* Below 1180px the wordmark sits above the columns, so four columns keep room for "Communication Snapshot". */
+/* Below 1180px the logo sits above the columns, so four columns keep room for "Communication Snapshot". */
 @media (max-width: 1180px) {
   .fg .site-footer .site-footer__inner { grid-template-columns: 1fr; gap: 2rem; }
 }
 @media (max-width: 900px) {
   .fg .site-footer .site-footer__nav { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
-}
-@media (max-width: 600px) {
-  .fg .site-footer .site-footer__wordmark { white-space: normal; font-size: clamp(2rem, 12.6vw, 3.2rem); text-wrap: balance; }
 }
 
 /* =========================================================

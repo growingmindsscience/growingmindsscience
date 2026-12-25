@@ -14,8 +14,6 @@
 .pl-sec, .pl-row { scroll-margin-top: calc(var(--header-h, 72px) + 16px); }
 .pl-terms { display: grid; gap: 10px; margin-top: 16px; max-width: 38ch; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
 .pl-terms b { font-weight: 600; color: var(--ink); }
-/* The two links travel together, so a line never starts or ends on the dot between them. */
-.pl-terms__pair { white-space: nowrap; }
 @media (min-width: 861px) { .hub-split--stack .pl-terms { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; } }
 .pl-list { display: grid; }
 .pl-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "body price" "act act"; gap: 16px 24px; padding-block: 24px; border-top: 1px solid var(--border-soft); align-items: start; }

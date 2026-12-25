@@ -20,7 +20,7 @@
     get('.painting.together').hidden=!shared;
     get('.explain p:first-child').hidden=shared;
     get('.explain p:last-child').hidden=!shared;
-    follow.querySelector('.action-label').textContent=shared ? 'See the first glance' : 'What could I say back?';
+    follow.querySelector('.action-label').textContent=shared ? 'Back to the first picture' : 'What could I say back?';
   }
   follow.addEventListener('click',()=>showResponse(get('.painting.together').hidden));
 
@@ -56,16 +56,15 @@
   disclosure('q');
   disclosure('age');
 
-  function roomChange(interactive=false){
+  function roomChange(){
     all('[data-age]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.age===age));
     all('[data-obj]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.obj===object));
     all('[data-case]').forEach(n=>n.hidden=n.dataset.case!==String(object)+String(age));
-    all('[data-effect]').forEach(n=>n.toggleAttribute('hidden',!interactive || +n.dataset.effect!==object*3+age));
     // Each stage button names the idea it will show for the selected object.
     all('[data-title]').forEach((t,stage)=>{t.textContent=get(`[data-case="${object}${stage}"] h3`).textContent.replace(/\.$/,'')});
   }
-  all('[data-age]').forEach(b=>b.addEventListener('click',()=>{age=+b.dataset.age;roomChange(true)}));
-  all('[data-obj]').forEach(b=>b.addEventListener('click',()=>{object=+b.dataset.obj;roomChange(true)}));
+  all('[data-age]').forEach(b=>b.addEventListener('click',()=>{age=+b.dataset.age;roomChange()}));
+  all('[data-obj]').forEach(b=>b.addEventListener('click',()=>{object=+b.dataset.obj;roomChange()}));
 
   function display(key,focus=true) {
     const page=pages.find(p=>p.id===key);

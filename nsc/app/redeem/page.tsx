@@ -50,8 +50,8 @@ export default async function RedeemPage({
       ) : (
         <Card className="text-center">
           <p className="text-ink">
-            First, sign in or create a free account for your child &mdash; the
-            gift unlocks on that account, yours for good.
+            First, sign in or create a free account for your child. The
+            gift unlocks on that account, and it&rsquo;s yours for good.
           </p>
           <div className="mt-4 flex justify-center gap-3">
             <Link

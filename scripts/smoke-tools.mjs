@@ -204,7 +204,7 @@ try {
   ok(await page.locator('[data-gms-shelf] a[href="/tools/right-now#meltdown"]').count() > 0, 'hub: "Open tool" reopens the saved answer');
   ok(await page.locator('[data-gms-shelf-link]:not([hidden])').count() > 0, 'hub: "Saved for you" shortcut is shown');
   ok(await page.locator('[data-gms-shelf] .gms-shelf__seq li').count() === 3, 'hub: a saved right-now answer keeps its 3 steps');
-  ok(await page.locator('[data-gms-tool-list] .row__meta', { hasText: 'Meltdown decoder' }).count() === 1, 'hub: guide rows say what each guide does');
+  ok(await page.locator('[data-gms-tool-list] .row__desc', { hasText: 'nervous system during a tantrum' }).count() === 1, 'hub: guide rows say what each guide does');
   ok(await page.locator('a[href$="ask-the-research.html"]').count() === 0, 'hub: no stray .html link');
 
   // Print pocket card: the card is lifted to <body> and prints on a single page

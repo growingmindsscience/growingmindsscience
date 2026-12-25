@@ -680,11 +680,11 @@
   function fmtChildLabel(child) {
     var name = child.name || "Your child";
     var band = profile.ageBand(child);
-    if (band) return name + " · " + band.label;
+    if (band) return name + ", " + band.label;
     var months = profile.ageInMonths(child);
     if (months != null && months > 36) {
       var years = Math.floor(months / 12);
-      return name + " · " + years + (years === 1 ? " year" : " years");
+      return name + ", " + years + (years === 1 ? " year" : " years");
     }
     return name;
   }

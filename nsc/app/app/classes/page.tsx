@@ -6,7 +6,6 @@ import { getEntitlementSummary } from "@/lib/entitlements.server";
 import { sitePath } from "@/lib/site";
 import { Card, LinkButton, buttonClasses } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
-import { Eyebrow } from "@/components/class-chrome";
 import { startInfantClassCheckout } from "./infant/actions";
 import { startPreschoolClassCheckout } from "./preschool/actions";
 import { startFamilyClassCheckout } from "./family/actions";
@@ -84,8 +83,8 @@ export default async function MyClassesPage({ searchParams }: {
               const lead = journey.watchedSeconds > 0 ? "Pick up where you left off" : journey.status === "not-started" ? "Start here" : "Up next";
               return (
                 <Card key={slug} className="flex flex-col">
-                  <Eyebrow>{course.ages} · Lifetime access</Eyebrow>
-                  <h3 className="mt-1 text-xl text-ink-deep">{course.shortTitle}</h3>
+                  <h3 className="text-xl text-ink-deep">{course.shortTitle}</h3>
+                  <p className="mt-1 text-sm text-ink-muted">{course.ages}. Lifetime access.</p>
                   {next ? (
                     <p className="mt-3 text-ink">
                       <span className="block text-sm text-ink-muted">{lead}</span>
@@ -146,8 +145,7 @@ export default async function MyClassesPage({ searchParams }: {
           {bundleOpen && (
             <Card className="flex flex-col gap-1 border-2 border-teal sm:flex-row sm:items-center sm:gap-6">
               <div className="flex-1">
-                <Eyebrow>Our pick · Birth to age 5, without the family class</Eyebrow>
-                <h3 className="mt-2 text-xl text-ink-deep">{CLASS_BUNDLE.title}</h3>
+                <h3 className="text-xl text-ink-deep">{CLASS_BUNDLE.title}</h3>
                 <p className="mt-1 text-sm text-ink-soft">
                   Birth to 12 months, Toddler years, and Preschool years, ready as your child grows.
                   Ask the research is included, with a fair-use limit of {CLASS_AI_FAIR_USE_PER_DAY} questions a day.
@@ -167,8 +165,7 @@ export default async function MyClassesPage({ searchParams }: {
           {allFourOpen && (
             <Card className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
               <div className="flex-1">
-                <Eyebrow>Birth to age 5, plus the family class</Eyebrow>
-                <h3 className="mt-2 text-xl text-ink-deep">{CLASS_BUNDLE_FOUR.title}</h3>
+                <h3 className="text-xl text-ink-deep">{CLASS_BUNDLE_FOUR.title}</h3>
                 <p className="mt-1 text-sm text-ink-soft">
                   The three age classes plus Family systems and stress, ready as your child grows.
                   Ask the research is included, with a fair-use limit of {CLASS_AI_FAIR_USE_PER_DAY} questions a day.
@@ -190,9 +187,8 @@ export default async function MyClassesPage({ searchParams }: {
               const course = CLASS_COURSES[slug];
               return (
                 <Card key={slug} className="flex flex-col">
-                  <Eyebrow>{course.ages}</Eyebrow>
-                  <h3 className="mt-2 text-xl text-ink-deep">{course.shortTitle}</h3>
-                  <p className="mt-1 text-sm text-ink-soft">{course.blurb}</p>
+                  <h3 className="text-xl text-ink-deep">{course.shortTitle}</h3>
+                  <p className="mt-1 text-sm text-ink-soft">{course.ages}. {course.blurb}</p>
                   <p className="mt-4 text-ink">
                     <span className="font-[family-name:var(--font-display)] text-2xl font-semibold text-ink-deep">{course.priceDisplay}</span>
                     <span className="ml-2 text-sm text-ink-muted">one payment, lifetime access. {CLASS_REFUND_POLICY}</span>
@@ -218,14 +214,11 @@ export default async function MyClassesPage({ searchParams }: {
         <h2 id="also-heading" className="text-xl text-ink-deep">Also in your account</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <Card className="flex flex-col">
-            <Eyebrow>Ask the research</Eyebrow>
-            <h3 className="mt-2 text-lg text-ink-deep">
-              {summary.unlimitedAi ? "Included with your class" : `${FREE_AI_QUESTIONS_PER_DAY} free questions a day`}
-            </h3>
+            <h3 className="text-lg text-ink-deep">Ask the research</h3>
             <p className="mt-1 text-sm text-ink-soft">
               {summary.unlimitedAi
                 ? `Ask the research, the AI tool, is included with your class, with a fair-use limit of ${CLASS_AI_FAIR_USE_PER_DAY} questions a day. Stay signed in to use it.`
-                : "Ask about your child's development any time. The free allowance resets each day."}
+                : `You get ${FREE_AI_QUESTIONS_PER_DAY} free questions a day. Ask about your child's development any time. The free allowance resets each day.`}
             </p>
             <div className="mt-auto pt-5">
               <a href={sitePath("/tools/ask-the-research")} className={buttonClasses("ghost", "sm", "border border-line")}>
@@ -235,9 +228,8 @@ export default async function MyClassesPage({ searchParams }: {
           </Card>
           {summary.membership && (
             <Card className="flex flex-col">
-              <Eyebrow>Membership</Eyebrow>
-              <h3 className="mt-2 text-lg text-ink-deep">Active</h3>
-              <p className="mt-1 text-sm text-ink-soft">Includes unlimited Ask the research and Tallykin.</p>
+              <h3 className="text-lg text-ink-deep">Membership</h3>
+              <p className="mt-1 text-sm text-ink-soft">Your membership is active. It includes unlimited Ask the research and Tallykin.</p>
               <div className="mt-auto pt-5">
                 <LinkButton href="/app/classes/account" variant="ghost" size="sm" className="border border-line">Manage in Account</LinkButton>
               </div>
@@ -245,9 +237,8 @@ export default async function MyClassesPage({ searchParams }: {
           )}
           {summary.numberPath && (
             <Card className="flex flex-col">
-              <Eyebrow>Tallykin</Eyebrow>
-              <h3 className="mt-2 text-lg text-ink-deep">Full access</h3>
-              <p className="mt-1 text-sm text-ink-soft">The early-math check-in, games, and weekly plans.</p>
+              <h3 className="text-lg text-ink-deep">Tallykin</h3>
+              <p className="mt-1 text-sm text-ink-soft">You have full access to the early-math check-in, games, and weekly plans.</p>
               <div className="mt-auto pt-5">
                 <LinkButton href="/app" variant="ghost" size="sm" className="border border-line">Open Tallykin</LinkButton>
               </div>

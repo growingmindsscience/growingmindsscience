@@ -43,7 +43,7 @@ export default async function GiftPage({
         </p>
         <form action={startGiftCheckout}>
           <SubmitButton className="mt-5" pendingLabel="Opening checkout…">
-            Buy a gift &middot; {PRICE_DISPLAY}
+            Buy a gift, {PRICE_DISPLAY}
           </SubmitButton>
         </form>
         {error && (

@@ -157,7 +157,7 @@ export function BundleWelcome({ title = CLASS_BUNDLE.title, state, starts }: {
                 <strong className="block font-semibold text-ink-deep">{course.shortTitle}</strong>
                 <span className="block text-sm text-ink-muted">{course.ages}</span>
               </span>
-              <LinkButton size="sm" href={firstLessonSlug ? lessonPath(firstLessonSlug, courseSlug) : `/app/classes/${courseSlug}`}>
+              <LinkButton size="sm" className="shrink-0 whitespace-nowrap" href={firstLessonSlug ? lessonPath(firstLessonSlug, courseSlug) : `/app/classes/${courseSlug}`}>
                 {firstLessonSlug ? "Start lesson 1" : "Open class"}
               </LinkButton>
             </li>

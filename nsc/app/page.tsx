@@ -90,11 +90,11 @@ export default async function Home() {
           How it works
         </h2>
         <div className="mt-2 grid gap-4 sm:grid-cols-3">
-          {STEPS.map((s, i) => (
+          {STEPS.map((s) => (
             <Card key={s.title}>
-              <p className="mb-2 text-[0.9375rem] font-semibold text-amber-deep">
-                {i + 1} · {s.title}
-              </p>
+              <h3 className="mb-2 text-[0.9375rem] font-semibold text-ink-deep">
+                {s.title}
+              </h3>
               <p className="text-sm leading-relaxed text-ink">{s.body}</p>
             </Card>
           ))}
@@ -217,7 +217,7 @@ export default async function Home() {
           </p>
           <div className="mx-auto my-5 h-px w-24 bg-sea-glass" />
           <p className="text-[0.9375rem] font-semibold text-amber-deep">
-            The whole thing · {PRICE} once
+            The whole thing, {PRICE} once
           </p>
           <p className="mt-1 text-ink">
             Every game matched to the exact rung, the whole week of prompts

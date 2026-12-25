@@ -3,7 +3,6 @@ import { PurchaseTerms } from "@/components/purchase-terms";
 import { requireClassAuth } from "@/lib/auth";
 import { classSalesOpen, hasClassAccess, progressForUser, publishedLessons } from "@/lib/classes.server";
 import { CLASS_AI_FAIR_USE_PER_DAY, TODDLER_COURSE } from "@/lib/classes";
-import { Eyebrow } from "@/components/class-chrome";
 import { ClassOutline, ClassResume } from "@/components/class-outline";
 import { Card, Button } from "@/components/ui";
 import { startClassCheckout } from "./actions";
@@ -26,9 +25,8 @@ export default async function ToddlerClassPage({ searchParams }: {
     <main className="mx-auto flex max-w-3xl flex-col gap-7 px-6 py-10">
       <header>
         <Link href="/app/classes" className="inline-flex min-h-11 items-center text-sm text-ink-muted underline">← My classes</Link>
-        <Eyebrow className="mt-2">Self-paced class · ages 1–3</Eyebrow>
         <h1 className="mt-2 text-3xl text-ink-deep sm:text-4xl">{TODDLER_COURSE.title}</h1>
-        <p className="mt-3 text-ink">{TODDLER_COURSE.blurb}</p>
+        <p className="mt-3 text-ink">A self-paced class for ages 1 to 3. {TODDLER_COURSE.blurb}</p>
       </header>
       {!owned ? (
         <Card>

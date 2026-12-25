@@ -8,7 +8,7 @@ import { CLASS_PREVIEW_PATHS, classLessonNumber, type FreePreviewLesson } from "
 import { CLASS_REFUND_POLICY } from "@/lib/refund-policy";
 import { thisWeekPlan } from "@/lib/class-this-week";
 import { sitePath } from "@/lib/site";
-import { ClassHeader, ClassShell, Eyebrow } from "@/components/class-chrome";
+import { ClassHeader, ClassShell } from "@/components/class-chrome";
 import { ClassPlayer } from "@/components/class-player";
 import { ClassLessonNav, ClassLessonText, ClassThisWeek } from "@/components/class-this-week";
 import { LinkButton, buttonClasses } from "@/components/ui";
@@ -103,9 +103,8 @@ export async function ClassPreviewPage({ config, parts }: { config: ClassPreview
         <main className="mx-auto flex max-w-4xl flex-col gap-7 px-6 py-10">
           <header>
             {detailsLink}
-            <Eyebrow className="mt-2">Free lesson · {course.shortTitle} class</Eyebrow>
             <h1 className="mt-2 text-3xl text-ink-deep sm:text-4xl">The free lesson is coming soon</h1>
-            <p className="mt-3 max-w-[60ch] text-ink-soft">We are getting this lesson ready to share. The class page has the full outline in the meantime.</p>
+            <p className="mt-3 max-w-[60ch] text-ink-soft">We are getting the free lesson from the {course.shortTitle} class ready to share. The class page has the full outline in the meantime.</p>
           </header>
           <a href={sitePath(course.detailsPath)} className={buttonClasses("primary", "md", "self-start")}>See the class details</a>
         </main>
@@ -113,9 +112,6 @@ export async function ClassPreviewPage({ config, parts }: { config: ClassPreview
         <main className="mx-auto flex max-w-4xl flex-col gap-8 px-6 pb-14 pt-6 sm:gap-10 sm:pt-8">
           <header className="flex flex-col gap-2">
             <div>{detailsLink}</div>
-            <Eyebrow>
-              Free lesson · Module {lesson.module_number}: {course.modules[lesson.module_number - 1]}
-            </Eyebrow>
             <h1 className="text-3xl text-ink-deep sm:text-5xl">{previewLesson(parts).title}</h1>
             {lesson.summary && <p className="max-w-[60ch] text-ink-soft [text-wrap:pretty] sm:text-lg">{lesson.summary}</p>}
             <p className="text-sm text-ink-muted [text-wrap:pretty]">

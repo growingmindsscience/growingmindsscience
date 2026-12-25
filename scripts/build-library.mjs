@@ -39,13 +39,13 @@ const CLASS_META = {
 };
 const ARTICLE_TITLE = {
   "serve-and-return": "What “serve and return” actually means",
-  "parents-nervous-system": "When your own nervous system is the variable",
+  "parents-nervous-system": "Your child borrows your calm",
   "milestone-worry": "What to do with milestone worry",
-  "toddler-no": "The toddler “no” is not the war you think it is",
+  "toddler-no": "Why toddlers say no to everything",
   "self-regulation": "Self-regulation, briefly",
   "counting-ladder": "The counting ladder",
   "cliff-at-three": "The cliff at three",
-  "screen-time": "A short, honest take on screen time",
+  "screen-time": "What the research says about screen time",
 };
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -138,12 +138,12 @@ ${extraHead}
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=d83a2ba776" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=de6aec6793" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=e02e7008b9" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=b363ab9b3b" />
   <link rel="stylesheet" href="/assets/css/article.css?v=dd74789e55" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=8614660123" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=06c7c5a560" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=09f86f6b63" />
 </head>
 <body class="fg fg--page hub art">
   ${header}
@@ -156,7 +156,7 @@ ${body}
 
   <script src="/assets/js/chrome.js?v=bbecc68a41"></script>
   <script src="/assets/js/main.js?v=b5c8e48c2d" defer></script>
-  <script src="/assets/js/home.js?v=1c016151ee" defer></script>
+  <script src="/assets/js/home.js?v=bd5616970b" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -348,7 +348,6 @@
 .model__steps > li:first-child { padding-top: 0; border-top: 0; }
 .model__steps > li:last-child { padding-bottom: 0; }
 .fg .model__step { display: flex; align-items: baseline; gap: 10px; font-family: var(--font-body); font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--ink); }
-.model__n { font-size: 14px; font-weight: 600; color: var(--clay-text); font-variant-numeric: tabular-nums; }
 .fg .model__steps p { margin-top: 4px; font-size: 1rem; line-height: 1.55; color: var(--ink-soft); max-width: 46ch; }
 .fg .model__steps .model__ev { margin-top: 6px; font-size: 14px; color: var(--research); }
 @container (max-width: 540px) {

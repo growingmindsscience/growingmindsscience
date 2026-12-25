@@ -61,12 +61,6 @@ function paragraphs(summary) {
   return paras;
 }
 
-const DOMAIN_LABEL = {
-  sleep: "Sleep", feeding: "Feeding", screens: "Screens", discipline: "Discipline",
-  language: "Language", milestones: "Milestones", pregnancy_postpartum: "Pregnancy & postpartum",
-  products_gear: "Products & gear",
-};
-
 // Related pages by their own titles; anything unlisted falls back to its slug.
 const TOOL_NAME = {
   "/milestones": "Milestone tracker",
@@ -85,14 +79,14 @@ const TOOL_NAME = {
 // (no new copy). A page without a line still renders, with its name and type.
 const TOOL_LINE = {
   "/milestones": "What’s typical at each age, birth to three.",
-  "/tools/communication-snapshot": "A few careful questions about words, gestures and understanding, and printable notes if a pediatrician conversation is worth having.",
-  "/tools/screens-language-attention": "How different kinds of screen use interact with language and attention in the early years.",
-  "/tools/beyond-less-is-better": "Context, content, and the difference between background TV and shared viewing.",
-  "/tools/reading-prompt-cards": "Turn any children’s book into a back-and-forth with dialogic reading, an evidence-backed method. Printable as a deck.",
-  "/tools/right-now": "A calm next step in two minutes.",
-  "/tools/whats-typical-by-stage": "Sleep across the first year: what’s typical, what varies, and what the research can and can’t tell us.",
-  "/tools/routines-transitions-night-waking": "Why toddler sleep changes, what routines help, and how to read night-waking without panic.",
-  "/articles/serve-and-return": "A child reaches out and an adult answers what they reached for. Powerful, and not a demand to narrate every minute of the day.",
+  "/tools/communication-snapshot": "A few questions about words, gestures and understanding, with notes you can print if it’s worth talking to your pediatrician.",
+  "/tools/screens-language-attention": "What different kinds of screen use have to do with language and attention.",
+  "/tools/beyond-less-is-better": "What your child is watching, and who’s watching with them. Background TV and a show you watch together aren’t the same thing.",
+  "/tools/reading-prompt-cards": "Questions to ask while you read, so the book turns into a conversation. You can print the cards as a deck.",
+  "/tools/right-now": "A next step in two minutes.",
+  "/tools/whats-typical-by-stage": "What’s typical in the first year and how much it varies from baby to baby.",
+  "/tools/routines-transitions-night-waking": "Why toddler sleep changes, which routines help, and what to make of night waking.",
+  "/articles/serve-and-return": "Your child reaches out, and you answer what they reached for. You don’t have to narrate the whole day to do it.",
 };
 
 // Related pages the certified artifact lists but this generator leaves off, at render time only
@@ -113,6 +107,9 @@ function launched(href) {
 }
 const relatedTools = (c) => (c.related_tools || []).filter((t) => !(OFF_TOPIC[c.slug] || []).includes(t) && launched(t));
 
+// A label set inside a sentence starts in lower case.
+const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+
 // Explore's records, by href.
 const EXPLORE_ITEM = Object.fromEntries(explore.items.map((i) => [i.href, i]));
 const STAGE = Object.fromEntries(explore.stages.map((s) => [s.id, s]));
@@ -122,18 +119,18 @@ const claimItem = (c) => EXPLORE_ITEM[`/claims/${c.slug}`] || { ages: [], topics
 // lines are the site's own, from the close bands of the guides that point at the same class.
 const CLASS_CLOSE = {
   "/classes/birth-to-12-months": {
-    h: "The whole first year, explained.",
-    p: "Birth to 12 months covers what changes across the first year and why, with a full lesson on sleep across the year.",
+    h: "There’s a class on the first year",
+    p: "It covers what changes across the first year and why, with a full lesson on sleep.",
     btn: "See the Birth to 12 months class",
   },
   "/classes/toddlerhood": {
-    h: "Want the bigger picture of early development?",
-    p: "The toddler class covers language, attention, big feelings, and what actually shapes the first three years.",
+    h: "There’s a class on the toddler years",
+    p: "It covers language, attention, big feelings, and what shapes the first three years.",
     btn: "See the toddler class",
   },
   "/classes/preschool": {
-    h: "Want the bigger picture of the preschool years?",
-    p: "The preschool class covers self-regulation, play, friendship, and what kindergarten readiness actually means.",
+    h: "There’s a class on the preschool years",
+    p: "It covers self-regulation, play, friendship, and what kindergarten readiness means.",
     btn: "See the preschool class",
   },
 };
@@ -230,12 +227,12 @@ ${extraHead}
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=d83a2ba776" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=de6aec6793" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=e02e7008b9" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=b363ab9b3b" />
   <link rel="stylesheet" href="/assets/css/claims.css?v=0d7ec4d9d3" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=8614660123" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=06c7c5a560" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=09f86f6b63" />
 </head>
 <body class="fg fg--page hub claims">
   <!-- header:start -->
@@ -258,7 +255,7 @@ ${extraHead}
               <summary class="nav__link nav__summary">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
                 <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">A calm, research-grounded answer to a parenting question.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a library of studies.</span></a></li>
                   <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
                   <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
                   <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication Snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
@@ -293,7 +290,7 @@ ${body}
       <div class="site-footer__brand">
         <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
         <p class="site-footer__line">Every grown-up starts little.</p>
-        <p class="site-footer__tag">Science-backed parent education, open to any parent who seeks it.</p>
+        <p class="site-footer__tag">Child development classes and free tools for anyone raising a child from birth to five.</p>
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
@@ -338,10 +335,9 @@ ${body}
       </nav>
     </div>
     <div class="container site-footer__close">
-      <p class="site-footer__wordmark" aria-hidden="true">From Little <em>Onward</em></p>
       <div class="footer-bottom">
         <p>&copy; <span data-year>2026</span> From Little Onward</p><!-- TODO legal: confirm entity name and structure with attorney -->
-        <p><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms of use</a> &middot; <a href="/terms-of-sale/">Terms of sale</a></p>
+        <p class="footer-legal"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of use</a> <a href="/terms-of-sale/">Terms of sale</a></p>
         <p>Educational content only. Not medical or psychological advice.</p>
       </div>
     </div>
@@ -351,7 +347,7 @@ ${body}
   <script src="/assets/js/chrome.js?v=bbecc68a41"></script>
 
   <script src="/assets/js/main.js?v=b5c8e48c2d" defer></script>
-  <script src="/assets/js/home.js?v=1c016151ee" defer></script>
+  <script src="/assets/js/home.js?v=bd5616970b" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -435,7 +431,7 @@ function claimPage(c) {
   const claims = relatedClaims(c, Math.max(1, 3 - tools.length));
   const rows = [
     ...tools.map((t) => nextRow(t, txt(TOOL_NAME[t] || t.split("/").pop().replace(/-/g, " ")), TOOL_LINE[t] ? txt(TOOL_LINE[t]) : "", esc(typeLabel(t)))),
-    ...claims.map((o) => nextRow(`/claims/${o.slug}`, `&ldquo;${txt(o.claim_text)}&rdquo;`, txt(o.verdict_label), `Graded claim &middot; ${esc(a.strength_labels[o.grade_strength])}`)),
+    ...claims.map((o) => nextRow(`/claims/${o.slug}`, `&ldquo;${txt(o.claim_text)}&rdquo;`, txt(o.verdict_label), `Graded claim: ${esc(lower(a.strength_labels[o.grade_strength]))}`)),
     ...(firstAge ? [nextRow(`/explore/${firstAge.slug}`, `${esc(firstAge.years)}: ${txt(firstAge.name)}`, txt(firstAge.summary), "Explore by age")] : []),
   ];
 
@@ -448,7 +444,7 @@ function claimPage(c) {
       <div class="hb-container cl-title__grid">
         <div data-rise>
           <h1 class="hb-display">&ldquo;${txt(c.claim_text)}&rdquo;</h1>
-          <p class="cl-meta"><a href="/claims/">Claims</a> <span aria-hidden="true">&middot;</span> Evidence-graded claim <span aria-hidden="true">&middot;</span> ${esc(DOMAIN_LABEL[c.domain] || c.domain)} <span aria-hidden="true">&middot;</span> Reviewed <time datetime="${esc(c.last_reviewed)}">${esc(longDate(c.last_reviewed))}</time></p>
+          <p class="cl-meta">From the <a href="/claims/">claims library</a>. Reviewed <time datetime="${esc(c.last_reviewed)}">${esc(longDate(c.last_reviewed))}</time>.</p>
         </div>
         <aside class="cl-grade" aria-label="The grade" data-rise style="--i:1">
           <p class="cl-verdict-label">The short answer</p>
@@ -541,7 +537,7 @@ function hubPage() {
     const rows = a.claims.filter((c) => c.grade_strength === s).map((c) => `            <div class="row row--link">
               <div>
                 <h3 class="row__name"><a href="/claims/${esc(c.slug)}">&ldquo;${txt(c.claim_text)}&rdquo;</a></h3>
-                <p class="row__meta">${esc(a.consensus_labels[c.grade_consensus])} <span aria-hidden="true">&middot;</span> ${esc(DOMAIN_LABEL[c.domain] || c.domain)}</p>
+                <p class="row__meta">${esc(a.consensus_labels[c.grade_consensus])}</p>
               </div>
               <p class="row__desc">${txt(c.verdict_label)}</p>
             </div>`).join("\n");
@@ -561,8 +557,8 @@ ${rows}
       <div class="hb-container hub-title__grid">
         <div data-rise>
           <h1 class="hb-display">Parenting claims, graded</h1>
-          <p class="hb-lead"><b>Clear about what&rsquo;s known. Honest about what&rsquo;s not.</b> The internet states every parenting claim with the same confidence. The research does not. Each claim here is stated the way a parent would say it, then graded on two axes: how strong the evidence actually is, and how united the field actually is.</p>
-          <p class="hub-title__fine">Free &middot; Evidence-graded &middot; ${a.claims.length} claims and growing</p>
+          <p class="hb-lead">The internet states every parenting claim with the same confidence. The research doesn&rsquo;t. Here, each claim is worded the way a parent would say it, then graded on two things: how strong the evidence is, and how much researchers agree.</p>
+          <p class="hub-title__fine">${a.claims.length} claims so far, all free to read.</p>
         </div>
         <nav class="cl-glance" aria-labelledby="glance-h" data-rise style="--i:1">
           <h2 class="cl-glance__title" id="glance-h">By evidence strength</h2>
@@ -582,7 +578,7 @@ ${groups}
       <div class="hb-container hub-split">
         <div class="hub-split__head" data-rise>
           <h2 id="method-h">${METHOD_TITLE}</h2>
-          <p>Two questions, asked of every claim, and the same honesty rules for all of them.</p>
+          <p>Every claim gets the same two questions, and the same rules.</p>
         </div>
         <div class="cl-method" data-rise style="--i:1">
           <p>${METHOD_P[0]}</p>
@@ -600,7 +596,7 @@ ${METHOD_P.slice(1).map((p) => `          <p>${p}</p>`).join("\n")}
       <div class="hb-container">
         <div data-rise>
           <h2 class="hb-display" id="close-heading">Heard a claim that isn&rsquo;t here yet?</h2>
-          <p>Ask the research answers parenting questions with developmental science, not judgment and not generic advice.</p>
+          <p>Try Ask the research. It answers parenting questions from a library of studies.</p>
         </div>
         <div class="hub-close__act" data-rise style="--i:1">
           <a class="hb-btn hb-btn--paper" href="/tools/ask-the-research">Ask the research</a>
@@ -610,7 +606,7 @@ ${METHOD_P.slice(1).map((p) => `          <p>${p}</p>`).join("\n")}
     </section>`;
   return shell({
     title: "Evidence-Graded Claims Library",
-    description: "Parenting claims stated the way parents say them, graded on evidence strength and scientific consensus, with sources on every page.",
+    description: "Things parents hear all the time, graded on how strong the evidence is and how much researchers agree. Every page lists its sources.",
     canonicalPath: "/claims/",
     body,
   });

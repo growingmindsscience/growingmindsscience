@@ -2,7 +2,6 @@ import Link from "next/link";
 import { requireClassAuth } from "@/lib/auth";
 import { classSalesOpen, hasClassAccess, progressForUser, publishedLessons } from "@/lib/classes.server";
 import { FAMILY_COURSE } from "@/lib/classes";
-import { Eyebrow } from "@/components/class-chrome";
 import { ClassOutline, ClassResume } from "@/components/class-outline";
 import { Card, buttonClasses } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
@@ -30,9 +29,8 @@ export default async function FamilyClassPage({ searchParams }: {
     <main className="mx-auto flex max-w-3xl flex-col gap-7 px-6 py-10">
       <header>
         <Link href="/app/classes" className="inline-flex min-h-11 items-center text-sm text-ink-muted underline">← My classes</Link>
-        <Eyebrow className="mt-2">Self-paced class · any age</Eyebrow>
         <h1 className="mt-2 text-3xl text-ink-deep sm:text-4xl">{FAMILY_COURSE.title}</h1>
-        <p className="mt-3 text-ink">{FAMILY_COURSE.blurb}</p>
+        <p className="mt-3 text-ink">A self-paced class for any age. {FAMILY_COURSE.blurb}</p>
       </header>
       {!owned ? (
         <Card>

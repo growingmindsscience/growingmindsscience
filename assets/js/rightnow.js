@@ -297,7 +297,7 @@
     pocket.appendChild(el('div', { class: 'pocket-try', text: 'Try saying: ' + s.tryLine }));
     if (n.when) pocket.appendChild(el('p', { class: 'pocket-when', text: smart(n.when) }));
     pocket.appendChild(el('p', { class: 'pocket-help', text: 'If you might hurt your child, put them somewhere safe and step away. In the US, call or text 988 any time, or call 911 in an emergency.' }));
-    pocket.appendChild(el('p', { class: 'pocket-foot', text: 'From Little Onward · fromlittleonward.com' }));
+    pocket.appendChild(el('p', { class: 'pocket-foot', text: 'From Little Onward, fromlittleonward.com' }));
   }
 
   function renderAnswer(id) {
