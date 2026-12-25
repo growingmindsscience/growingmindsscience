@@ -51,14 +51,14 @@ export function classPreviewMetadata(config: ClassPreviewConfig, parts: readonly
   const course = CLASS_COURSES[config.courseSlug];
   if (!parts.length) {
     return {
-      title: "Free lesson coming soon · From Little Onward",
+      title: "Free lesson coming soon | From Little Onward",
       description: `A free lesson from the ${course.shortTitle} class is coming soon.`,
       robots: { index: false },
     };
   }
   const { title, whole } = previewLesson(parts);
   return {
-    title: `Free lesson: ${title} · From Little Onward`,
+    title: `Free lesson: ${title} | From Little Onward`,
     description: `Watch ${title}, ${whole ? "a full lesson" : "part of a lesson"} from the ${course.shortTitle} class, free. No account needed.`,
     alternates: { canonical: sitePath(`/nsc${CLASS_PREVIEW_PATHS[config.courseSlug]}`) },
   };
@@ -136,7 +136,7 @@ export async function ClassPreviewPage({ config, parts }: { config: ClassPreview
                   preview
                   previewPart={index + 1}
                   revealOnEnd={index === parts.length - 1 ? OFFER_ACTION_ID : undefined}
-                  posterLabel={`Free lesson · Module ${lesson.module_number}, lesson ${lessonNumber} of ${lessonCount}`}
+                  posterLabel={`Free lesson: Module ${lesson.module_number}, lesson ${lessonNumber} of ${lessonCount}`}
                   posterMinutes={minutes(part.duration_seconds)}
                 />
               ))}

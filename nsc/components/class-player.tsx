@@ -41,10 +41,10 @@ function LessonPoster({ label, title, unit, note, minutes, resume, loading, onPl
   return (
     <div className="ink-band ink-grid absolute inset-0 flex flex-col justify-between gap-3 bg-ink-800 p-4 text-on-dark sm:p-8">
       <div className="min-w-0">
-        {label && <p className="text-[0.9375rem] font-semibold leading-snug text-amber">{label}</p>}
-        <p className="mt-1.5 line-clamp-3 max-w-[26ch] font-display text-[clamp(1.375rem,0.9rem+2.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.005em] text-on-dark [text-wrap:balance] sm:mt-3">
+        <p className="line-clamp-3 max-w-[26ch] font-display text-[clamp(1.375rem,0.9rem+2.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.005em] text-on-dark [text-wrap:balance]">
           {title}
         </p>
+        {label && <p className="mt-1.5 text-[0.9375rem] font-semibold leading-snug text-amber sm:mt-3">{label}</p>}
       </div>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <button
@@ -62,7 +62,7 @@ function LessonPoster({ label, title, unit, note, minutes, resume, loading, onPl
                 <path d="M3.5 1.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2a.8.8 0 0 0-1.2.7Z" />
               </svg>
               {resume ? "Resume" : "Play"} {unit}
-              {minutes ? <span className="ml-2 font-normal opacity-80">· {minutes} min</span> : null}
+              {minutes ? <span className="ml-2 font-normal opacity-80">({minutes} min)</span> : null}
             </>
           )}
         </button>
@@ -108,7 +108,7 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
   previewPart?: number;
   /** In a preview, the id of what to bring on screen when this video ends. */
   revealOnEnd?: string;
-  /** Line above the title on the poster, e.g. "Module 1 · Lesson 3 of 16". */
+  /** Line under the title on the poster, e.g. "Module 1, lesson 3 of 16". */
   posterLabel?: string;
   /** Length shown on the Play button. */
   posterMinutes?: number | null;
@@ -332,7 +332,7 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
             {next ? (
               <p className="mt-1 text-ink-deep">
                 Next: <strong className="font-semibold">{next.title}</strong>
-                {next.minutes ? <span className="text-ink-soft"> · {next.minutes} min</span> : null}
+                {next.minutes ? <span className="text-ink-soft"> ({next.minutes} min)</span> : null}
               </p>
             ) : (
               <p className="mt-1 text-ink-deep">That was the last lesson. You have finished the class.</p>

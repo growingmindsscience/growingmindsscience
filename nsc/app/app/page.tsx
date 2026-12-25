@@ -130,12 +130,12 @@ export default async function AppHome({
                   {latest?.status === "complete" && (rung || pointAndSeek) ? (
                     <>
                       <p className="text-sm text-ink-muted">
-                        {rung ? `On the ladder: ${rung}` : "Point and Seek played"} ·{" "}
+                        {rung ? `On the ladder: ${rung}` : "Point and Seek played"}.{" "}
                         <Link
                           href={`/app/child/${c.id}/progress`}
                           className="underline"
                         >
-                          progress
+                          See progress
                         </Link>
                       </p>
                       {checkin?.ready ? (

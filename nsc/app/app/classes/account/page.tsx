@@ -97,8 +97,8 @@ export default async function ClassAccountPage({ searchParams }: {
                 </span>
                 <span className="text-sm text-ink-muted">
                   {new Date(order.purchased_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
-                  {order.amount_cents !== null && ` · $${(order.amount_cents / 100).toFixed(2)}`}
-                  {` · ${ORDER_STATUS[order.status] ?? order.status}`}
+                  {order.amount_cents !== null && `: $${(order.amount_cents / 100).toFixed(2)}`}
+                  {` (${(ORDER_STATUS[order.status] ?? order.status).toLowerCase()})`}
                 </span>
               </li>
             ))}

@@ -62,7 +62,7 @@ export function ClassResume({ lessons, progress, courseSlug, modules }: {
       <h2 className="mt-1 text-xl text-ink-deep">{next.title}</h2>
       <p className="mt-1 text-sm text-ink-soft">
         Module {next.module_number}: {modules[next.module_number - 1]}
-        {timing ? ` · ${timing}` : ""}
+        {timing ? ` (${timing})` : ""}
       </p>
       <LinkButton href={lessonPath(next.slug, courseSlug)} className="mt-4 w-full sm:w-auto">
         {journeyActionLabel(journey)}
@@ -104,9 +104,9 @@ function ModuleIndex({ modules, lessons, byLesson, journey }: {
                 className={`flex min-h-11 w-full flex-col justify-center border-l-2 py-1.5 pl-3 pr-2 transition-colors hover:bg-tint/60 ${here ? "border-teal bg-tint/40" : "border-line"}`}
               >
                 <span className="text-sm leading-snug text-ink-muted">
-                  Module {group.number}
-                  {here && <span className="font-semibold text-teal"> · {hereLabel}</span>}
-                  {done && <span className="font-semibold text-teal"> · <span aria-hidden="true">✓ </span>Done</span>}
+                  Module {group.number}{here || done ? "," : ""}
+                  {here && <span className="font-semibold text-teal"> {hereLabel.toLowerCase()}</span>}
+                  {done && <span className="font-semibold text-teal"> <span aria-hidden="true">✓ </span>done</span>}
                 </span>
                 <span className="text-sm font-semibold leading-snug text-ink-deep underline decoration-field-line underline-offset-4 [text-wrap:pretty]">{group.title}</span>
               </a>

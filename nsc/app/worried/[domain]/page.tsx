@@ -68,11 +68,11 @@ export default async function WorriedDomainPage({
             <li>
               <Link href="/activities" className="font-semibold text-teal underline">
                 The Activity Library
-              </Link>{" "}
-              — free, age-matched things to do together today.
+              </Link>
+              , for free, age-matched things to do together today.
             </li>
             <li>
-              <span className="font-semibold">Your pediatrician</span> — you
+              <span className="font-semibold">Your pediatrician.</span> You
               never need a website&rsquo;s permission to ask a question.
             </li>
           </ul>

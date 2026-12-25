@@ -20,7 +20,6 @@ vi.mock("@/components/class-player", () => ({
 vi.mock("@/components/class-chrome", () => ({
   ClassHeader: () => null,
   ClassShell: ({ children }: { children: unknown }) => createElement("div", null, children as never),
-  Eyebrow: ({ children }: { children: unknown }) => createElement("p", null, children as never),
 }));
 
 const { ClassPreviewPage, classPreviewMetadata } = await import("@/components/class-preview-page");
@@ -58,7 +57,7 @@ describe("the free lesson page", () => {
     expect(t).toContain("This is lesson 10 of 13");
     expect(t).toContain("lifetime access to all 13 lessons");
     expect(t).toContain("4 lessons (8 parts) or fewer");
-    expect(state.players[0].posterLabel).toBe("Free lesson · Module 4, lesson 10 of 13");
+    expect(state.players[0].posterLabel).toBe("Free lesson: Module 4, lesson 10 of 13");
     expect(state.players[1].posterLabel).toBe(state.players[0].posterLabel);
   });
 
@@ -104,7 +103,7 @@ describe("the free lesson page", () => {
 
   it("is titled for the lesson, and says it is coming soon when there is none", async () => {
     const meta = classPreviewMetadata(CLASS_PREVIEW_CONFIGS.toddlerhood, parts);
-    expect(meta.title).toBe("Free lesson: Inside a Tantrum · From Little Onward");
+    expect(meta.title).toBe("Free lesson: Inside a Tantrum | From Little Onward");
     expect(meta.description).toContain("Watch Inside a Tantrum, a full lesson from the Toddler years class, free.");
     expect(classPreviewMetadata(CLASS_PREVIEW_CONFIGS.toddlerhood, []).robots).toEqual({ index: false });
     expect(text(await render([]))).toContain("The free lesson is coming soon");

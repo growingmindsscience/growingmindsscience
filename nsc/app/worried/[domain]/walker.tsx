@@ -462,7 +462,7 @@ function StatePicker({ rows }: { rows: PartCRow[] }) {
           )}
           {stale && (
             <p className="mt-1 text-xs text-ink-muted">
-              Last checked {row.last_verified} — confirm on the ECTA directory
+              Last checked {row.last_verified}. Confirm on the ECTA directory
               if anything looks off.
             </p>
           )}

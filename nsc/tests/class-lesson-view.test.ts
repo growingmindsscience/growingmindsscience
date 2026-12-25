@@ -13,7 +13,6 @@ vi.mock("@/components/class-player", () => ({
 }));
 // class-chrome also holds the header, whose sign-out server action cannot load under vitest.
 vi.mock("@/components/class-chrome", () => ({
-  Eyebrow: ({ children }: { children: unknown }) => createElement("p", null, children as never),
 }));
 
 const { ClassLessonView, LONG_LESSON_PARAGRAPHS } = await import("@/components/class-lesson-view");
@@ -47,7 +46,7 @@ describe("ClassLessonView", () => {
     const html = render("infant", lessons, 1);
     const pager = nav(html, "Previous and next lessons");
     expect(text(pager)).toContain("Previous lesson Title one");
-    expect(text(pager)).toContain("Next lesson · Module 2 → Title three");
+    expect(text(pager)).toContain("Next lesson, Module 2 → Title three");
     expect(pager).toContain('href="/app/classes/infant/lessons/one"');
     expect(pager).toContain('href="/app/classes/infant/lessons/three"');
     expect(html.indexOf("data-player")).toBeLessThan(html.indexOf('aria-label="Previous and next lessons"'));
@@ -60,13 +59,13 @@ describe("ClassLessonView", () => {
     ];
     const first = render("infant", halves, 0);
     expect(text(first)).toContain("Lesson 1 of 2");
-    expect(playerProps[0].posterLabel).toBe("Module 1 · Lesson 1 of 2");
+    expect(playerProps[0].posterLabel).toBe("Module 1, lesson 1 of 2");
     expect(text(nav(first, "Previous and next lessons"))).toContain("Next part → Serve and Return, Part 2");
     const second = render("infant", halves, 1);
     expect(text(second)).toContain("Lesson 1 of 2");
     const pager = text(nav(second, "Previous and next lessons"));
     expect(pager).toContain("Previous part Serve and Return, Part 1");
-    expect(pager).toContain("Next lesson · Module 2 → Temperament, Part 1");
+    expect(pager).toContain("Next lesson, Module 2 → Temperament, Part 1");
     expect(text(render("infant", halves, 3))).toContain("Lesson 2 of 2");
   });
 
@@ -118,7 +117,7 @@ describe("ClassLessonView", () => {
     render("toddlerhood", lessons, 0, { position_seconds: 42, completed_at: null });
     expect(playerProps[0]).toMatchObject({
       lessonId: "id-one", title: "Title one", courseSlug: "toddlerhood", startTime: 42, completed: false,
-      posterLabel: "Module 1 · Lesson 1 of 3", posterMinutes: 5,
+      posterLabel: "Module 1, lesson 1 of 3", posterMinutes: 5,
       next: { href: "/app/classes/toddlerhood/lessons/two", title: "Title two", minutes: 5 },
     });
     expect(playerProps[0]).not.toHaveProperty("preview");
