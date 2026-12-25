@@ -103,7 +103,7 @@
 /* ---------- Go further: Read, Try, Learn ---------- */
 .lp-links { background: var(--surface); scroll-margin-top: var(--header-h, 72px); }
 .lens__connections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 56px); margin-top: clamp(24px, 3vw, 40px); }
-.fg.lp .lens__conn-title { font-family: var(--font-body); font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--clay-text); margin-bottom: 4px; }
+.fg.lp .lens__conn-title { font-family: var(--font-body); font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--ink); margin-bottom: 4px; }
 .fg ul.lens__conn-list { display: grid; }
 .lens__conn-list li { border-top: 1px solid var(--border-soft); }
 .lens__conn-list li:first-child { border-top: 0; }
@@ -141,3 +141,19 @@
 .lp-explore__ages a:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 0.14em; }
 .lp-explore__ages span { font-family: var(--font-body); font-size: 14px; color: var(--ink-muted); }
 @media (max-width: 760px) { .lp .lp-explore__ages { grid-template-columns: minmax(0, 1fr); } .lp-explore__ages li + li { border-top: 1px solid var(--border-soft); } }
+
+/* ---------- On phones ---------- */
+@media (max-width: 640px) {
+  /* The hill opens the lesson. Its ground runs on behind the heading, the introduction and the tabs. */
+  .lp .lp-title.on-hill { display: flex; flex-direction: column; padding-block: 0; }
+  .lp .lp-title .horizon { order: -1; margin-top: 0; }
+  .lp .lp-title::before { content: ""; position: absolute; z-index: -2; inset: 172px auto 0 50%; width: 100vw; margin-left: -50vw; background: var(--wash); }
+  .lp .lp-title h2 { margin-top: -8px; font-size: 1.75rem; line-height: 1.14; }
+  .lp .lp-title .lp-meta { margin-top: 8px; }
+  .lp .lp-title .hb-lead { margin-top: 12px; }
+  .lp .lp-lens { padding-top: 20px; }
+  .lp .horizon__who { display: none; } /* the same family is in the painting straight after */
+  .lp .lens__nav > span { display: none; }
+  .lp .lens__nav .hb-btn:last-child { flex: 1; }
+  .lp-explore .hb-btn { width: 100%; }
+}

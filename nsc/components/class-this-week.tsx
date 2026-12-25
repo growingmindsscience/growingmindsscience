@@ -83,8 +83,8 @@ export function ClassThisWeek({
             {plan.steps.map((step) => <li key={step}>{step}</li>)}
           </ul>
         )}
-        <p className="mt-3 border-l border-field-line pl-4 font-display text-lg italic text-ink-deep">
-          <span className="not-italic font-body text-sm font-semibold uppercase tracking-wide text-ink-muted">Say </span>
+        <p className="try-this mt-4 font-display text-lg italic text-ink-deep">
+          <span className="font-body text-base not-italic text-ink-muted">Say </span>
           &ldquo;{plan.say}&rdquo;
         </p>
         <p className="mt-3 text-ink-soft">{plan.reflection}</p>
@@ -106,8 +106,8 @@ export function ClassThisWeek({
 }
 
 /**
- * The written lesson, with each paragraph a jump point targets given an id.
- * Full text is always shown, whether or not any anchor matched.
+ * The written lesson. Each jump point's name is printed as a small heading over the passage it leads to, so a
+ * long read on a phone has places to look. The lesson's own words are always shown whole, matched or not.
  */
 export function ClassLessonText({
   courseSlug,
@@ -121,7 +121,8 @@ export function ClassLessonText({
   /** Where each part begins in `paragraphs`, when both parts of a lesson are read together. */
   partStarts?: readonly number[];
 }) {
-  const targets = new Set(lessonJumpPoints(courseSlug, lessonSlug, paragraphs).map((jump) => jump.index));
+  const names = new Map(lessonJumpPoints(courseSlug, lessonSlug, paragraphs).map((jump) => [jump.index, jump.label]));
+  const Name = partStarts.length ? "h4" : "h3";
   return (
     <section id="read" aria-labelledby="read-heading" className="scroll-mt-6 border-t border-line pt-8">
       <h2 id="read-heading" className="text-2xl text-ink-deep">Read this lesson</h2>
@@ -131,9 +132,10 @@ export function ClassLessonText({
             {partStarts.includes(i) && (
               <h3 className="text-xl text-ink-deep [&:not(:first-child)]:mt-4">Part {partStarts.indexOf(i) + 1}</h3>
             )}
-            <p id={targets.has(i) ? lessonParagraphId(i) : undefined} className={targets.has(i) ? "-ml-[1.125rem] scroll-mt-6 border-l-2 border-transparent pl-4 target:border-field-line" : undefined} tabIndex={targets.has(i) ? -1 : undefined}>
-              {paragraph}
-            </p>
+            {names.has(i) && (
+              <Name id={lessonParagraphId(i)} tabIndex={-1} className="-mb-2 mt-5 scroll-mt-6 font-display text-lg leading-snug text-ink-deep focus:outline-none">{names.get(i)}</Name>
+            )}
+            <p>{paragraph}</p>
           </Fragment>
         ))}
       </div>

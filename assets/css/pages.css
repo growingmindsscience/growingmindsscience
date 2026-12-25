@@ -101,3 +101,4 @@
 .fg .fi-item__src { font-size: 14px; line-height: 1.45; color: var(--research); max-width: 62ch; overflow-wrap: anywhere; }
 .fg .fi-empty { color: var(--ink-muted); }
 .fi-actions { margin-top: clamp(28px, 4vw, 40px); }
+

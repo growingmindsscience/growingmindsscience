@@ -39,6 +39,7 @@
       return button;
     });
     const panel=b=>document.getElementById(b.getAttribute('aria-controls'));
+    const phone=matchMedia('(max-width:800px)');
     const open=chosen=>buttons.forEach(b=>{
       const on=b===chosen;
       b.setAttribute('aria-expanded',on);
@@ -46,12 +47,18 @@
     });
     buttons.forEach(b=>b.addEventListener('click',()=>{
       const before=b.getBoundingClientRect().top;
-      open(b);
+      // On a phone the questions are a list to choose from, so a second tap closes an answer again.
+      open(name==='q' && phone.matches && b.getAttribute('aria-expanded')==='true' ? null : b);
       // On a phone the last answer closes above the new one. Keep the tapped question in place.
       const moved=b.getBoundingClientRect().top-before;
       if(moved)window.scrollBy({top:moved,behavior:'instant'});
     }));
-    open(buttons.find(b=>panel(b).classList.contains('is-open'))||buttons[0]);
+    const first=()=>buttons.find(b=>panel(b).classList.contains('is-open'))||buttons[0];
+    if(name==='q'){
+      // Every question shows on a phone before any answer opens. A wider screen always has one beside the list.
+      open(phone.matches ? null : first());
+      phone.addEventListener('change',()=>{if(!phone.matches)open(first())});
+    }else open(first());
     return i=>open(buttons[Math.min(i,buttons.length-1)]);
   }
   disclosure('q');
@@ -110,7 +117,7 @@
   const penciled=document.createElement('i');
   penciled.className='penciled';
   penciled.setAttribute('aria-hidden','true');
-  penciled.textContent=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  penciled.dataset.date=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});
   function pick(stage,year){
     if(year!==chosenYear)years.find(b=>+b.dataset.yearChoice===year).append(penciled);
     chosenYear=year;

@@ -428,7 +428,7 @@
   .site-header .nav__list > .nav__theme .theme-toggle { display: inline-flex; border: 1.5px solid var(--chrome-ink); }
   /* Hard-moment support is the first item in the phone menu: two taps from any page. */
   .site-header .nav__list > .nav__now { display: block; margin-bottom: 0.25rem; }
-  .site-header .nav__now .nav__link { background: var(--sage-mist, var(--chrome-tint)); border-radius: var(--radius, 6px); padding-inline: 0.85rem; font-weight: 600; }
+  .site-header .nav__now .nav__link { background: var(--sage-mist, var(--chrome-tint)); border-radius: var(--radius, 6px); padding-inline: 0.85rem; font-weight: 600; color: var(--chrome-ink); }
   .site-header .nav__list {
     position: fixed;
     inset: var(--header-h) 0 auto 0;

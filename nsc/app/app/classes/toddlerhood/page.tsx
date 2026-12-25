@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { PurchaseTerms } from "@/components/purchase-terms";
 import { requireClassAuth } from "@/lib/auth";
 import { classSalesOpen, hasClassAccess, progressForUser, publishedLessons } from "@/lib/classes.server";
-import { CLASS_AI_FAIR_USE_PER_DAY, TODDLER_COURSE } from "@/lib/classes";
+import { TODDLER_COURSE } from "@/lib/classes";
+import { ClassOffer } from "@/components/class-offer";
 import { ClassOutline, ClassResume } from "@/components/class-outline";
-import { Card, Button } from "@/components/ui";
 import { startClassCheckout } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -26,19 +25,10 @@ export default async function ToddlerClassPage({ searchParams }: {
       <header>
         <Link href="/app/classes" className="inline-flex min-h-11 items-center text-sm text-ink-muted underline">← My classes</Link>
         <h1 className="mt-2 text-3xl text-ink-deep sm:text-4xl">{TODDLER_COURSE.title}</h1>
-        <p className="mt-3 text-ink">A self-paced class for ages 1 to 3. {TODDLER_COURSE.blurb}</p>
+        <p className={`mt-3 text-ink${owned ? " max-sm:hidden" : ""}`}>A self-paced class for ages 1 to 3. {TODDLER_COURSE.blurb}</p>
       </header>
       {!owned ? (
-        <Card>
-          <h2 className="text-xl text-ink-deep">Get lifetime access</h2>
-          <p className="mt-2 text-sm text-ink">One payment of {TODDLER_COURSE.priceDisplay} includes the class and Ask the research (the AI tool), with a fair-use limit of {CLASS_AI_FAIR_USE_PER_DAY} questions a day.</p>
-          {error === "not-open" && <p role="alert" className="mt-3 text-sm text-coral-deep">Enrollment is not open for this account yet.</p>}
-          {error === "checkout-unavailable" && <p role="alert" className="mt-3 text-sm text-coral-deep">Checkout is unavailable right now. Please try again later.</p>}
-          {salesOpen ? <form action={startClassCheckout} className="mt-5"><Button type="submit">Enroll now</Button></form> : (
-            <p className="mt-4 text-sm text-ink-muted">Enrollment opens once all 13 lessons are published.</p>
-          )}
-          <PurchaseTerms narration />
-        </Card>
+        <ClassOffer courseSlug="toddlerhood" lessons={lessons} salesOpen={salesOpen} error={error} checkout={startClassCheckout} />
       ) : (
         <ClassResume lessons={lessons} progress={progress} courseSlug="toddlerhood" modules={TODDLER_COURSE.modules} />
       )}

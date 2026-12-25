@@ -36,11 +36,11 @@ export default async function WorriedIndexPage() {
             now; there is no need to wait for the next checkup.
           </p>
         </header>
-        <ul className="flex flex-col gap-3">
+        <ul className="border-b border-line-soft">
           {MEANWHILE.map(([title, path, note]) => (
-            <li key={path}>
-              <a href={sitePath(path)} className="block rounded-card border border-line bg-surface p-5 transition-colors hover:border-teal">
-                <span className="font-semibold text-ink-deep underline underline-offset-4">{title}</span>
+            <li key={path} className="border-t border-line-soft">
+              <a href={sitePath(path)} className="place-to-go group block py-4">
+                <span className="font-display text-xl leading-snug text-ink-deep transition-colors group-hover:text-teal">{title}</span>
                 <span className="mt-1 block text-sm text-ink-soft">{note}</span>
               </a>
             </li>

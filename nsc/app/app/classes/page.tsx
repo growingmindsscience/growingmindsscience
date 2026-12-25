@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { type ReactNode } from "react";
 import { requireClassAuth } from "@/lib/auth";
 import { classSalesOpen, ownedClassSlugs, progressForUser, publishedLessons } from "@/lib/classes.server";
-import { CLASS_AI_FAIR_USE_PER_DAY, CLASS_BUNDLE, CLASS_BUNDLE_FOUR, CLASS_COURSES, lessonPath, type ClassCourseSlug } from "@/lib/classes";
+import { CLASS_AI_FAIR_USE_PER_DAY, CLASS_BUNDLE, CLASS_BUNDLE_FOUR, CLASS_COURSES, lessonPath, type ClassBundle, type ClassCourseSlug } from "@/lib/classes";
 import { getEntitlementSummary } from "@/lib/entitlements.server";
 import { sitePath } from "@/lib/site";
 import { Card, LinkButton, buttonClasses } from "@/components/ui";
@@ -26,6 +27,28 @@ const CHECKOUT = {
 } as const;
 /** Mirrors FREE_DAILY_LIMIT in the static site's api/_ai-chat.js. */
 const FREE_AI_QUESTIONS_PER_DAY = 5;
+
+/** Several classes in one enrollment: what is in it, what it costs, and one button. */
+function BundleCard({ bundle, checkout, children }: {
+  bundle: ClassBundle;
+  checkout: () => Promise<void>;
+  children: ReactNode;
+}) {
+  return (
+    <Card className="row-on-phones flex flex-col">
+      <h4 className="font-display text-xl text-ink-deep">{bundle.title}</h4>
+      <p className="mt-1 text-sm text-ink-soft">
+        {children} Ask the research is included, with a fair-use limit of {CLASS_AI_FAIR_USE_PER_DAY} questions a day.
+      </p>
+      <p className="mt-3 text-sm text-ink-muted">
+        <span className="font-display text-2xl text-ink-deep">{bundle.priceDisplay}</span> once, instead of {bundle.separateDisplay}. You save {bundle.savingsDisplay}.
+      </p>
+      <form action={checkout} className="mt-auto pt-5">
+        <SubmitButton variant="peer" pendingLabel="Opening checkout…" className="max-sm:w-full">Enroll, {bundle.priceDisplay}<span className="sr-only"> for {bundle.title}</span></SubmitButton>
+      </form>
+    </Card>
+  );
+}
 
 export default async function MyClassesPage({ searchParams }: {
   searchParams: Promise<{ gift?: string; error?: string }>;
@@ -73,13 +96,15 @@ export default async function MyClassesPage({ searchParams }: {
         {error === "checkout-unavailable" && <p role="alert" className="mt-3 text-sm text-coral-deep">Checkout is unavailable right now. Please try again later.</p>}
         {error === "bundle-owned" && <p role="alert" className="mt-3 text-sm text-coral-deep">You already own one of these classes, so the bundle would charge you twice. Enroll in the others one at a time below.</p>}
       </header>
-      <Horizon who="walk" className="-my-6 sm:-my-10" />
+      {/* On a phone the hill waits under your classes, so the lesson you left is on the first screen.
+          With none yet, it waits under the ones you could start. */}
+      <Horizon who="walk" className="-my-6 max-sm:order-1 sm:-my-10" />
 
       <section aria-labelledby="owned-heading" className="flex flex-col gap-4">
-        <h2 id="owned-heading" className="text-xl text-ink-deep">Your classes</h2>
+        <h2 id="owned-heading" className="text-xl text-ink-deep max-sm:text-[1.75rem]">Your classes</h2>
         {ownedCourses.length ? (
           <div className={`grid gap-4 ${ownedCourses.length > 1 ? "sm:grid-cols-2" : ""}`}>
-            {ownedClasses.map(({ slug, lessons, journey }) => {
+            {ownedClasses.map(({ slug, lessons, journey }, index) => {
               const course = CLASS_COURSES[slug];
               const { next, complete, total } = journey;
               const lead = journey.watchedSeconds > 0 ? "Pick up where you left off" : journey.status === "not-started" ? "Start here" : "Up next";
@@ -109,7 +134,7 @@ export default async function MyClassesPage({ searchParams }: {
                     </div>
                   )}
                   <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5">
-                    <LinkButton href={next ? lessonPath(next.slug, slug) : `/app/classes/${slug}`} className="w-full sm:w-auto">
+                    <LinkButton href={next ? lessonPath(next.slug, slug) : `/app/classes/${slug}`} variant={index ? "peer" : "primary"} className="w-full sm:w-auto">
                       {journeyActionLabel(journey)}<span className="sr-only">, {course.shortTitle}</span>
                     </LinkButton>
                     {next && (
@@ -134,80 +159,62 @@ export default async function MyClassesPage({ searchParams }: {
       </section>
 
       {otherCourses.length > 0 && (
-        <section aria-labelledby="more-heading" className="flex flex-col gap-4">
-          <h2 id="more-heading" className="text-xl text-ink-deep">
+        <section aria-labelledby="more-heading" className={`flex flex-col gap-4 ${ownedCourses.length ? "max-sm:order-2" : ""}`}>
+          <h2 id="more-heading" className="text-xl text-ink-deep max-sm:text-[1.75rem]">
             {ownedCourses.length ? "More classes" : "Available classes"}
           </h2>
-          {bundleOpen && (
-            <Card className="flex flex-col gap-1 border-2 border-teal sm:flex-row sm:items-center sm:gap-6">
-              <div className="flex-1">
-                <h3 className="text-xl text-ink-deep">{CLASS_BUNDLE.title}</h3>
-                <p className="mt-1 text-sm text-ink-soft">
-                  Birth to 12 months, Toddler years, and Preschool years, ready as your child grows. The family class isn&rsquo;t included.
-                  Ask the research is included, with a fair-use limit of {CLASS_AI_FAIR_USE_PER_DAY} questions a day.
-                </p>
-                <p className="mt-4 text-ink">
-                  <span className="font-[family-name:var(--font-display)] text-2xl font-semibold text-ink-deep">{CLASS_BUNDLE.priceDisplay}</span>
-                  <span className="ml-2 text-sm text-ink-muted">
-                    <s>{CLASS_BUNDLE.separateDisplay}</s> separately, so you save {CLASS_BUNDLE.savingsDisplay}. One payment, lifetime access. {CLASS_REFUND_POLICY}
-                  </span>
-                </p>
-              </div>
-              <form action={startBundleCheckout} className="pt-4 sm:pt-0">
-                <SubmitButton pendingLabel="Opening checkout…">Enroll in all three</SubmitButton>
-              </form>
-            </Card>
+          {otherCourses.some((slug) => salesOpen[slug]) && (
+            <p className="-mt-2 max-w-[60ch] text-[0.9375rem] text-ink-soft">
+              Each enrollment is one payment with lifetime access. {CLASS_REFUND_POLICY}
+            </p>
           )}
-          {allFourOpen && (
-            <Card className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
-              <div className="flex-1">
-                <h3 className="text-xl text-ink-deep">{CLASS_BUNDLE_FOUR.title}</h3>
-                <p className="mt-1 text-sm text-ink-soft">
-                  The three age classes plus Family systems and stress, ready as your child grows.
-                  Ask the research is included, with a fair-use limit of {CLASS_AI_FAIR_USE_PER_DAY} questions a day.
-                </p>
-                <p className="mt-4 text-ink">
-                  <span className="font-[family-name:var(--font-display)] text-2xl font-semibold text-ink-deep">{CLASS_BUNDLE_FOUR.priceDisplay}</span>
-                  <span className="ml-2 text-sm text-ink-muted">
-                    <s>{CLASS_BUNDLE_FOUR.separateDisplay}</s> separately, so you save {CLASS_BUNDLE_FOUR.savingsDisplay}. One payment, lifetime access. {CLASS_REFUND_POLICY}
-                  </span>
-                </p>
-              </div>
-              <form action={startAllFourCheckout} className="pt-4 sm:pt-0">
-                <SubmitButton pendingLabel="Opening checkout…">Enroll in all four</SubmitButton>
-              </form>
-            </Card>
-          )}
-          <div className={`grid gap-4 ${otherCourses.length > 1 ? "sm:grid-cols-2" : ""}`}>
+          <div className={`grid sm:gap-4 ${otherCourses.length > 1 ? "sm:grid-cols-2" : ""}`}>
             {otherCourses.map((slug) => {
               const course = CLASS_COURSES[slug];
               return (
-                <Card key={slug} className="flex flex-col">
+                <Card key={slug} className="row-on-phones flex flex-col">
                   <h3 className="text-xl text-ink-deep">{course.shortTitle}</h3>
                   <p className="mt-1 text-sm text-ink-soft">{course.ages}. {course.blurb}</p>
-                  <p className="mt-4 text-ink">
-                    <span className="font-[family-name:var(--font-display)] text-2xl font-semibold text-ink-deep">{course.priceDisplay}</span>
-                    <span className="ml-2 text-sm text-ink-muted">one payment, lifetime access. {CLASS_REFUND_POLICY}</span>
-                  </p>
+                  <p className="mt-3 text-sm text-ink-muted"><span className="font-display text-2xl text-ink-deep">{course.priceDisplay}</span> once</p>
                   <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
                     {salesOpen[slug] ? (
-                      <form action={CHECKOUT[slug]}>
-                        <SubmitButton pendingLabel="Opening checkout…">Enroll</SubmitButton>
+                      <form action={CHECKOUT[slug]} className="max-sm:w-full">
+                        <SubmitButton variant="peer" pendingLabel="Opening checkout…" className="max-sm:w-full">Enroll, {course.priceDisplay}<span className="sr-only"> for {course.shortTitle}</span></SubmitButton>
                       </form>
                     ) : (
                       <p className="w-full text-sm text-ink-muted">Enrollment is not open yet.</p>
                     )}
-                    <LinkButton href={`/app/classes/${slug}`} variant="ghost">See what is inside</LinkButton>
+                    <LinkButton href={`/app/classes/${slug}`} variant="ghost" className="plain-on-phones">See what is inside<span className="sr-only"> {course.shortTitle}</span></LinkButton>
                   </div>
                 </Card>
               );
             })}
           </div>
+          {(bundleOpen || allFourOpen) && (
+            <>
+              <h3 id="together-heading" className="mt-2 text-lg text-ink-deep max-sm:mt-4 max-sm:text-2xl">Classes together</h3>
+              <p className="-mt-2 max-w-[60ch] text-[0.9375rem] text-ink-soft">
+                One payment for all of them, with lifetime access. {CLASS_REFUND_POLICY}
+              </p>
+              <div className={`grid sm:gap-4 ${bundleOpen && allFourOpen ? "sm:grid-cols-2" : ""}`}>
+                {bundleOpen && (
+                  <BundleCard bundle={CLASS_BUNDLE} checkout={startBundleCheckout}>
+                    Birth to 12 months, Toddler years, and Preschool years, ready as your child grows. The family class isn&rsquo;t included.
+                  </BundleCard>
+                )}
+                {allFourOpen && (
+                  <BundleCard bundle={CLASS_BUNDLE_FOUR} checkout={startAllFourCheckout}>
+                    The three age classes plus Family systems and stress, ready as your child grows.
+                  </BundleCard>
+                )}
+              </div>
+            </>
+          )}
         </section>
       )}
 
-      <section aria-labelledby="also-heading" className="flex flex-col gap-4">
-        <h2 id="also-heading" className="text-xl text-ink-deep">Also in your account</h2>
+      <section aria-labelledby="also-heading" className="flex flex-col gap-4 max-sm:order-2">
+        <h2 id="also-heading" className="text-xl text-ink-deep max-sm:text-[1.75rem]">Also in your account</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <Card className="flex flex-col">
             <h3 className="text-lg text-ink-deep">Ask the research</h3>

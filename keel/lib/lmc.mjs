@@ -93,6 +93,8 @@ export function compile(snapshot, interpretation) {
   var invitation = template && template.includes_invitation
     ? interpretation.required_copy.parent_gut_invitation
     : null;
+  // The same standing sentence as in the Navigator: when a sudden change can't wait for an appointment.
+  var suddenChange = severity === "priority_discuss" ? (interpretation.required_copy.sudden_change || null) : null;
 
   return {
     severity: severity,
@@ -100,6 +102,7 @@ export function compile(snapshot, interpretation) {
     guidance: guidance,
     template: template,
     invitation: invitation,
+    sudden_change: suddenChange,
     corrected: age.corrected,
     effective_age_months: m
   };

@@ -2,7 +2,8 @@ import Link from "next/link";
 import { type ClassCourseSlug, type ClassLesson, lessonPath } from "@/lib/classes";
 import { classJourney, journeyActionLabel, type JourneyProgressRow } from "@/lib/class-journey";
 import { LessonMarks } from "@/components/lesson-marks";
-import { rowNoun } from "@/lib/class-parts";
+import { lessonPart, rowNoun, sameLesson } from "@/lib/class-parts";
+import { CLASS_PREVIEW_PATHS } from "@/lib/class-preview";
 import { Card, LinkButton } from "@/components/ui";
 import { sitePath } from "@/lib/site";
 
@@ -51,7 +52,7 @@ export function ClassResume({ lessons, progress, courseSlug, modules }: {
     : null;
   return (
     <Card>
-      <p className="text-sm font-semibold text-amber-deep">
+      <p className="text-sm font-semibold text-amber-deep max-sm:font-normal max-sm:text-ink-muted">
         {journey.watchedSeconds > 0 ? "Pick up where you left off" : journey.status === "not-started" ? "Start here" : "Up next"}
       </p>
       <h2 className="mt-1 text-xl text-ink-deep">{next.title}</h2>
@@ -74,11 +75,12 @@ export function ClassResume({ lessons, progress, courseSlug, modules }: {
  * owner who has started, the module holding the resume lesson is marked, and
  * finished modules say so; nothing is marked before there is real progress.
  */
-function ModuleIndex({ modules, lessons, byLesson, journey }: {
+function ModuleIndex({ modules, lessons, byLesson, journey, className }: {
   modules: readonly string[];
   lessons: ClassLesson[];
   byLesson: Map<string, LessonProgress>;
   journey: ReturnType<typeof classJourney> | null;
+  className?: string;
 }) {
   const populated = modules
     .map((title, index) => ({ title, number: index + 1, lessons: lessons.filter((lesson) => lesson.module_number === index + 1) }))
@@ -87,8 +89,8 @@ function ModuleIndex({ modules, lessons, byLesson, journey }: {
   const hereModule = journey?.status === "in-progress" ? journey.next?.module_number ?? null : null;
   const hereLabel = journey && journey.watchedSeconds > 0 ? "Resume here" : "Up next";
   return (
-    <nav aria-label="Jump to a module">
-      <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-x-3 gap-y-1">
+    <nav aria-label="Jump to a module" className={className}>
+      <ol className="module-index grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-x-3 gap-y-1">
         {populated.map((group) => {
           const here = group.number === hereModule;
           const done = Boolean(journey) && group.lessons.every((lesson) => byLesson.get(lesson.id)?.completed_at);
@@ -96,14 +98,14 @@ function ModuleIndex({ modules, lessons, byLesson, journey }: {
             <li key={group.number} className="flex">
               <a
                 href={`#module-${group.number}`}
-                className={`flex min-h-11 w-full flex-col justify-center border-l-2 py-1.5 pl-3 pr-2 transition-colors hover:bg-tint/60 ${here ? "border-teal bg-tint/40" : "border-line"}`}
+                className={`flex min-h-11 w-full flex-col justify-center py-1.5 pl-3 pr-2 transition-colors hover:bg-tint/60 sm:border-l-2 ${here ? "border-teal sm:bg-tint/40" : "border-line"}`}
               >
-                <span className="text-sm leading-snug text-ink-muted">
+                <span className="module-index__n text-sm leading-snug text-ink-muted">
                   Module {group.number}{here || done ? "," : ""}
                   {here && <span className="font-semibold text-teal"> {hereLabel.toLowerCase()}</span>}
                   {done && <span className="font-semibold text-teal"> <span aria-hidden="true">✓ </span>done</span>}
                 </span>
-                <span className="text-sm font-semibold leading-snug text-ink-deep underline decoration-field-line underline-offset-4 [text-wrap:pretty]">{group.title}</span>
+                <span className="module-index__title text-sm font-semibold leading-snug text-ink-deep underline decoration-field-line underline-offset-4 [text-wrap:pretty]">{group.title}</span>
               </a>
             </li>
           );
@@ -113,10 +115,27 @@ function ModuleIndex({ modules, lessons, byLesson, journey }: {
   );
 }
 
+/** One entry per whole lesson, for someone deciding on a class: a lesson's two parts are one line with one length. */
+function wholeLessons(rows: readonly ClassLesson[]) {
+  const whole: { id: string; title: string; summary: string; seconds: number | null; free: boolean }[] = [];
+  rows.forEach((row, index) => {
+    const last = whole.at(-1);
+    if (last && sameLesson(rows[index - 1], row)) {
+      last.title = lessonPart(row.title).title;
+      last.seconds = last.seconds && row.duration_seconds ? last.seconds + row.duration_seconds : null;
+      last.free ||= Boolean(row.is_free_preview);
+    } else {
+      whole.push({ id: row.id, title: row.title, summary: row.summary, seconds: row.duration_seconds, free: Boolean(row.is_free_preview) });
+    }
+  });
+  return whole;
+}
+
 /**
  * The class outline, module by module. Owners get a link per lesson with
- * its length and their progress, and the resume lesson is marked; `locked`
- * shows the same outline to a visitor who has not enrolled, without links.
+ * its length and their progress, and the resume lesson is marked. `locked`
+ * is the outline for a visitor who has not enrolled: whole lessons, without
+ * links except to the one that is free to watch.
  */
 export function ClassOutline({ modules, lessons, progress = [], courseSlug, locked = false }: {
   modules: readonly string[];
@@ -135,7 +154,8 @@ export function ClassOutline({ modules, lessons, progress = [], courseSlug, lock
   const row = "flex flex-col gap-1 border-t border-line px-3 py-3 text-ink min-[26rem]:flex-row min-[26rem]:items-start min-[26rem]:justify-between min-[26rem]:gap-4";
   return (
     <>
-      <ModuleIndex modules={modules} lessons={lessons} byLesson={byLesson} journey={journey} />
+      {/* Before enrolling, the outline is whole lessons only: short enough on a phone to scroll without an index. */}
+      <ModuleIndex modules={modules} lessons={lessons} byLesson={byLesson} journey={journey} className={locked ? "max-sm:hidden" : undefined} />
       {modules.map((title, index) => {
         const moduleLessons = lessons.filter((lesson) => lesson.module_number === index + 1);
         return (
@@ -145,7 +165,32 @@ export function ClassOutline({ modules, lessons, progress = [], courseSlug, lock
             <h2 id={`module-${index + 1}`} className="mb-2 scroll-mt-10 text-xl text-ink-deep">
               <span className="sr-only">Module {index + 1}: </span>{title}
             </h2>
-            {moduleLessons.length ? (
+            {moduleLessons.length && locked ? (
+              <ol className="flex flex-col border-b border-line">
+                {wholeLessons(moduleLessons).map((lesson) => {
+                  const length = minutes(lesson.seconds);
+                  const body = (
+                    <>
+                      <span className="min-w-0">
+                        <span className={`block leading-snug ${lesson.free ? "font-semibold" : ""}`}>{lesson.title}</span>
+                        {lesson.summary && <span className="mt-0.5 block text-sm leading-snug text-ink-soft">{lesson.summary}</span>}
+                      </span>
+                      <span className="flex shrink-0 flex-wrap gap-x-3 text-sm leading-snug text-ink-muted min-[26rem]:block min-[26rem]:text-right">
+                        {lesson.free && <span className="block whitespace-nowrap font-semibold text-teal underline underline-offset-4">Free to watch</span>}
+                        {length && <span className="block whitespace-nowrap">{length} min</span>}
+                      </span>
+                    </>
+                  );
+                  return (
+                    <li key={lesson.id}>
+                      {lesson.free
+                        ? <Link href={CLASS_PREVIEW_PATHS[courseSlug]} className={`${row} transition-colors hover:bg-tint/60`}>{body}</Link>
+                        : <div className={row}>{body}</div>}
+                    </li>
+                  );
+                })}
+              </ol>
+            ) : moduleLessons.length ? (
               <ol className="flex flex-col border-b border-line">
                 {moduleLessons.map((lesson) => {
                   const place = byLesson.get(lesson.id);
@@ -155,32 +200,28 @@ export function ClassOutline({ modules, lessons, progress = [], courseSlug, lock
                   const body = (
                     <>
                       <span className="min-w-0">
-                        <strong className="block font-semibold leading-snug">{lesson.title}</strong>
+                        <span className={`block leading-snug ${current ? "font-semibold" : place?.completed_at ? "text-ink-soft" : ""}`}>{lesson.title}</span>
                         {lesson.summary && <span className="mt-0.5 block text-sm leading-snug text-ink-soft">{lesson.summary}</span>}
                       </span>
                       <span className="flex shrink-0 flex-wrap gap-x-3 text-sm leading-snug text-ink-muted min-[26rem]:block min-[26rem]:text-right">
                         {place?.completed_at
-                          ? <span className="block whitespace-nowrap font-semibold text-teal"><span aria-hidden="true" className="mr-1">✓</span>Done</span>
+                          ? <span className="block whitespace-nowrap text-teal"><span aria-hidden="true" className="mr-1">✓</span>Done</span>
                           : current
                             ? <span className="block whitespace-nowrap font-semibold text-teal">{partly ? "Resume here" : "Up next"}</span>
-                            : partly && <span className="block whitespace-nowrap font-semibold text-teal">In progress</span>}
+                            : partly && <span className="block whitespace-nowrap text-teal">In progress</span>}
                         {length && <span className="block whitespace-nowrap">{length} min</span>}
                       </span>
                     </>
                   );
                   return (
                     <li key={lesson.id}>
-                      {locked
-                        ? <div className={row}>{body}</div>
-                        : (
-                          <Link
-                            href={lessonPath(lesson.slug, courseSlug)}
-                            aria-current={current ? "step" : undefined}
-                            className={`${row} transition-colors hover:bg-tint/60 ${current ? "bg-tint/40" : ""}`}
-                          >
-                            {body}
-                          </Link>
-                        )}
+                      <Link
+                        href={lessonPath(lesson.slug, courseSlug)}
+                        aria-current={current ? "step" : undefined}
+                        className={`${row} transition-colors hover:bg-tint/60 ${current ? "bg-tint" : ""}`}
+                      >
+                        {body}
+                      </Link>
                     </li>
                   );
                 })}

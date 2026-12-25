@@ -198,13 +198,16 @@
     // A safety line outside the recorded steps (never shake; step away). It stays
     // in view in both the full and the one-step reading.
     if (note(s).edge) guide.appendChild(el('p', { class: 'rn-answer__edge', text: smart(note(s).edge) }));
+    return guide;
+  }
+
+  function why(s) {
     var full = onward(s);
-    guide.appendChild(el('details', { class: 'rn-why' }, [
+    return el('details', { class: 'rn-why' }, [
       el('summary', {}, ['Why this helps', icon('chevron')]),
       el('p', { class: 'rn-answer__body', text: s.body }),
       el('a', { class: 'rn-why__link', href: full.href }, [full.text, icon('arrow')])
-    ]));
-    return guide;
+    ]);
   }
 
   function phrase(s) {
@@ -275,7 +278,7 @@
         t = String(t).trim();
         return /[.?!:;]$/.test(t) ? t : t + '.';
       }).join(' ');
-      GMS.mountListen(row, text, 'btn btn--ghost', ask);
+      GMS.mountListen(row, text, 'btn btn--ghost rn-listen', save);
     }
     var print = el('button', { type: 'button', class: 'btn btn--ghost', text: 'Print pocket card' });
     print.addEventListener('click', function () {
@@ -326,7 +329,7 @@
     ]) : null;
     var card = el('article', { class: 'rn-answer' }, [
       el('header', { class: 'rn-answer__header' }, [title, el('p', { class: 'rn-answer__state', text: smart(s.state) })]),
-      el('div', { class: 'rn-answer__layout' }, [guidance(s), el('div', { class: 'rn-answer__side' }, [phrase(s), when])]),
+      el('div', { class: 'rn-answer__layout' }, [guidance(s), el('div', { class: 'rn-answer__side' }, [phrase(s), when]), why(s)]),
       actionRow(s, saveStatus), saveStatus,
       // After the help: an optional, quiet next step into a class lesson
       // (router-notes "next"), for the situations a lesson covers.

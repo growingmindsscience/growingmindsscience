@@ -28,15 +28,15 @@
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=641072f7fb" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=469ee02ae6" />
   <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
   <link rel="stylesheet" href="/assets/css/tools.css?v=4c6ab1c94c" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=b363ab9b3b" />
-  <link rel="stylesheet" href="/assets/css/guide.css?v=7192a4b251" />
-  <link rel="stylesheet" href="/assets/css/toolapp.css?v=6072beb0a8" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=896edf522a" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=64458bbc39" />
+  <link rel="stylesheet" href="/assets/css/guide.css?v=14a709eca8" />
+  <link rel="stylesheet" href="/assets/css/toolapp.css?v=a10261478b" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=db2663fb02" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=cc182ea337" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=2756efd5a0" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
   /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/swing'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
@@ -229,9 +229,9 @@
 <!-- footer:end -->
 
 
-  <script src="/assets/js/chrome.js?v=f422f987a7"></script>
+  <script src="/assets/js/chrome.js?v=353be381d1"></script>
 
-  <script src="../assets/js/main.js?v=b5c8e48c2d" defer></script>
+  <script src="../assets/js/main.js?v=55fa6b08b6" defer></script>
   <script src="../assets/js/gms-tools.js?v=9257d31b26" defer></script>
   <script type="module">
     import { compile, askedItems, correctedAge } from "/keel/lib/lmc.mjs";
@@ -287,8 +287,11 @@
     }
 
     function focusTitle() {
+      // Each step starts at the top of the card, under the sticky header, so a phone never lands mid-question.
+      const top = root.getBoundingClientRect().top + window.scrollY - 90;
+      if (Math.abs(window.scrollY - top) > 4) window.scrollTo({ top, behavior: "auto" });
       const h = root.querySelector(".cs-step-title, .cs-report h2");
-      if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: false }); }
+      if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
     }
 
     /* Chips update in place (no re-render), so a typed age is never wiped and
@@ -516,6 +519,13 @@
     }
 
     /* ---------------- Report ---------------- */
+    // The one instruction here that can't wait is in bold. The words are the reviewed ones.
+    function urgent(text) {
+      const cue = "call your local emergency number now";
+      const at = text.indexOf(cue);
+      return at < 0 ? [text] : [text.slice(0, at), el("strong", { text: cue }), text.slice(at + cue.length)];
+    }
+
     const SEV_LABEL = {
       none: "Typical range",
       watch: "Worth watching",
@@ -555,6 +565,7 @@
       report.appendChild(el("span", { class: `cs-sev cs-sev--${result.severity}`, text: SEV_LABEL[result.severity] }));
       report.appendChild(el("h2", { text: t.headline }));
       report.appendChild(el("p", { class: "cs-lead", text: t.lead.replace("{age_phrase}", agePhraseFor(result)) }));
+      if (result.sudden_change) report.appendChild(el("p", { class: "cs-now" }, urgent(result.sudden_change)));
       if (result.invitation) report.appendChild(el("p", { class: "cs-invitation", text: result.invitation }));
 
       const flags = result.flags.slice().sort((a, b) => SEV_RANK[b.severity] - SEV_RANK[a.severity]);
@@ -572,7 +583,9 @@
 
       if (result.guidance.length) {
         const g = el("div", { class: "cs-guidance" });
-        result.guidance.forEach((block, i) => {
+        // What this result calls for comes before the advice that fits every result.
+        const general = (block) => Boolean(interpretation.guidance_blocks[block.key].always);
+        [...result.guidance.filter((block) => !general(block)), ...result.guidance.filter(general)].forEach((block, i) => {
           const d = el("details", i < 2 ? { open: "open" } : {});
           d.appendChild(el("summary", { text: block.title }));
           d.appendChild(el("p", { class: "cs-guidance__body", text: block.body }));
@@ -682,6 +695,7 @@
         strengths.forEach((b) => st.appendChild(el("li", { text: b.id === "understood_by_others" ? "Unfamiliar adults understand most of what they say" : b.prompt })));
         sheet.appendChild(st);
       }
+      if (result.sudden_change) sheet.appendChild(el("p", { text: result.sudden_change }));
       sheet.appendChild(el("p", { class: "vs-foot", text: "Parent-reported observations organized by the free Communication Snapshot at fromlittleonward.com. Not a screening result or diagnosis." }));
 
       document.body.classList.add("printing-visit");

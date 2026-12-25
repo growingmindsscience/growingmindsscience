@@ -7,7 +7,7 @@ import { sitePath } from "@/lib/site";
  */
 export function PurchaseTerms({ narration = false, className = "mt-3" }: { narration?: boolean; className?: string }) {
   return (
-    <p className={`${className} text-xs text-ink-muted`}>
+    <p className={`${className} text-sm text-ink-muted`}>
       {narration && <>Lessons are written by Matthew and narrated with an AI model of his own voice. </>}
       Buying means you agree to the{" "}
       <a href={sitePath("/terms-of-sale/")} className="underline">terms of sale</a>.

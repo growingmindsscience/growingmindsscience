@@ -32,7 +32,7 @@
 /* The label over the verdict is the system's own (DESIGN, Label; as over words to say): Inter 600
    at 15px in ink-soft, sentence case, no tracking. */
 .claims .cl-verdict-label { margin-bottom: 8px; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink-soft); }
-.claims .cl-scale__note { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--ink-soft); }
+.claims .cl-scale__note { margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
 /* One next step, on the explanatory surface: a sage-mist panel, never a side stripe (DESIGN, Shapes). */
 .claims .cl-step { margin: 40px 0 28px; padding: clamp(20px, 3vw, 28px); border-radius: var(--radius-lg); background: var(--sage-mist); }
 .claims .cl-step h2 { font-size: 1.125rem; line-height: 1.3; }
@@ -134,4 +134,12 @@
   .claims .cl-key__steps li { grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 12px; }
   .claims .cl-key__axis--5 li:first-child { margin: 0 0 6px; }
   .claims .cl-key__label { padding-right: 0; font-size: 14px; }
+}
+
+/* On phones each scale is its name, its grade, its two ends and the line that says how to read it. */
+@media (max-width: 640px) {
+  .claims .cl-scale__head { display: block; }
+  .claims .cl-scale__axis { display: block; font-size: 15px; }
+  .claims .cl-scale__val { font-size: 1.0625rem; }
+  .claims .cl-scale__ends { font-size: 14px; }
 }

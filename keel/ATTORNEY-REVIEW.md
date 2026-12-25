@@ -132,8 +132,10 @@ verification pass (keel/REVIEW.md) is running in parallel with this review.
    "soon does not mean emergency" line is now limited to changes that built
    up gradually, and the result fine print repeats the emergency-number line.
    Sourced to the 2024 AHA and American Red Cross First Aid Guidelines
-   (signs of stroke in children). Any concern with naming emergency signs in
-   an educational tool, or with the list being incomplete?
+   (signs of stroke in children). Since 2026-12-25 the Communication Snapshot
+   carries the same sentence on its own "Talk soon" result (lost skills). Any
+   concern with naming emergency signs in an educational tool, or with the
+   list being incomplete?
 9. **Thin-coverage results (added 2026-11-02).** At ages where a category asks
    few or no age-specific questions (for example walking after 24 months, or
    play before 8 months), a clean result no longer says "in the typical

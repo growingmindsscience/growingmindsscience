@@ -62,6 +62,9 @@
   /* Research blue, as on the site: sources and evidence links only. */
   --color-research: #426b91;
 
+  /* The little sun beside something to try or say with a child. Nothing else is amber. */
+  --color-sun: #e3a036;
+
   /* The current rung arrives once (a 700ms settle) and then holds still:
      flat at rest, full contrast. Reduced motion skips it (rule below). */
   --animate-rung-arrive: rung-arrive 700ms cubic-bezier(0.16, 1, 0.3, 1) 1;
@@ -135,6 +138,7 @@ html[data-theme="dark"] body:has(.class-theme, .tallykin-public) {
   --color-teal-hover: #b1d7bb;
   --color-on-teal: #123f3b;
   --color-research: #9dbbdd;
+  --color-sun: #f3b855;
   --color-amber: #a6d5bc;
   --color-amber-bright: #b1d7bb;
   --color-amber-deep: #a6d5bc;
@@ -444,4 +448,122 @@ html[data-theme="dark"] body:has(.class-theme, .tallykin-public) .site-footer .s
 }
 .site-menu[open] > summary {
   color: var(--color-teal);
+}
+
+/* The main site's two marks (assets/css/hill.css): the little sun beside something to try or say with a
+   child, and the arrow at the end of a row that goes somewhere. */
+.try-this,
+.place-to-go {
+  position: relative;
+}
+.try-this {
+  padding-left: 36px;
+}
+.place-to-go {
+  padding-right: 36px;
+}
+.try-this::before,
+.place-to-go::after,
+.module-index a::after {
+  content: "";
+  position: absolute;
+  -webkit-mask: var(--mark) center / contain no-repeat;
+  mask: var(--mark) center / contain no-repeat;
+}
+.try-this::before {
+  --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 17'%3E%3Cpath d='M5.8 16a7.2 7.2 0 0 1 14.4 0z'/%3E%3Cpath d='M2.6 12.2l-1.4-.5M5.6 6.9 4.5 5.8M10.4 4 10 2.4M15.6 4l.4-1.6M20.4 6.9l1.1-1.1M23.4 12.2l1.4-.5' stroke='%23000' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E");
+  left: 0;
+  top: calc(0.5lh - 11px);
+  width: 26px;
+  height: 17px;
+  background: var(--color-sun);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.place-to-go::after,
+.module-index a::after {
+  --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15M13.5 6l6 6-6 6'/%3E%3C/svg%3E");
+  right: 2px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  background: var(--color-teal-soft);
+}
+.module-index a::after {
+  content: none;
+}
+
+/* One line between two blocks: a lesson's section that follows a ruled block leaves its own top line out. */
+main > nav + :is(#practice, #read),
+main > #practice + #read {
+  border-top-width: 0;
+  padding-top: 0;
+}
+
+/* On phones one thing leads each screen (DESIGN.md, "On a phone"). The next step is the filled button,
+   so links inside a page are regular weight, and the way into a class's details is a link, not a second pill. */
+@media not all and (min-width: 40rem) {
+  /* A page's title is the size of the main site's. */
+  main h1.text-3xl {
+    font-size: 2.125rem;
+    line-height: 1.12;
+  }
+  main :is(a, button).underline {
+    font-weight: 400;
+  }
+  main a.plain-on-phones {
+    width: 100%;
+    min-height: 44px;
+    padding-block: 0;
+    border: 0;
+    font-weight: 400;
+    text-decoration: underline;
+    text-decoration-color: var(--color-field-line);
+    text-underline-offset: 4px;
+  }
+  /* The way on, at the end of a page that is otherwise links. */
+  main a.button-on-phones {
+    order: -1;
+    flex: 1 0 100%;
+    justify-content: center;
+    min-height: 48px;
+    margin-bottom: 8px;
+    border-radius: 999px;
+    background: var(--color-teal);
+    color: var(--color-on-teal);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  /* A list of parallel things is rows with a line between them, not a stack of boxes. */
+  .row-on-phones {
+    padding: 18px 0;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  /* The modules as a short list with an arrow down to each one. */
+  .module-index {
+    display: block;
+    border-bottom: 1px solid var(--color-line-soft);
+  }
+  .module-index li {
+    border-top: 1px solid var(--color-line-soft);
+  }
+  .module-index a {
+    position: relative;
+    min-height: 48px;
+    padding: 9px 36px 9px 0;
+  }
+  .module-index a::after {
+    content: "";
+    rotate: 90deg;
+  }
+  .module-index__title {
+    font-size: 1.0625rem;
+    font-weight: 400;
+    text-decoration: none;
+  }
 }

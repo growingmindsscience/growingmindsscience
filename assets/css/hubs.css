@@ -77,6 +77,7 @@
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15M13.5 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
   transition: transform var(--t-hover) var(--ease-out), background-color var(--t-hover) ease;
 }
+.row--link .row__desc a { position: relative; z-index: 1; }  /* above the row's own link */
 .row--link:has(.row__go)::after { display: none; }
 .row--link:hover::before { background: var(--sage-mist); }
 .hub-sec--mist .row--link:hover::before { background: var(--surface); }
@@ -347,7 +348,9 @@
 .model__steps > li { padding-block: 14px; border-top: 1px solid var(--sage-mist-2); }
 .model__steps > li:first-child { padding-top: 0; border-top: 0; }
 .model__steps > li:last-child { padding-bottom: 0; }
-.fg .model__step { display: flex; align-items: baseline; gap: 10px; font-family: var(--font-body); font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--ink); }
+.fg .model__step { font-family: var(--font-body); font-size: 15px; font-weight: 400; line-height: 1.4; letter-spacing: 0; color: var(--ink); }
+.fg .model__steps .try-this .model__step { font-weight: 700; }
+.model__steps > .try-this::before { top: 17px; }
 .fg .model__steps p { margin-top: 4px; font-size: 1rem; line-height: 1.55; color: var(--ink-soft); max-width: 46ch; }
 .fg .model__steps .model__ev { margin-top: 6px; font-size: 14px; color: var(--research); }
 @container (max-width: 540px) {
@@ -385,3 +388,37 @@
 .fg .pg-form .form-hint { margin-top: -2px; font-size: 14px; line-height: 1.45; color: var(--ink-muted); }
 /* The one link that closes a short-version panel reaches a 44px target without moving the line. */
 .fg .hb-short__go a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
+
+/* ---------- On phones ----------
+   A list reads name first: its age or length under it, then one quieter paragraph. */
+@media (max-width: 640px) {
+  .row__name { font-size: 1.3125rem; line-height: 1.2; }
+  .row__meta { font-size: 15px; margin-top: 4px; }
+  .row__desc { font-size: 16px; line-height: 1.5; }
+  .hub-split--photo-last .hub-figure { order: 2; width: 236px; margin: 26px auto 4px; }
+  /* The arrow sits beside the name it belongs to, not beside the middle of a paragraph. */
+  .row--link::after { top: 25px; margin-top: 0; background: var(--leaf); }
+  .rows:not(.ah-rows) > .row--link:first-child:not(.topic *)::after { top: 3px; }
+  .topic .rows > .row--link:first-child::after { top: 25px; }
+  .row--link .row__desc a { padding-block: 11px; }
+  /* Jumping to a topic is a choice, so the topics look like one. */
+  .topic-jump { gap: 8px; font-size: 1rem; }
+  .topic-jump a { padding: 0 16px; border-radius: 22px; background: var(--sage-mist-2); text-decoration: none; }
+  /* Adding a child is optional, so it reads as a note between two rules and not as a card. */
+  .hub-sec .gms-profile { padding: 16px 0 14px; border-width: 1px 0; border-radius: 0; background: none; box-shadow: none; }
+  .hub-sec .gms-profile__lede { margin-bottom: 6px; font-size: 1rem; }
+  /* On an opening the second choice is a plain link under the button. */
+  :root body.fg:not(.arcade-page) .hub-title__actions > .hb-btn--quiet { min-height: 44px; padding: 0; background: none; box-shadow: none; font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  /* About: Matthew's photo has the first screen, so the hill under it is only a hill. */
+  .hub-title__grid:has(.hub-photo) ~ .horizon { margin-top: 20px; }
+  .hub-title__grid:has(.hub-photo) ~ .horizon .horizon__who { display: none; }
+}
+
+/* Contact on phones: the form comes straight after the hill, and who reads it comes after the button. */
+@media (max-width: 640px) {
+  .ct { grid-template-areas: "form" "who" "routes"; }
+  .pg-contact-page .horizon:not(.horizon--on) { margin-bottom: 0; }
+  .pg-contact-page .pg-body { padding-top: 0; }
+  .ct__form { position: relative; z-index: 1; margin-top: -14px; }
+  .ct .ct__form textarea.form-input { min-height: 132px; }
+}

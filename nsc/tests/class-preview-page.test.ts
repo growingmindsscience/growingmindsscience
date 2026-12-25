@@ -36,8 +36,8 @@ const parts = [
     transcript: "So here is the short list of when to call.\n\nTantrums are typical and short." }),
 ];
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
-const render = async (list: FreePreviewLesson[]) =>
-  renderToStaticMarkup(await ClassPreviewPage({ config: CLASS_PREVIEW_CONFIGS.toddlerhood, parts: list }));
+const render = async (list: FreePreviewLesson[], config = CLASS_PREVIEW_CONFIGS.toddlerhood) =>
+  renderToStaticMarkup(await ClassPreviewPage({ config, parts: list }));
 
 describe("the free lesson page", () => {
   beforeEach(() => { state.owner = false; state.salesOpen = true; state.players.length = 0; });
@@ -52,6 +52,21 @@ describe("the free lesson page", () => {
     ]);
   });
 
+  it("says in every class, right under the first video, whose words and whose voice it is", async () => {
+    const line = "Written by Matthew, narrated with an AI model of his voice.";
+    const configs = Object.values(CLASS_PREVIEW_CONFIGS);
+    expect(configs).toHaveLength(4);
+    for (const config of configs) {
+      const html = await render(parts, config);
+      expect(html.split(line)).toHaveLength(2);
+      const at = ['data-player="p1"', line, 'data-player="p2"', 'id="class-offer"'].map((mark) => html.indexOf(mark));
+      expect(at).not.toContain(-1);
+      expect(at).toEqual([...at].sort((a, b) => a - b));
+      expect(await render(parts.slice(0, 1), config)).toContain(line);
+    }
+    expect(await render([])).not.toContain(line);
+  });
+
   it("counts lessons the way the class page sells them", async () => {
     const t = text(await render(parts));
     expect(t).toContain("This is lesson 10 of 13");
@@ -63,14 +78,14 @@ describe("the free lesson page", () => {
 
   it("puts the offer straight under the videos, its button first, and shows it as the last one ends", async () => {
     const html = await render(parts);
-    const order = ['data-player="p1"', 'data-player="p2"', 'id="class-offer"', "Enroll, $49", "It walks through", "4 lessons (8 parts) or fewer", "Where this fits", 'id="practice"', 'id="read"'];
+    const order = ['data-player="p1"', 'data-player="p2"', 'id="class-offer"', "Enroll, $49", "4 lessons (8 parts) or fewer", "It walks through", "Where this fits", 'id="practice"', 'id="read"'];
     const at = order.map((mark) => html.indexOf(mark));
     expect(at).not.toContain(-1);
     expect(at).toEqual([...at].sort((a, b) => a - b));
     expect(html).toContain("/class-signup?next=%2Fapp%2Fclasses%2Ftoddlerhood%2Fenroll");
     // Only the last video leads on to the offer, and what it points at is on the page.
     expect(state.players.map((p) => p.revealOnEnd)).toEqual([undefined, "class-offer-action"]);
-    const lead = html.slice(html.indexOf('id="class-offer-action"'), html.indexOf("It walks through"));
+    const lead = html.slice(html.indexOf('id="class-offer-action"'), html.indexOf("4 lessons (8 parts) or fewer"));
     expect(text(lead)).toContain("This is lesson 10 of 13 The full class is $49 once");
     expect(lead).toContain("Enroll, $49");
   });
@@ -86,9 +101,11 @@ describe("the free lesson page", () => {
   it("prints both parts under headings, and Practice finds its places in either", async () => {
     const html = await render(parts);
     const read = html.slice(html.indexOf('id="read"'));
-    expect(text(read)).toMatch(/Part 1 How long is a tantrum\?.*Part 2 So here is the short list/);
+    // Each name Practice lists is also the heading over its passage, and the lesson's own words stay whole.
+    expect(text(read)).toMatch(/Part 1 How long a tantrum really lasts How long is a tantrum\? Not long\. What usually starts one What starts a tantrum .*Part 2 When to talk with your doctor So here is the short list/);
     for (const label of ["How long a tantrum really lasts", "When to talk with your doctor", "The take-away: typical and short"]) {
-      expect(html).toContain(label);
+      expect(html.slice(0, html.indexOf('id="read"'))).toContain(label);
+      expect(read).toMatch(new RegExp(`<h4 id="lesson-text-\\d+"[^>]*>${label}</h4>`));
     }
     for (const id of [...html.matchAll(/href="#(lesson-text-\d+)"/g)].map((match) => match[1])) expect(html).toContain(`id="${id}"`);
   });

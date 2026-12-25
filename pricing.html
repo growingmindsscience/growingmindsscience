@@ -28,13 +28,13 @@
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=641072f7fb" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=469ee02ae6" />
   <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=b363ab9b3b" />
-  <link rel="stylesheet" href="/assets/css/pricing.css?v=1d6b302bbf" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=896edf522a" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=64458bbc39" />
+  <link rel="stylesheet" href="/assets/css/pricing.css?v=c3f73c53be" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=db2663fb02" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=cc182ea337" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=2756efd5a0" />
 </head>
 <body class="fg fg--page hub">
   <!-- header:start -->
@@ -90,12 +90,15 @@
       <!-- The whole price list in one glance, so a parent on a phone can jump straight to a choice. Plain hash links. -->
       <nav class="pl-index" aria-label="Prices on this page">
         <ul class="pl-index__list">
+          <li class="pl-index__group">One class</li>
           <li><a href="#birth-to-12-months"><span>Birth to 12 months</span><span class="pl-index__price">$49</span></a></li>
           <li><a href="#toddlerhood"><span>Toddler years, 1 to 3</span><span class="pl-index__price">$49</span></a></li>
           <li><a href="#preschool"><span>Preschool years, 3 to 5</span><span class="pl-index__price">$49</span></a></li>
-          <li><a href="#all-three"><span>All three age classes</span><span class="pl-index__price">$119</span></a></li>
           <li><a href="#family-systems"><span>The whole family, any age</span><span class="pl-index__price">$49</span></a></li>
+          <li class="pl-index__group">Classes together</li>
+          <li><a href="#all-three"><span>All three age classes</span><span class="pl-index__price">$119</span></a></li>
           <li><a href="#all-four"><span>All four classes</span><span class="pl-index__price">$159</span></a></li>
+          <li class="pl-index__group">Free</li>
           <li><a href="#free"><span>Free tools, and 5 AI questions a day</span><span class="pl-index__price pl-index__price--free">Free</span></a></li>
         </ul>
       </nav>
@@ -150,6 +153,18 @@
               <a class="pl-row__link" href="/nsc/classes/preschool/preview">Watch a free lesson<span class="u-visually-hidden">: Preschool years</span></a>
             </div>
           </div>
+          <div class="pl-row" id="family-systems" data-rise>
+            <div class="pl-row__body">
+              <h3 class="row__name"><a href="/classes/family-systems">The whole family, any age</a></h3>
+              <p class="row__desc">How stress moves through a family, and which everyday supports make a difference. For any age and any family shape.</p>
+              <ul class="pl-facts"><li>4 modules, 13 short lessons</li><li>About 2 hours 10 minutes</li><li>Sold on its own or with all four classes, but not in the all-three enrollment</li></ul>
+            </div>
+            <p class="pl-row__price">$49<small>once</small></p>
+            <div class="pl-row__act">
+              <a class="hb-btn" href="/nsc/class-signup?next=%2Fapp%2Fclasses%2Ffamily%2Fenroll">Enroll, $49<span class="u-visually-hidden">: The whole family</span></a>
+              <a class="pl-row__link" href="/nsc/classes/family/preview">Watch a free lesson<span class="u-visually-hidden">: The whole family</span></a>
+            </div>
+          </div>
           <div class="pl-row pl-row--bundle" id="all-three" data-rise>
             <div class="pl-row__body">
               <h3 class="row__name">All three age classes</h3>
@@ -161,18 +176,6 @@
             <div class="pl-row__act">
               <a class="hb-btn" href="/nsc/class-signup?next=%2Fapp%2Fclasses%2Fbundle%2Fenroll">Enroll, $119<span class="u-visually-hidden">: all three age classes</span></a>
               <a class="pl-row__link" href="#birth-to-12-months">See each class and its free lesson</a>
-            </div>
-          </div>
-          <div class="pl-row" id="family-systems" data-rise>
-            <div class="pl-row__body">
-              <h3 class="row__name"><a href="/classes/family-systems">The whole family, any age</a></h3>
-              <p class="row__desc">How stress moves through a family, and which everyday supports make a difference. For any age and any family shape.</p>
-              <ul class="pl-facts"><li>4 modules, 13 short lessons</li><li>About 2 hours 10 minutes</li><li>Sold on its own or with all four classes, but not in the all-three enrollment</li></ul>
-            </div>
-            <p class="pl-row__price">$49<small>once</small></p>
-            <div class="pl-row__act">
-              <a class="hb-btn" href="/nsc/class-signup?next=%2Fapp%2Fclasses%2Ffamily%2Fenroll">Enroll, $49<span class="u-visually-hidden">: The whole family</span></a>
-              <a class="pl-row__link" href="/nsc/classes/family/preview">Watch a free lesson<span class="u-visually-hidden">: The whole family</span></a>
             </div>
           </div>
           <div class="pl-row" id="all-four" data-rise>
@@ -337,9 +340,9 @@
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=f422f987a7"></script>
+  <script src="/assets/js/chrome.js?v=353be381d1"></script>
 
-  <script src="/assets/js/main.js?v=b5c8e48c2d" defer></script>
+  <script src="/assets/js/main.js?v=55fa6b08b6" defer></script>
   <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>

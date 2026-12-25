@@ -355,9 +355,37 @@
       (h % 12 || 12) + ":" + ("0" + now.getMinutes()).slice(-2) + (h < 12 ? " a.m." : " p.m."));
   }
 
+  // Phones: a long list of sources starts with its first three, and a button that says how many there are.
+  // A list of five or six is short enough to show, and a crisis line is never folded away.
+  function shortenSources() {
+    if (!window.matchMedia || !window.matchMedia("(max-width: 640px)").matches) return;
+    document.querySelectorAll(".art-sources > ul, .ms-sources > ul, .sources-panel > ul, .sources-panel > ol, .panel > ul.source-list, ul.lens-page__refs").forEach(function (list) {
+      var n = list.children.length;
+      // Never while it's on the screen or already read: the page would jump.
+      if (n < 7 || !list.querySelector('a[href^="http"]') || list.getBoundingClientRect().top < window.innerHeight) return;
+      var more = document.createElement("button");
+      more.type = "button";
+      more.className = "src-more";
+      more.textContent = "Show all " + n + " sources";
+      more.addEventListener("click", function () {
+        list.classList.remove("src-short");
+        more.remove();
+        var next = list.children[3];
+        next.tabIndex = -1;
+        next.focus({ preventScroll: true });
+      });
+      Array.prototype.forEach.call(list.children, function (item) {
+        if (/\b988\b|hotline|lifeline/i.test(item.textContent)) item.classList.add("src-keep");
+      });
+      list.classList.add("src-short");
+      list.after(more);
+    });
+  }
+
   function later() {
     lightTheWindow();
     tellTheTime();
+    shortenSources();
     // Nobody is waiting for the cat: measure once the page has settled and the thread is free.
     (window.requestIdleCallback || window.setTimeout)(start, { timeout: 2500 });
   }

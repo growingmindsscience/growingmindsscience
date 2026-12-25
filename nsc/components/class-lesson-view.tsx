@@ -4,6 +4,7 @@ import type { JourneyProgressRow } from "@/lib/class-journey";
 import { lessonNumbers, sameLesson } from "@/lib/class-parts";
 import { ClassPlayer } from "@/components/class-player";
 import { ClassLessonNav, ClassLessonText, ClassThisWeek } from "@/components/class-this-week";
+import { LinkButton } from "@/components/ui";
 
 /** At or past this many paragraphs, the written lesson ends with a short way on. */
 export const LONG_LESSON_PARAGRAPHS = 4;
@@ -76,15 +77,16 @@ export function ClassLessonView({ courseSlug, lessons, index, place }: {
       <nav aria-label="Previous and next lessons" className="-mt-2">
         <ul className="grid border-y border-line sm:grid-cols-2">
           {previous && (
-            <li>
+            <li className="max-sm:order-2 max-sm:border-t max-sm:border-line">
               <PagerLink
+                quiet
                 href={lessonPath(previous.slug, courseSlug)}
                 label={<><span aria-hidden="true">← </span>Previous {unit(previous)}{moduleNote(previous)}</>}
                 title={previous.title}
               />
             </li>
           )}
-          <li className={`${previous ? "border-t border-line sm:border-l sm:border-t-0" : "sm:col-start-2"} sm:text-right`}>
+          <li className={`${previous ? "border-line sm:border-l" : "sm:col-start-2"} sm:text-right`}>
             {upcoming
               ? <PagerLink href={lessonPath(upcoming.slug, courseSlug)} label={<>Next {unit(upcoming)}{moduleNote(upcoming)}<span aria-hidden="true"> →</span></>} title={upcoming.title} />
               : <PagerLink href="/app/classes" label={<>Last lesson of the class<span aria-hidden="true"> →</span></>} title="My classes" />}
@@ -105,23 +107,29 @@ export function ClassLessonView({ courseSlug, lessons, index, place }: {
 
       {/* A long read ends with a short way on, so the next step never sits under a couple of thousand words. */}
       {paragraphs.length >= LONG_LESSON_PARAGRAPHS && (
-        <nav aria-label="After reading" className="-mt-2 flex flex-wrap justify-between gap-x-5 border-t border-line pt-3 text-sm font-semibold">
-          <a href="#watch" className={jumpLink}><span aria-hidden="true" className="mr-1">↑</span>Back to the video</a>
+        <nav aria-label="After reading" className="-mt-2 flex flex-wrap justify-between gap-x-5 border-t border-line pt-3 text-sm font-semibold max-sm:flex-col max-sm:gap-y-2 max-sm:pt-6">
+          <a href="#watch" className={`${jumpLink} max-sm:order-2 max-sm:self-center`}><span aria-hidden="true" className="mr-1">↑</span>Back to the video</a>
+          {/* On a phone the next lesson is the page's last button. */}
+          {upcoming && (
+            <LinkButton href={lessonPath(upcoming.slug, courseSlug)} className="w-full sm:hidden">
+              Next {unit(upcoming)}<span className="sr-only">: {upcoming.title}</span>
+            </LinkButton>
+          )}
           {upcoming
-            ? <Link href={lessonPath(upcoming.slug, courseSlug)} className={`${jumpLink} text-right`}>Next: {upcoming.title}<span aria-hidden="true" className="ml-1">→</span></Link>
-            : <Link href="/app/classes" className={jumpLink}>My classes<span aria-hidden="true" className="ml-1">→</span></Link>}
+            ? <Link href={lessonPath(upcoming.slug, courseSlug)} className={`${jumpLink} text-right max-sm:hidden`}>Next: {upcoming.title}<span aria-hidden="true" className="ml-1">→</span></Link>
+            : <Link href="/app/classes" className={`${jumpLink} max-sm:self-center`}>My classes<span aria-hidden="true" className="ml-1">→</span></Link>}
         </nav>
       )}
     </main>
   );
 }
 
-/** One side of the lesson pager: a short teal label over the neighbouring lesson's title. */
-function PagerLink({ href, label, title }: { href: string; label: React.ReactNode; title: string }) {
+/** One side of the lesson pager: a short teal label over the neighbouring lesson's title. `quiet`, the way back, is lighter on a phone. */
+function PagerLink({ href, label, title, quiet = false }: { href: string; label: React.ReactNode; title: string; quiet?: boolean }) {
   return (
     <Link href={href} className="group flex min-h-11 flex-col gap-0.5 px-3 py-3 transition-colors hover:bg-tint/60">
-      <span className="text-sm font-semibold text-teal">{label}</span>
-      <span className="font-semibold leading-snug text-ink-deep underline decoration-field-line underline-offset-4 [text-wrap:pretty] group-hover:decoration-current">{title}</span>
+      <span className="text-sm font-semibold text-teal max-sm:font-normal">{label}</span>
+      <span className={`font-semibold leading-snug text-ink-deep underline decoration-field-line underline-offset-4 [text-wrap:pretty] group-hover:decoration-current max-sm:no-underline ${quiet ? "max-sm:font-normal" : ""}`}>{title}</span>
     </Link>
   );
 }

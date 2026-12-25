@@ -34,7 +34,7 @@ async function run(browser) {
   assert.ok(await page.isVisible('.painting.first'));
   assert.equal(await page.evaluate(() => document.querySelector('#moment .pitch').firstElementChild.tagName), 'H1');
   assert.match(await page.innerText('#moment .lede'), /birth to five/);
-  assert.deepEqual(await page.locator('.welcome-actions a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['#questions', '/classes/', '/tools/right-now']);
+  assert.deepEqual(await page.locator('.welcome-actions a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['#questions', '/tools/right-now', '/classes/']);
 
   // The classes and their price come straight after the opening.
   assert.equal(await page.evaluate(() => document.querySelector('#moment').nextElementSibling.id), 'lessons');
@@ -49,7 +49,17 @@ async function run(browser) {
   assert.deepEqual(chrome('index.html'), chrome('pricing.html'));
   console.log('Passed opening links, class prices near the top, and the shared header and footer');
 
-  // One useful answer is already open. Choosing another is one click, and one stays open.
+  // On a phone the questions start as five short lines, and a second press folds an answer away again.
+  const answers = page.locator('button[data-toggle="q"]');
+  const openAnswers = () => answers.evaluateAll(list => list.filter(b => b.getAttribute('aria-expanded') === 'true').length);
+  assert.equal(await openAnswers(), 0);
+  await answers.nth(1).click();
+  assert.equal(await openAnswers(), 1);
+  await answers.nth(1).click();
+  assert.equal(await openAnswers(), 0);
+  assert.equal(await page.isVisible('#' + await answers.nth(1).getAttribute('aria-controls')), false);
+
+  // Choosing another is one click, and only one is open at a time.
   for (const [name, count] of [['q', 5], ['age', 5]]) {
     const heads = page.locator(`button[data-toggle="${name}"]`);
     assert.equal(await heads.count(), count);
@@ -112,18 +122,33 @@ async function run(browser) {
   assert.equal(await roomTop(), reading);
   await details.locator('summary').click();
   console.log('Passed the shared menu, and room choices that never move the page');
-  for (const stage of [0, 1, 2]) {
-    await page.click(`[data-age="${stage}"]`);
-    for (const group of ['.pins', '.objectlist']) {
+  // A phone has the marks on the picture, each with a name of its own. A wider screen lists the names too.
+  const everyObject = async group => {
+    for (const stage of [0, 1, 2]) {
+      await page.click(`[data-age="${stage}"]`);
       for (const object of [0, 1, 2, 3]) {
         await page.click(`${group} [data-obj="${object}"]`);
-        assert.ok(await page.isVisible(`[data-case="${object}${stage}"] .invitation`));
+        assert.ok(await page.isVisible(`[data-case="${object}${stage}"] .try-this`));
         assert.equal(await page.locator('[data-case]:not([hidden])').getAttribute('data-case'), `${object}${stage}`);
         assert.equal(await page.getAttribute(`${group} [data-obj="${object}"]`, 'aria-pressed'), 'true');
       }
     }
-  }
-  console.log('Passed first glance, one-click response and all 24 room interactions');
+  };
+  await everyObject('.pins');
+  assert.deepEqual(await page.locator('.pins button').evaluateAll(list => list.map(b => b.getAttribute('aria-label'))),
+    ['The bookshelf', 'The blocks', 'The laundry basket', 'The sleeping cat']);
+  assert.equal(await page.isVisible('.objectlist'), false);
+  // Without the picture there are no marks, so the names come back.
+  await page.evaluate(() => document.querySelector('.map img').dispatchEvent(new Event('error')));
+  assert.ok(await page.isVisible('.objectlist'));
+  assert.equal(await page.isVisible('.pins'), false);
+  await everyObject('.objectlist');
+  await page.evaluate(() => document.querySelector('.map').classList.remove('no-art'));
+  await page.setViewportSize({ width: 1000, height: 700 });
+  await everyObject('.pins');
+  await everyObject('.objectlist');
+  await page.setViewportSize({ width: 320, height: 700 });
+  console.log('Passed first glance, one-click response and every room choice, on a phone and a laptop');
   await page.click('[data-story="cat"]');
   await focused('#cat1 h2');
   await page.click('#cat1 [data-open="cat2"]');

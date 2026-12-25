@@ -5,7 +5,8 @@
   "semantics": "Compiles a Communication Snapshot into a report. Severity = the maximum severity across all matched rules (none < watch < discuss < priority_discuss), evaluated at corrected age where the corrected-age policy applies. Every non-policy floor in floors.v1.json appears here as a rule with an identical condition, age window, and severity, so floor compliance holds by construction; additional rules may only flag earlier or harder than the floors, never later or softer. The floors grader verifies this against a generated case grid in CI. ‘sometimes’ never satisfies an absence condition. No rule condition may reference the languages a family speaks (bilingual_no_discount policy floor; the lexicon grader also scans all copy for softening frames). Where an item matches a CDC 2022 milestone whose age has passed, a ‘not yet’ is at least watch, and from 12 months on it is discuss, matching CDC’s advice to talk with the doctor when a child misses any milestone (rules revised 2026-11-02; see keel/REVIEW.md).",
   "corrected_age": { "weeks_early_gt": 3, "applies_under_months": 24 },
   "required_copy": {
-    "parent_gut_invitation": "If something still feels off to you, bring it up with your pediatrician anyway. Your sense of your child is real information, and raising it is never a waste of anyone’s time."
+    "parent_gut_invitation": "If something still feels off to you, bring it up with your pediatrician anyway. Your sense of your child is real information, and raising it is never a waste of anyone’s time.",
+    "sudden_change": "If what you noticed came on suddenly, over hours or a day or two, and it involves weakness on one side of the body, a drooping face, trouble speaking, or new trouble walking or keeping their balance, or it comes with a seizure, a severe headache, or unusual sleepiness, call your local emergency number now. Any other change that came on suddenly shouldn’t wait for an appointment: call your pediatrician today."
   },
   "rules": [
     {
@@ -437,7 +438,7 @@
     },
     "priority_discuss": {
       "headline": "Call your pediatrician and ask for an appointment soon",
-      "lead": "What you described is the kind of observation pediatricians want to hear about promptly, ideally within the next week or two, not at the next routine visit. Soon does not mean emergency, and it does not mean a diagnosis. It means this particular observation is too useful to sit on.",
+      "lead": "What you described is the kind of observation pediatricians want to hear about promptly, ideally within the next week or two, not at the next routine visit. For a change that has built up gradually, soon does not mean emergency, and it does not mean a diagnosis. It means this particular observation is too useful to sit on.",
       "includes_invitation": false
     }
   },

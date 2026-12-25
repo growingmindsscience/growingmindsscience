@@ -68,11 +68,12 @@
   .ex-line:not(.ex-line--nav) .ex-line__stage:hover { margin-inline: calc(-1 * var(--hb-gutter, 16px)); padding-inline: var(--hb-gutter, 16px) calc(40px + var(--hb-gutter, 16px)); }
   .ex-line:not(.ex-line--nav) .ex-line__stage:hover::after { right: calc(4px + var(--hb-gutter, 16px)); }
   .ex-line__track { display: none; }
-  .ex-line--nav .ex-line__stages { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ex-line--nav .ex-line__stages { grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr)); }   /* "Birth to 1" is the long one */
   .ex-line--nav .ex-line__stage { border-top: 0; border-left: 1px solid rgba(18, 63, 59, 0.28); min-height: 44px; padding: 8px 6px 10px; align-content: center; text-align: center; }
   .ex-line--nav .ex-line__stage:first-child { border-left: 0; }
+  .ex-line--nav :is(.is-current, .is-current + .ex-line__stage) { border-left-color: transparent; }
   .ex-line--nav .ex-line__stage strong { display: none; }
-  .ex-line--nav .ex-line__years { font-size: 13px; }
+  .ex-line--nav .ex-line__years { line-height: 1.25; }
 }
 
 /* ---------- A period's page: its name, summary and where to start ---------- */
@@ -95,7 +96,7 @@
 .explore .ex-start__list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; }
 .ex-start__list li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: baseline; border-top: 1px solid var(--border-soft); }
 .ex-start__list li:first-child { border-top: 0; }
-.ex-start__k { font-size: 14px; font-weight: 600; color: var(--clay-text); }
+.ex-start__k { font-size: 15px; color: var(--ink-muted); }
 .explore .ex-start__link { display: flex; align-items: center; min-height: 52px; padding-block: 8px; color: var(--ink); text-decoration: none; font-family: var(--font-display); font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem); line-height: 1.2; letter-spacing: -0.01em; }
 .explore .ex-start__link:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 0.16em; }
 @media (max-width: 860px) { .ex-stage-head { grid-template-columns: minmax(0, 1fr); align-items: start; } }
@@ -182,4 +183,35 @@
 .ex-links .ex-type { white-space: normal; }
 @media (max-width: 860px) {
   :is(.ex-stage, .ex-row) { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- On phones ---------- */
+@media (max-width: 640px) {
+  /* The question is an age, so the ages are what you see: all five on one screen. A period's name sits
+     under its age, and its summary opens its own page. */
+  .ex-line:not(.ex-line--nav) .ex-line__stage { gap: 1px; padding-block: 13px 14px; }
+  .ex-line:not(.ex-line--nav) .ex-line__years { font: 400 1.5rem/1.25 var(--font-display); letter-spacing: -0.01em; }
+  .ex-line:not(.ex-line--nav) .ex-line__stage strong { font: 400 1rem/1.4 var(--font-body); letter-spacing: 0; color: var(--ink-soft); }
+  .ex-line:not(.ex-line--nav) .ex-line__sum { display: none; }
+
+  /* The Lens in one sentence, one button and its picture. The four steps are the page behind the button. */
+  .explore .ex-lens__steps { display: none; }
+
+  /* The hill above has just shown a painting, often of these same two people. */
+  .ex-lens__plate { display: none; }
+
+  /* The moment or the topic is the heading. The pages under it are set in the reading face with an arrow,
+     so the two are never mistaken for each other. The whole row opens the page. */
+  :is(.ex-list, .ex-links, .ex-start__list) li { position: relative; padding-right: 34px; }
+  :is(.ex-list, .ex-links, .ex-start__list) li::after { content: ""; position: absolute; right: 2px; top: 13px; width: 20px; height: 20px; pointer-events: none; background: var(--leaf); -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; }
+  :is(.ex-list, .ex-links, .ex-start__list) a::after { content: ""; position: absolute; inset: 0; }
+  .ex-start__list li::after { top: 16px; }
+  .explore .ex-row--tight .ex-row__head h3, .explore .ex-topic h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.375rem; line-height: 1.2; }
+  .explore :is(.ex-row--tight .ex-list, .ex-links) a { display: flex; align-items: center; min-height: 46px; padding-block: 8px; font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35; letter-spacing: 0; color: var(--forest); }
+  .explore .ex-links { gap: 0; margin-top: 4px; }
+  .ex-links li { gap: 0; border-top: 1px solid var(--border-soft); }
+  .ex-links li:first-child { border-top: 0; }
+  /* "Guide" or "Article" beside every name is a second thing to read. A claim keeps its grade. */
+  .ex-type:not(:has(.ex-grade)) { display: none; }
+  .ex-links .ex-type { padding-bottom: 10px; }
 }
