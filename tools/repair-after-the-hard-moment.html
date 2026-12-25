@@ -4,9 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
-  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */try{var t=localStorage.getItem('gms-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
+  /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/house'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
   <title>Repair after the hard moment | From Little Onward</title>
-  <meta name="description" content="A practical guide to repair after hard parenting moments: what helps the child, what helps the adult, and how to come back without giving up the boundary." />
+  <meta name="description" content="What to do after you've yelled or a hard moment went sideways: what helps your child, what helps you, and how to keep the boundary." />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />
 
@@ -18,22 +19,26 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.fromlittleonward.com/tools/repair-after-the-hard-moment" />
   <meta property="og:title" content="Repair after the hard moment | From Little Onward" />
-  <meta property="og:description" content="A practical parent tool on repair after hard parenting moments: what helps the child, what helps the adult, and how to come back without giving up the boundary." />
-  <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/site/family-reading.jpg" />
+  <meta property="og:description" content="What to do after you've yelled or a hard moment went sideways: what helps your child, what helps you, and how to keep the boundary." />
+  <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/repair-after-the-hard-moment.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Repair after the hard moment. A painted hill with a family on it." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/site/family-reading.jpg" />
+  <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/og/repair-after-the-hard-moment.jpg" />
 
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=d83a2ba776" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=641072f7fb" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
   <link rel="stylesheet" href="/assets/css/tools.css?v=4c6ab1c94c" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=de6aec6793" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=b363ab9b3b" />
   <link rel="stylesheet" href="/assets/css/guide.css?v=7192a4b251" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=8614660123" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=896edf522a" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=cc182ea337" />
 
 </head>
 <body class="fg fg--page hub gpage">
@@ -57,7 +62,7 @@
               <summary class="nav__link nav__summary">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
                 <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">A calm, research-grounded answer to a parenting question.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
                   <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
                   <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
                   <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication Snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
@@ -83,35 +88,36 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="g-title">
+    <section class="g-title on-hill">
       <div class="hb-container g-title__grid">
         <div data-rise>
           <h1 class="hb-display">Repair after the hard moment</h1>
-          <p class="hb-lead g-lede">What the research on repair suggests, for the child and for the adult, when a parenting moment goes sideways. Use this when there has been yelling, harshness, a rupture, or a boundary that got messy. It also covers <a href="#support">when repair isn&rsquo;t enough</a>.</p>
+          <p class="hb-lead g-lede">What to do when a parenting moment goes sideways, for your child and for you. Use this when there has been yelling, harshness, a rupture, or a boundary that got messy. It also covers <a href="#support">when repair isn&rsquo;t enough</a>.</p>
           <section class="g-quick" aria-labelledby="quick-now-h">
             <h2 class="g-quick__title" id="quick-now-h">Right now</h2>
             <ol class="g-now-glance">
-              <li><span class="g-now-glance__n" aria-hidden="true">1</span><span><b>Reset yourself first.</b> You can&rsquo;t repair from activation.</span></li>
-              <li><span class="g-now-glance__n" aria-hidden="true">2</span><span><b>Name it simply.</b> No long apology, no taking away the boundary.</span></li>
-              <li><span class="g-now-glance__n" aria-hidden="true">3</span><span><b>Reconnect.</b> Offer warmth and presence; let the closeness do the work.</span></li>
+              <li><span class="g-now-glance__n" aria-hidden="true">1</span><span><b>Reset yourself first.</b> You can&rsquo;t repair while you&rsquo;re still worked up.</span></li>
+              <li><span class="g-now-glance__n" aria-hidden="true">2</span><span><b>Name it simply.</b> Keep the apology short, and keep the boundary.</span></li>
+              <li><span class="g-now-glance__n" aria-hidden="true">3</span><span><b>Reconnect.</b> Offer a hug, or just sit close.</span></li>
             </ol>
           </section>
-          <p class="g-meta"><a href="/tools/">Tools</a> <span aria-hidden="true">&middot;</span> Any age &middot; Relationship repair</p>
+          <p class="g-meta">Free guide, any age. See <a href="/tools/">all tools</a>.</p>
           <div class="g-title__actions">
             <a class="hb-btn" href="#repair-builder">Open the repair builder</a>
             <a class="hb-btn hb-btn--quiet" href="#one-minute-summary">Jump to summary</a>
           </div>
         </div>
-        <aside class="g-glance" aria-labelledby="tool-at-a-glance" data-rise style="--i:1">
+        <aside class="g-glance patch" aria-labelledby="tool-at-a-glance" data-rise style="--i:1">
           <h2 id="tool-at-a-glance">What this guide helps with</h2>
           <ul>
             <li>Coming back after yelling, snapping, or too much intensity.</li>
             <li>Repairing connection without giving up the boundary.</li>
             <li>Using words a child can actually take in after stress.</li>
-            <li>Helping the adult return to responsibility without spiraling into shame.</li>
+            <li>Taking responsibility without spiraling into shame.</li>
           </ul>
         </aside>
       </div>
+      <div class="horizon" aria-hidden="true"><span class="horizon__who" style="--tall:155px"><img src="/assets/flo/hill/comfort.webp" alt="" width="296" height="310" decoding="async"></span></div>
     </section>
 
     <div class="hb-container g-layout">
@@ -121,7 +127,7 @@
           <li><a href="#core-idea">The core idea</a></li>
           <li><a href="#repair-sequence">A simple repair sequence</a></li>
           <li><a href="#repair-builder">Repair builder</a></li>
-          <li><a href="#helps-and-fuel">What helps, and what adds fuel</a></li>
+          <li><a href="#helps-and-fuel">What helps and what makes it worse</a></li>
           <li><a href="#why-repair-helps">Why repair helps</a></li>
           <li><a href="#support">When repair isn&rsquo;t enough</a></li>
           <li><a href="#one-minute-summary">The short version</a></li>
@@ -135,29 +141,29 @@
     <section class="g-sec" id="core-idea">
       <div class="hb-container g-narrow">
         <h2>The core idea</h2>
-        <p class="section-intro">Repair isn&rsquo;t pretending the hard moment was fine. It&rsquo;s the adult coming back to safety, clarity, and connection: &ldquo;I am responsible for my part, our relationship is still intact, and the boundary can still be real.&rdquo;</p>
+        <p class="section-intro">In a repair, the adult comes back and takes responsibility. The message to your child is: &ldquo;I am responsible for my part, our relationship is still intact, and the boundary can still be real.&rdquo; You don&rsquo;t have to pretend the hard moment was fine.</p>
 
         <div class="what-panel">
           <span class="tag">What is happening</span>
           <div class="what-panel__blocks">
             <div class="what-block">
               <p class="what-block__label">Ruptures are part of close relationships</p>
-              <p class="what-block__text">Even warm, responsive caregivers have moments that miss, overwhelm, or scare a child. In one study of 96 mothers and three-year-olds, pairs repaired about half of their hard moments, and the pairs who repaired more often had children with better emotion regulation four months later. Coming back is the standard, not perfection.</p>
+              <p class="what-block__text">Even warm, responsive caregivers have moments that miss, overwhelm, or scare a child. In one study of 96 mothers and three-year-olds, pairs repaired about half of their hard moments, and the pairs who repaired more often had children with better emotion regulation four months later. You don&rsquo;t have to be perfect. You do need to come back.</p>
             </div>
 
             <div class="what-block">
-              <p class="what-block__label">Children organize around the adult&rsquo;s return</p>
+              <p class="what-block__label">Children need help making sense of it</p>
               <p class="what-block__text">After stress, children often need help making sense of what happened. A brief repair reduces confusion: the adult is steady again, the child is not responsible for the adult&rsquo;s reaction, and the relationship survived the hard feeling.</p>
             </div>
 
             <div class="what-block">
-              <p class="what-block__label">Repair models accountability</p>
+              <p class="what-block__label">Your child sees you take responsibility</p>
               <p class="what-block__text">No study has tested a parent apologizing to a toddler. With adolescents, apologies centered on the child, with no &ldquo;but,&rdquo; led to more forgiveness than defensive ones or none. A calm apology also shows a child that strong feelings can be followed by responsibility, gentleness, and another try.</p>
             </div>
 
             <div class="what-block">
               <p class="what-block__label">The adult side matters too</p>
-              <p class="what-block__text">Shame often pushes adults toward defensiveness, overexplaining, or avoiding repair. The goal isn&rsquo;t self-attack but enough self-regulation to take responsibility clearly.</p>
+              <p class="what-block__text">Shame often pushes adults toward defensiveness, overexplaining, or avoiding repair. You only need to be steady enough to take responsibility clearly.</p>
             </div>
           </div>
         </div>
@@ -167,7 +173,7 @@
     <section class="g-sec" id="repair-sequence">
       <div class="hb-container g-narrow">
         <h2>A simple repair sequence</h2>
-        <p class="section-intro">Use this as a shape, not a script. The younger or more overwhelmed the child is, the shorter the repair should be.</p>
+        <p class="section-intro">The younger or more overwhelmed the child is, the shorter the repair should be.</p>
 
         <figure class="hb-fig" data-rise data-draw aria-labelledby="fig-repair-cap">
           <div class="hb-fig__plate">
@@ -232,7 +238,7 @@
     <section class="g-sec" id="repair-builder">
       <div class="hb-container g-narrow">
         <h2>Repair builder</h2>
-        <p class="section-intro">Choose the closest version of what happened. The goal is a repair that is small enough to actually use in real life.</p>
+        <p class="section-intro">Choose the closest version of what happened. Each one is short enough to use in real life.</p>
 
         <div class="scenario-wrap" data-decoder>
           <div class="scenario-buttons" role="group" aria-label="Repair situations">
@@ -245,37 +251,37 @@
 
           <div>
             <article class="scenario-output" data-output="yelled" data-ai-question="I yelled at my child or got too intense. How do I repair it?">
-              <h3>Repair the tone first.</h3>
+              <h3>Repair the tone first</h3>
               <p class="tag tag--sub">When your intensity scared or overwhelmed them</p>
               <p>The child needs to know the adult is safe again. Keep it short, own your part, and avoid explaining why you lost it while the child is still activated.</p>
               <p class="g-say small"><strong class="g-say__label">Try:</strong> <span class="g-say__line">&ldquo;I got too loud. That was my job to handle. I am sorry. I am here now.&rdquo;</span></p>
             </article>
 
             <article class="scenario-output" data-output="unfair" data-ai-question="I was unfair or too harsh with my child. How do I apologize well?">
-              <h3>Name the miss without making the child manage you.</h3>
+              <h3>Say what you got wrong, without asking your child to look after you</h3>
               <p class="tag tag--sub">When your response did not fit the moment</p>
               <p>Children do not need a perfect parent. They do need a parent who can say, &ldquo;I see that I got that wrong,&rdquo; without asking the child to reassure the adult.</p>
               <p class="g-say small"><strong class="g-say__label">Try:</strong> <span class="g-say__line">&ldquo;I was too harsh. You did need help, and I reacted like you were trying to make things hard. I am sorry.&rdquo;</span></p>
             </article>
 
             <article class="scenario-output" data-output="upset" data-ai-question="My child is still upset after a hard moment between us. What should I do?">
-              <h3>Do not rush forgiveness.</h3>
+              <h3>Do not rush forgiveness</h3>
               <p class="tag tag--sub">When the child is not ready to move on</p>
-              <p>Repair is an offer, not a demand. If the child pulls away, cries, or stays angry, you can stay warm and steady without forcing a hug, a smile, or an &ldquo;it&rsquo;s okay.&rdquo;</p>
+              <p>If the child pulls away, cries, or stays angry, you can stay warm and steady without forcing a hug, a smile, or an &ldquo;it&rsquo;s okay.&rdquo;</p>
               <p class="g-say small"><strong class="g-say__label">Try:</strong> <span class="g-say__line">&ldquo;You are still upset. I understand. I will stay close, and you can come to me when you are ready.&rdquo;</span></p>
             </article>
 
             <article class="scenario-output" data-output="boundary" data-ai-question="How do I repair with my child when the boundary still needs to hold?">
-              <h3>Separate the boundary from the rupture.</h3>
+              <h3>Keep the boundary and fix the delivery</h3>
               <p class="tag tag--sub">When the limit was right but the delivery was not</p>
-              <p>A useful repair keeps both truths in the room: the adult&rsquo;s reaction needs repair, and the unsafe or impossible behavior still cannot continue.</p>
+              <p>Both things are true: your reaction needs repair, and the unsafe or impossible behavior still cannot continue.</p>
               <p class="g-say small"><strong class="g-say__label">Try:</strong> <span class="g-say__line">&ldquo;I am sorry I yelled. I will work on that. And I still cannot let you throw the truck.&rdquo;</span></p>
             </article>
 
             <article class="scenario-output" data-output="guilt" data-ai-question="I feel stuck in guilt after a hard moment with my child. How do I move forward?">
-              <h3>Move from self-attack to responsibility.</h3>
+              <h3>Take responsibility without beating yourself up</h3>
               <p class="tag tag--sub">When the adult is flooded with shame</p>
-              <p>Guilt can point you toward repair. Shame often traps you in collapse. A steadier adult question is: &ldquo;What needs repair, and what <a href="#support">support</a> do I need so this pattern is less likely next time?&rdquo;</p>
+              <p>Guilt can point you toward repair. Shame often just keeps you stuck. Ask yourself: &ldquo;What needs repair, and what <a href="#support">support</a> do I need so this pattern is less likely next time?&rdquo;</p>
               <p class="g-say small"><strong class="g-say__label">Try internally:</strong> <span class="g-say__line">&ldquo;I can take responsibility without making this moment my whole identity.&rdquo;</span></p>
             </article>
           </div>
@@ -285,7 +291,7 @@
 
     <section class="g-sec" id="helps-and-fuel">
       <div class="hb-container g-narrow">
-        <h2>What helps, and what adds fuel</h2>
+        <h2>What helps and what makes it worse</h2>
         <div class="compare-grid">
           <article class="compare-box compare-box--helpful">
             <h3>More helpful</h3>
@@ -316,7 +322,7 @@
         <div class="panel">
           <h2>Why repair helps</h2>
           <p class="tag tag--sub">Research anchors</p>
-          <p class="section-intro">The guidance here comes from a few overlapping areas of developmental science, not from the idea that one perfect script fixes everything. The studies behind each are listed under Sources.</p>
+          <p class="section-intro">The guidance here comes from a few overlapping areas of developmental science. The studies behind each are listed under Sources.</p>
           <ul class="research-list">
             <li>
               <strong>Co-regulation and repair</strong>
@@ -328,7 +334,7 @@
             </li>
             <li>
               <strong>Adult self-compassion</strong>
-              <span>Self-compassion is not letting yourself off the hook. In one experiment, parents prompted to treat themselves kindly after recalling a hard parenting moment felt less guilt and shame, which leaves more room for responsibility, reflection, and repair.</span>
+              <span>Self-compassion is not letting yourself off the hook. In one experiment, parents prompted to treat themselves kindly after recalling a hard parenting moment felt less guilt and shame, which leaves more room to take responsibility, think about what happened, and repair it.</span>
             </li>
           </ul>
         </div>
@@ -356,7 +362,7 @@
           <h2>When you need the short version</h2>
           <p class="tag tag--sub">One-minute summary</p>
           <ul>
-            <li>Repair is the adult coming back to safety, not pretending the moment was okay.</li>
+            <li>Come back once you&rsquo;re steady. You don&rsquo;t have to pretend the moment was okay.</li>
             <li>Keep it brief: name your part, validate the impact, and reconnect.</li>
             <li>Do not make the child responsible for your reaction.</li>
             <li>Do not demand instant forgiveness.</li>
@@ -389,17 +395,17 @@
           <ul class="hb-next__list">
             <li class="hb-next__row">
               <a class="hb-next__name" href="/tools/regulating-yourself-first">Regulating yourself first</a>
-              <p class="hb-next__line">Step 1 in depth: noticing your own activation earlier, and why it isn&rsquo;t selfish.</p>
+              <p class="hb-next__line">Step 1 in depth: how to notice when you&rsquo;re getting worked up, and why looking after that isn&rsquo;t selfish.</p>
               <p class="hb-next__meta">Guide</p>
             </li>
             <li class="hb-next__row">
-              <a class="hb-next__name" href="/articles/parents-nervous-system">When your own nervous system is the variable</a>
-              <p class="hb-next__line">Children borrow calm before they can make their own, so a steady parent often matters more than the perfect script.</p>
-              <p class="hb-next__meta">Article &middot; 8 min</p>
+              <a class="hb-next__name" href="/articles/parents-nervous-system">Your child borrows your calm</a>
+              <p class="hb-next__line">Children depend on your calm before they have their own, so staying steady often matters more than finding the perfect words.</p>
+              <p class="hb-next__meta">Article, 8 min</p>
             </li>
             <li class="hb-next__row">
               <a class="hb-next__name" href="/tools/limits-without-escalation">Limits without escalation</a>
-              <p class="hb-next__line">Holding a &ldquo;no&rdquo; calmly when a child is testing autonomy.</p>
+              <p class="hb-next__line">How to hold a &ldquo;no&rdquo; calmly when your child is testing it.</p>
               <p class="hb-next__meta">Guide</p>
             </li>
           </ul>
@@ -413,8 +419,8 @@
     <section class="hub-sec hub-close" aria-labelledby="close-heading">
       <div class="hb-container">
         <div data-rise>
-          <h2 class="hb-display" id="close-heading">The toddler class covers repair in depth, alongside big feelings and meltdowns.</h2>
-          <p>What the research says about parent repair after hard moments, why it matters for trust and development, and how patterns over time matter more than any single difficult day. $49 for lifetime access.</p>
+          <h2 class="hb-display" id="close-heading">There&rsquo;s a class on the toddler years</h2>
+          <p>It covers what the research says about parent repair after hard moments, why it matters for trust and development, and how patterns over time matter more than any single difficult day. It&rsquo;s $49 once, with lifetime access.</p>
         </div>
         <div class="hub-close__act" data-rise style="--i:1">
           <a class="hb-btn hb-btn--paper" href="/classes/toddlerhood">See the toddler class</a>
@@ -430,7 +436,9 @@
       <div class="site-footer__brand">
         <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
         <p class="site-footer__line">Every grown-up starts little.</p>
-        <p class="site-footer__tag">Science-backed parent education, open to any parent who seeks it.</p>
+        <p class="site-footer__tag">Child development classes and free tools for anyone raising a child from birth to five.</p>
+        <p class="site-footer__note">Up with a baby at 3 a.m.? <a href="/tools/right-now">Start here</a>.</p>
+        <p class="site-footer__note site-footer__cat" hidden>There&rsquo;s a cat hiding on this page. See who spots it first, you or your child.</p>
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
@@ -439,7 +447,7 @@
             <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
             <li><a href="/classes/toddlerhood">Toddler years</a></li>
             <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">Family systems</a></li>
+            <li><a href="/classes/family-systems">The whole family</a></li>
             <li><a href="/pricing">Pricing</a></li>
           </ul>
         </div>
@@ -451,7 +459,7 @@
             <li><a href="/milestones">Milestone tracker</a></li>
             <li><a href="/claims/">Claims library</a></li>
             <li><a href="/tools/communication-snapshot">Communication Snapshot</a></li>
-            <li><a href="/nsc">Tallykin</a></li>
+            <li><a href="/nsc">Tallykin, for counting</a></li>
             <li><a href="/tools/">All tools and guides</a></li>
           </ul>
         </div>
@@ -469,16 +477,16 @@
           <h2 class="site-footer__heading">Elsewhere</h2>
           <ul class="footer-list">
             <li><a href="https://www.instagram.com/fromlittleonward/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade</a></li>
+            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
     </div>
+    <div class="night" aria-hidden="true"><i class="night__window"></i></div>
     <div class="container site-footer__close">
-      <p class="site-footer__wordmark" aria-hidden="true">From Little <em>Onward</em></p>
       <div class="footer-bottom">
         <p>&copy; <span data-year>2026</span> From Little Onward</p><!-- TODO legal: confirm entity name and structure with attorney -->
-        <p><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms of use</a> &middot; <a href="/terms-of-sale/">Terms of sale</a></p>
+        <p class="footer-legal"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of use</a> <a href="/terms-of-sale/">Terms of sale</a></p>
         <p>Educational content only. Not medical or psychological advice.</p>
       </div>
     </div>
@@ -486,11 +494,11 @@
 <!-- footer:end -->
 
 
-  <script src="/assets/js/chrome.js?v=bbecc68a41"></script>
+  <script src="/assets/js/chrome.js?v=f422f987a7"></script>
 
   <script src="../assets/js/main.js?v=b5c8e48c2d" defer></script>
-  <script src="../assets/js/gms-tools.js?v=b238e4bcd4" defer></script>
-  <script src="/assets/js/home.js?v=1c016151ee" defer></script>
+  <script src="../assets/js/gms-tools.js?v=9257d31b26" defer></script>
+  <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

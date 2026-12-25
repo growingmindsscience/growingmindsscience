@@ -27,7 +27,7 @@ export default async function UpgradePage({
   if (await hasFullAccess()) {
     return (
       <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-4 px-6 text-center">
-        <h1 className="text-2xl font-semibold text-ink-deep">You&rsquo;re all set</h1>
+        <h1 className="text-2xl text-ink-deep">You&rsquo;re all set</h1>
         <p className="text-ink">You have full access to {brand.productName}.</p>
         <LinkButton href="/app">Back to your children</LinkButton>
       </main>
@@ -37,7 +37,7 @@ export default async function UpgradePage({
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-6 py-12">
       <div className="text-center">
-        <h1 className="text-3xl font-semibold text-ink-deep">
+        <h1 className="text-3xl text-ink-deep">
           Unlock the whole thing
         </h1>
         <p className="mt-1 text-[0.9375rem] font-semibold text-amber-deep">

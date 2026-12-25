@@ -54,9 +54,9 @@ export function GameCard({
     <Card>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-lg font-semibold text-ink-deep">{game.title}</h3>
+          <h3 className="text-lg text-ink-deep">{game.title}</h3>
           <p className="mt-1 text-sm text-ink-muted">
-            {game.duration_min} min · {game.frequency_rx}
+            {game.duration_min} min, {game.frequency_rx}
           </p>
         </div>
         {reaction && (

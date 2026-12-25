@@ -15,7 +15,7 @@ export default async function NewChildPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-6 py-12">
       <div className="text-center">
-        <h1 className="text-2xl font-semibold text-ink-deep">Add a child</h1>
+        <h1 className="text-2xl text-ink-deep">Add a child</h1>
         <p className="mt-2 text-sm text-ink-muted">
           A nickname and a birth month are all we need. Home languages are optional.
         </p>

@@ -38,7 +38,7 @@ export default async function LadderSheet({
     <main className="min-h-screen bg-white p-8 text-ink-deep">
       <div className="mx-auto max-w-md">
         <div className="mb-6 flex items-center justify-between print:hidden">
-          <h1 className="text-2xl font-semibold">The counting ladder</h1>
+          <h1 className="text-2xl">The counting ladder</h1>
           <PrintButton />
         </div>
         <p className="mb-6 text-center text-lg font-semibold">

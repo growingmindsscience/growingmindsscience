@@ -69,7 +69,7 @@ export default async function AppHome({
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-6 py-10">
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-ink-deep">Your children</h1>
+          <h1 className="text-2xl text-ink-deep">Your children</h1>
           <p className="mt-1 text-[0.9375rem] font-semibold text-amber-deep">
             {brand.productName}
           </p>
@@ -122,7 +122,7 @@ export default async function AppHome({
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <div className="flex items-baseline gap-2">
-                    <h2 className="text-lg font-semibold text-ink-deep">{c.nickname}</h2>
+                    <h2 className="text-lg text-ink-deep">{c.nickname}</h2>
                     <span className="text-xs text-ink-muted">
                       {formatAge(ageInMonths(String(c.birth_month).slice(0, 7), now))}
                     </span>
@@ -130,12 +130,12 @@ export default async function AppHome({
                   {latest?.status === "complete" && (rung || pointAndSeek) ? (
                     <>
                       <p className="text-sm text-ink-muted">
-                        {rung ? `On the ladder: ${rung}` : "Point and Seek played"} ·{" "}
+                        {rung ? `On the ladder: ${rung}` : "Point and Seek played"}.{" "}
                         <Link
                           href={`/app/child/${c.id}/progress`}
                           className="underline"
                         >
-                          progress
+                          See progress
                         </Link>
                       </p>
                       {checkin?.ready ? (

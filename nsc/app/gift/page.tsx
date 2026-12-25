@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { startGiftCheckout } from "./actions";
+import { Horizon } from "@/components/horizon";
 import { PurchaseTerms } from "@/components/purchase-terms";
 import { Card, EnrichmentFooter } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
@@ -9,7 +10,7 @@ import { PRICE_DISPLAY } from "@/lib/stripe";
 export const metadata = {
   title: "Give Tallykin as a gift",
   description:
-    "Gift a warm, screen-free early-math ritual. One payment, no subscription: a code the family redeems whenever they're ready.",
+    "Give a screen-free way to share early math at home. One payment, no subscription: a code the family redeems whenever they're ready.",
 };
 
 export default async function GiftPage({
@@ -21,29 +22,31 @@ export default async function GiftPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-10 px-6 py-16">
       <section className="flex flex-col items-center gap-5 text-center">
-        <h1 className="text-4xl font-semibold text-ink-deep">
+        <h1 className="text-4xl text-ink-deep">
           Give Tallykin
         </h1>
         <p className="max-w-md text-lg text-ink">
-          A warm, screen-free way to share numbers with a two-to-five-year-old:
-          ten minutes, a bowl, and a bear. One payment, no subscription to
-          cancel.
+          A screen-free way to share numbers with a two-to-five-year-old. It
+          takes ten minutes, a bowl, ten blocks and any stuffed animal. One
+          payment, no subscription to cancel.
         </p>
       </section>
 
+      <Horizon who="wave" at="mailbox" className="-mt-4 -mb-4 sm:-mt-10" />
+
       <Card className="text-center">
         <p className="text-[0.9375rem] font-semibold text-amber-deep">
-          A gift, not a subscription
+          How the gift works
         </p>
         <p className="mt-2 text-ink">
           You pay once ({PRICE_DISPLAY}) and get a redemption code to hand over
           (on a printable card, or forwarded by email). The family redeems it
           whenever they&rsquo;re ready, and it&rsquo;s theirs for good. Nothing
-          renews, nothing to remember.
+          renews.
         </p>
         <form action={startGiftCheckout}>
           <SubmitButton className="mt-5" pendingLabel="Opening checkout…">
-            Buy a gift &middot; {PRICE_DISPLAY}
+            Buy a gift, {PRICE_DISPLAY}
           </SubmitButton>
         </form>
         {error && (

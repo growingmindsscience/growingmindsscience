@@ -9,7 +9,7 @@ export function generateMetadata(): Metadata {
   return {
     title: "Should I Be Worried? | From Little Onward",
     description:
-      "A calm, citation-backed guide for the 2am worry: what's typical at your child's age, exactly what to say to your pediatrician, and how free early intervention works.",
+      "A guide, with its sources cited, for when something about your child worries you: what's typical at their age, what to say to your pediatrician, and how free early intervention works.",
     // Out of search results until a topic is published.
     ...(visibleDomains().size ? {} : { robots: { index: false } }),
   };
@@ -29,7 +29,7 @@ export default async function WorriedIndexPage() {
     return (
       <main className="tallykin-public mx-auto flex max-w-2xl flex-col gap-8 px-6 py-10">
         <header>
-          <h1 className="text-3xl font-semibold text-ink-deep">Should I be worried?</h1>
+          <h1 className="text-3xl text-ink-deep">Should I be worried?</h1>
           <p className="mt-3 max-w-xl text-ink">
             These guides are still being written and reviewed, so none is open yet. The pages below
             can help today. If something about your child worries you, you can call your pediatrician
@@ -53,11 +53,11 @@ export default async function WorriedIndexPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-6 py-10">
       <header>
-        <h1 className="text-3xl font-semibold text-ink-deep">
+        <h1 className="text-3xl text-ink-deep">
           Should I be worried?
         </h1>
         <p className="mt-3 max-w-xl text-ink">
-          A few concrete questions about what you actually see your child do.
+          A few questions about what you see your child do.
           Then a clear next step: what&rsquo;s typical at this age, the exact
           sentences to say to your pediatrician, and how free early
           intervention works. No account needed, and we never ask for your

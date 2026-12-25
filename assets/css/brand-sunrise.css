@@ -50,9 +50,6 @@ body{font-synthesis-weight:none}
 :root :is(.pq + .hub-sec--white,.hub-sec--white:not([hidden],.pq + .hub-sec--white) + .hub-sec--mist,.section--alt + .signup){background:var(--paper);--surface:#eff6f5;--sage-mist:#eff6f5;--sage-mist-2:#dbeae7}
 :root[data-theme="dark"] :is(.pq + .hub-sec--white,.hub-sec--white:not([hidden],.pq + .hub-sec--white) + .hub-sec--mist,.section--alt + .signup){--surface:#1b302b;--paper-2:#1b302b;--sage-mist:#223b35;--sage-mist-2:#2a4a42}
 
-/* The marker under a parent's words sits lower in Lora, so it never crosses the letters. */
-:root .pq__mark{background-position:0 100%}
-
 /* Buttons and one-line choices are round, like the homepage. Taller choices get soft corners. */
 :root body :is(.btn,.hb-btn),:root body .site-header .nav .btn,:root body .site-header .btn.btn--primary{font-weight:700}
 :root body :is(.btn,.hb-btn,.act:not(.act--say),.chip,.cs-chip,.nv-chip,.al-chip,.rp-chip,.gms-action,.gms-chip,.gms-arcade-choice,.tab-btn,.lens__tab,.chat-tool-btn,.chat-send,.access-btn,.topic-sheet__close,.hb-crisis__line),:root body .site-header .nav .btn{border-radius:999px}
@@ -73,16 +70,8 @@ body{font-synthesis-weight:none}
 /* The open menu sits on a white page, so it needs an edge and the homepage's shadow. Desktop only; on phones it folds inside the menu. */
 @media(min-width:1001px){:root .site-header .nav__menu{border:1px solid var(--border);border-top:3px solid var(--forest);box-shadow:0 18px 40px #0c2b2824}}
 
-/* Footer: pale sage, as on the homepage. The name still closes the page, now as the signature is set. */
-:root body .site-footer{background:var(--band);border-top:1px solid var(--border);color:var(--ink-soft)}
+/* The signature closes the page. The footer's own colours are in hill.css. */
 :root .site-footer .brand{width:232px;max-width:100%}
-:root .site-footer :is(.site-footer__line,.site-footer__heading,.site-footer__wordmark){color:var(--ink)}
-:root .site-footer .site-footer__wordmark{font-weight:400}
-:root .site-footer .site-footer__wordmark em{color:var(--leaf)}
-:root .site-footer :is(.site-footer__tag,.footer-ig,.footer-list a,.footer-bottom,.footer-bottom a){color:var(--ink-soft)}
-:root .site-footer :is(.footer-ig,.footer-list a,.footer-bottom a):hover,:root .site-footer .footer-list a[aria-current="page"]{color:var(--ink);text-decoration:underline}
-:root .site-footer .footer-bottom{border-color:var(--border)}
-:root .site-footer :focus-visible{outline-color:var(--forest)}
 
 /* Paper is white: pages opened in the dark theme print in the light colours, so the milestone
    report and the articles stay readable. */
@@ -134,6 +123,5 @@ body{font-synthesis-weight:none}
    read as "$ 1 1 9". Prices are right-aligned and don't need fixed widths. */
 .pl-index__price, .pl-row__price, .price-row__amount, .classes__price { font-variant-numeric: lining-nums proportional-nums; }
 /* Step numbers beside a list are the opposite case: they need one width, so the words
-   after 1, 2 and 3 line up. DM Sans has no fixed-width digits, so .model__n gets a box. */
+   after 1, 2 and 3 line up. */
 .g-now-glance__n, .g-now__n { font-variant-numeric: lining-nums tabular-nums; }
-.model__n { display: inline-block; min-width: 0.7em; }

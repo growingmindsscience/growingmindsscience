@@ -4,9 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
-  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */try{var t=localStorage.getItem('gms-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
+  /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/swing'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
   <title>Screens, language, and attention | From Little Onward</title>
-  <meta name="description" content="A quick-reference guide for parents on how different kinds of screen use interact with language development and attention in toddlers and preschoolers." />
+  <meta name="description" content="What the research says about different kinds of screen use, language and attention in toddlers and preschoolers." />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />
 
@@ -18,22 +19,26 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.fromlittleonward.com/tools/screens-language-attention" />
   <meta property="og:title" content="Screens, language, and attention | From Little Onward" />
-  <meta property="og:description" content="What the research suggests about how different kinds of screen use interact with language and attention in the early years." />
-  <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/site/family-reading.jpg" />
+  <meta property="og:description" content="What the research says about different kinds of screen use, language and attention in toddlers and preschoolers." />
+  <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/screens-language-attention.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Screens, language, and attention. A painted hill with a family on it." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/site/family-reading.jpg" />
+  <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/og/screens-language-attention.jpg" />
 
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=d83a2ba776" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=641072f7fb" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
   <link rel="stylesheet" href="/assets/css/tools.css?v=4c6ab1c94c" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=de6aec6793" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=b363ab9b3b" />
   <link rel="stylesheet" href="/assets/css/guide.css?v=7192a4b251" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=8614660123" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=896edf522a" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=cc182ea337" />
 
 </head>
 <body class="fg fg--page hub gpage">
@@ -57,7 +62,7 @@
               <summary class="nav__link nav__summary">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
                 <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">A calm, research-grounded answer to a parenting question.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
                   <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
                   <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
                   <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication Snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
@@ -83,27 +88,28 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="g-title">
+    <section class="g-title on-hill">
       <div class="hb-container g-title__grid">
         <div data-rise>
           <h1 class="hb-display">Screens, language, and attention</h1>
-          <p class="hb-lead g-lede">Screen time is not one thing, and it does not act on a child like a spell. This is a short reference for the two worries parents bring up most: language and focus. What the research actually shows, and what it doesn&rsquo;t.</p>
-          <p class="g-meta"><a href="/tools/">Tools</a> <span aria-hidden="true">&middot;</span> Toddler &amp; preschool · Screen time guide</p>
+          <p class="hb-lead g-lede">The two worries parents bring up most about screens are language and focus. This guide covers what the research shows on each, and what it doesn&rsquo;t.</p>
+          <p class="g-meta">Free guide, toddlers and preschoolers. See <a href="/tools/">all tools</a>.</p>
           <div class="g-title__actions">
             <a class="hb-btn" href="#screen-chooser">Open the chooser</a>
             <a class="hb-btn hb-btn--quiet" href="#one-minute-summary">Jump to summary</a>
           </div>
         </div>
-        <aside class="g-glance" aria-labelledby="tool-at-a-glance" data-rise style="--i:1">
+        <aside class="g-glance patch" aria-labelledby="tool-at-a-glance" data-rise style="--i:1">
           <h2 id="tool-at-a-glance">What this guide helps with</h2>
           <ul>
             <li>Telling apart the kinds of screen use that touch language versus attention.</li>
             <li>Understanding why young kids learn language from people more than from video.</li>
             <li>Reading the attention research without the scary headlines.</li>
-            <li>Making small, calm adjustments instead of policing a stopwatch.</li>
+            <li>Making small adjustments without policing a stopwatch.</li>
           </ul>
         </aside>
       </div>
+      <div class="horizon horizon--swing" aria-hidden="true"><span class="horizon__who" style="--tall:145px"><img src="/assets/flo/hill/listen.webp" alt="" width="315" height="290" decoding="async"></span></div>
     </section>
 
     <div class="hb-container g-layout">
@@ -112,7 +118,7 @@
         <ol class="g-toc">
           <li><a href="#core-idea">The core idea</a></li>
           <li><a href="#screen-chooser">What is this screen habit affecting?</a></li>
-          <li><a href="#bottom-line">The honest bottom line</a></li>
+          <li><a href="#bottom-line">What to protect first</a></li>
           <li><a href="#framing">How to think about it, and how not to</a></li>
           <li><a href="#one-minute-summary">The short version</a></li>
           <li><a href="#support">A note on support</a></li>
@@ -126,7 +132,7 @@
     <section class="g-sec" id="core-idea">
       <div class="hb-container g-narrow">
         <h2>The core idea</h2>
-        <p class="section-intro">Most of the worry about screens comes down to two questions: is this slowing my child&rsquo;s talking, and is this wrecking their focus? The honest answers are more specific than the headlines. What a screen displaces, and whether anyone is talking with the child, usually matters more than the raw number of minutes.</p>
+        <p class="section-intro">Most of the worry about screens comes down to two questions: is this slowing my child&rsquo;s talking, and is this wrecking their focus? The answers are more specific than the headlines. What a screen displaces, and whether anyone is talking with the child, usually matters more than the raw number of minutes.</p>
 
         <div class="what-panel">
           <span class="tag">What the research suggests</span>
@@ -136,7 +142,7 @@
               <p class="what-block__text section-intro">Under about two and a half, language is built through responsive back-and-forth: a child does something, an adult answers. A screen doesn&rsquo;t return the serve. Patricia Kuhl&rsquo;s foreign-language studies showed this clearly. Nine-month-olds who heard a live Mandarin speaker picked up new sounds; babies who got the identical session on video learned almost nothing. Researchers call the broader pattern the &ldquo;video deficit.&rdquo;</p>
             </li>
             <li>
-              <p class="what-block__label">The bigger documented effect is displacement, not a spell</p>
+              <p class="what-block__label">The bigger documented effect is displacement</p>
               <p class="what-block__text section-intro">Time on a screen is time not spent in conversation. Background TV is the clearest example. In a lab study, parents talked less, and less attentively, while an adult show played in the room (Kirkorian and colleagues, 2009), and toddlers played in shorter bursts even though they barely looked at it (Schmidt and colleagues, 2008). In day-long home recordings, each hour of audible TV went with about 770 fewer adult words (Christakis and colleagues, 2009). The mechanism most researchers trust is reduced talk, not the screen reaching in and changing the brain directly.</p>
             </li>
             <li>
@@ -159,7 +165,7 @@
     <section class="g-sec" id="screen-chooser">
       <div class="hb-container g-narrow">
         <h2>What is this screen habit most likely affecting?</h2>
-        <p class="section-intro">Pick the habit that sounds most like your house. The point isn&rsquo;t a grade. It&rsquo;s to see which outcome a given kind of screen use actually touches, and one small thing you can change.</p>
+        <p class="section-intro">Pick the habit that sounds most like your house. You&rsquo;ll see which outcome that kind of screen use affects, and one small thing you can change.</p>
 
         <div class="decoder">
           <div class="decoder-buttons" role="group" aria-label="Screen habits">
@@ -172,35 +178,35 @@
 
           <div>
             <article class="decoder-output" data-output="background" data-ai-question="The TV is on in the background most of the day. How does that affect my child's language?">
-              <h3>This one is about the talk it quietly crowds out.</h3>
+              <h3>Background TV crowds out talk</h3>
               <p class="tag tag--sub">Mostly touches: language</p>
               <p>A TV running in the background pulls a surprising amount out of a room. In a lab study, parents talked less, and less attentively, with an adult show on, and in day-long home recordings more audible TV went with fewer adult words. Your child isn&rsquo;t being harmed by the pictures so much as missing the conversation those minutes would have held.</p>
               <p class="g-say small"><strong class="g-say__label">One tweak:</strong> <span class="g-say__line">turn it off when no one is actually watching. Quiet rooms leave more room for your child to say something and for you to answer.</span></p>
             </article>
 
             <article class="decoder-output" data-output="fast" data-ai-question="Do fast-paced cartoons affect my child's attention?">
-              <h3>Likely a short-term wobble, not lasting damage.</h3>
+              <h3>Likely a short-term dip</h3>
               <p class="tag tag--sub">Mostly touches: attention (briefly)</p>
               <p>Lillard and Peterson found that nine minutes of a fast, fantastical cartoon left 4-year-olds worse at focus and self-control right afterward. It was measured minutes later, and later studies point to the impossible events, not the speed. The claim that cartoons permanently rewire attention is not well supported.</p>
               <p class="g-say small"><strong class="g-say__label">One tweak:</strong> <span class="g-say__line">before something that needs focus, like getting out the door or sitting down to a puzzle, pick a calmer show with a realistic story.</span></p>
             </article>
 
             <article class="decoder-output" data-output="coview" data-ai-question="We watch a slow, interactive show together. How can I use it to support language?">
-              <h3>This is closer to how kids actually learn.</h3>
+              <h3>This is closer to how kids learn</h3>
               <p class="tag tag--sub">Can support: language</p>
               <p>Watching together and talking about what&rsquo;s happening, joint media engagement, is one of the few screen setups research treats kindly for vocabulary. A slower show gives your child time to notice things, and your comments turn a passive minute into a small conversation.</p>
-              <p class="g-say small"><strong class="g-say__label">One tweak:</strong> <span class="g-say__line">narrate and connect it to real life. &ldquo;That&rsquo;s a tractor. We saw one at the farm, remember?&rdquo; The bridge to the real world is where the learning sticks.</span></p>
+              <p class="g-say small"><strong class="g-say__label">One tweak:</strong> <span class="g-say__line">narrate and connect it to real life. &ldquo;That&rsquo;s a tractor. We saw one at the farm, remember?&rdquo; Connecting it to the real world is what helps the learning stick.</span></p>
             </article>
 
             <article class="decoder-output" data-output="app" data-ai-question="Is a solo educational app good for my child's learning?">
-              <h3>&ldquo;Educational&rdquo; is a label, not a guarantee.</h3>
+              <h3>&ldquo;Educational&rdquo; is only a label</h3>
               <p class="tag tag--sub">Mixed: depends on what it replaces</p>
               <p>Some apps are thoughtfully built; plenty are mostly stimulation with a learning sticker. For young kids, even good content usually teaches more when an adult connects it to the real world. The bigger question is what the solo time is replacing. Free play and conversation are where a lot of early attention and language get built.</p>
               <p class="g-say small"><strong class="g-say__label">One tweak:</strong> <span class="g-say__line">now and then, sit alongside and talk about what they&rsquo;re doing, and keep an eye that the app isn&rsquo;t eating the play and talk it sits next to.</span></p>
             </article>
 
             <article class="decoder-output" data-output="videocall" data-ai-question="Do video calls with family help my child's language?">
-              <h3>This one is real interaction that happens to be on a screen.</h3>
+              <h3>This is real interaction that happens to be on a screen</h3>
               <p class="tag tag--sub">The friendly exception</p>
               <p>Video chat is the partial exception to the video deficit. When a grandparent laughs back, answers, and responds to what your child just did, the exchange behaves like a real conversation: contingent and back-and-forth. That&rsquo;s the ingredient passive video is missing.</p>
               <p class="g-say small"><strong class="g-say__label">One tweak:</strong> <span class="g-say__line">nothing to fix here. Help the call stay a real exchange (peekaboo, showing a toy, naming things together) rather than a screen your child just stares at.</span></p>
@@ -212,8 +218,8 @@
 
     <section class="g-sec" id="bottom-line">
       <div class="hb-container g-narrow">
-        <h2>The honest bottom line</h2>
-        <p class="section-intro">If you protect a few things, the occasional fast cartoon or sick-day movie marathon is not a developmental emergency. These are the levers that actually carry weight.</p>
+        <h2>What to protect first</h2>
+        <p class="section-intro">If you protect a few things, the occasional fast cartoon or sick-day movie marathon is not a developmental emergency. These are the things that matter most.</p>
 
         <div class="response-grid">
           <article class="response-card">
@@ -329,12 +335,12 @@
             <li class="hb-next__row">
               <a class="hb-next__name" href="/claims/screen-time-language">&ldquo;Screen time is harming my toddler&rsquo;s language development.&rdquo;</a>
               <p class="hb-next__line">Heavy, passive, background screen use is linked to less language input; the dose and the type matter more than the screen.</p>
-              <p class="hb-next__meta">Graded claim &middot; Majority view</p>
+              <p class="hb-next__meta">Graded claim: majority view</p>
             </li>
             <li class="hb-next__row">
-              <a class="hb-next__name" href="/articles/screen-time">A short, honest take on screen time</a>
-              <p class="hb-next__line">A video call with Grandma and autoplay at bedtime are not the same thing. What the research supports, without the shame.</p>
-              <p class="hb-next__meta">Article &middot; 6 min</p>
+              <a class="hb-next__name" href="/articles/screen-time">What the research says about screen time</a>
+              <p class="hb-next__line">A video call with Grandma and autoplay at bedtime are not the same thing. The article covers what the research supports.</p>
+              <p class="hb-next__meta">Article, 6 min</p>
             </li>
           </ul>
         </div>
@@ -347,8 +353,8 @@
     <section class="hub-sec hub-close" aria-labelledby="close-heading">
       <div class="hb-container">
         <div data-rise>
-          <h2 class="hb-display" id="close-heading">Language and attention are covered in depth in the toddler class.</h2>
-          <p>How language actually grows through ordinary conversation, what supports focus in the early years, and how to think about screens without shame, all grounded in the same research as this page. $49 for lifetime access.</p>
+          <h2 class="hb-display" id="close-heading">There&rsquo;s a class on the toddler years</h2>
+          <p>It covers how language grows through ordinary conversation, what supports focus in the early years, and how to think about screens without shame, using the same research as this page. It&rsquo;s $49 once, with lifetime access.</p>
         </div>
         <div class="hub-close__act" data-rise style="--i:1">
           <a class="hb-btn hb-btn--paper" href="/classes/toddlerhood">See the toddler class</a>
@@ -364,7 +370,9 @@
       <div class="site-footer__brand">
         <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
         <p class="site-footer__line">Every grown-up starts little.</p>
-        <p class="site-footer__tag">Science-backed parent education, open to any parent who seeks it.</p>
+        <p class="site-footer__tag">Child development classes and free tools for anyone raising a child from birth to five.</p>
+        <p class="site-footer__note">Up with a baby at 3 a.m.? <a href="/tools/right-now">Start here</a>.</p>
+        <p class="site-footer__note site-footer__cat" hidden>There&rsquo;s a cat hiding on this page. See who spots it first, you or your child.</p>
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
@@ -373,7 +381,7 @@
             <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
             <li><a href="/classes/toddlerhood">Toddler years</a></li>
             <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">Family systems</a></li>
+            <li><a href="/classes/family-systems">The whole family</a></li>
             <li><a href="/pricing">Pricing</a></li>
           </ul>
         </div>
@@ -385,7 +393,7 @@
             <li><a href="/milestones">Milestone tracker</a></li>
             <li><a href="/claims/">Claims library</a></li>
             <li><a href="/tools/communication-snapshot">Communication Snapshot</a></li>
-            <li><a href="/nsc">Tallykin</a></li>
+            <li><a href="/nsc">Tallykin, for counting</a></li>
             <li><a href="/tools/">All tools and guides</a></li>
           </ul>
         </div>
@@ -403,16 +411,16 @@
           <h2 class="site-footer__heading">Elsewhere</h2>
           <ul class="footer-list">
             <li><a href="https://www.instagram.com/fromlittleonward/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade</a></li>
+            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
     </div>
+    <div class="night" aria-hidden="true"><i class="night__window"></i></div>
     <div class="container site-footer__close">
-      <p class="site-footer__wordmark" aria-hidden="true">From Little <em>Onward</em></p>
       <div class="footer-bottom">
         <p>&copy; <span data-year>2026</span> From Little Onward</p><!-- TODO legal: confirm entity name and structure with attorney -->
-        <p><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms of use</a> &middot; <a href="/terms-of-sale/">Terms of sale</a></p>
+        <p class="footer-legal"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of use</a> <a href="/terms-of-sale/">Terms of sale</a></p>
         <p>Educational content only. Not medical or psychological advice.</p>
       </div>
     </div>
@@ -420,11 +428,11 @@
 <!-- footer:end -->
 
 
-  <script src="/assets/js/chrome.js?v=bbecc68a41"></script>
+  <script src="/assets/js/chrome.js?v=f422f987a7"></script>
 
   <script src="../assets/js/main.js?v=b5c8e48c2d" defer></script>
-  <script src="../assets/js/gms-tools.js?v=b238e4bcd4" defer></script>
-  <script src="/assets/js/home.js?v=1c016151ee" defer></script>
+  <script src="../assets/js/gms-tools.js?v=9257d31b26" defer></script>
+  <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

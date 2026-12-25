@@ -30,7 +30,7 @@ export default async function PlanPage({
     // No completed assessment yet — send them to start one.
     return (
       <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-4 px-6 text-center">
-        <h1 className="text-2xl font-semibold text-ink-deep">No check-in yet</h1>
+        <h1 className="text-2xl text-ink-deep">No check-in yet</h1>
         <p className="text-ink">
           Play the check-in first, and this week&rsquo;s games will be waiting
           here.
@@ -60,7 +60,7 @@ export default async function PlanPage({
           <Link href="/app" className={`${NAV_LINK} text-sm text-ink-muted underline`}>
             ← All children
           </Link>
-          <h1 className="mt-1 text-2xl font-semibold text-ink-deep">
+          <h1 className="mt-1 text-2xl text-ink-deep">
             {ctx.child.nickname}&rsquo;s week
           </h1>
           <p className="text-sm text-ink-muted">
@@ -156,7 +156,7 @@ export default async function PlanPage({
 
       {!full && (
         <Card className="ink-band bg-ink-deep text-center text-surface">
-          <h2 className="text-lg font-semibold text-white">Unlock the full plan</h2>
+          <h2 className="text-lg text-white">Unlock the full plan</h2>
           <p className="mt-2 text-sm text-sea-glass">
             Every game each week, the whole week of prompts to read ahead,
             where {ctx.child.nickname} sits in the typical range for their age,

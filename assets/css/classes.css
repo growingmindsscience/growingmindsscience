@@ -15,7 +15,6 @@
 .cl-welcome { padding-block: clamp(28px, 5vw, 72px) clamp(16px, 3vw, 40px); }
 .cl-welcome__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px clamp(32px, 6vw, 96px); align-items: end; }
 .cl-welcome h1 { font-size: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem); line-height: 1; max-width: 12ch; text-wrap: balance; }
-.cl-welcome h1 em { font-weight: inherit; }
 .cl-welcome .hb-lead { margin: 0; max-width: 40ch; color: var(--ink-soft); }
 .cl-terms { margin-top: 10px; color: var(--ink-muted); font-size: 15px; }
 @media (min-width: 861px) {
@@ -95,9 +94,12 @@
 .cl-free .cl-free__note { font-size: 13px; color: var(--on-ink-muted); margin-top: 20px; max-width: 56ch; }
 .cl-free-section :focus-visible { outline: 2.5px solid var(--on-ink); outline-offset: 3px; }
 .cl-lesson { display: block; position: relative; overflow: hidden; border-radius: var(--radius-lg); color: var(--on-ink); background: var(--field-ink-2); text-decoration: none; }
-.cl-lesson > img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; }
-.cl-lesson__play { position: absolute; top: calc((100% - 84px) / 2); left: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--paper); color: var(--ink); transition: transform 200ms ease; }
+.cl-lesson__scene { display: block; position: relative; aspect-ratio: 8 / 5; background: url(/assets/flo/world/hills.webp) 30% 100% / auto 92% no-repeat, linear-gradient(#FFFAF0 60%, #DDECE8 86%); }
+html[data-theme="dark"] .cl-lesson__scene { background: url(/assets/flo/world/hills-dark.webp) 30% 100% / auto 92% no-repeat, linear-gradient(#142522 60%, #1B302B 86%); }
+.cl-lesson__scene img { position: absolute; left: 7%; bottom: 7%; width: auto; height: 82%; }
+.cl-lesson__play { position: absolute; top: calc((100% - 84px) / 2); left: 80%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--paper); color: var(--ink); transition: transform 200ms ease; }
 .cl-lesson__play svg { margin-left: -3px; }
+html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; }
 .cl-lesson:hover .cl-lesson__play { transform: translate(-50%, -50%) scale(1.08); }
 .cl-lesson__caption { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; }
 .cl-lesson__caption b { display: block; color: var(--on-ink); font-weight: 500; font-size: 18px; }
@@ -218,8 +220,7 @@
 .cp .syllabus { list-style: none; padding: 0; display: grid; border-top: 2px solid var(--ink); }
 .cp .syllabus__item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 24px; border-top: 1px solid var(--border-soft); }
 .cp .syllabus__item:first-child { border-top: 0; }
-.cp .syllabus__num { font-size: 13px; color: var(--clay-text); font-weight: 500; }
-.cp .syllabus__title { font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem); line-height: 1.1; margin-top: 4px; }
+.cp .syllabus__title { font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem); line-height: 1.1; }
 .cp .syllabus__meta { margin-top: 6px; font-size: 14px; color: var(--ink-muted); }
 .cp .syllabus__body > p { color: var(--ink-soft); max-width: 60ch; }
 .cp .syllabus__lessons { list-style: none; padding: 0; margin-top: 6px; display: grid; gap: 2px; font-size: 15px; }
@@ -320,7 +321,6 @@
 .cp .signup { background: var(--sage-mist); color: var(--ink); }
 .cp .signup__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
 .cp .signup__head { font-size: clamp(2rem, 1.4rem + 3vw, 3.75rem) !important; line-height: 1 !important; letter-spacing: -0.025em !important; }
-.cp .signup__head mark { background: none; color: var(--forest); }
 .cp .signup__form { background: var(--surface); color: var(--ink); border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 36px); display: grid; gap: 12px; }
 .cp .signup__form-title { font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem); }
 .cp .signup__price { font-size: 1.125rem; }

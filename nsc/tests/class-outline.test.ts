@@ -64,8 +64,8 @@ describe("ClassOutline module index", () => {
       ],
     }));
     const nav = text(index(html));
-    expect(nav).toContain("Module 1 · ✓ Done First module");
-    expect(nav).toContain("Module 2 · Resume here Second module");
+    expect(nav).toContain("Module 1, ✓ done First module");
+    expect(nav).toContain("Module 2, resume here Second module");
     expect(nav).toMatch(/Module 3 Third module/);
     // Every lesson route is still linked from the outline itself.
     for (const slug of ["a", "b", "c", "d"]) expect(html).toContain(`href="/app/classes/infant/lessons/${slug}"`);

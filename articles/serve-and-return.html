@@ -4,9 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
-  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */try{var t=localStorage.getItem('gms-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
-  <title>What “serve and return” actually means | From Little Onward</title>
-  <meta name="description" content="A clear, research-backed translation of serve and return: what it means, why it matters for early language, and where the idea gets over-applied." />
+  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
+  /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/mailbox'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
+  <title>What “serve and return” means | From Little Onward</title>
+  <meta name="description" content="What serve and return means, why it matters for early language, and where people take the idea too far." />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />
 
@@ -17,33 +18,34 @@
 
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.fromlittleonward.com/articles/serve-and-return" />
-  <meta property="og:title" content="What “serve and return” actually means | From Little Onward" />
-  <meta property="og:description" content="A clear translation of one of the most cited ideas in early-language research, including where it's been over-applied." />
-  <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/serve-and-return.png" />
+  <meta property="og:title" content="What “serve and return” means | From Little Onward" />
+  <meta property="og:description" content="What serve and return means, why it matters for early language, and where people take the idea too far." />
+  <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/serve-and-return.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="From Little Onward | What “serve and return” actually means" />
+  <meta property="og:image:alt" content="What “serve and return” means. A painted hill with a family on it." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/og/serve-and-return.png" />
+  <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/og/serve-and-return.jpg" />
 
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=d83a2ba776" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=de6aec6793" />
-  <link rel="stylesheet" href="/assets/css/article.css?v=dd74789e55" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=8614660123" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=641072f7fb" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=b363ab9b3b" />
+  <link rel="stylesheet" href="/assets/css/article.css?v=774e63195f" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=896edf522a" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=cc182ea337" />
   <!-- STRUCTURED-DATA:start (generated by scripts/build-structured-data.mjs) -->
   <script type="application/ld+json">
   [
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": "What “serve and return” actually means",
-      "description": "A clear, research-backed translation of serve and return: what it means, why it matters for early language, and where the idea gets over-applied.",
+      "headline": "What “serve and return” means",
+      "description": "What serve and return means, why it matters for early language, and where people take the idea too far.",
       "inLanguage": "en",
       "isAccessibleForFree": true,
       "author": {
@@ -66,7 +68,7 @@
         "@id": "https://www.fromlittleonward.com/articles/serve-and-return"
       },
       "url": "https://www.fromlittleonward.com/articles/serve-and-return",
-      "image": "https://www.fromlittleonward.com/assets/img/og/serve-and-return.png",
+      "image": "https://www.fromlittleonward.com/assets/img/og/serve-and-return.jpg",
       "datePublished": "2026-05-26T18:27:33-07:00",
       "dateModified": "2026-10-14"
     },
@@ -89,7 +91,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "What “serve and return” actually means",
+          "name": "What “serve and return” means",
           "item": "https://www.fromlittleonward.com/articles/serve-and-return"
         }
       ]
@@ -119,7 +121,7 @@
               <summary class="nav__link nav__summary is-current">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
                 <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">A calm, research-grounded answer to a parenting question.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
                   <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
                   <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
                   <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication Snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
@@ -145,18 +147,19 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="art-title">
+    <section class="art-title on-hill">
       <div class="hb-container art-title__grid">
         <div data-rise>
-          <h1 class="hb-display">What &ldquo;serve and return&rdquo; actually means, and what it doesn&rsquo;t</h1>
-          <p class="hb-lead art-dek">A clear translation of one of the most cited ideas in early-language research, including where it has been over-applied.</p>
-          <p class="art-meta"><a href="/articles/">Articles</a> <span aria-hidden="true">&middot;</span> By Matthew McArthur <span aria-hidden="true">&middot;</span> Early language <span aria-hidden="true">&middot;</span> 8 minute read <span aria-hidden="true">&middot;</span> Updated <time datetime="2026-10-14" data-updated>October 2026</time></p>
+          <h1 class="hb-display">What &ldquo;serve and return&rdquo; means, and what it doesn&rsquo;t</h1>
+          <p class="hb-lead art-dek">One of the most cited ideas in early-language research, in plain words, including where people have taken it too far.</p>
+          <p class="art-meta">By Matthew McArthur. Early language, 8 minute read, updated <time datetime="2026-10-14" data-updated>October 2026</time>. See <a href="/articles/">all articles</a>.</p>
         </div>
-        <aside class="art-short" aria-label="Article summary" data-rise style="--i:1">
+        <aside class="art-short patch" aria-label="Article summary" data-rise style="--i:1">
           <h2>The short version</h2>
-          <p>Serve and return means a child does something communicative, and an adult responds in a way that connects to that child&rsquo;s attention, feeling, or attempt. It&rsquo;s powerful, and it&rsquo;s also not a command to perform perfect parenting all day long.</p>
+          <p>Serve and return means a child does something communicative, and an adult responds in a way that connects to that child&rsquo;s attention, feeling, or attempt. It matters a lot, and it doesn&rsquo;t mean you have to do it all day long.</p>
         </aside>
       </div>
+      <div class="horizon horizon--mailbox" aria-hidden="true"><span class="horizon__who" style="--tall:145px"><img src="/assets/flo/hill/reach.webp" alt="" width="342" height="290" decoding="async"></span></div>
     </section>
 
     <div class="hb-container art-body hb-read">
@@ -168,33 +171,30 @@
             <li><a href="#why-it-matters">Why it matters</a></li>
             <li><a href="#what-it-is-not">What it is not</a></li>
             <li><a href="#what-to-do">What to do</a></li>
-            <li><a href="#bottom-line">Bottom line</a></li>
+            <li><a href="#bottom-line">What to do with this</a></li>
           </ol>
         </details>
       </nav>
       <div class="hb-read__text">
       <article class="art-text">
-        <p>Some research phrases escape the lab and start living ordinary lives. &ldquo;Serve and return&rdquo; is one of them.</p>
 
-        <p>You hear it in parenting classes, early childhood trainings, pediatric handouts, and social media captions about baby brains. Usually, that is a good thing. The phrase gives parents a simple picture of something real: children learn through back-and-forth interaction with people who notice them and respond.</p>
+        <p>&ldquo;Serve and return&rdquo; started as a research phrase. Now you hear it in parenting classes, early childhood trainings, pediatric handouts, and social media captions about baby brains. Usually, that is a good thing. The phrase gives parents a simple picture of something real: children learn through back-and-forth interaction with people who notice them and respond.</p>
 
-        <p>But once a phrase becomes simple enough to travel, it can also become simple enough to distort.</p>
-
-        <p>So let&rsquo;s slow it down.</p>
+        <p>But a phrase that simple is also easy to get wrong.</p>
 
         <div class="art-callout">
-          <p><strong>Serve and return was never about saying more words at a child.</strong> It&rsquo;s about building a responsive loop with one.</p>
+          <p><strong>In serve and return, you answer what your child is already paying attention to.</strong> You don&rsquo;t have to say more words to do it.</p>
         </div>
 
-        <h2 id="what-it-means">What it actually means</h2>
+        <h2 id="what-it-means">What it means</h2>
 
         <p>The metaphor is borrowed from a game like tennis or ping pong. The child &ldquo;serves&rdquo; by doing something that carries attention, interest, need, or feeling. The adult &ldquo;returns&rdquo; by responding in a way that fits the child&rsquo;s serve.</p>
 
-        <p>That serve might be obvious: a baby babbles, a toddler points to a dog, a preschooler asks why the moon follows the car. But it can also be quieter. A look toward the door. A hand reaching for your sleeve. A sound that is not a word yet, but is clearly trying to become one.</p>
+        <p>That serve might be obvious: a baby babbles, a toddler points to a dog, a preschooler asks why the moon follows the car. It can also be quieter: a look toward the door, a hand reaching for your sleeve, a sound that isn&rsquo;t a word yet.</p>
 
-        <p>The return isn&rsquo;t just any adult talk; it&rsquo;s connected. The adult notices the child&rsquo;s focus and responds to it: &ldquo;You saw the dog. He is running fast.&rdquo; Or, &ldquo;You want me to open this. It is stuck.&rdquo; Or, sometimes, no big language lesson at all: a nod, a hug, a pause, a shared look.</p>
+        <p>The return has to connect. The adult notices the child&rsquo;s focus and responds to it: &ldquo;You saw the dog. He is running fast.&rdquo; Or, &ldquo;You want me to open this. It is stuck.&rdquo; Or, sometimes, no big language lesson at all: a nod, a hug, a pause, a shared look.</p>
 
-        <p>Harvard&rsquo;s Center on the Developing Child describes serve and return as contingent, reciprocal interaction: a back-and-forth exchange where the adult response is linked to the child&rsquo;s signal. That contingent part matters. It means the adult is not simply broadcasting language into the room. The adult is responding to the child in front of them.</p>
+        <p>Harvard&rsquo;s Center on the Developing Child describes serve and return as contingent, reciprocal interaction: a back-and-forth exchange where the adult response is linked to the child&rsquo;s signal. &ldquo;Contingent&rdquo; means the adult is responding to the child in front of them, and not just talking in the same room.</p>
 
         <figure class="art-figure" data-rise>
           <svg viewBox="0 -4 480 308" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-serve-and-return-title" aria-describedby="fig-serve-and-return-desc">
@@ -238,21 +238,21 @@
             <li><span class="af-key__num" aria-hidden="true">3</span><span><b>Add a little:</b> one new word, not a lecture.</span></li>
             <li><span class="af-key__num" aria-hidden="true">4</span><span><b>Wait:</b> leave space for their next turn.</span></li>
           </ol>
-          <p class="af-foot">A responsive loop, not a script.</p>
-          <figcaption><b>Fig. 1</b> &middot; The loop. The return is connected to what the child is already attending to. The wait matters as much as the words, because it hands the next turn back.</figcaption>
+          <p class="af-foot">Then it starts again.</p>
+          <figcaption><b>Fig. 1</b> The loop. The return is connected to what the child is already attending to. The wait matters as much as the words, because it hands the next turn back.</figcaption>
         </figure>
 
-        <p>Michael Tomasello&rsquo;s research on joint attention offers an early window into why contingency matters. When an adult follows a child&rsquo;s gaze or pointing gesture and names what the child is already attending to, vocabulary acquisition is measurably stronger than when an adult tries to redirect the child&rsquo;s attention elsewhere. The child has already initiated an interest. A return that connects to that initiative lands differently than language delivered independently of it.</p>
+        <p>Michael Tomasello&rsquo;s research on joint attention offers an early window into why contingency matters. When an adult follows a child&rsquo;s gaze or pointing gesture and names what the child is already attending to, vocabulary acquisition is measurably stronger than when an adult tries to redirect the child&rsquo;s attention elsewhere. The child has already picked something, and the return connects to it.</p>
 
         <h2 id="why-it-matters">Why it matters</h2>
 
-        <p>Early language develops inside relationships. Babies do not begin by memorizing vocabulary lists. They begin by learning that sounds, faces, gestures, and turns with another person carry meaning.</p>
+        <p>Early language develops inside relationships. Babies first learn that sounds, faces, gestures, and turns with another person carry meaning. The vocabulary comes later.</p>
 
         <p>In my Frontiers for Young Minds article with Dr. Margaret Friend, we described early words as building blocks for later learning: vocabulary helps children organize the world, connect related concepts, and communicate needs and feelings. Serve and return belongs in that story because it is one of the main ways children discover that their sounds and gestures can affect another mind.</p>
 
-        <p>The research is not just sentimental. Tamis-LeMonda, Bornstein, and Baumwell found that maternal responsiveness in infancy predicted the timing of children&rsquo;s expressive language milestones beyond what could be explained by children&rsquo;s observed behaviors alone. Hirsh-Pasek and colleagues later showed that the quality of early caregiver-child communication at 24 months explained meaningful variation in expressive language one year later, and those quality measures were stronger predictors than the sheer quantity of maternal words in the interaction.</p>
+        <p>The research backs this up. Tamis-LeMonda, Bornstein, and Baumwell found that maternal responsiveness in infancy predicted the timing of children&rsquo;s expressive language milestones beyond what could be explained by children&rsquo;s observed behaviors alone. Hirsh-Pasek and colleagues later showed that the quality of early caregiver-child communication at 24 months explained meaningful variation in expressive language one year later, and those quality measures were stronger predictors than the sheer quantity of maternal words in the interaction.</p>
 
-        <p>Romeo and colleagues added a neural level to the picture. Using brain imaging alongside audio recordings from children&rsquo;s everyday environments, they found that conversational turns predicted activation in Broca&rsquo;s area, the region central to language processing and production, in children ages 4 to 6. This held after accounting for socioeconomic status, IQ, and the sheer volume of adult words the child had heard. The number of back-and-forth exchanges explained variation in verbal ability that raw language exposure alone could not.</p>
+        <p>Romeo and colleagues looked at the brain. Using brain imaging alongside audio recordings from children&rsquo;s everyday environments, they found that conversational turns predicted activation in Broca&rsquo;s area, the region central to language processing and production, in children ages 4 to 6. This held after accounting for socioeconomic status, IQ, and the sheer volume of adult words the child had heard. The number of back-and-forth exchanges explained variation in verbal ability that raw language exposure alone could not.</p>
 
         <div class="art-pair">
           <div class="art-pair__cell">
@@ -268,19 +268,19 @@
         <h2 id="what-it-is-not">What serve and return does not mean</h2>
 
         <h3>It is not constant entertainment</h3>
-        <p>One over-application is the idea that parents should turn every diaper change, snack, car ride, and block tower into a language-enrichment performance. That is not what the research requires, and it is not how real family life works.</p>
+        <p>One over-application is the idea that parents should turn every diaper change, snack, car ride, and block tower into a language lesson. The research doesn&rsquo;t require that, and it isn&rsquo;t how family life works.</p>
 
         <p>Children need rich interaction. They also need ordinary pauses. They need time to look, listen, fiddle, wonder, and initiate. If adults fill every silence, the child gets fewer chances to serve.</p>
 
         <h3>It is not a script</h3>
-        <p>There are useful prompts: notice, respond, name, wait, take another turn. But serve and return is a relationship pattern, not a magic sentence.</p>
+        <p>There are useful prompts: notice, respond, name, wait, take another turn. But there&rsquo;s no magic sentence.</p>
 
-        <p>Sometimes the best return is language: &ldquo;You are showing me the red truck.&rdquo; Sometimes it is affect: &ldquo;That surprised you.&rdquo; Sometimes it is regulation: &ldquo;That was loud. I am here.&rdquo; Sometimes it is simply following the child&rsquo;s gaze and letting the shared moment breathe.</p>
+        <p>Sometimes the best return is language: &ldquo;You are showing me the red truck.&rdquo; Sometimes it is affect: &ldquo;That surprised you.&rdquo; Sometimes it is regulation: &ldquo;That was loud. I am here.&rdquo; And sometimes you just look at what your child is looking at.</p>
 
         <h3>It is not only for babies</h3>
         <p>The phrase is often used in infancy, but the principle keeps changing shape. With toddlers, serve and return might look like expanding a one-word utterance: &ldquo;Dog!&rdquo; &ldquo;Yes, the dog is digging.&rdquo; With preschoolers, it may look like taking a strange question seriously enough to think together.</p>
 
-        <p>The return grows with the child. The core stays the same: I see what you are trying to communicate, and I am meeting you there.</p>
+        <p>The return changes as your child gets older. What stays the same is that you&rsquo;re answering what they&rsquo;re trying to say.</p>
 
         <h3>It is not a parent-blame tool</h3>
         <p>This may be the most important limit.</p>
@@ -289,11 +289,9 @@
 
         <p>The debate around the &ldquo;30-million-word gap&rdquo; is a good example. Hart and Risley&rsquo;s original work pushed the field to take early language environments seriously. Later critiques, including work by Sperry, Sperry, and Miller, challenged parts of the measurement and interpretation, especially when researchers treat one narrow model of child-directed speech as the standard for all families and cultures.</p>
 
-        <p>The lesson here isn&rsquo;t that language input doesn&rsquo;t matter; it clearly does. The lesson is to stay careful. We can value responsive talk without turning developmental science into a ranking system for families.</p>
+        <p>Language input clearly matters. But we can value responsive talk without turning developmental science into a ranking system for families.</p>
 
         <h2 id="what-to-do">What this looks like in real life</h2>
-
-        <p>Here is the practical version.</p>
 
         <ul>
           <li><strong>Notice the serve.</strong> What is your child looking at, reaching for, saying, feeling, or trying to make happen?</li>
@@ -303,19 +301,18 @@
           <li><strong>Let your home language count.</strong> Serve and return is about meaningful interaction, not about forcing one language to carry all development.</li>
         </ul>
 
-        <p>Notice how ordinary this is. A child points. You look. They vocalize. You answer. They laugh. You smile back. The exchange is small, but the pattern is not small. It tells the child: your attention matters; your sounds matter; your inner world can meet mine.</p>
+        <p>It&rsquo;s all very ordinary. A child points and you look, or they make a sound and you answer, or they laugh and you smile back. Each exchange is small, and they add up.</p>
 
-        <h2 id="bottom-line">The bottom line</h2>
+        <h2 id="bottom-line">What to do with this</h2>
 
-        <p>Serve and return is one of those ideas that is both simple and easy to oversimplify.</p>
+        <p>Serve and return is a simple idea, and it&rsquo;s easy to oversimplify.</p>
 
-        <p>At its best, it reminds us that development isn&rsquo;t something adults pour into children. It gets built in the back-and-forth between them. Children offer tiny openings into what they notice, want, fear, remember, and wonder. Adults help those openings become language, concepts, regulation, and connection.</p>
+        <p>Development gets built in the back-and-forth. Children show you, in small ways, what they notice, want, fear, remember, and wonder about. When you answer, you help them turn that into language, concepts, regulation, and connection.</p>
 
-        <p>At its worst, the phrase becomes another way to pressure parents into performing development all day long.</p>
+        <p>Serve and return shouldn&rsquo;t become one more way to pressure parents.</p>
 
-        <p>The research-backed version is kinder and more accurate: look for the child&rsquo;s serve when you can. Return it in a way that fits. Let the exchange be human-sized.</p>
+        <p>So look for your child&rsquo;s serve when you can, and return it in a way that fits. You don&rsquo;t have to catch every one.</p>
 
-        <p>That is enough to matter.</p>
 
         <div class="art-sources">
           <h2>Sources and further reading</h2>
@@ -335,19 +332,19 @@
           <h2 class="hb-next__title" id="next-h">Keep reading</h2>
           <ul class="hb-next__list">
             <li class="hb-next__row">
-              <a class="hb-next__name" href="/articles/screen-time">A short, honest take on screen time</a>
-              <p class="hb-next__line">A video call with Grandma and autoplay at bedtime are not the same thing. What the research supports, without the shame.</p>
-              <p class="hb-next__meta">Article &middot; 6 min</p>
+              <a class="hb-next__name" href="/articles/screen-time">What the research says about screen time</a>
+              <p class="hb-next__line">A video call with Grandma and autoplay at bedtime are not the same thing. The article covers what the research supports.</p>
+              <p class="hb-next__meta">Article, 6 min</p>
             </li>
             <li class="hb-next__row">
               <a class="hb-next__name" href="/articles/milestone-worry">What to do with milestone worry</a>
-              <p class="hb-next__line">Milestones are wide ranges, not deadlines. A few patterns are worth raising with a clinician, and here is how to tell them apart.</p>
-              <p class="hb-next__meta">Article &middot; 7 min</p>
+              <p class="hb-next__line">Milestones are wide ranges, not deadlines. A few patterns are worth raising with a clinician, and the article shows how to tell which.</p>
+              <p class="hb-next__meta">Article, 7 min</p>
             </li>
             <li class="hb-next__row">
               <a class="hb-next__name" href="/claims/talking-to-baby">&ldquo;Talking to my baby, even before they can respond, builds their language.&rdquo;</a>
               <p class="hb-next__line">Yes. Talking with your baby builds language, and back-and-forth exchanges look especially important.</p>
-              <p class="hb-next__meta">Graded claim &middot; Strong evidence, scientific consensus</p>
+              <p class="hb-next__meta">Graded claim: strong evidence, scientific consensus</p>
             </li>
           </ul>
         </div>
@@ -358,7 +355,7 @@
     <section class="hub-sec hub-close" aria-labelledby="close-heading">
       <div class="hb-container">
         <div data-rise>
-          <h2 class="hb-display" id="close-heading">Watch the full lesson on serve and return, free.</h2>
+          <h2 class="hb-display" id="close-heading">Watch the full lesson on serve and return, free</h2>
           <p>&ldquo;Serve and Return&rdquo; is lesson 3 of the infant class: 16 minutes in two parts, with captions and the written version, and no account needed. The toddler class picks the idea up again when language takes off.</p>
         </div>
         <div class="hub-close__act" data-rise style="--i:1">
@@ -375,7 +372,9 @@
       <div class="site-footer__brand">
         <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
         <p class="site-footer__line">Every grown-up starts little.</p>
-        <p class="site-footer__tag">Science-backed parent education, open to any parent who seeks it.</p>
+        <p class="site-footer__tag">Child development classes and free tools for anyone raising a child from birth to five.</p>
+        <p class="site-footer__note">Up with a baby at 3 a.m.? <a href="/tools/right-now">Start here</a>.</p>
+        <p class="site-footer__note site-footer__cat" hidden>There&rsquo;s a cat hiding on this page. See who spots it first, you or your child.</p>
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
@@ -384,7 +383,7 @@
             <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
             <li><a href="/classes/toddlerhood">Toddler years</a></li>
             <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">Family systems</a></li>
+            <li><a href="/classes/family-systems">The whole family</a></li>
             <li><a href="/pricing">Pricing</a></li>
           </ul>
         </div>
@@ -396,7 +395,7 @@
             <li><a href="/milestones">Milestone tracker</a></li>
             <li><a href="/claims/">Claims library</a></li>
             <li><a href="/tools/communication-snapshot">Communication Snapshot</a></li>
-            <li><a href="/nsc">Tallykin</a></li>
+            <li><a href="/nsc">Tallykin, for counting</a></li>
             <li><a href="/tools/">All tools and guides</a></li>
           </ul>
         </div>
@@ -414,26 +413,26 @@
           <h2 class="site-footer__heading">Elsewhere</h2>
           <ul class="footer-list">
             <li><a href="https://www.instagram.com/fromlittleonward/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade</a></li>
+            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
     </div>
+    <div class="night" aria-hidden="true"><i class="night__window"></i></div>
     <div class="container site-footer__close">
-      <p class="site-footer__wordmark" aria-hidden="true">From Little <em>Onward</em></p>
       <div class="footer-bottom">
         <p>&copy; <span data-year>2026</span> From Little Onward</p><!-- TODO legal: confirm entity name and structure with attorney -->
-        <p><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms of use</a> &middot; <a href="/terms-of-sale/">Terms of sale</a></p>
+        <p class="footer-legal"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of use</a> <a href="/terms-of-sale/">Terms of sale</a></p>
         <p>Educational content only. Not medical or psychological advice.</p>
       </div>
     </div>
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=bbecc68a41"></script>
+  <script src="/assets/js/chrome.js?v=f422f987a7"></script>
 
   <script src="../assets/js/main.js?v=b5c8e48c2d" defer></script>
-  <script src="/assets/js/home.js?v=1c016151ee" defer></script>
+  <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
   <script src="/assets/js/articles-hub.js?v=77651c2850" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>

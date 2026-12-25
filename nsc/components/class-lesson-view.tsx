@@ -2,7 +2,6 @@ import Link from "next/link";
 import { CLASS_COURSES, lessonPath, transcriptParagraphs, type ClassCourseSlug, type ClassLesson } from "@/lib/classes";
 import type { JourneyProgressRow } from "@/lib/class-journey";
 import { lessonNumbers, sameLesson } from "@/lib/class-parts";
-import { Eyebrow } from "@/components/class-chrome";
 import { ClassPlayer } from "@/components/class-player";
 import { ClassLessonNav, ClassLessonText, ClassThisWeek } from "@/components/class-this-week";
 
@@ -41,7 +40,7 @@ export function ClassLessonView({ courseSlug, lessons, index, place }: {
   const outlineHref = `/app/classes/${courseSlug}#module-${lesson.module_number}`;
   // Name the module only when a neighbour sits in a different one.
   const moduleNote = (other: ClassLesson) =>
-    other.module_number !== lesson.module_number ? ` · Module ${other.module_number}` : "";
+    other.module_number !== lesson.module_number ? `, Module ${other.module_number}` : "";
   const unit = (other: ClassLesson) => (sameLesson(other, lesson) ? "part" : "lesson");
 
   return (
@@ -50,10 +49,10 @@ export function ClassLessonView({ courseSlug, lessons, index, place }: {
         <Link href={outlineHref} className="inline-flex min-h-11 items-center text-sm text-ink-muted underline underline-offset-4">
           <span aria-hidden="true" className="mr-1">←</span>Class outline
         </Link>
-        <Eyebrow className="mt-2">
-          Module {lesson.module_number}: {course.modules[lesson.module_number - 1]} · {position}
-        </Eyebrow>
         <h1 className="mt-2 text-3xl text-ink-deep sm:text-4xl">{lesson.title}</h1>
+        <p className="mt-2 text-sm text-ink-muted">
+          Module {lesson.module_number}: {course.modules[lesson.module_number - 1]}. {position}.
+        </p>
         {lesson.summary && <p className="mt-3 max-w-[60ch] text-ink [text-wrap:pretty]">{lesson.summary}</p>}
       </header>
 
@@ -64,7 +63,7 @@ export function ClassLessonView({ courseSlug, lessons, index, place }: {
           <ClassPlayer
             lessonId={lesson.id}
             title={lesson.title}
-            posterLabel={`Module ${lesson.module_number} · ${position}`}
+            posterLabel={`Module ${lesson.module_number}, ${position.toLowerCase()}`}
             posterMinutes={minutes(lesson.duration_seconds)}
             startTime={place?.completed_at ? 0 : (place?.position_seconds ?? 0)}
             completed={Boolean(place?.completed_at)}

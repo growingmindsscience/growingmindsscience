@@ -16,7 +16,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { SITE_ORIGIN, esc, txt } from "./site.mjs";
+import { hill, SITE_ORIGIN, esc, txt } from "./site.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
@@ -60,7 +60,7 @@ const RIGHT_NOW = "/tools/right-now";
 function verdict(it) {
   if (it.type !== "claim") return "";
   const c = claimOf(it);
-  return `<p class="ex-verdict"><span class="ex-grade ${gradeClass(c.grade_strength)}">${txt(claimsArtifact.strength_labels[c.grade_strength])}</span> <span aria-hidden="true">&middot;</span> ${txt(c.verdict_label)}</p>`;
+  return `<p class="ex-verdict"><span class="ex-grade ${gradeClass(c.grade_strength)}">${txt(claimsArtifact.strength_labels[c.grade_strength])}.</span> ${txt(c.verdict_label)}</p>`;
 }
 // The compact form, for the topic index: the grade stays beside the type, the verdict sentence
 // waits on the claim's own page.
@@ -68,7 +68,8 @@ function links(items, pad) {
   const grade = (it) => {
     if (it.type !== "claim") return "";
     const c = claimOf(it);
-    return ` <span aria-hidden="true">&middot;</span> <span class="ex-grade ${gradeClass(c.grade_strength)}">${txt(claimsArtifact.strength_labels[c.grade_strength])}</span>`;
+    const label = claimsArtifact.strength_labels[c.grade_strength];
+    return `: <span class="ex-grade ${gradeClass(c.grade_strength)}">${txt(label.charAt(0).toLowerCase() + label.slice(1))}</span>`;
   };
   return `${I(pad)}<ul class="ex-links">\n` + sorted(items).map((it) =>
     `${I(pad + 2)}<li><a href="${esc(it.href)}">${title(it)}</a><span class="ex-type">${txt(d.types[it.type])}${grade(it)}</span></li>`
@@ -92,7 +93,7 @@ function ageLine(current) {
   }).join("\n");
   // Each period is 12 months wide, so the scale's marks fall on the rules between the periods.
   const ticks = ["birth", ...d.stages.slice(1).map((s) => String(s.from / 12)), `${d.stages[d.stages.length - 1].to / 12} years`];
-  return `      <div class="ex-line${current ? " ex-line--nav" : ""}">
+  return `      <div class="ex-line${current ? " ex-line--nav" : ""} wash wash--ground">
         <div class="hb-container">
           <nav class="ex-line__stages" aria-label="Ages">
 ${stages}
@@ -116,26 +117,26 @@ function close(heading, line, actions) {
 
 // ---------- the gate: /explore/ ----------
 function gate() {
-  return `    <section class="ex-title ex-title--gate">
+  return `    <section class="ex-title ex-title--gate on-hill">
       <div class="hb-container">
         <div class="ex-title__head" data-rise>
           <h1 class="hb-display">How old is your child?</h1>
-          <p class="hb-lead">A lot of what helps depends on age. Pick a period, and you will find the moments and topics that matter in it.</p>
+          <p class="hb-lead">A lot of what helps depends on age. Pick one to see the moments and topics that go with it.</p>
         </div>
       </div>
+${hill("walk", { on: true, at: "swing" })}    </section>
 ${ageLine(null)}
-    </section>
     <section class="hub-sec ex-sec" id="any-age" aria-labelledby="any-heading">
       <div class="hb-container ex-row">
         <div class="ex-row__head" data-rise>
           <h2 class="hb-display" id="any-heading">For any age</h2>
-          <p>Pages written for every period, from birth to five.</p>
+          <p>These work at every age, from birth to five.</p>
         </div>
 ${list(allAges, 8)}
       </div>
     </section>
-${close("Go deeper, one age at a time.",
-  "The classes explain the why. Four classes are open, one for each window of the first five years and one for the whole family, $49 each with lifetime access.",
+${close("If you want to go deeper",
+  "The classes spend more time on why children do what they do at each age. There&rsquo;s one for babies, one for toddlers, one for preschoolers and one for the whole family. Each is $49, with lifetime access.",
   `<a class="hb-btn hb-btn--paper" href="/classes/">Browse the classes</a><a class="hb-btn hb-btn--quiet" href="${RIGHT_NOW}">It&rsquo;s hard right now</a>`)}`;
 }
 
@@ -143,22 +144,24 @@ ${close("Go deeper, one age at a time.",
 // Start here: the period's curated Read / Try / Learn (explore.json stages[].home), in the Lens
 // page's notation: a clay Inter label beside a Newsreader name, under quiet rules.
 const START = [["read", "Read"], ["try", "Try"], ["learn", "Learn"]];
-// Three-beat watercolor strip under the stage hero. 4-to-5 has none, so its page is unchanged.
+// Three-beat watercolor strip, standing on the hill, with a pencil note under each beat (a phone shows one
+// beat and no notes). 4-to-5 has none, so one pair stands there instead.
 const STRIPS = {
-  "birth-to-1": { alt: "Three moments between a parent and a baby sitting face to face: the baby waves, the parent answers with an open hand, and they reach toward each other.", w: 1600, h: 460, bw: 572, bh: 486 },
-  "1-to-2": { alt: "Three moments: a toddler notices a cat, points at it while looking up at his mother, and she holds out a hand toward the cat as they both look.", w: 1600, h: 469, bw: 512, bh: 577 },
-  "2-to-3": { alt: "Three moments at a slide: a parent crouches and talks with a toddler, holds out a hand while the toddler hesitates, then they walk away hand in hand.", w: 1600, h: 468, bw: 380, bh: 471 },
-  "3-to-4": { alt: "Three moments with a picture book: a child points at a rabbit on the page, the parent points and talks, and the child tells the story back.", w: 1600, h: 471, bw: 628, bh: 550 },
+  "birth-to-1": { alt: "Three moments between a parent and a baby sitting face to face: the baby waves, the parent answers with an open hand, and they reach toward each other.", notes: ["a wave", "you answer", "and again"], w: 1600, h: 460, bw: 572, bh: 486 },
+  "1-to-2": { alt: "Three moments: a toddler notices a cat, points at it while looking up at his mother, and she holds out a hand toward the cat as they both look.", notes: ["sees it", "shows you", "you look too"], w: 1600, h: 469, bw: 512, bh: 577 },
+  "2-to-3": { alt: "Three moments at a slide: a parent crouches and talks with a toddler, holds out a hand while the toddler hesitates, then they walk away hand in hand.", notes: ["time to go", "not yet", "there we go"], w: 1600, h: 468, beat: "park-2", bw: 578, bh: 391 },
+  "3-to-4": { alt: "Three moments with a picture book: a child points at a rabbit on the page, the parent points and talks, and the child tells the story back.", notes: ["“a rabbit!”", "“where’s he going?”", "“home, for tea”"], w: 1600, h: 471, bw: 628, bh: 550 },
 };
 function stageStrip(s) {
   const t = STRIPS[s.slug];
   if (!t) return "";
-  const base = `/assets/img/site/explore/strip-${s.slug}`;
+  const base = `/assets/flo/people/strip-${s.slug}`;
   return `      <div class="hb-container ex-strip" data-rise style="--i:2">
         <picture>
-          <source media="(max-width: 640px)" srcset="${base}-beat.webp" width="${t.bw}" height="${t.bh}" />
+          <source media="(max-width: 640px)" srcset="${t.beat ? `/assets/flo/people/${t.beat}` : `${base}-beat`}.webp" width="${t.bw}" height="${t.bh}" />
           <img src="${base}-800.webp" srcset="${base}-800.webp 800w, ${base}-1600.webp 1600w" sizes="(min-width: 1400px) 1320px, 92vw" width="${t.w}" height="${t.h}" alt="${esc(t.alt)}" loading="eager" decoding="async" />
         </picture>
+        <p class="ex-beats">${t.notes.map((n) => `<span>${n}</span>`).join(" ")}</p>
       </div>
 `;
 }
@@ -175,19 +178,19 @@ ${rows}
         </div>`;
 }
 
-// The Lens as a door, on the ages it is written for. Its words, photograph and alt text are the
+// The Lens as a door, on the ages it is written for. Its words, picture and alt text are the
 // Lens page's own (lens/leaving-the-playground.html): the meta line, the lead, the four steps and
 // their questions, and one of its Observe labels on the plate. Keep them in step with that page.
 const LENS = {
-  meta: "A Developmental Lens &middot; 18 months to 4 years",
-  lead: "An ordinary moment every parent of a toddler knows, read through the Developmental Lens: what we see, what may be developing, what that changes, and what to notice next time.",
+  meta: "For 18 months to 4 years",
+  lead: "Go through one hard moment step by step: what you see, what may be developing, what you could do, and what to notice next time.",
   steps: [
     ["Observe", "What are we actually seeing?"],
     ["Understand", "What might be developing beneath the surface?"],
     ["Respond", "What can this understanding change?"],
     ["Reflect", "What might you notice next time?"],
   ],
-  img: `<picture><source type="image/webp" srcset="/assets/img/site/lens-3-run-back-640.webp 640w, /assets/img/site/lens-3-run-back-1122.webp 1122w" sizes="(min-width: 861px) 34vw, 92vw" /><img src="/assets/img/site/lens-3-run-back-640.jpg" srcset="/assets/img/site/lens-3-run-back-640.jpg 640w, /assets/img/site/lens-3-run-back.jpg 1122w" sizes="(min-width: 861px) 34vw, 92vw" width="1122" height="1402" alt="A toddler at the bottom of a slide, one hand on it, turned back toward it; an adult crouches behind with a hand held out low." loading="lazy" decoding="async" /></picture>`,
+  img: `<img src="/assets/flo/hill/playground-park-560.webp" srcset="/assets/flo/hill/playground-park-560.webp 560w, /assets/flo/hill/playground-park.webp 1000w" sizes="(min-width: 861px) 34vw, 92vw" width="1000" height="1250" alt="A toddler stands with one hand on the slide and a wobbly face; a parent crouches facing them with one hand held out low." loading="lazy" decoding="async" />`,
   label: "<b>A hand on the slide</b>the run back",
 };
 function lensDoor(lens) {
@@ -195,7 +198,7 @@ function lensDoor(lens) {
     `              <li><span class="ex-lens__step">${name}</span><span class="ex-lens__q">${q}</span></li>`).join("\n");
   return `    <section class="ex-lens-sec" aria-labelledby="lens-heading">
       <div class="hb-container">
-        <div class="ex-lens" data-rise>
+        <div class="ex-lens patch" data-rise>
           <figure class="ex-lens__plate">
             ${LENS.img}
             <figcaption class="ex-lens__label">${LENS.label}</figcaption>
@@ -243,7 +246,7 @@ ${list(its, 10)}
   if (rest.length) topicRows.push(topic("also", "Also for this age", rest));
   const cls = d.items.find((it) => it.type === "class" && it.href === s.class);
   if (!cls) throw new Error(`explore.json: no class item for ${s.class}`);
-  return `    <section class="ex-title ex-title--stage">
+  return `    <section class="ex-title ex-title--stage on-hill">
 ${ageLine(s.id)}
       <div class="hb-container ex-stage-head">
         <div data-rise>
@@ -253,12 +256,12 @@ ${ageLine(s.id)}
         </div>
 ${startHere(s)}
       </div>
-${stageStrip(s)}    </section>
-${lens ? lensDoor(lens) + "\n" : ""}    <section class="hub-sec hub-sec--white ex-sec" id="moments" aria-labelledby="moments-heading">
+${stageStrip(s)}${STRIPS[s.slug] ? hill(null, { at: "bare", on: !lens }) : hill("listen", { on: !lens, at: "swing" })}    </section>
+${lens ? lensDoor(lens) + "\n" : ""}    <section class="hub-sec hub-sec--white ex-sec wash${lens ? "" : " wash--ground"}" id="moments" aria-labelledby="moments-heading">
       <div class="hb-container">
         <div class="ex-sec__head" data-rise>
           <h2 class="hb-display ex-sec__title" id="moments-heading">Moments at this age</h2>
-          <p class="ex-sec__lede">Situations you would recognize, and the pages that start from them. In the middle of one now? <a href="${RIGHT_NOW}">It&rsquo;s hard right now</a> gives a calm next step in two minutes.</p>
+          <p class="ex-sec__lede">Situations you&rsquo;ll probably recognize, and pages that help with them. If you&rsquo;re in the middle of one now, <a href="${RIGHT_NOW}">It&rsquo;s hard right now</a> gives you a next step in two minutes.</p>
         </div>
 ${momentRows}
       </div>
@@ -267,15 +270,15 @@ ${momentRows}
       <div class="hb-container">
         <div class="ex-sec__head" data-rise>
           <h2 class="hb-display ex-sec__title" id="topics-heading">More by topic</h2>
-          <p class="ex-sec__lede">One thread at a time, for this period, without the pages above.</p>
+          <p class="ex-sec__lede">Everything else for this age.</p>
         </div>
         <div class="ex-topics">
 ${topicRows.join("\n")}
         </div>
       </div>
     </section>` : ""}
-${close("Go deeper into this age.",
-  `The class for this period, ${txt(cls.title.replace(/,.*$/, ""))}, explains the why in short, self-paced lessons built from the research. $49 one time, with lifetime access.`,
+${close("If you want to go deeper",
+  `The class for this age, ${txt(cls.title.replace(/,.*$/, ""))}, explains why children do what they do, in short, self-paced lessons based on the research. It&rsquo;s $49 once, with lifetime access.`,
   `<a class="hb-btn hb-btn--paper" href="${esc(s.class)}">See the class</a><a class="hb-btn hb-btn--quiet" href="${RIGHT_NOW}">It&rsquo;s hard right now</a>`)}`;
 }
 
@@ -292,10 +295,13 @@ for (const s of d.stages) {
   // The search description. Google shows about 155 letters, so the summary leaves room for one short line.
   const desc = `${s.summary} Guides, tools and articles for this age.`;
   let html = fill(template, stagePage(s))
+    .replace("l.href='/assets/flo/world/swing'", (a) => (STRIPS[s.slug] ? a.replace("swing", "hills") : a))
     .replace(/<title>.*?<\/title>/, `<title>${esc(name)} | Explore | From Little Onward</title>`)
     .replace(/(<meta name="description" content=")[^"]*"/, (_, a) => `${a}${esc(desc)}"`)
     .replace(/(<meta property="og:title" content=")[^"]*"/, (_, a) => `${a}${esc(name)} | From Little Onward"`)
     .replace(/(<meta property="og:description" content=")[^"]*"/, (_, a) => `${a}${esc(desc)}"`)
+    .replaceAll("/assets/img/og/explore.jpg", `/assets/img/og/explore-${s.slug}.jpg`)   // build-og-cards.mjs
+    .replace(/(<meta property="og:image:alt" content=")Explore the field guide/, (_, a) => a + esc(name))
     .replace(/(<link rel="canonical" href=")[^"]*"/, (_, a) => `${a}${ORIGIN}${href(s)}"`)
     .replace(/(<meta property="og:url" content=")[^"]*"/, (_, a) => `${a}${ORIGIN}${href(s)}"`)
     // The period is the current page; the Explore entry in the header's Tools menu marks the section it sits in.

@@ -223,7 +223,7 @@ export function NavigatorWalker({
           <h2
             ref={headingRef}
             tabIndex={-1}
-            className="text-xl font-semibold text-ink-deep focus:outline-none"
+            className="text-xl text-ink-deep focus:outline-none"
           >
             {node.text}
           </h2>
@@ -272,7 +272,7 @@ export function NavigatorWalker({
         <h2
           ref={headingRef}
           tabIndex={-1}
-          className="mt-2 text-2xl font-semibold text-ink-deep focus:outline-none"
+          className="mt-2 text-2xl text-ink-deep focus:outline-none"
         >
           {t.headline}
         </h2>
@@ -381,7 +381,7 @@ export function NavigatorWalker({
       {freeActivities.length > 0 && (
         <Card>
           <h3 className="text-[0.9375rem] font-semibold text-amber-deep">
-            While you wait: things that genuinely help
+            While you wait: things that help
           </h3>
           <ul className="mt-2 flex flex-col gap-2 text-ink">
             {freeActivities.map((a) => (
@@ -462,7 +462,7 @@ function StatePicker({ rows }: { rows: PartCRow[] }) {
           )}
           {stale && (
             <p className="mt-1 text-xs text-ink-muted">
-              Last checked {row.last_verified} — confirm on the ECTA directory
+              Last checked {row.last_verified}. Confirm on the ECTA directory
               if anything looks off.
             </p>
           )}

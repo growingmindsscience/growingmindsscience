@@ -24,6 +24,13 @@
 .art-short h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.15; letter-spacing: -0.01em; }
 .art .art-short p { margin-top: 10px; color: var(--ink-soft); }
 @media (max-width: 900px) { .art-title__grid { grid-template-columns: minmax(0, 1fr); } }
+/* A summary longer than the title beside it pushes the headline off the first screen,
+   so it goes under the title and runs in two columns. */
+@media (min-width: 901px) {
+  .art-title__grid--long { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .art-title__grid--long .art-short { columns: 2; column-gap: clamp(32px, 5vw, 80px); }
+  .art-title__grid--long .art-short > * { break-inside: avoid; }
+}
 
 /* ---------- Body: contents beside one reading column ----------
    The grid, the sticky contents and its scroll-spy come from hubs.css (.hb-read, .hb-toc):

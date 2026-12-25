@@ -1,0 +1,262 @@
+/* The hill in the signature, as a place. Every page loads this last.
+   A page starts there at sunrise and ends there at night, with one window still lit.
+
+   The art is in /assets/flo/world/, painted by scripts/paint/. Two kinds:
+   - Scenes in full colour: sky, sun, moon, the far hills with the house, the night.
+   - Masks: hill, climb, edges, puddle, tuft. Opacity is how much pigment sits there.
+     Colour comes from --pig, so one file serves every tint in both themes. A settled wash holds
+     40% pigment, and that mix is --wash. Text only ever sits on settled wash. */
+
+:root{
+  --pig:#b7d8cb;                    /* sage */
+  --pig-dawn:#f8dda6;               /* early light */
+  --pig-late:#f4cba6;               /* late light */
+  --pig-dusk:#a3c1c6;               /* the hour before the lamp goes on */
+  --wash:#e2f0eb;
+  --night:#1a3f45;--night-hill:#0d2729;--night-ink:#f3efe2;--night-soft:#c9d8d3;--lamp:#ffd27a;
+}
+@media screen{   /* a page opened in the dark still prints in daylight */
+  html[data-theme="dark"]{
+    --pig:#3b5f55;--pig-dawn:#5d5336;--pig-late:#5c4636;--pig-dusk:#2f5560;
+    --wash:#24382f;
+  }
+}
+@supports (color:color-mix(in srgb,red 40%,blue)){
+  :root,html[data-theme="dark"]{--wash:color-mix(in srgb,var(--pig) 40%,var(--paper,var(--bg)))}
+}
+:root body{--fl-sage:var(--wash)}
+:root body:not(.flo){--band:var(--wash)}
+
+@font-face{font-family:Caveat;src:url(/assets/flo/Caveat_400Regular.woff2);font-display:swap}
+
+/* ---------- Painted bands ----------
+   .wash makes a tinted section one wash of paint, built like the hills: a crisp top edge, darker
+   where the colour pooled, a settled middle, and a foot that thins out into the paper. The paint runs
+   a little past the section above and below, over empty padding.
+   Colour:  sage, then --dawn, --late and --dusk down the page, as the day goes on.
+   Edges:   --ground has no top edge (it carries on from the hill above it);
+            --night has no bottom edge (it runs into the footer's night). */
+.wash{position:relative;isolation:isolate;background:none!important}
+.wash::before{content:"";position:absolute;z-index:-1;inset:-30px 0 -52px;pointer-events:none;background:var(--wash)}
+.wash--ground::before{top:0}
+.wash--night::before{bottom:-70px}
+@supports (mask:linear-gradient(#000,#000)) or (-webkit-mask:linear-gradient(#000,#000)){
+  .wash::before{background:var(--pig);
+    --edge-a:url(/assets/flo/world/edge-a.webp) var(--slide,0px) 0/1500px 64px repeat-x;
+    --edge-b:url(/assets/flo/world/edge-b.webp) var(--slide-b,-420px) 100%/1500px 96px repeat-x;
+    --m:var(--edge-a),var(--edge-b),linear-gradient(transparent 42px,rgb(0 0 0/.4) 63px calc(100% - 95px),transparent calc(100% - 74px));
+    -webkit-mask:var(--m);mask:var(--m)}
+  .wash--ground::before{--m:var(--edge-b),linear-gradient(rgb(0 0 0/.4) calc(100% - 95px),transparent calc(100% - 74px))}
+  .wash--night::before{--m:var(--edge-a),linear-gradient(transparent 42px,rgb(0 0 0/.4) 63px)}
+  .wash--ground.wash--night::before{--m:linear-gradient(rgb(0 0 0/.4),rgb(0 0 0/.4))}
+}
+.wash--dawn{--pig:var(--pig-dawn);--slide:-610px;--slide-b:-90px}
+.wash--late{--pig:var(--pig-late);--slide:-1130px;--slide-b:-820px}
+.wash--dusk{--pig:var(--pig-dusk);--slide:-300px}
+.wash .signup{background:none!important}   /* a sign-up row inside a band is part of it */
+.wash--dawn,.wash--late,.wash--dusk{--wash:color-mix(in srgb,var(--pig) 40%,var(--paper,var(--bg)))}
+/* What sits inside a band takes its tints from the same paint. */
+@supports (color:color-mix(in srgb,red 40%,blue)){
+  :root body:not(.flo) .wash{--sage-mist:color-mix(in srgb,var(--pig) 64%,var(--paper));--sage-mist-2:color-mix(in srgb,var(--pig) 90%,var(--paper));--border-soft:color-mix(in srgb,var(--ink) 15%,transparent)}
+  @media screen{:root[data-theme="dark"] body:not(.flo) .wash{--surface:color-mix(in srgb,var(--pig) 58%,var(--paper));--paper-2:var(--surface)}}
+}
+/* A panel is a patch of the same paint, any size: the corners stay put and the sides repeat. */
+.patch{position:relative;isolation:isolate;overflow:visible!important;background:none!important;border-radius:0!important}
+.patch::before{content:"";position:absolute;z-index:-1;inset:-20px;pointer-events:none;border:64px solid transparent;border-image:url(/assets/flo/world/panel.webp) 96 fill/64px round}
+html[data-theme="dark"] .patch::before{border-image-source:url(/assets/flo/world/panel-dark.webp)}
+/* The same patch after dark, for the way into the hard-moment page. */
+:root body .hard-door{position:relative;isolation:isolate;margin:16px;padding:clamp(20px,2.4vw,30px) clamp(16px,2vw,24px);border-radius:0;background:linear-gradient(var(--night),var(--night)) 50%/calc(100% - 32px) calc(100% - 32px) no-repeat;color:var(--night-ink)}
+.hard-door::before{content:"";position:absolute;z-index:-1;inset:-20px;pointer-events:none;border:64px solid transparent;border-image:url(/assets/flo/world/panel-night.webp) 96 fill/64px round}
+:root body .hard-door span{color:var(--night-soft)}
+:root body .hard-door > span::before{content:"";display:inline-block;width:11px;height:14px;margin-right:10px;vertical-align:-2px;background:linear-gradient(var(--night),var(--night)) 50% 0/1px 100% no-repeat,linear-gradient(var(--night),var(--night)) 0 45%/100% 1px no-repeat,var(--lamp)}   /* the lit window */
+/* The bit of ground a cut-out figure sits on. */
+.stands{position:relative;isolation:isolate}
+.stands::before{content:"";position:absolute;z-index:-1;left:-9%;right:-9%;bottom:-7%;height:32%;pointer-events:none;background:var(--pig);
+  -webkit-mask:url(/assets/flo/world/puddle.webp) 0 0/100% 100% no-repeat;mask:url(/assets/flo/world/puddle.webp) 0 0/100% 100% no-repeat}
+
+/* ---------- Sunrise ----------
+   .dawn goes first inside a figure whose width is --fig. Everything is measured in figures, so the
+   people always sit on the hill, at any size. */
+.dawn{position:absolute;left:50%;top:0;width:0;height:0;z-index:-1;pointer-events:none}
+.dawn i{position:absolute;display:block;background-repeat:no-repeat;background-size:100% 100%}
+.dawn__sky{left:calc(var(--fig)*-1.34);top:calc(var(--fig)*-.05);width:calc(var(--fig)*2.7);height:calc(var(--fig)*1.35);background-image:url(/assets/flo/world/sky.webp)}
+.dawn__sun{left:calc(var(--fig)*-.43);top:calc(var(--fig)*.19);width:calc(var(--fig)*.78);height:calc(var(--fig)*.78);background-image:url(/assets/flo/world/sun.webp)}
+.dawn__hills{left:calc(var(--fig)*-2);top:calc(var(--fig)*.488);width:calc(var(--fig)*4);height:calc(var(--fig)*.5696);background-image:url(/assets/flo/world/dawn-hills.webp)}
+.dawn__ground{left:-100vw;width:165vw;top:calc(var(--fig)*.8);height:2400px;background:var(--wash);
+  --strip:calc(var(--fig)*.62);--at:calc(100vw - var(--fig)*3.35) 0/calc(var(--fig)*6) var(--strip) repeat-x;
+  --m:url(/assets/flo/world/hill.webp) var(--at),linear-gradient(transparent calc(var(--strip) - 6px),#000 calc(var(--strip) - 5px));
+  -webkit-mask:var(--m);mask:var(--m)}
+.dawn__ground::after{content:"";position:absolute;inset:0 0 auto;height:var(--strip);background:var(--pig);
+  -webkit-mask:url(/assets/flo/world/hill-ink.webp) var(--at);mask:url(/assets/flo/world/hill-ink.webp) var(--at)}
+html[data-theme="dark"] .dawn__sky{display:none}
+html[data-theme="dark"] .dawn__sun{left:calc(var(--fig)*-.40);top:calc(var(--fig)*.10);width:calc(var(--fig)*.84);height:calc(var(--fig)*.84);background-image:url(/assets/flo/world/moon.webp)}
+html[data-theme="dark"] .dawn__hills{background-image:url(/assets/flo/world/dusk-hills.webp)}
+
+/* It comes up once, from behind the hills, while the page settles. */
+@media(prefers-reduced-motion:no-preference){
+  .anim .dawn__sun{animation:hill-rise 1900ms cubic-bezier(.1,.75,.15,1) 120ms both}
+  .anim .dawn__sky{animation:hill-light 1700ms cubic-bezier(.4,0,.6,1) both}
+}
+@keyframes hill-rise{from{transform:translateY(calc(var(--fig)*.46))}}
+@keyframes hill-light{from{opacity:.12}}
+
+/* On every page a small sun crosses the header's line as you read, and has set by the footer. */
+@supports (animation-timeline:scroll()){
+  @media(prefers-reduced-motion:no-preference){
+    .site-header::after{content:"";position:absolute;left:0;bottom:0;width:22px;height:11px;border-radius:11px 11px 0 0;transform-origin:50% 100%;pointer-events:none;
+      background:radial-gradient(circle at 42% 76%,#f3bd5a,#e3a036 72%);animation:hill-day linear both;animation-timeline:scroll(root)}
+    html[data-theme="dark"] .site-header::after{background:radial-gradient(circle at 40% 80%,#f7ecc9,#e6d6a4 75%)}
+  }
+}
+@keyframes hill-day{
+  0%{transform:translateX(3vw) scaleY(0)}
+  5%{transform:translateX(7vw) scaleY(1)}
+  95%{transform:translateX(calc(93vw - 22px)) scaleY(1)}
+  100%{transform:translateX(calc(97vw - 22px)) scaleY(0)}
+}
+
+/* ---------- The cat ----------
+   chrome.js hides it at the edge of a painted band. It ducks behind the grass and comes back. */
+.cat-spot{position:absolute;z-index:1;top:0;width:0;height:0;--k:1}
+.cat{position:absolute;left:calc(-30px*var(--k));top:calc(-66px*var(--k));width:calc(60px*var(--k));height:calc(80px*var(--k));min-height:0;margin:0;padding:0;border:0;border-radius:12px;background:none;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.cat__body,.cat__grass{position:absolute;display:block}
+.cat__body{left:calc(12px*var(--k));top:calc(4px*var(--k));width:calc(35px*var(--k));height:calc(68.5px*var(--k));background:url(/assets/flo/world/cat.webp) 0 0/100% 100% no-repeat}
+.is-low .cat{top:calc(-44px*var(--k));height:calc(58px*var(--k))}
+.cat-spot.faces-right .cat__body{transform:scaleX(-1)}
+.cat__grass{left:calc(-75px*var(--k));top:calc(-36px*var(--k));width:calc(150px*var(--k));height:calc(58px*var(--k));pointer-events:none;background:var(--wash);-webkit-mask:url(/assets/flo/world/tuft.webp) 0 0/100% 100%;mask:url(/assets/flo/world/tuft.webp) 0 0/100% 100%}
+.cat__grass::after{content:"";position:absolute;inset:0;background:var(--pig);-webkit-mask:url(/assets/flo/world/tuft-ink.webp) 0 0/100% 100%;mask:url(/assets/flo/world/tuft-ink.webp) 0 0/100% 100%}
+.cat:focus-visible{outline-offset:-2px}
+.cat-says{position:absolute;top:0;left:0;width:226px;font-size:.9375rem;line-height:1.45}   /* chrome.js places it */
+.cat-says > div{padding:9px 14px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper,var(--bg));color:var(--text,var(--ink));box-shadow:0 6px 18px rgb(18 63 59/.12)}
+.cat-says b{display:block;font:400 1.75rem/1.1 Caveat,cursive;color:var(--note,#8d5413)}
+html[data-theme="dark"] .cat-says b{color:#fbd394}
+@media(min-width:801px){.cat-spot{--k:1.2}}
+@media(prefers-reduced-motion:no-preference){
+  .is-ducking .cat__body{animation:cat-duck 1450ms both}
+  .is-ducking .cat__grass{animation:cat-rustle 1450ms both}
+  .cat-says > div{animation:cat-say 220ms cubic-bezier(.1,.75,.15,1) both}
+}
+@keyframes cat-duck{
+  0%{translate:0 0;animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  9%{translate:0 -5%;animation-timing-function:cubic-bezier(.55,0,.9,.35)}
+  24%{translate:0 104%}
+  66%{translate:0 104%;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+  90%{translate:0 -4%;animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  100%{translate:0 0}
+}
+@keyframes cat-rustle{0%,20%{transform:none}27%{transform:skewX(2.4deg)}38%{transform:skewX(-1.4deg)}48%,68%{transform:none}76%{transform:skewX(-2deg)}88%{transform:skewX(1deg)}100%{transform:none}}
+@keyframes cat-say{from{transform:translateY(6px)}}
+
+/* ---------- Inner pages ----------
+   A page's title stands in the morning over the hill you find again, after dark, at the foot of the
+   page: .on-hill on the title section, .horizon as the last thing in it. */
+:root body:not(.flo) main{overflow-x:clip}
+:root body:not(.flo) .on-hill{position:relative;isolation:isolate;padding-bottom:0;border-bottom:0}
+.horizon{position:relative;z-index:-1;isolation:isolate;left:50%;width:100vw;height:236px;margin:clamp(0px,1vw,16px) 0 0 -50vw;pointer-events:none}
+/* Four places on it. The house is home: classes, prices, who made this. The big tree with the swing is for
+   playing and watching. The mailbox, at the start of the path, is for questions and answers. The bare
+   stretch is for a page with a picture of its own to stand there. Each page's head fetches its place first. */
+.horizon{--wide:url(/assets/flo/world/house.webp);--phone:url(/assets/flo/world/house-phone.webp)}
+.horizon--swing{--wide:url(/assets/flo/world/swing.webp);--phone:url(/assets/flo/world/swing-phone.webp)}
+.horizon--mailbox{--wide:url(/assets/flo/world/mailbox.webp);--phone:url(/assets/flo/world/mailbox-phone.webp)}
+.horizon--bare{--wide:url(/assets/flo/world/hills.webp);--phone:url(/assets/flo/world/hills-phone.webp)}
+html[data-theme="dark"] .horizon{--wide:url(/assets/flo/world/house-dark.webp);--phone:url(/assets/flo/world/house-dark-phone.webp)}
+html[data-theme="dark"] .horizon--swing{--wide:url(/assets/flo/world/swing-dark.webp);--phone:url(/assets/flo/world/swing-dark-phone.webp)}
+html[data-theme="dark"] .horizon--mailbox{--wide:url(/assets/flo/world/mailbox-dark.webp);--phone:url(/assets/flo/world/mailbox-dark-phone.webp)}
+html[data-theme="dark"] .horizon--bare{--wide:url(/assets/flo/world/hills-dark.webp);--phone:url(/assets/flo/world/hills-dark-phone.webp)}
+.horizon::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--wide) 50% 0/1920px 236px repeat-x}
+.horizon--flip::before{transform:scaleX(-1)}
+/* The ground thins out into the paper, unless a tinted section carries it on (--on). */
+.horizon:not(.horizon--on){margin-bottom:46px}
+.horizon:not(.horizon--on)::after{content:"";position:absolute;z-index:-2;left:0;right:0;top:100%;height:74px;background:var(--pig);
+  -webkit-mask:url(/assets/flo/world/edge-b.webp) -240px 100%/1500px 96px repeat-x;mask:url(/assets/flo/world/edge-b.webp) -240px 100%/1500px 96px repeat-x}
+/* Whoever the page is about, out on the grass. --x is how far left of the middle, --tall how big. */
+.horizon__who{position:absolute;bottom:32px;left:max(120px,calc(50% - var(--x,400px)));height:var(--tall,150px);transform:translateX(-50%)}
+.horizon__who::before{content:"";position:absolute;z-index:-1;left:-7%;right:-7%;bottom:-6px;height:22px;background:radial-gradient(closest-side,var(--pig),transparent);opacity:.9}
+.horizon__who img{display:block;height:100%;width:auto;max-width:none}
+@media(max-width:800px){
+  .horizon{height:172px;margin-top:0}
+  .horizon::before{background-image:var(--phone);background-size:640px 172px}
+  .horizon__who{bottom:22px;left:calc(50% - 98px);height:calc(var(--tall,150px)*.7)}
+  .horizon__cat{left:24px;bottom:20px;gap:10px}
+  .horizon__cat img{width:48px}
+  .horizon__cat span{position:absolute;left:44px;bottom:112px;margin:0;font-size:1.5rem;width:max-content;max-width:calc(100vw - 84px)}
+  .hub-title__grid:has(+ .horizon .horizon__cat){margin-bottom:34px}
+}
+/* Pictures with their own sky are turned down a little at night. */
+:where(html[data-theme="dark"]) :where(.lens__plate,.model__photo,.ex-lens__plate) img{filter:brightness(.84)}
+/* 404: only the cat is home. */
+.horizon__cat{position:absolute;left:max(24px,calc(50% - 420px));bottom:30px;display:flex;align-items:flex-end;gap:14px;margin:0;color:var(--ink)}
+.horizon__cat img{width:62px;height:auto}
+.horizon__cat span{margin-bottom:26px;font:400 1.75rem/1.1 Caveat,cursive}
+/* The ages stand on the ground under it. */
+:root body .ex-line.wash{color:var(--ink)}
+.on-hill + .ex-line{margin-top:0}
+.on-hill + .pg-ages{padding-top:8px}
+.pg-ages.wash .ex-line{background:none}
+/* On an age's page its own row of pictures stands on the hill. */
+.on-hill > .ex-strip{margin-bottom:-206px}
+@media(max-width:800px){.on-hill > .ex-strip{margin-bottom:-150px}}
+.on-hill + .ex-lens-sec{padding-top:clamp(20px,3.4vw,48px)}
+/* The class list: whoever you'll meet on the class's own page. */
+.cl-hub .cl-stage__image{overflow:visible;aspect-ratio:auto;border-radius:0;background:none;text-align:center}
+.cl-stage__image .stands{display:inline-block}
+.cl-stage__image .stands img{width:auto;height:auto;max-width:100%;max-height:196px;object-fit:contain}
+.hub-figure{width:min(330px,82%);margin:36px 0 22px 4%}
+.hub-figure img{display:block;width:100%;height:auto}
+/* A class page: its family is close by, on the right, and the house is across the hill. */
+.horizon--big .horizon__who{bottom:26px;left:calc(50% + min(352px,27vw));height:calc(var(--big,1)*min(440px,35vw))}
+.horizon--big .horizon__who::before{bottom:-12px;height:46px}
+@media(max-width:900px){
+  .horizon--big{margin-top:84px}
+  .horizon--big::before{background-position:calc(50% + 58px) 0}
+  .horizon--big .horizon__who{left:calc(50% + min(80px,20vw));height:calc(var(--big,1)*232px)}
+  .horizon--big .horizon__who::before{bottom:-8px;height:28px}
+}
+/* The painted edge has done the job of the hairline that used to sit under a title. */
+.on-hill + :is(.art-body,.g-layout),.on-hill + .g-sec > .g-narrow,.on-hill + :is(.pg-body,.cl-body) > :is(.hb-container,.cl-narrow){border-top:0!important;padding-top:clamp(20px,3vw,44px)!important}
+.on-hill .patch{margin-bottom:clamp(12px,2.4vw,34px)}
+
+/* ---------- Night ----------
+   The footer is the same hill after dark: links on the sky, small print on the grass. */
+:root body .site-footer{display:block;position:relative;isolation:isolate;margin-top:56px;padding:20px 0 0;background:var(--night);border:0;color:var(--night-soft);overflow:visible}
+:root body .site-footer::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:calc(100% - 1px);height:52px;background:var(--night);
+  -webkit-mask:url(/assets/flo/world/edge-night.webp) 0 0/1500px 100% repeat-x;mask:url(/assets/flo/world/edge-night.webp) 0 0/1500px 100% repeat-x}
+/* A closing section is the top of the same sky. */
+:root body:not(.flo) :is(.hub-close,.cl-free-section){position:relative;isolation:isolate;margin-top:52px;margin-bottom:-56px;background:var(--night);color:var(--night-ink)}
+:root body:not(.flo) :is(.hub-close,.cl-free-section)::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:calc(100% - 1px);height:52px;background:var(--night);
+  -webkit-mask:url(/assets/flo/world/edge-night.webp) 0 0/1500px 100% repeat-x;mask:url(/assets/flo/world/edge-night.webp) 0 0/1500px 100% repeat-x}
+:root body .site-footer .brand .sunrise{display:none}
+:root body .site-footer .brand .sunrise-inverse{display:block}
+:root body .site-footer :is(.site-footer__line,.site-footer__heading){color:var(--night-ink)}
+:root body .site-footer :is(.site-footer__tag,.footer-list a,.footer-bottom,.footer-bottom a){color:var(--night-soft)}
+:root body .site-footer :is(.footer-list,.footer-bottom) a:is(:hover,[aria-current="page"]){color:#fff;text-decoration:underline}
+:root body .site-footer :focus-visible{outline-color:var(--lamp)}
+:root body .site-footer .site-footer__inner{position:relative;z-index:1}
+.night{position:relative;height:236px;margin-top:-52px;background:var(--night-hill) url(/assets/flo/world/night.webp) 50% 0/1920px 236px repeat-x;overflow:hidden}
+/* Somebody is up with the baby. */
+.night__window{position:absolute;left:calc(50% + 323px);top:109px;width:20px;height:25px;overflow:hidden}
+.night__window::before{content:"";position:absolute;inset:3px 1px 0;background:url(/assets/flo/world/window.svg) 50% 100%/auto 100% no-repeat;opacity:.86;transform-origin:50% 120%}
+.night__window::after{content:"";position:absolute;inset:0;background:linear-gradient(#9fb8b3,#9fb8b3) 48% 0/1px 100% no-repeat,linear-gradient(#9fb8b3,#9fb8b3) 0 43%/100% 1px no-repeat;opacity:.8}
+@media(prefers-reduced-motion:no-preference){
+  .night.is-seen .night__window::before{animation:hill-rock 1180ms cubic-bezier(.37,0,.63,1) 700ms 4 alternate both}
+  .night:hover .night__window::before{animation:hill-rock-again 1180ms cubic-bezier(.37,0,.63,1) 4 alternate both}
+}
+@keyframes hill-rock{0%{transform:rotate(-3.5deg)}100%{transform:rotate(4.5deg) translateY(.6px)}}
+@keyframes hill-rock-again{0%{transform:rotate(-3.5deg)}100%{transform:rotate(4.5deg) translateY(.6px)}}
+:root body .site-footer .site-footer__note{max-width:34ch;margin:1.15rem 0 0;color:var(--night-soft);font-family:var(--chrome-body);font-size:.9375rem;line-height:1.55}
+:root body .site-footer .site-footer__note a{color:var(--lamp);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+:root body .site-footer .site-footer__note a:hover{color:#fff}
+:root body .site-footer .site-footer__note + .site-footer__note{margin-top:.6rem}
+:root body .site-footer .site-footer__close{background:var(--night-hill);max-width:none;padding-block:0 22px;
+  padding-inline:max(var(--fg-chrome-gutter),calc((100% - var(--fg-chrome-max))/2 + var(--fg-chrome-gutter)))}
+:root body .site-footer .footer-bottom{margin:0;padding:0;border:0}
+@media(max-width:800px){
+  .night{height:250px;margin-top:-8px;background-image:url(/assets/flo/world/night-phone.webp);background-size:640px 250px}
+  .night__window{left:calc(50% + 98px);top:107px;width:21px;height:26px}
+}
+/* Art below the first screen waits until the visitor moves or the page has settled. Each page's head puts
+   .far on and takes it off again; without scripts it is never there. */
+html.far .site-footer::before,html.far :is(.hub-close,.cl-free-section)::before{display:none!important}
+html.far .night{background-image:none}
+@media print{.site-footer,.hub-close,.cl-free-section,.dawn,.horizon,.cat-spot,.night,.wash::before,.patch::before,.stands::before,.path::before,.path__line,.site-header::after,.site-footer::before,.hub-close::before,.cl-free-section::before{display:none!important}}

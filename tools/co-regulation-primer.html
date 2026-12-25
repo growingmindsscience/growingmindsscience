@@ -4,9 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
-  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */try{var t=localStorage.getItem('gms-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
+  /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/house'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
   <title>A nervous-system primer for parents | From Little Onward</title>
-  <meta name="description" content="Co-regulation in plain language: what it actually is, why a child borrows calm from a steady adult, and why your state matters more than a perfect script." />
+  <meta name="description" content="What co-regulation is, why young children need a steady adult to calm down, and why that matters more than finding the perfect words." />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />
 
@@ -18,22 +19,26 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.fromlittleonward.com/tools/co-regulation-primer" />
   <meta property="og:title" content="A nervous-system primer for parents | From Little Onward" />
-  <meta property="og:description" content="Co-regulation in plain language: what it actually is, why a child borrows calm from a steady adult, and why your state matters more than a perfect script." />
-  <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/site/family-reading.jpg" />
+  <meta property="og:description" content="What co-regulation is, why young children need a steady adult to calm down, and why that matters more than finding the perfect words." />
+  <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/co-regulation-primer.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A nervous-system primer for parents. A painted hill with a family on it." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/site/family-reading.jpg" />
+  <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/og/co-regulation-primer.jpg" />
 
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=d83a2ba776" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=641072f7fb" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
   <link rel="stylesheet" href="/assets/css/tools.css?v=4c6ab1c94c" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=de6aec6793" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=b363ab9b3b" />
   <link rel="stylesheet" href="/assets/css/guide.css?v=7192a4b251" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=8614660123" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=896edf522a" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=cc182ea337" />
 
 </head>
 <body class="fg fg--page hub gpage">
@@ -57,7 +62,7 @@
               <summary class="nav__link nav__summary">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
                 <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">A calm, research-grounded answer to a parenting question.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
                   <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
                   <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
                   <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication Snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
@@ -83,27 +88,28 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="g-title">
+    <section class="g-title on-hill">
       <div class="hb-container g-title__grid">
         <div data-rise>
           <h1 class="hb-display">A nervous-system primer for parents</h1>
-          <p class="hb-lead g-lede">A short reference that explains co-regulation in plain language. A young child can&rsquo;t yet steady their own nervous system, so they borrow steadiness from yours. That borrowing is the mechanism, and your actual state matters more than any perfect phrase.</p>
-          <p class="g-meta"><a href="/tools/">Tools</a> <span aria-hidden="true">&middot;</span> Toddler · 1–3 · Regulation primer</p>
+          <p class="hb-lead g-lede">This guide explains co-regulation in plain language. A young child can&rsquo;t steady their own nervous system yet, so they borrow steadiness from yours. That&rsquo;s why the state you&rsquo;re in matters more than any perfect phrase.</p>
+          <p class="g-meta">Free guide, ages 1 to 3. See <a href="/tools/">all tools</a>.</p>
           <div class="g-title__actions">
             <a class="hb-btn" href="#state-chooser">What does it look like right now?</a>
             <a class="hb-btn hb-btn--quiet" href="#one-minute-summary">Jump to summary</a>
           </div>
         </div>
-        <aside class="g-glance" aria-labelledby="tool-at-a-glance" data-rise style="--i:1">
+        <aside class="g-glance patch" aria-labelledby="tool-at-a-glance" data-rise style="--i:1">
           <h2 id="tool-at-a-glance">What this primer covers</h2>
           <ul>
-            <li>What co-regulation actually is, without the jargon.</li>
+            <li>What co-regulation is, without the jargon.</li>
             <li>Why it has to come before self-regulation in the toddler years.</li>
             <li>Why your calm body does more than your perfect words.</li>
             <li>How to stay steady and still hold a limit.</li>
           </ul>
         </aside>
       </div>
+      <div class="horizon" aria-hidden="true"><span class="horizon__who" style="--tall:155px"><img src="/assets/flo/hill/comfort.webp" alt="" width="296" height="310" decoding="async"></span></div>
     </section>
 
     <div class="hb-container g-layout">
@@ -113,7 +119,7 @@
           <li><a href="#core-idea">The core idea</a></li>
           <li><a href="#state-chooser">What co-regulation looks like right now</a></li>
           <li><a href="#order">The order that tends to work</a></li>
-          <li><a href="#misreads">Co-regulation, and the common misreads</a></li>
+          <li><a href="#misreads">What people get wrong about co-regulation</a></li>
           <li><a href="#one-minute-summary">The short version</a></li>
           <li><a href="#science-and-support">A note on the science, and on support</a></li>
         </ol>
@@ -126,26 +132,26 @@
     <section class="g-sec" id="core-idea">
       <div class="hb-container g-narrow">
         <h2>The core idea</h2>
-        <p class="section-intro">Self-regulation isn&rsquo;t something a child is born with. It gets built, slowly, out of thousands of moments where a calmer adult lends them steadiness. That lending is co-regulation, and it is the developmental precursor to a child eventually managing their own state. The toddler at the 5pm meltdown isn&rsquo;t refusing to calm down. Their system simply can&rsquo;t do it alone yet.</p>
+        <p class="section-intro">Children aren&rsquo;t born with self-regulation. It gets built, slowly, out of thousands of moments where a calmer adult lends them steadiness. That lending is co-regulation, and it comes before a child can manage their own state. The toddler melting down at 5pm isn&rsquo;t refusing to calm down. They can&rsquo;t do it alone yet.</p>
 
         <div class="what-panel">
           <span class="tag">What is happening</span>
           <ul class="research-list">
             <li>
               <p class="what-block__label">Co-regulation is a child borrowing your calm</p>
-              <p class="what-block__text section-intro">A young child can&rsquo;t fully settle their own nervous system, so they catch the state of the adult next to them. Tone, face, pace, and a steady body all send signals about whether things are safe. When you stay regulated, you become external scaffolding for a system that can&rsquo;t yet hold itself together. Stuart Shanker&rsquo;s Self-Reg work and the Center on the Developing Child at Harvard both describe self-regulation as something built through these supportive, back-and-forth relationships, not something switched on by instruction.</p>
+              <p class="what-block__text section-intro">A young child can&rsquo;t fully settle their own nervous system, so they catch the state of the adult next to them. Tone, face, pace, and a steady body all send signals about whether things are safe. When you stay regulated, you&rsquo;re doing for them what their own system can&rsquo;t do yet. Stuart Shanker&rsquo;s Self-Reg work and the Center on the Developing Child at Harvard both describe self-regulation as something built through these supportive, back-and-forth relationships.</p>
             </li>
             <li>
               <p class="what-block__label">Co-regulation comes first, by years</p>
-              <p class="what-block__text section-intro">Self-regulation develops on a long timeline. A child needs a regulated nervous system to borrow from long before they can supply their own. Each time big feelings are met by a calm adult, a little of that capacity gets internalized. There&rsquo;s no shortcut that skips the borrowing stage.</p>
+              <p class="what-block__text section-intro">Self-regulation develops on a long timeline. A child needs a regulated nervous system to borrow from long before they can supply their own. Each time big feelings are met by a calm adult, a little of that capacity gets internalized. You can&rsquo;t skip the borrowing stage.</p>
             </li>
             <li>
               <p class="what-block__label">The upstairs brain is still under construction</p>
-              <p class="what-block__text section-intro">The prefrontal cortex, the part that plans, reasons, and puts on the brakes, is years from mature. Under stress, the child drops into a protective response: fight, flight, freeze, or collapse. Reasoning lands poorly mid-flood. Dan Siegel and Tina Bryson&rsquo;s &ldquo;flip your lid&rdquo; and &ldquo;name it to tame it&rdquo; are useful pictures of this, but they&rsquo;re a translation of the neuroscience for parents, not a literal map of the brain.</p>
+              <p class="what-block__text section-intro">The prefrontal cortex, the part that plans, reasons, and puts on the brakes, is years from mature. Under stress, the child drops into a protective response: fight, flight, freeze, or collapse. Reasoning doesn&rsquo;t work well in the middle of that. Dan Siegel and Tina Bryson&rsquo;s &ldquo;flip your lid&rdquo; and &ldquo;name it to tame it&rdquo; are useful pictures of this, but they&rsquo;re a translation of the neuroscience for parents, not a literal map of the brain.</p>
             </li>
             <li>
               <p class="what-block__label">Your state matters more than your script</p>
-              <p class="what-block__text section-intro">A perfectly worded sentence delivered by a tense, flooded adult doesn&rsquo;t regulate a child. A calm body with clumsy words usually does. Edward Tronick&rsquo;s still-face experiments show how quickly even infants react when a caregiver goes emotionally flat or unavailable. Children are reading your nervous system, not grading your phrasing. Scripts are scaffolding for you, not magic words for them.</p>
+              <p class="what-block__text section-intro">A perfectly worded sentence delivered by a tense, flooded adult doesn&rsquo;t regulate a child. A calm body with clumsy words usually does. Edward Tronick&rsquo;s still-face experiments show how quickly even infants react when a caregiver goes emotionally flat or unavailable. Children read your nervous system more than your phrasing. A script can help you stay steady. It isn&rsquo;t magic words for your child.</p>
             </li>
           </ul>
         </div>
@@ -155,7 +161,7 @@
     <section class="g-sec" id="state-chooser">
       <div class="hb-container g-narrow">
         <h2>What does co-regulation look like right now?</h2>
-        <p class="section-intro">Pick the state that&rsquo;s closest to what you&rsquo;re seeing. Each one shows what the child&rsquo;s system likely needs from yours, plus one concrete move. None of these are scripts. The point is the state you bring, not the exact words.</p>
+        <p class="section-intro">Pick what&rsquo;s closest to what you&rsquo;re seeing. Each one shows what your child likely needs from you, plus one thing to do.</p>
 
         <div class="decoder">
           <div class="decoder-buttons" role="group" aria-label="Child states">
@@ -168,21 +174,21 @@
 
           <div>
             <article class="decoder-output" data-output="revved" data-ai-question="My child gets revved up and silly past the point of fun. How do I help them settle?">
-              <h3>Bring your pace down, and they&rsquo;ll drift toward it.</h3>
+              <h3>Slow yourself down first</h3>
               <p class="tag tag--sub">Their system needs: a slower one to match</p>
               <p>Wound-up, giddy energy is still dysregulation. The child isn&rsquo;t going to find the brakes on their own. They&rsquo;ll borrow your tempo, so slow your own body first: quieter voice, slower movements, less stimulation around you both.</p>
               <p class="g-say small"><strong class="g-say__label">Move:</strong> <span class="g-say__line">drop your volume and slow down rather than getting louder and faster to be heard over them.</span></p>
             </article>
 
             <article class="decoder-output" data-output="meltdown" data-ai-question="My child is melting down and can't hear me. What does co-regulation look like right now?">
-              <h3>Be the calm body in the room, and talk less.</h3>
-              <p class="tag tag--sub">Their system needs: steady presence, not words</p>
-              <p>A flooded child can&rsquo;t process language or logic. This isn&rsquo;t the moment to explain. Get low, stay near, keep your face and voice soft, and let your steadiness do the work while the wave passes.</p>
-              <p class="g-say small"><strong class="g-say__label">Move:</strong> <span class="g-say__line">less talking, more presence. Your regulated body is the message.</span></p>
+              <h3>Stay close, stay calm, and talk less</h3>
+              <p class="tag tag--sub">Their system needs: a steady presence</p>
+              <p>A flooded child can&rsquo;t process language or logic. This isn&rsquo;t the moment to explain. Get low, stay near, keep your face and voice soft, and wait for it to pass.</p>
+              <p class="g-say small">Move: stay close and stop explaining.</p>
             </article>
 
             <article class="decoder-output" data-output="frozen" data-ai-question="My child shuts down and goes quiet when upset. How do I help?">
-              <h3>Come close gently and lower the demand to zero.</h3>
+              <h3>Come close gently and lower the demand to zero</h3>
               <p class="tag tag--sub">Their system needs: safety and no pressure</p>
               <p>Going quiet or shutting down is a stress response too, not stubbornness or calm. Pushing harder makes a frozen system retreat further. Offer a soft, unhurried presence, drop any demand for now, and give them time to come back.</p>
               <p>One exception: if your child goes limp and seems to pass out, turns blue or pale, or stiffens or jerks during an upset, call your pediatrician. These breath-holding spells are usually harmless, but a doctor should check the first one. If their breathing doesn&rsquo;t come back within a minute, call 911.</p>
@@ -190,16 +196,16 @@
             </article>
 
             <article class="decoder-output" data-output="testing" data-ai-question="My child is frustrated and testing a limit. How do I stay calm and firm?">
-              <h3>Hold the limit with a regulated body.</h3>
-              <p class="tag tag--sub">Their system needs: a calm, steady edge</p>
-              <p>Frustration plus a boundary is normal, and you can be calm and firm at the same time. Steady is not soft. Keep the limit simple, let the feeling exist, and don&rsquo;t add new arguments or match the intensity coming at you.</p>
+              <h3>Hold the limit calmly</h3>
+              <p class="tag tag--sub">Their system needs: a calm, steady limit</p>
+              <p>Frustration plus a boundary is normal, and you can be calm and firm at the same time. Keep the limit simple, let the feeling exist, and don&rsquo;t add new arguments or match the intensity coming at you.</p>
               <p class="g-say small"><strong class="g-say__label">Move:</strong> <span class="g-say__line">keep your voice level and the limit unchanged, even while they protest.</span></p>
             </article>
 
             <article class="decoder-output" data-output="scared" data-ai-question="My child is scared or overwhelmed by something new. How can I help them feel safe?">
-              <h3>Be the signal that this is safe.</h3>
-              <p class="tag tag--sub">Their system needs: your steadiness as a reference</p>
-              <p>A child meeting something new checks your face and tone to decide how alarmed to be. If your body reads calm and unhurried, that&rsquo;s the cue their system uses. Stay close, narrate gently, and let them approach the new thing from the safety of you.</p>
+              <h3>Show them it&rsquo;s safe</h3>
+              <p class="tag tag--sub">Their system needs: a calm face to check</p>
+              <p>A child meeting something new checks your face and tone to decide how alarmed to be. If you look calm and unhurried, that&rsquo;s the cue they use. Stay close, narrate gently, and let them approach the new thing when they&rsquo;re ready.</p>
               <p class="g-say small"><strong class="g-say__label">Move:</strong> <span class="g-say__line">settle your own body first, then stay alongside them rather than pushing them forward.</span></p>
             </article>
           </div>
@@ -210,7 +216,7 @@
     <section class="g-sec" id="order">
       <div class="hb-container g-narrow">
         <h2>The order that tends to work</h2>
-        <p class="section-intro">Co-regulation isn&rsquo;t a single move. In the hard moment, it&rsquo;s usually a short sequence. The adult&rsquo;s state comes first because everything after it depends on it.</p>
+        <p class="section-intro">In a hard moment, co-regulation is usually a short sequence. You come first, because everything after it depends on the state you&rsquo;re in.</p>
 
         <div class="response-grid">
           <article class="response-card">
@@ -234,16 +240,16 @@
 
     <section class="g-sec" id="misreads">
       <div class="hb-container g-narrow">
-        <h2>Co-regulation, and the common misreads</h2>
+        <h2>What people get wrong about co-regulation</h2>
         <div class="compare-grid">
           <article class="compare-box compare-box--helpful">
-            <h3>What co-regulation actually is</h3>
+            <h3>What co-regulation is</h3>
             <ul>
               <li>Lending a steadier nervous system to a child who can&rsquo;t supply their own yet.</li>
               <li>The normal route to self-regulation, built over thousands of repetitions.</li>
               <li>Mostly about your state: tone, pace, face, a calm body.</li>
               <li>Compatible with holding a clear limit.</li>
-              <li>A long, patient job, not a one-time lesson.</li>
+              <li>A long, patient job.</li>
             </ul>
           </article>
           <article class="compare-box compare-box--less">
@@ -270,8 +276,8 @@
             <li>That borrowing is co-regulation, and it&rsquo;s how self-regulation gets built.</li>
             <li>Under stress, the reasoning brain goes offline. Calm has to come before logic.</li>
             <li>Your actual state does more than any perfect script.</li>
-            <li>You can be calm and still hold a limit. Steady is not soft.</li>
-            <li>It&rsquo;s a translation of converging research, not a precise mechanism. Hold it lightly.</li>
+            <li>You can be calm and still hold a limit.</li>
+            <li>This is a plain-language version of converging research, so don&rsquo;t read it as a precise mechanism.</li>
           </ul>
         </div>
       </div>
@@ -310,18 +316,18 @@
           <ul class="hb-next__list">
             <li class="hb-next__row">
               <a class="hb-next__name" href="/tools/whats-underneath-the-meltdown">What&rsquo;s underneath the meltdown</a>
-              <p class="hb-next__line">A tantrum read as a nervous-system event rather than &ldquo;bad behavior,&rdquo; and the responses the research supports.</p>
+              <p class="hb-next__line">What&rsquo;s going on in your toddler&rsquo;s nervous system during a tantrum, and which responses the research supports.</p>
               <p class="hb-next__meta">Guide</p>
             </li>
             <li class="hb-next__row">
               <a class="hb-next__name" href="/tools/regulating-yourself-first">Regulating yourself first</a>
-              <p class="hb-next__line">The adult side of the room: noticing your own activation, and why it isn&rsquo;t selfish.</p>
+              <p class="hb-next__line">How to notice when you&rsquo;re getting worked up, and why looking after that isn&rsquo;t selfish.</p>
               <p class="hb-next__meta">Guide</p>
             </li>
             <li class="hb-next__row">
               <a class="hb-next__name" href="/articles/self-regulation">Self-regulation, briefly</a>
-              <p class="hb-next__line">Young children can&rsquo;t calm themselves yet. They borrow an adult&rsquo;s steadiness first, and that borrowing is how the skill grows.</p>
-              <p class="hb-next__meta">Article &middot; 8 min</p>
+              <p class="hb-next__line">Young children can&rsquo;t calm themselves yet. They do it with an adult first, and that&rsquo;s how the skill grows.</p>
+              <p class="hb-next__meta">Article, 8 min</p>
             </li>
           </ul>
         </div>
@@ -334,8 +340,8 @@
     <section class="hub-sec hub-close" aria-labelledby="close-heading">
       <div class="hb-container">
         <div data-rise>
-          <h2 class="hb-display" id="close-heading">The toddler class covers big feelings, meltdowns, and co-regulation in full.</h2>
-          <p>What&rsquo;s happening in a toddler&rsquo;s nervous system, why your calm becomes their scaffold, and what that looks like in practice. $49 for lifetime access.</p>
+          <h2 class="hb-display" id="close-heading">There&rsquo;s a class on the toddler years</h2>
+          <p>It covers what&rsquo;s happening in a toddler&rsquo;s nervous system, how your calm helps theirs, and what that looks like in practice. It&rsquo;s $49 once, with lifetime access.</p>
         </div>
         <div class="hub-close__act" data-rise style="--i:1">
           <a class="hb-btn hb-btn--paper" href="/classes/toddlerhood">See the toddler class</a>
@@ -351,7 +357,9 @@
       <div class="site-footer__brand">
         <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
         <p class="site-footer__line">Every grown-up starts little.</p>
-        <p class="site-footer__tag">Science-backed parent education, open to any parent who seeks it.</p>
+        <p class="site-footer__tag">Child development classes and free tools for anyone raising a child from birth to five.</p>
+        <p class="site-footer__note">Up with a baby at 3 a.m.? <a href="/tools/right-now">Start here</a>.</p>
+        <p class="site-footer__note site-footer__cat" hidden>There&rsquo;s a cat hiding on this page. See who spots it first, you or your child.</p>
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
@@ -360,7 +368,7 @@
             <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
             <li><a href="/classes/toddlerhood">Toddler years</a></li>
             <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">Family systems</a></li>
+            <li><a href="/classes/family-systems">The whole family</a></li>
             <li><a href="/pricing">Pricing</a></li>
           </ul>
         </div>
@@ -372,7 +380,7 @@
             <li><a href="/milestones">Milestone tracker</a></li>
             <li><a href="/claims/">Claims library</a></li>
             <li><a href="/tools/communication-snapshot">Communication Snapshot</a></li>
-            <li><a href="/nsc">Tallykin</a></li>
+            <li><a href="/nsc">Tallykin, for counting</a></li>
             <li><a href="/tools/">All tools and guides</a></li>
           </ul>
         </div>
@@ -390,16 +398,16 @@
           <h2 class="site-footer__heading">Elsewhere</h2>
           <ul class="footer-list">
             <li><a href="https://www.instagram.com/fromlittleonward/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade</a></li>
+            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
     </div>
+    <div class="night" aria-hidden="true"><i class="night__window"></i></div>
     <div class="container site-footer__close">
-      <p class="site-footer__wordmark" aria-hidden="true">From Little <em>Onward</em></p>
       <div class="footer-bottom">
         <p>&copy; <span data-year>2026</span> From Little Onward</p><!-- TODO legal: confirm entity name and structure with attorney -->
-        <p><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms of use</a> &middot; <a href="/terms-of-sale/">Terms of sale</a></p>
+        <p class="footer-legal"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of use</a> <a href="/terms-of-sale/">Terms of sale</a></p>
         <p>Educational content only. Not medical or psychological advice.</p>
       </div>
     </div>
@@ -407,11 +415,11 @@
 <!-- footer:end -->
 
 
-  <script src="/assets/js/chrome.js?v=bbecc68a41"></script>
+  <script src="/assets/js/chrome.js?v=f422f987a7"></script>
 
   <script src="../assets/js/main.js?v=b5c8e48c2d" defer></script>
-  <script src="../assets/js/gms-tools.js?v=b238e4bcd4" defer></script>
-  <script src="/assets/js/home.js?v=1c016151ee" defer></script>
+  <script src="../assets/js/gms-tools.js?v=9257d31b26" defer></script>
+  <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

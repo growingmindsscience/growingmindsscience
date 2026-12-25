@@ -20,7 +20,7 @@
     get('.painting.together').hidden=!shared;
     get('.explain p:first-child').hidden=shared;
     get('.explain p:last-child').hidden=!shared;
-    follow.querySelector('.action-label').textContent=shared ? 'See the first glance' : 'What could I say back?';
+    follow.querySelector('.action-label').textContent=shared ? 'Back to the first picture' : 'What could I say back?';
   }
   follow.addEventListener('click',()=>showResponse(get('.painting.together').hidden));
 
@@ -52,20 +52,20 @@
       if(moved)window.scrollBy({top:moved,behavior:'instant'});
     }));
     open(buttons.find(b=>panel(b).classList.contains('is-open'))||buttons[0]);
+    return i=>open(buttons[Math.min(i,buttons.length-1)]);
   }
   disclosure('q');
-  disclosure('age');
+  const showAge=disclosure('age');
 
-  function roomChange(interactive=false){
+  function roomChange(){
     all('[data-age]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.age===age));
     all('[data-obj]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.obj===object));
     all('[data-case]').forEach(n=>n.hidden=n.dataset.case!==String(object)+String(age));
-    all('[data-effect]').forEach(n=>n.toggleAttribute('hidden',!interactive || +n.dataset.effect!==object*3+age));
     // Each stage button names the idea it will show for the selected object.
     all('[data-title]').forEach((t,stage)=>{t.textContent=get(`[data-case="${object}${stage}"] h3`).textContent.replace(/\.$/,'')});
   }
-  all('[data-age]').forEach(b=>b.addEventListener('click',()=>{age=+b.dataset.age;roomChange(true)}));
-  all('[data-obj]').forEach(b=>b.addEventListener('click',()=>{object=+b.dataset.obj;roomChange(true)}));
+  all('[data-age]').forEach(b=>b.addEventListener('click',()=>{age=+b.dataset.age;roomChange()}));
+  all('[data-obj]').forEach(b=>b.addEventListener('click',()=>{object=+b.dataset.obj;roomChange()}));
 
   function display(key,focus=true) {
     const page=pages.find(p=>p.id===key);
@@ -106,12 +106,24 @@
   // details. The lesson sits above the room, so closing those would also move the room under a tap.
   // Keep this preference only in memory while this page remains open.
   let chosenYear=null, chosenStage=null;
+  // Picking an age pencils today's date on the doorframe, the way a family would.
+  const penciled=document.createElement('i');
+  penciled.className='penciled';
+  penciled.setAttribute('aria-hidden','true');
+  penciled.textContent=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});
   function pick(stage,year){
+    if(year!==chosenYear)years.find(b=>+b.dataset.yearChoice===year).append(penciled);
     chosenYear=year;
     chosenStage=stage;
     lesson(stage,year);
+    get(`[data-lesson="${stage}"] .fits`).textContent=year ? `Free lesson for a ${year}-year-old` : 'Free lesson for a baby under 1';
+    // The rest of the page starts at that age too. Both sections are further down, so nothing moves here.
+    age=stage;
+    roomChange();
+    showAge(year);
   }
   function lesson(stage,year=null){
+    get('.sampler').dataset.stage=stage;
     years.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.yearChoice===year)));
     get('.at-three').hidden=year!==3;
     topics.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.three===stage)));

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getUser } from "@/lib/auth";
 import { getCitations } from "@/lib/content.server";
 import { Card, EnrichmentFooter, LinkButton } from "@/components/ui";
+import { Horizon } from "@/components/horizon";
 import { Ladder, LadderGloss } from "@/components/ladder";
 import { brand } from "@/lib/config/brand";
 import { DEFAULT_SITE_ORIGIN } from "@/lib/site";
@@ -23,7 +24,7 @@ const STEPS = [
   },
   {
     title: "Play the week",
-    body: "Household games matched to that exact rung, plus a daily ten-second number-talk prompt. One matched game each week is free, and the unlock opens all three. A fresh set arrives each week, and every six weeks you re-run the check-in to see where things stand. Rungs take months. A climb and a rung settling in are both the ladder working.",
+    body: "Household games matched to that exact rung, plus a daily ten-second number-talk prompt. One matched game each week is free, and the unlock opens all three. A fresh set arrives each week, and every six weeks you re-run the check-in to see where things stand. Rungs take months, so it's normal to see the same one again at the next check-in.",
   },
 ];
 
@@ -38,7 +39,7 @@ const FAQ = [
   },
   {
     q: "Do I need to be good at math?",
-    a: "No. That's the point. Every line you say is written out for you, word for word. Research on parent-child math suggests structured, low-pressure moments like these are exactly how families who feel shaky about math build a warm number habit anyway.",
+    a: "No. Every line you say is written out for you, word for word. Research on parent-child math, listed on the evidence page, suggests structured, low-pressure moments like these help families who feel shaky about math build a number habit.",
   },
   {
     q: "What do I get free?",
@@ -56,16 +57,16 @@ export default async function Home() {
     <main className="tallykin-public mx-auto flex min-h-screen max-w-3xl flex-col gap-20 px-6 py-16">
       {/* Hero */}
       <section className="flex flex-col items-center gap-6 text-center">
-        <h1 className="text-4xl font-semibold text-ink-deep sm:text-5xl">
+        <h1 className="text-4xl text-ink-deep sm:text-5xl">
           {brand.productName}
         </h1>
         <p className="max-w-md text-lg text-ink">
           {brand.tagline} A ten-minute check-in places your child on the
-          counting ladder, then hands you a week of playful, evidence-backed
-          games.
+          counting ladder, then gives you a week of counting games to play with
+          things around the house.
         </p>
         <p className="-mt-3 text-sm text-ink-muted">A From Little Onward tool</p>
-        <p className="text-sm text-ink-muted">Ten minutes. A bowl. A bear.</p>
+        <p className="text-sm text-ink-muted">You need a bowl, ten blocks and any stuffed animal.</p>
         <LinkButton href={start}>Start the game</LinkButton>
         <p className="text-sm text-ink-muted">
           The check-in is free.{" "}
@@ -78,7 +79,8 @@ export default async function Home() {
             </>
           )}
         </p>
-        <div className="mt-4 grid w-full items-start gap-6 sm:grid-cols-2">
+        <Horizon who="blocks" className="-mt-4 sm:-mt-8" />
+        <div className="grid w-full items-start gap-6 sm:grid-cols-2">
           <Ladder className="w-full" />
           <LadderGloss className="text-left" />
         </div>
@@ -86,15 +88,15 @@ export default async function Home() {
 
       {/* How it works */}
       <section className="flex flex-col gap-4">
-        <h2 className="text-center text-2xl font-semibold text-ink-deep">
+        <h2 className="text-center text-2xl text-ink-deep">
           How it works
         </h2>
         <div className="mt-2 grid gap-4 sm:grid-cols-3">
-          {STEPS.map((s, i) => (
+          {STEPS.map((s) => (
             <Card key={s.title}>
-              <p className="mb-2 text-[0.9375rem] font-semibold text-amber-deep">
-                {i + 1} · {s.title}
-              </p>
+              <h3 className="mb-2 text-[0.9375rem] font-semibold text-ink-deep">
+                {s.title}
+              </h3>
               <p className="text-sm leading-relaxed text-ink">{s.body}</p>
             </Card>
           ))}
@@ -103,7 +105,7 @@ export default async function Home() {
 
       {/* The ladder, explained */}
       <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-semibold text-ink-deep">
+        <h2 className="text-2xl text-ink-deep">
           What the counting ladder is
         </h2>
         <p className="text-ink">
@@ -115,7 +117,7 @@ export default async function Home() {
           then &ldquo;four,&rdquo; and then the bigger idea comes together,
           sometimes over weeks, sometimes over months: counting itself tells
           you how many. Developmental scientists have mapped this staircase for over
-          thirty years using a deceptively simple game called Give-N:
+          thirty years using a simple game called Give-N:
           &ldquo;can you give me three?&rdquo;
         </p>
         <p className="text-ink">
@@ -131,8 +133,8 @@ export default async function Home() {
 
       {/* Why the rung matters */}
       <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-semibold text-ink-deep">
-          Why the rung changes everything
+        <h2 className="text-2xl text-ink-deep">
+          Why the rung matters
         </h2>
         <p className="text-ink">
           A child who&rsquo;s just cracked &ldquo;two&rdquo; needs completely
@@ -141,8 +143,8 @@ export default async function Home() {
           helped depended on where the child stood: small numbers for most,
           bigger ones once a child was further along the climb. Generic
           counting apps send every family the same drills. Tallykin
-          routes every game and every prompt to the rung your child is actually
-          on, and re-routes as they climb.
+          routes every game and every prompt to the rung your child is on, and
+          re-routes as they climb.
         </p>
         <Card className="bg-sea-glass/30">
           <p className="text-sm text-ink">
@@ -160,26 +162,26 @@ export default async function Home() {
 
       {/* Honesty */}
       <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-semibold text-ink-deep">
-          Honest by construction
+        <h2 className="text-2xl text-ink-deep">
+          What Tallykin will and won&rsquo;t do
         </h2>
         <Card className="bg-sea-glass/30">
-          <h3 className="mb-2 text-lg font-semibold text-ink-deep">
-            What we deliberately left out
+          <h3 className="mb-2 text-lg text-ink-deep">
+            What we left out
           </h3>
           <p className="text-ink">
             We don&rsquo;t sell brain-training or flash-card drills, and we
             don&rsquo;t train the &ldquo;number sense&rdquo; some apps promise.{" "}
             {exclusion
-              ? "The evidence that it transfers to real math is genuinely contested, so we won't charge you for it."
+              ? "The evidence that it transfers to real math is contested, so we won't charge you for it."
               : ""}{" "}
-            Tallykin only does what the research actually supports: everyday
-            counting, together.
+            Tallykin only does what the research supports: everyday counting,
+            together.
           </p>
         </Card>
         <Card>
-          <h3 className="mb-2 text-lg font-semibold text-ink-deep">
-            Calm by design
+          <h3 className="mb-2 text-lg text-ink-deep">
+            No score and no ranking
           </h3>
           <p className="text-ink">
             Tallykin never ranks your child or gives a score. The
@@ -188,10 +190,8 @@ export default async function Home() {
             those studies stop. If a reading lands well outside the typical
             range, we say so plainly and suggest who to ask. Words that
             alarm or label are kept out by a mechanical check on every line
-            of the check-in, game and prompt content, not an editor&rsquo;s
-            good intentions. Every rung is a real stage of the climb; the
-            readout tells you where the climb is, and what makes a good next
-            week.
+            of the check-in, game and prompt content. The readout tells you which
+            rung your child is on and what makes a good next week.
           </p>
         </Card>
         <p className="text-sm text-ink-muted">
@@ -204,7 +204,7 @@ export default async function Home() {
 
       {/* Price */}
       <section className="flex flex-col gap-4">
-        <h2 className="text-center text-2xl font-semibold text-ink-deep">
+        <h2 className="text-center text-2xl text-ink-deep">
           One price, no subscription
         </h2>
         <Card className="text-center">
@@ -217,7 +217,7 @@ export default async function Home() {
           </p>
           <div className="mx-auto my-5 h-px w-24 bg-sea-glass" />
           <p className="text-[0.9375rem] font-semibold text-amber-deep">
-            The whole thing · {PRICE} once
+            The whole thing, {PRICE} once
           </p>
           <p className="mt-1 text-ink">
             Every game matched to the exact rung, the whole week of prompts
@@ -232,14 +232,14 @@ export default async function Home() {
             <Link href="/gift" className="font-semibold text-teal underline">
               give it as a gift
             </Link>
-            : a finite present, nothing to cancel.
+            . It&rsquo;s one payment, with nothing to cancel.
           </p>
         </Card>
       </section>
 
       {/* FAQ */}
       <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-semibold text-ink-deep">
+        <h2 className="text-2xl text-ink-deep">
           Questions parents ask
         </h2>
         <div className="flex flex-col gap-3">

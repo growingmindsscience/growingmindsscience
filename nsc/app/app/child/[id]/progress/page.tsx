@@ -136,7 +136,7 @@ export default async function ProgressPage({
         >
           ← This week
         </Link>
-        <h1 className="mt-1 text-2xl font-semibold text-ink-deep">
+        <h1 className="mt-1 text-2xl text-ink-deep">
           {child.nickname}&rsquo;s climb
         </h1>
         <p className="text-sm text-ink-muted">{formatAge(months)}</p>

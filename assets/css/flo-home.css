@@ -1,19 +1,18 @@
 /* From Little Onward homepage. Loaded last, and only by index.html.
    Order: fonts, tokens, base, header, then one block per section in reading order.
-   The homepage is a lesson, so its one visual signature is the field note: a watercolor,
-   a handwritten label that points at something painted there, and a plain explanation beside it. */
+   The homepage teaches with a watercolor and a plain explanation beside it. Handwriting is only for
+   words someone in the picture says. Headings stand on their own: no small label above them. */
 
 @font-face{font-family:Lora;src:url(/assets/flo/Lora_400Regular.woff2);font-display:swap}
 @font-face{font-family:Lora;src:url(/assets/flo/Lora_400Regular_Italic.woff2);font-style:italic;font-display:swap}
 @font-face{font-family:DM;src:url(/assets/flo/DMSans_400Regular.woff2);font-display:swap}
 @font-face{font-family:DM;src:url(/assets/flo/DMSans_700Bold.woff2);font-weight:700;font-display:swap}
-@font-face{font-family:Caveat;src:url(/assets/flo/Caveat_400Regular.woff2);font-display:swap}
 
 :root{
   --paper:#ffffff;--fl-sage:#eff6f5;--title:#123f3b;--text:#405951;--leaf:#316e59;--line:#cbdcd9;
   --gold:#e3a036;--note:#8d5413;--button:#154e48;--label:#ffffff;--focus:#ac510f;
 
-  /* Type: nine steps. Display, section, sub, lede, body, small, meta, plus two sizes of handwriting. */
+  /* Type: seven steps. Display, section, sub, lede, body, small, meta. */
   --t-display:clamp(2.125rem,1.26rem + 3.1vw,3.5rem);
   --t-section:clamp(1.75rem,1.36rem + 1.6vw,2.5rem);
   --t-sub:clamp(1.3125rem,1.2rem + .5vw,1.5625rem);
@@ -21,17 +20,18 @@
   --t-body:1.0625rem;
   --t-small:.9375rem;
   --t-meta:.875rem;
-  --t-hand:clamp(1.3125rem,1.2rem + .5vw,1.625rem);
 
   /* Space: 4 8 12 16 24 32 48 64 96 */
   --gutter:clamp(20px,5vw,64px);
   --band:clamp(38px,5vw,68px);
   --radius:14px;
 }
-html[data-theme="dark"]{
+/* On screen only: a page opened in the dark still prints dark on white. */
+@media screen{html[data-theme="dark"]{
   --paper:#142522;--fl-sage:#1b302b;--title:#fffbf3;--text:#d4e0d7;--leaf:#b1d7bb;--line:#496458;
   --button:#a6d5bc;--label:#123f3b;--gold:#f3b855;--note:#fbd394;--focus:#fbc762;
-}
+}}
+@media print{html[data-theme="dark"]{color-scheme:light}}
 /* The shared shell reads these names. */
 :root,html[data-theme="dark"]{
   --font-display:Lora,Georgia,serif;--font-body:DM,"Helvetica Neue",Arial,sans-serif;
@@ -40,7 +40,7 @@ html[data-theme="dark"]{
   --forest-deep:var(--leaf);--teal:var(--button);--btn-primary-ink:var(--label);
   --surface:var(--paper);--surface-2:#e4efed;--sage-mist:var(--fl-sage);--ink-muted:#4f665f;--field-ink:#123f3b;--on-ink:#f6fbf9;
 }
-html[data-theme="dark"]{--surface:var(--fl-sage);--surface-2:#263f38;--sage-mist:#223b35;--ink-muted:#a9beb3;--field-ink:#0d1b18;--on-ink:#fffbf3}
+@media screen{html[data-theme="dark"]{--surface:var(--fl-sage);--surface-2:#263f38;--sage-mist:#223b35;--ink-muted:#a9beb3;--field-ink:#0d1b18;--on-ink:#fffbf3}}
 
 /* ---------- Base ---------- */
 /* Lora and Caveat ship in one weight here. Never let the browser fake a bold one. */
@@ -49,7 +49,6 @@ html[data-theme="dark"]{--surface:var(--fl-sage);--surface-2:#263f38;--sage-mist
 .flo [hidden]{display:none!important}
 .flo .wrap{width:min(100% - 2*var(--gutter),1192px);margin-inline:auto}
 .flo .band{padding-block:var(--band)}
-.flo .sage{background:var(--fl-sage)}
 .flo main :is(h1,h2,h3){font-family:var(--font-display);font-weight:400;color:var(--title);text-wrap:balance}
 .flo main h1{font-size:var(--t-display);line-height:1.1;letter-spacing:-.028em}
 .flo main h2{font-size:var(--t-section);line-height:1.16;letter-spacing:-.022em}
@@ -67,7 +66,6 @@ html[data-theme="dark"]{--surface:var(--fl-sage);--surface-2:#263f38;--sage-mist
 .flo main :is(#today,#stories){scroll-margin-top:calc(var(--header-h) + 24px)}
 .flo main img{border-radius:0}
 .flo .lede{font-size:var(--t-lede);line-height:1.5;max-width:46ch}
-.flo .hand{font:400 var(--t-hand)/1.15 Caveat,cursive;color:var(--note)}
 html[data-theme="dark"] .flo main img{filter:brightness(.9) saturate(1.04)}
 
 /* A heading with its short explanation beside it on wide screens. */
@@ -81,7 +79,7 @@ html[data-theme="dark"] .flo main img{filter:brightness(.9) saturate(1.04)}
 .flo main .act{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 20px;
   border:1.5px solid var(--leaf);border-radius:60px;color:var(--title);font-weight:700;font-size:1rem;line-height:1.25;text-align:center;text-decoration:none}
 .flo main .act:hover{border-color:var(--title);background:var(--fl-sage)}
-.flo .sage .act:hover{background:var(--paper)}
+.flo :is(.wash,.patch) .act:hover{background:var(--paper)}
 .flo main .go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--leaf);text-decoration:underline;text-decoration-thickness:1.5px}
 .flo main .go:hover{color:var(--title);text-decoration-thickness:2.5px}
 .flo main .source{font-size:var(--t-small)}
@@ -105,34 +103,23 @@ html[data-theme="dark"] .flo .brand .sunrise-inverse{display:block}
    place out of sight, so nothing beside them moves and no dead button shows. */
 .flo .nav:not(:has(.theme-toggle[aria-pressed])) :is(.nav-toggle,.theme-toggle){visibility:hidden}
 @media(min-width:1001px){
-  /* If someone enlarges only the text, the menu takes a second row and stays on screen. */
-  .flo .site-header .site-header__inner{height:auto;min-height:var(--header-h);flex-wrap:wrap}
-  .flo .site-header .nav{min-width:0;max-width:100%}
-  .flo .site-header .nav__list{flex-wrap:wrap;justify-content:flex-end}
   .flo .site-header .nav__menu{border:1px solid var(--line);border-top:3px solid var(--forest);box-shadow:0 18px 40px #0c2b2824;max-height:calc(100dvh - var(--header-h) - 16px);overflow-y:auto}
 }
-.flo .site-footer{background:var(--fl-sage);border-top:1px solid var(--line);color:var(--text)}
 .flo .site-footer .brand{width:232px;max-width:100%}
-.flo .site-footer :is(.site-footer__line,.site-footer__heading,.site-footer__wordmark){color:var(--title)}
-.flo .site-footer .site-footer__wordmark{font-weight:400}
-.flo .site-footer .site-footer__wordmark em{color:var(--leaf)}
-.flo .site-footer :is(.site-footer__tag,.footer-list a,.footer-bottom,.footer-bottom a){color:var(--text)}
-.flo .site-footer :is(.footer-list,.footer-bottom) a:hover{color:var(--title);text-decoration:underline}
-.flo .site-footer :focus-visible{outline-color:var(--forest)}
 
 .flo #lens:not(:target){display:none}
 .flo #lens:target{max-width:none;padding:16px var(--gutter);background:var(--fl-sage);scroll-margin-top:var(--header-h)}
 
 /* ---------- 01 Opening: the mission, and a lesson already under way ---------- */
 .flo .opening{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(24px,3vw,44px) clamp(40px,4.4vw,60px)}
-.flo .category{font-size:var(--t-small);font-weight:700;color:var(--leaf)}
-.flo .opening h1{margin:16px 0 20px;outline:none}
-.flo .inked{position:relative;white-space:nowrap}
-.flo .keep{white-space:nowrap}
-.flo .inked svg{position:absolute;left:0;bottom:-.015em;width:100%;height:.15em;overflow:visible}
-.flo .inked path{fill:var(--gold)}
+.flo .opening h1{margin:0 0 20px;outline:none}
+@media(min-width:801px){.flo .keep{white-space:nowrap}}
+.flo h1{overflow-wrap:break-word}
 .flo .welcome-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:28px}
 /* The two links stay together, so neither ends up alone on a second row. */
+.flo .made-by{display:flex;align-items:center;gap:14px;margin-top:clamp(22px,2.4vw,34px);max-width:34ch;font-size:1rem;line-height:1.45}
+.flo .made-by img{flex:none;width:48px;height:48px;border-radius:50%}
+.flo .made-by a{font-weight:700}
 .flo .welcome-links{display:flex;flex-wrap:wrap;gap:4px 28px}
 .flo .scene{display:grid;justify-items:center}
 .flo .scene figure{position:relative;width:min(100%,clamp(300px,33vw,460px),54svh);aspect-ratio:1}
@@ -150,7 +137,7 @@ html:not(.js) .flo .explain > p{grid-area:auto;visibility:visible!important}
 html:not(.js) .flo .start{display:none}
 @media(max-width:800px){
   .flo .opening{grid-template-columns:minmax(0,1fr);row-gap:8px;padding-block:18px 44px}
-  .flo .opening h1{margin:10px 0 12px}
+  .flo .opening h1{margin:0 0 12px}
   .flo .welcome-actions{margin-top:18px}
   .flo :is(.welcome-actions,.welcome-links){gap:4px 22px}
   .flo .welcome-actions .primary{padding-inline:20px}
@@ -168,49 +155,117 @@ html:not(.js) .flo .start{display:none}
 /* ---------- 02 Classes, with the price ---------- */
 .flo #lessons{outline:none}
 .flo #class-picker{position:absolute}
-.flo .sample-intro{margin-top:14px;font-size:var(--t-lede);line-height:1.5;max-width:46ch;text-wrap:balance}
-.flo .choose-years{margin-top:24px}
-/* A light tint shows which ages the lesson on screen was made for. Choosing an age fills the button. */
-.flo .sampler:not(:has(.year-row [aria-pressed="true"])):has([data-lesson="0"]:not([hidden])) [data-year-choice="0"],
-.flo .sampler:not(:has(.year-row [aria-pressed="true"])):has([data-lesson="1"]:not([hidden])) :is([data-year-choice="1"],[data-year-choice="2"]),
-.flo .sampler:not(:has(.year-row [aria-pressed="true"])):has([data-lesson="2"]:not([hidden])) :is([data-year-choice="3"],[data-year-choice="4"],[data-year-choice="5"]){background:color-mix(in srgb,var(--leaf) 20%,transparent)}
-.flo .choose-years p{max-width:34ch;font-weight:700;color:var(--title);margin-bottom:10px}
-.flo .year-row{display:grid;grid-template-columns:1.9fr repeat(5,1fr);gap:6px;max-width:26rem}
+.flo .sample-intro{margin-top:14px;font-size:var(--t-lede);line-height:1.5;max-width:46ch;text-wrap:pretty}
+.flo .choose-years p,.flo .at-three p{font-weight:700;color:var(--title);margin-bottom:10px}
+.flo main .choose-years p{max-width:none;margin-bottom:12px;font-weight:400;color:var(--ink)}
+.flo .choose-years b{display:block;font:400 var(--t-sub)/1.3 var(--font-display);letter-spacing:-.014em;color:var(--title)}
+.flo .at-three{margin-bottom:26px}
 .flo .at-three > div{display:flex;flex-wrap:wrap;gap:8px}
-.flo main :is(.year-row,.at-three) button{min-height:48px;padding:8px 4px;white-space:nowrap;border:1.5px solid var(--leaf);border-radius:60px;font-weight:700}
-.flo main :is(.year-row,.at-three) button:hover{background:var(--fl-sage)}
-.flo main :is(.year-row,.at-three) button[aria-pressed="true"]{background:var(--button);border-color:var(--button);color:var(--label)}
-.flo main .at-three button{padding-inline:18px}
-.flo .at-three{margin-top:18px}
-.flo .sample-result{display:grid;margin-top:32px}
+.flo main .at-three button{min-height:48px;padding:8px 18px;white-space:nowrap;border:1.5px solid var(--leaf);border-radius:60px;font-weight:700}
+.flo main .at-three button:hover{background:var(--fl-sage)}
+.flo main .at-three button[aria-pressed="true"]{background:var(--button);border-color:var(--button);color:var(--label)}
+.flo .sample-result{display:grid}
 .js .flo .sample-result article{grid-area:1/1}
-.js .flo .sample-result article[hidden],.js:not(.ready) .flo .sample-result article:not([data-lesson="1"]){display:grid!important;visibility:hidden}
-.flo .sample-result article{display:grid;gap:20px 32px;align-items:center;align-content:start}
-.flo .sample-text h3{font-size:var(--t-section);letter-spacing:-.022em;margin:4px 0 8px}
-.flo .sample-text > p:not(.byline){font-size:var(--t-lede);line-height:1.45}
+.js .flo .sample-result article[hidden],.js:not(.ready) .flo .sample-result article:not([data-lesson="1"]){display:block!important;visibility:hidden}
+.flo main .fits{margin:0 0 6px;font-size:1rem;font-weight:700;color:var(--title)}
+.flo .sample-text h3{font-size:var(--t-section);letter-spacing:-.022em;margin:0 0 8px}
+.flo .sample-text > p{font-size:var(--t-lede);line-height:1.45}
 .flo .sample-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:18px 0 8px}
 .flo .sample-actions span{font-size:var(--t-small)}
 .flo .watch svg{flex:none}
 .flo .full-course{max-width:48ch}
 .flo .full-course > a{font-weight:700}
-.flo .lesson-picture img{width:min(70%,260px)}
 .flo .class-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 .flo .class-foot a:not(.act){display:inline-block;padding-block:4px}
 html:not(.js) .flo .choose-years{display:none}
-@media(max-width:800px){
-  /* The scene sits beside the lesson title instead of taking a row of its own. */
-  .flo .sample-result article{position:relative}
-  .flo .lesson-picture{position:absolute;top:0;right:0;width:116px}
-  .flo .lesson-picture img{width:100%;height:auto}
-  .flo .sample-text > :is(.byline,h3,h3 + p){max-width:calc(100% - 128px)}
+html:not(.js) .flo .sample-result{gap:28px}
+
+/* The doorway, from inside the house on the hill. The marks are spaced the way children grow: each year
+   adds a little less than the one before. The gold shows the ages the lesson beside it was made for.
+   A plain board stands in for the picture until it arrives, so the pencil can always be read. */
+.flo .door{position:relative;height:436px;margin:0 calc(-1*var(--gutter)) 0 -10px;overflow:hidden;--board:#f6e9cf;--art:url(/assets/flo/world/door.webp);
+  background:var(--art) 0 0/480px 436px no-repeat,linear-gradient(var(--board),var(--board)) 17px 58px/138px 360px no-repeat}
+[data-theme="dark"] .flo .door{--board:#bcb498;--art:url(/assets/flo/world/door-night.webp)}
+.flo .year-row{position:absolute;left:14px;top:0;width:144px;height:420px}
+.flo .year-row::before{content:"";position:absolute;inset:58px 1px 0;background:var(--lamp);opacity:.5;mix-blend-mode:multiply;
+  clip-path:inset(calc(var(--to) - 58px) 0 calc(420px - var(--from)))}
+.flo .sampler{--from:320px;--to:183px}
+.flo .sampler[data-stage="0"]{--from:420px;--to:320px}
+.flo .sampler[data-stage="2"]{--from:183px;--to:88px}
+.flo main .year-row button{position:absolute;left:0;top:calc(var(--y)*1px);width:100%;height:44px;margin:-22px 0 0;padding:0 0 0 18px;display:flex;align-items:center;gap:9px;
+  border:0;border-radius:0;background:none;color:#3f2f1f;font:400 min(1.85rem,40px)/1 Caveat,cursive;white-space:nowrap;text-align:left}
+.flo .year-row button::before{content:"";flex:none;width:var(--len,60px);height:9px;background:currentColor;
+  -webkit-mask:url(/assets/flo/world/pencil.webp) 0 50%/100% 100% no-repeat;mask:url(/assets/flo/world/pencil.webp) 0 50%/100% 100% no-repeat}
+@media(prefers-reduced-motion:no-preference){
+  .flo .year-row::before{transition:clip-path 460ms cubic-bezier(.75,0,.18,1)}
+  .flo .year-row button::before{transition:width 260ms cubic-bezier(.1,.75,.15,1)}
 }
-@media(min-width:801px){
-  .flo .sampler{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:clamp(36px,5vw,72px);align-items:start}
-  .flo .sample-result{margin-top:0}
-  .flo .sample-result article{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
-  .flo .lesson-picture{display:grid;min-height:320px;align-items:center}
-  .flo .lesson-picture img{width:100%;max-height:340px;object-fit:contain}
+.flo .year-row [data-year-choice="0"]{--y:392;--len:34px;font-size:min(1.5rem,30px)!important}
+.flo .year-row [data-year-choice="1"]{--y:320}
+.flo .year-row [data-year-choice="2"]{--y:241}
+.flo .year-row [data-year-choice="3"]{--y:183}
+.flo .year-row [data-year-choice="4"]{--y:134}
+.flo .year-row [data-year-choice="5"]{--y:88}
+@media(hover:hover){.flo .year-row button:hover{--len:68px}.flo .year-row [data-year-choice="0"]:hover{--len:40px}}
+.flo .year-row span{position:relative;padding-inline:3px}
+.flo .penciled{position:absolute;left:13px;bottom:calc(50% + 3px);font:400 min(1.15rem,23px)/1 Caveat,cursive;rotate:-3deg;transform-origin:0 100%}
+.flo [data-year-choice="0"] .penciled{left:14px;bottom:calc(50% + 15px)}
+@media(prefers-reduced-motion:no-preference){.flo .penciled{animation:flo-write 420ms steps(9) 240ms both}}
+@keyframes flo-write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -10% -20% 0)}}
+/* Choosing an age circles it in pencil. The ring is written in here (it is world/ring.webp), so a choice
+   shows even when no picture has loaded. */
+.flo .year-row{--ring:url(data:image/webp;base64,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)}
+@property --drawn{syntax:"<angle>";inherits:false;initial-value:360deg}
+.flo .year-row span::after{content:"";position:absolute;inset:-9px -15px -8px;background:#a4430f;opacity:0;
+  -webkit-mask:var(--ring) 0 0/100% 100% no-repeat;mask:var(--ring) 0 0/100% 100% no-repeat}
+.flo .year-row [data-year-choice="0"] span::after{inset:-9px -9px -8px}
+.flo .year-row [aria-pressed="true"] span::after{opacity:1}
+@supports (mask-composite:intersect){
+  .flo .year-row span::after{mask:var(--ring) 0 0/100% 100% no-repeat,conic-gradient(from -132deg,#000 var(--drawn),transparent calc(var(--drawn) + 8deg));mask-composite:intersect}
+  .anim .flo .year-row [aria-pressed="true"] span::after{animation:flo-circle 420ms cubic-bezier(.45,0,.4,1) both}
+}
+@keyframes flo-circle{from{--drawn:0deg}}
+.flo main .year-row button:focus-visible{outline-color:#3f2f1f;outline-offset:-3px}   /* pencil on wood, in both themes */
+[data-theme="dark"] .flo .year-row span::after{background:#6e2606}
+/* Whoever is that age sits in the doorway. */
+.flo .door__who{position:absolute;left:178px;bottom:13px;width:min(224px,100% - 186px);height:300px}
+.flo .door__who img{position:absolute;left:0;bottom:0;width:100%;height:auto;max-height:100%;object-fit:contain;object-position:0 100%;visibility:hidden}
+.flo .sampler[data-stage="0"] [data-who="0"],.flo .sampler[data-stage="1"] [data-who="1"],.flo .sampler[data-stage="2"] [data-who="2"]{visibility:visible}
+.js:not(.ready) .flo .door__who img{visibility:hidden!important}
+.js:not(.ready) .flo .door__who [data-who="1"]{visibility:visible!important}
+@media(max-width:1000px){
+  .flo .sampler{display:grid;gap:22px}
+  .flo .door{margin-left:calc(-1*var(--gutter))}
+}
+@media(max-width:480px){
+  /* A narrower doorway, so its open door is on the screen too. */
+  .flo .door{--art:url(/assets/flo/world/door-phone.webp);background-position:0 0,13px 58px;background-size:390px 436px,118px 360px}
+  [data-theme="dark"] .flo .door{--art:url(/assets/flo/world/door-night-phone.webp)}
+  .flo .year-row{left:10px;width:124px}
+  .flo main .year-row button{--len:48px;padding-left:15px;gap:7px}
+  .flo .year-row [data-year-choice="0"]{--len:24px!important}
+  .flo .penciled{left:9px}
+  .flo .door__who{left:148px;width:min(182px,100% - 154px)}
+}
+@media(min-width:1001px){
+  .flo .sampler{display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:8px clamp(28px,4vw,56px);align-items:start}
+  .flo .choose-years{grid-column:2;grid-row:1/3}
+  .flo .door{margin-right:0}
+  .flo .sample-side{grid-column:1;margin-top:22px}
   .flo .class-foot{grid-column:1/-1}
+}
+@media(min-width:1240px){
+  /* Heading and the way to all four classes on the left, the door, then the lesson level with it. */
+  .flo .sampler{grid-template-columns:minmax(0,1fr) 470px minmax(0,1.1fr);grid-template-rows:auto 1fr;column-gap:clamp(24px,2.6vw,44px)}
+  .flo .sample-side{grid-column:3;grid-row:1/3;margin-top:0;padding-top:66px}
+  .flo .class-foot{grid-column:1;grid-row:2;align-self:start;display:block;margin:28px 0 0;padding:0;border:0}
+  .flo .class-foot p{margin-top:14px;font-size:var(--t-small);max-width:34ch}
+}
+/* Without scripts there is no door to pick from, so the lessons take its place. */
+@media(min-width:1001px){
+  html:not(.js) .flo .sampler{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);grid-template-rows:auto 1fr}
+  html:not(.js) .flo .sample-side{grid-column:2;grid-row:1/3;margin-top:0;padding-top:0}
+  html:not(.js) .flo .class-foot{grid-column:1;grid-row:2;align-self:start}
 }
 
 /* ---------- Disclosure sets: questions and ages ----------
@@ -225,8 +280,9 @@ html:not(.js) .flo .choose-years{display:none}
 .flo .q-head{border-top:1px solid var(--line)}
 .flo .q-head > *{padding:14px 0}
 .flo .answer{display:grid;gap:8px 40px;padding-bottom:28px}
-.flo .moment{font:400 var(--t-sub)/1.35 var(--font-display);color:var(--title);margin-top:6px}
-.flo .answer .source{margin-top:10px}
+.flo .moment{font:400 var(--t-sub)/1.35 var(--font-display);color:var(--title)}
+.flo main .when{font-size:var(--t-small);margin-top:2px}
+.flo .answer .source{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px}
 .flo .note{position:relative;width:100%;max-width:340px;justify-self:center;align-self:center}
 .flo .note img{width:100%}
 .flo .note .ink text{font-size:calc(1px*var(--ink-size,38))}
@@ -261,36 +317,27 @@ html:not(.js) .flo .choose-years{display:none}
 }
 @media(min-width:1081px){.flo .answer{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
 
-/* ---------- 04 Support: one row, straight after the questions ---------- */
+/* ---------- 04 Support: a short list, straight after the questions ---------- */
 .flo .help{padding-block:clamp(28px,3vw,40px)}
 .flo .support{display:grid;gap:20px}
 .flo .support-lead{display:grid;gap:14px 32px;justify-items:start}
 .flo .support-lead p{margin-top:4px}
-.flo .needs{margin:0;display:grid;border-top:1px solid var(--line);padding-top:6px}
-.flo main .needs a{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:center;height:100%;min-height:58px;padding:5px 0;text-decoration:none}
-.flo .needs svg{display:block;width:36px;height:36px;fill:none;stroke:#544b37;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-/* On dark green the line work turns pale and the fills step back, so each mark still reads. */
-html[data-theme="dark"] .flo :is(.needs,.subjects,.chooser) svg{stroke:#f0e6cb}
-html[data-theme="dark"] .flo :is(.needs,.subjects,.chooser) svg [fill]:not([fill="none"]){fill-opacity:.34}
-.flo .needs b{display:block;font-weight:700;line-height:1.3;text-wrap:balance}
+.flo .needs{margin:0;display:grid}
+.flo main .needs a{display:block;height:100%;min-height:58px;padding:10px 0;border-top:1px solid var(--line);text-decoration:none}
+.flo .needs b{display:block;font-weight:700;line-height:1.3;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-color:var(--line)}
 .flo .needs small{display:block;font-size:var(--t-meta);line-height:1.4;color:var(--text);margin-top:3px}
-.flo main .needs a:hover b{text-decoration:underline;text-underline-offset:.22em}
+.flo main .needs a:hover b{text-decoration-color:currentColor}
 @media(min-width:700px){
   .flo .support-lead{grid-template-columns:minmax(0,1fr) auto;align-items:center}
-  .flo .needs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 28px;padding-top:12px}
-  .flo main .needs a{display:block;padding:8px 0 10px}
-  .flo .needs svg{width:38px;height:38px;margin-bottom:8px}
+  .flo .needs{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
+  .flo main .needs a{padding:14px 0 16px}
 }
-@media(min-width:1001px){.flo .needs{grid-template-columns:repeat(6,minmax(0,1fr))}}
 
 /* ---------- 05 The room ---------- */
 .flo .room{padding-top:var(--band)}
-/* The room is the page's signature, so its heading is as large as the opening. */
-.flo main .room h2{font-size:var(--t-display);line-height:1.1;letter-spacing:-.028em}
 .flo .room .split-head{grid-template-columns:minmax(0,1fr)}
 .flo .room .lede{max-width:58ch}
-.flo .turn-line{display:inline-block}
-.flo .stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.flo .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.25rem),1fr));border-bottom:1px solid var(--line)}
 .flo main .stages button{position:relative;min-height:52px;padding:10px 4px 12px;text-align:left;color:var(--text)}
 .flo .stages b{display:block;font:400 1.1875rem/1.3 var(--font-display)}
 .flo .stages small{display:none;font-size:var(--t-meta);line-height:1.35}
@@ -306,11 +353,6 @@ html[data-theme="dark"] .flo :is(.needs,.subjects,.chooser) svg [fill]:not([fill
 .flo .pins button:hover::before{background-color:#d8ebe4}
 .flo .pins button[aria-pressed="true"]::before{border:3px solid #fff;background:radial-gradient(circle,#f3b855 0 5px,#154e48 5.6px)}
 .flo .pins button:focus-visible{outline-color:#ac510f;background:#fff;border-radius:50%}
-.flo .slips .hand{position:absolute;translate:-50% -100%;padding:3px 12px 5px;background:#fffdf7;color:#714012;border-radius:3px;box-shadow:0 1px 5px #123f3b40;rotate:-3deg;white-space:nowrap}
-.flo .slips [data-at="0"]{left:19%;top:43%}
-.flo .slips [data-at="1"]{left:46%;top:52%}
-.flo .slips [data-at="2"]{left:84%;top:50%}
-.flo .slips [data-at="3"]{left:65%;top:32%}
 .flo .objectlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
 .flo main .objectlist button{min-height:44px;font-size:1rem;color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:.4em}
 .flo main .objectlist button:hover{text-decoration-color:var(--leaf)}
@@ -319,15 +361,12 @@ html[data-theme="dark"] .flo :is(.needs,.subjects,.chooser) svg [fill]:not([fill
 .flo .observations{display:grid;align-content:start}
 .js .flo .observations article{grid-area:1/1}
 .js .flo .observations article[hidden]{display:block!important;visibility:hidden}
-.flo .byline{font-size:var(--t-meta);font-weight:700;color:var(--leaf)}
-.flo .observations h3{margin:4px 0 12px}
-.flo .invitation{padding:10px 0 12px 16px;border-left:3px solid var(--gold);margin-bottom:14px}
-.flo .idea{margin-top:12px}
+.flo .observations h3{margin:0 0 10px}
 .flo .aside{margin-top:20px;max-width:62ch}
 .flo main summary{display:list-item;min-height:44px;padding-block:9px;color:var(--leaf);font-weight:700}
 .flo main summary:hover{color:var(--title)}
 .flo main details p + a,.flo main details a{display:inline-block;margin-top:8px;padding-block:6px;color:var(--leaf)}
-html:not(.js) .flo .room :is(.lede,.stages,.pins,.objectlist,[data-case],[data-effect],.lesson,.aside){display:none!important}
+html:not(.js) .flo .room :is(.lede,.stages,.pins,.objectlist,[data-case],.lesson,.aside){display:none!important}
 html:not(.js) .flo .world{display:block!important}
 @media(max-width:800px){.flo .stages{margin-bottom:14px}.flo .observations{margin-top:20px}}
 @media(min-width:801px){
@@ -338,12 +377,10 @@ html:not(.js) .flo .world{display:block!important}
   .flo main .stages button{padding-inline:0}
   .flo .stages small{display:block;margin-top:1px}
 }
-@media(max-width:480px){.flo .slips .hand{font-size:1.1875rem;padding:1px 9px 3px}}
-@media(prefers-reduced-motion:no-preference){
-  .flo .slips .hand:not([hidden]){animation:settle .28s ease-out both}
-}
 
-/* ---------- 06 Ages: one path with five stops, the same on every screen ---------- */
+/* ---------- 06 Ages: one path with five stops, the same on every screen ----------
+   The path climbs a painted hill (scripts/paint/climb.py). --r is each stop's share of the climb and
+   matches rise() there, so the families sit on the crest at any width. */
 .flo .ages{padding-block:var(--band);outline:none}
 .flo .path{margin-top:clamp(16px,2vw,24px)}
 .flo .stage .toggle{display:flex;align-items:center;gap:16px;padding-top:16px}
@@ -352,24 +389,38 @@ html:not(.js) .flo .world{display:block!important}
 .flo .stage small{display:block;font:400 var(--t-meta)/1.35 var(--font-body);letter-spacing:0;color:var(--text);margin-top:2px}
 .flo .stage img{width:96px;height:84px;object-fit:contain}
 .flo .stage-panel p{max-width:48ch}
-.flo .stage-panel .hand{display:block;font-weight:400;margin-bottom:2px}
+.flo .stage-panel .part{display:block;color:var(--title);margin-bottom:2px}
 .flo .overlap{font-size:var(--t-small)}
 .js .flo .path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:clamp(8px,1.2vw,16px)}
 .js .flo .stage{grid-row:1;display:grid}
 .js .flo .stage .toggle{display:grid;align-items:normal;align-content:end;gap:10px;height:100%;padding-top:0;padding-bottom:26px;position:relative}
 .js .flo .stage img{width:100%;height:clamp(58px,10vw,124px);object-position:0 100%}
 .js .flo .stage .toggle:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em}
-/* The path itself: a dotted line with one stop per stage. */
-.js .flo .stage .toggle::after{content:"";position:absolute;left:0;right:calc(-1*clamp(8px,1.2vw,16px));bottom:8px;height:2px;background:radial-gradient(circle,var(--leaf) 1px,transparent 1.4px) 0 50%/9px 2px repeat-x}
-.js .flo .stage:last-of-type .toggle::after{right:0}
-.js .flo .stage .toggle::before{content:"";position:absolute;z-index:1;left:0;bottom:1px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--leaf)}
+/* The path itself: a dotted line with one stop per stage. It carries on past the last one. */
+.js .flo .path{--up:66px;--gap:clamp(8px,1.2vw,16px);isolation:isolate}
+.js .flo .path::before{content:"";grid-row:1;grid-column:1/-1;align-self:end;z-index:-1;height:300px;margin:-300px -30% 0;pointer-events:none;background:var(--pig);
+  -webkit-mask:url(/assets/flo/world/climb.webp) 0 0/100% 100%;mask:url(/assets/flo/world/climb.webp) 0 0/100% 100%}
+/* Held back with the rest of the art further down (hill.css, .far). */
+html.far body.flo .door{--art:none}
+html.far body.flo .path::before{background:none;-webkit-mask:none;mask:none}
+.flo .path__line{display:none}
+.js .flo .path__line{display:block;grid-row:1;grid-column:1/-1;align-self:end;z-index:-1;width:calc(100% + var(--gap));height:calc(var(--up)*1.24);margin:0 0 9px 8px;overflow:visible;fill:none;stroke:var(--leaf);stroke-width:3;stroke-linecap:round;stroke-dasharray:0 9}
+.flo .stage{--r:0;grid-column:1}
+.flo #age-one{--r:.18;grid-column:2}
+.flo #age-two{--r:.42;grid-column:3}
+.flo #age-three{--r:.7;grid-column:4}
+.flo #age-four{--r:1;grid-column:5}
+.js .flo .stage .toggle{padding-bottom:calc(26px + var(--up)*var(--r))}
+.js .flo .stage .toggle::before{content:"";position:absolute;z-index:1;left:0;bottom:calc(1px + var(--up)*var(--r));width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--leaf)}
 .js .flo .stage .toggle[aria-expanded="true"]::before{background:var(--gold);border-color:var(--title)}
 .js .flo .stage-panel{grid-row:2;grid-column:1/-1;display:grid;gap:10px clamp(24px,3.4vw,48px);align-content:start;padding-top:18px}
 .js .flo .stage-panel:not(.is-open){visibility:hidden}
 .flo .stage-panel p + p{margin-top:0}
 .flo .stage-panel .go{justify-self:start}
 @media(max-width:800px){
-  .js .flo .stage b{font-size:1rem;line-height:1.25}
+  .js .flo .path{--up:32px}
+  .js .flo .path::before{height:150px;margin:-150px -30% 10px;-webkit-mask-image:url(/assets/flo/world/climb-phone.webp);mask-image:url(/assets/flo/world/climb-phone.webp)}
+  .js .flo .stage b{font-size:1rem;line-height:1.25;min-height:2.5em}
   .js .flo .stage small{display:none}
   .flo .overlap{margin-top:8px}
 }
@@ -385,8 +436,9 @@ html:not(.js) .flo .world{display:block!important}
 .flo .spread{display:grid;gap:12px clamp(28px,4vw,56px);align-items:center}
 .flo .sketch{position:relative}
 .flo .sketch img{width:100%}
-.flo .spread h2{margin:2px 0 6px;outline:none}
-.flo .words > p:not(.byline){max-width:62ch}
+.flo .spread h2{margin:0 0 6px;outline:none}
+.flo .words > p{max-width:62ch}
+.flo main .jot{margin:0 0 2px;font:400 1.625rem/1.1 Caveat,cursive;color:var(--leaf)}
 .flo .today .spread{grid-template-columns:minmax(0,.4fr) minmax(0,1fr);gap:8px 16px;align-items:start}
 .flo .today .sketch img{height:100%;max-height:170px;object-fit:contain;object-position:0 50%}
 .flo .notes{display:grid}
@@ -399,21 +451,16 @@ html:not(.js) .flo .world{display:block!important}
 .flo main #stories .spread h2{font-size:var(--t-section);line-height:1.16;letter-spacing:-.022em;margin-bottom:12px}
 .flo .turn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:18px}
 .flo main .back{min-height:44px;padding-inline:4px;font-weight:700;color:var(--leaf);text-decoration:underline;text-underline-offset:.22em}
-.flo .words .byline span{font-weight:400;color:var(--text);margin-left:8px}
+.flo .turn span{font-size:var(--t-small)}
 .flo .words details{margin-top:14px;max-width:62ch}
 .flo .shelf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 32px;padding-top:16px}
 .flo .chooser{display:flex;flex-wrap:wrap;gap:4px 28px}
-.flo main .chooser button{display:inline-flex;align-items:center;gap:10px;min-height:48px;font-weight:700;text-align:left}
-.flo .chooser svg{color:#544b37}
-.flo main .chooser button:hover{text-decoration:underline;text-underline-offset:.22em}
-.flo main .chooser button[aria-current]{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:.4em}
+.flo main .chooser button{min-height:44px;font-weight:700;text-align:left;color:var(--leaf);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em}
+.flo main .chooser button:hover{color:var(--title);text-decoration-thickness:2.5px}
+.flo main .chooser button[aria-current]{color:var(--title);text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:.4em}
 .flo #stories .ink text{font-size:26px}
 html:not(.js) .flo :is(#stories,#another){display:none}
 html:not(.js) .flo .today article[hidden]{display:none!important}
-@media(max-width:560px){
-  .flo .chooser{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
-  .flo main .chooser button{display:grid;justify-items:start;align-content:start;gap:4px;max-width:6.4em;font-size:1rem;line-height:1.25}
-}
 @media(min-width:801px){
   .flo .today{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
   .flo #another{margin-top:0}
@@ -434,18 +481,17 @@ html:not(.js) .flo .today article[hidden]{display:none!important}
 .flo .library{outline:none;display:grid;grid-template-columns:minmax(0,1fr);gap:36px clamp(36px,5vw,72px)}
 .flo .library .lede{margin-top:10px}
 .flo .subjects{margin:20px 0 0}
-.flo .subjects li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 16px;padding:14px 0 6px;border-top:1px solid var(--line)}
-.flo .subjects svg{width:40px;height:40px;margin-top:2px;fill:none;stroke:#544b37;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.flo .subjects li{padding:14px 0 6px;border-top:1px solid var(--line)}
 .flo .subjects h3{font-size:1.1875rem;margin-bottom:2px}
 .flo .subjects p{font-size:1rem;line-height:1.5}
 .flo .subjects .go,.flo .browse .go{font-size:1rem}
 .flo .browse{border-top:1px solid var(--line);padding-top:8px}
-.flo .check{outline:none;padding:clamp(20px,2.2vw,30px);border-radius:var(--radius);align-self:start}
+.flo .check{outline:none;padding:clamp(20px,2.2vw,30px);align-self:start}
 .flo main .check p,.flo .check dd{font-size:1rem;line-height:1.5}
 .flo .check h2 + p{margin-top:8px}
 .flo .reading{margin:14px 0 0}
 .flo .reading > div{padding:8px 0 10px;border-top:1px solid var(--line)}
-.flo .reading dt:not(.hand){font-size:var(--t-small);font-weight:700;color:var(--leaf)}
+.flo .reading dt{font-size:var(--t-small);font-weight:700;color:var(--leaf)}
 .flo .reading dd{margin:2px 0 0}
 .flo .reading dd a{color:var(--leaf)}
 .flo main .check .claim{font:400 1.1875rem/1.35 var(--font-display);color:var(--title);text-wrap:balance}
@@ -461,35 +507,30 @@ html:not(.js) .flo .today article[hidden]{display:none!important}
   .flo :is(.subjects,.browse) .go{display:inline;padding-block:6px}
 }
 @media(min-width:801px){
-  .flo .subjects li{grid-template-columns:48px minmax(0,1fr) minmax(0,15em);gap:2px 20px;padding:16px 0}
-  .flo .subjects svg{width:46px;height:46px}
-  .flo .subjects li > div{display:contents}
-  .flo .subjects h3{grid-column:2;align-self:end}
-  .flo .subjects p{grid-column:2;max-width:46ch}
-  .flo .subjects svg{grid-row:1/span 2;grid-column:1}
-  .flo .subjects .go{grid-column:3;grid-row:1/span 2;align-self:center}
+  .flo .subjects li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:2px 28px;padding:16px 0}
+  .flo .subjects :is(h3,p){grid-column:1}
+  .flo .subjects p{max-width:52ch}
+  .flo .subjects .go{grid-column:2;grid-row:1/span 2;align-self:center}
   .flo .reading > div{display:grid;grid-template-columns:minmax(0,.34fr) minmax(0,1fr);gap:24px}
 }
 @media(min-width:1081px){
   .flo .library{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);column-gap:clamp(36px,4vw,56px)}
-  .flo .subjects li{grid-template-columns:48px minmax(0,1fr) minmax(0,9.5em)}
+  .flo .subjects li{grid-template-columns:minmax(0,1fr) minmax(0,11em)}
   .flo .reading > div{display:block}
 }
 
 /* ---------- 09 Matthew and the families ---------- */
 .flo .about{display:grid;grid-template-columns:minmax(0,1fr);gap:20px clamp(32px,5vw,72px);align-items:center;padding-block:var(--band) clamp(28px,3vw,40px);outline:none}
 .flo .about h2{margin-bottom:14px}
-.flo .about .asked{font:400 var(--t-sub)/1.35 var(--font-display);color:var(--title);margin-block:14px;padding-left:16px;border-left:3px solid var(--gold);max-width:32ch;text-wrap:balance}
 .flo .about .who{font-size:var(--t-small);margin-top:20px}
 .flo .about .who b{display:block;color:var(--title)}
 .flo .about .who a{display:inline-block;padding-block:5px;font-weight:700;color:var(--leaf)}
 .flo .about > *{min-width:0}
 .flo .about img{width:100%;height:auto;aspect-ratio:1448/1086}
-@media(max-width:800px){.flo .about img{width:min(80%,340px)}}
+@media(max-width:800px){.flo .about__pic{width:min(84%,340px);justify-self:start;margin-inline:5% 0}}
 @media(min-width:801px){.flo .about{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
-.flo .no-art :is(svg,.pins,.slips){display:none}
-/* The quotes come from the shared, generated block. The highlighted line already does the job
-   of the pulled headline, so the homepage shows the words once. */
+.flo .no-art :is(svg,.pins){display:none}
+/* The quotes come from the shared, generated block. */
 .flo .families{outline:none;padding-bottom:var(--band)}
 .flo .families .wrap:first-child{padding-top:clamp(24px,2.6vw,32px);border-top:1px solid var(--line)}
 .flo .families .pq{margin:0 auto;padding:0;width:min(100% - 2*var(--gutter),1192px);max-width:none}
@@ -498,10 +539,8 @@ html:not(.js) .flo .today article[hidden]{display:none!important}
 .flo .pq__intro{font-size:var(--t-small);margin-top:0}
 .flo .families .pq__list{margin-top:20px;border:0;gap:24px clamp(36px,5vw,72px)}
 .flo .families .pq__li{padding:0;border:0;background:none}
-.flo .pq__pull{display:none}
 .flo .pq__text{margin-top:0;font:400 var(--t-body)/1.58 var(--font-body)}
 .flo .pq__li:first-child .pq__text{font-size:var(--t-lede);line-height:1.55}
-.flo .pq__mark{background-size:100% 1.3em;background-position:0 50%}
 .flo .pq__who{font-size:var(--t-small);margin-top:12px}
 .flo .pq__role{font-weight:700}
 .flo .pq__ctx{color:var(--text)}
@@ -524,3 +563,20 @@ html:not(.js) .flo .today article[hidden]{display:none!important}
   .flo main .primary{border:2px solid ButtonText}
   .flo main :focus-visible{outline-color:Highlight}
 }
+
+/* ---------- The opening stands on the hill ---------- */
+.flo .opening{--fig:min(clamp(300px,33vw,460px),54svh);position:relative;isolation:isolate;overflow-x:visible;overflow-y:clip}
+.flo .scene figure{width:var(--fig)}
+.flo #lessons{position:relative}
+@media(min-width:801px){
+  .flo .opening{align-items:start;padding-top:clamp(28px,3.4vw,52px)}
+  .flo .pitch{padding-top:clamp(0px,1.4vw,22px)}
+}
+@media(max-width:800px){.flo .opening{--fig:min(72vw,30svh,330px)}}
+/* The family's size decides where the hill falls. These sizes keep its edge off the line about Matthew. */
+@media(min-width:1201px){
+  .flo .opening{--fig:min(54svh,392px)}
+  .flo .made-by{max-width:42ch}
+}
+@media(min-width:1280px){.flo .opening{--fig:clamp(424px,54svh,460px)}}
+@media(min-width:1280px) and (max-height:699px){.flo .opening{--fig:min(54svh,346px)}}

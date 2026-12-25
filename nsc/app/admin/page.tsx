@@ -40,7 +40,7 @@ export default async function AdminQueuePage({
         <p className="text-[0.9375rem] font-semibold text-amber-deep">
           From Little Onward: internal
         </p>
-        <h1 className="mt-1 text-2xl font-semibold text-ink-deep">
+        <h1 className="mt-1 text-2xl text-ink-deep">
           Review queue
         </h1>
         <p className="mt-1 text-sm text-ink-muted">

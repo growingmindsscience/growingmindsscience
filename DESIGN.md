@@ -1,6 +1,6 @@
 ---
 name: From Little Onward
-description: A developmental-science education for parents of children 0 to 5, set as a living field guide. White and pale sage grounds, forest ink, one deep green action color, research blue for sources, a sunrise signature, and watercolor moments with handwritten notes.
+description: A developmental-science education for parents of children 0 to 5, set as a living field guide. White paper with washes of sage and early light, forest ink, one deep green action color, research blue for sources, and the hill in the sunrise signature as a real place, from morning at the top of a page to one lit window at the foot of it.
 colors:
   paper: "#FFFFFF"
   paper-2: "#EFF6F5"
@@ -269,12 +269,44 @@ The brand is From Little Onward, with the sunrise signature. The values at the t
 | Clay and ochre marks | Gold (`#E3A036`), and brown (`#8D5413`) for small warm text |
 | 6px buttons and chips | Fully round. Taller choices take 14px |
 | 10px panels and photographs | 14px |
-| The dark ink footer | Pale sage, with the signature |
-| Photographs only, no illustration | The homepage uses the watercolors, with handwritten notes in Caveat. Class pages keep their photographs |
+| The dark ink footer, the ink close band | The hill at night (next section) |
+| Photographs only, no illustration | Watercolors, with handwritten notes in Caveat, on every kind of page. The only photographs are the real ones of Matthew |
+| No gradient, no decorative illustration | Still no gradients or glow. The hill, the paint edges and the cat are the exceptions, and they follow the rules below |
+| Warm color never larger than a mark | Early and late light may tint a whole band (next section). Never a button or a heading |
 
 **Where it lives.** Inner pages load `assets/css/brand-sunrise.css` last; it resets the shared values and leaves page layouts alone. The homepage loads `assets/css/flo-home.css` instead. The class app keeps the same values in `nsc/app/globals.css`. A color change goes in all three. The homepage has the same header and footer as every other page, and `flo-home.css` repeats how `brand-sunrise.css` styles them, so a change to either goes in both.
 
 **In the dark theme** the ground is `#142522`, bands are `#1B302B`, type is `#FFFBF3` and the action color lifts to `#A6D5BC`.
+
+## The hill (December 2026)
+
+**The hill in the signature is a real place, and every page is one day on it.** The sun is up when a page opens. By the footer it is night, and one window is still lit: somebody is up with the baby. Everything decorative on the site comes from that one idea. If a new ornament has nothing to do with the hill, the house, the people who live there or their cat, leave it out.
+
+**Where it lives.** `assets/css/hill.css` is the last stylesheet on every page with a footer, the homepage included. `assets/js/chrome.js` (its last function) hides the cat and lights the window. The class app repeats the night, the morning and the signature in `nsc/app/globals.css` and `nsc/components/horizon.tsx`; its pictures in `nsc/public/world/` are copies, and `nsc/tests/world.test.ts` fails if one drifts.
+
+**Where the pictures come from.** `scripts/paint/paint.py` paints every file in `assets/flo/world/`, `assets/flo/hill/` and `assets/flo/people/`, the same way every time, so a picture is changed by changing the script. The people and the cat are the site's own watercolors, still in `assets/flo/` and `assets/img/site/`, gone over with the hill's brush. The brush leaves faces, hands, toys and the picture book as they were drawn, and never touches a picture of Matthew.
+
+| Part | Markup | Rule |
+| --- | --- | --- |
+| The opening | `.on-hill` on the title section, `.horizon` as the last thing in it, one family in `.horizon__who` | One per page, under the title, never above it (the class app's page after paying is the one exception: its title is inside the card that stands on the hill). Pick the family for the page: the climb for a class about toddlers, the listening pair for a claim about talking |
+| The place | `.horizon` is the house. `--swing` is the big tree with a rope swing and a stuck kite, `--mailbox` is where the path to the house starts, `--bare` is grass | The house for classes, prices, who made this, and hard moments at home. The swing for playing and watching. The mailbox for articles, claims and questions. Bare for a page whose own picture stands there. The page's head fetches the same place by name, so change both |
+| Painted bands | `.wash`, then `--dawn`, `--late` or `--dusk` | The light only moves forward down a page: sage, early light, late light, dusk, night. Text sits on the settled middle, never on the edge |
+| A painted panel | `.patch` | One in a page's opening. It takes any size |
+| The night | `<div class="night">` inside the footer; `.hub-close` and `.cl-free-section` are the top of the same sky | Links on the sky, small print on the grass |
+| The doorframe | homepage only | Marks are spaced by real growth (WHO length and height for age, 50th percentile), so the gaps shrink as a child gets older. It is seen from inside the house with the green door open. Phones have a narrower door of their own |
+| The cat | hidden by script in a `.wash` band, unless it has `data-no-cat` | One per page, never on top of anything to read or press. What it says stays on the screen and off the links. The footer mentions a cat only when there is one, and says "one more cat" where a picture on the page already has one. `scripts/smoke-cat.cjs` checks all of it |
+| Handwriting | Caveat, around 24px | Only for words a person says or pencils on something. Never for a heading, a label or a button |
+| A shared link | `scripts/build-og-cards.mjs` | The page's own title over its own place and family. Run it when a title, a place or a family changes |
+
+**Loading.** The hill under the title is the first picture a visitor sees, so each page's head fetches it at once. `html.far` holds back the art below the first screen until the visitor moves or the page has settled. Without scripts everything simply loads.
+
+**Leave these plain.** `tools/right-now.html` is for a parent in the middle of a meltdown: no hill, no cat, no paint, no motion, nothing extra to load. Sign-in, checkout and lesson pages have the night at the foot and nothing else to look at.
+
+**Color.** The paint files hold no color of their own: opacity is pigment, and `--pig` supplies the tint, so one file serves every band in both themes. A settled wash is 40% pigment (`--wash`). In the dark theme the moon is up, the lamp is on and the figures are dimmed a little so they sit in the evening.
+
+**Motion.** The sun rises once when the homepage opens. The family arrives once when a page opens. The parent in the window rocks for about five seconds when the footer comes into view, and again when a pointer rests on it. The cat ducks and comes back when pressed. Nothing loops, and with reduced motion everything is simply in place.
+
+**Where the art comes from.** Our own code, `scripts/paint/` (numpy and Pillow): it lays washes on simulated cotton paper, so edges pool, dry brush breaks and glazes deepen the way they do in paint. Repaint one file with `python3 scripts/paint/paint.py <name>`. No image generator, no stock and no stretched copies: add a size in the script instead.
 
 ## Overview
 
@@ -510,8 +542,8 @@ The games on `/arcade` keep their own isolated retro palettes in `arcade.css` an
 - **Don't** add a box-shadow at rest, lift on hover, or use a gradient (The Flat At Rest Rule). The one gradient is the scrim that keeps the homepage close legible over its photograph.
 - **Don't** use clay, ochre or amber at any size larger than an annotation mark, or on a button or heading (The Annotation Scale Rule).
 - **Don't** use research blue for anything that is not a source or evidence (The Research Blue Rule).
-- **Don't** use stock photography, generic smiling families, brain imagery or decorative icons that fill space.
+- **Don't** use stock photography, generated photographs, generic smiling families, brain imagery or decorative icons that fill space.
 - **Don't** stack heavy colored cards; a list is rows under quiet rules.
 - **Don't** use `border-left` or `border-right` as a colored accent stripe on a panel or callout.
-- **Don't** restyle `.site-header` or `.site-footer` outside `chrome.css` and the field-guide layer in `field-guide.css`.
+- **Don't** restyle `.site-header` or `.site-footer` outside `chrome.css`, the field-guide layer in `field-guide.css` and the night in `hill.css`.
 - **Don't** reintroduce a retired value from an earlier system (Geologica, Literata, Besley, amber highlighter, square-only corners).

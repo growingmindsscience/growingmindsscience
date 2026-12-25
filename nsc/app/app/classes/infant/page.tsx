@@ -2,7 +2,6 @@ import Link from "next/link";
 import { requireClassAuth } from "@/lib/auth";
 import { classSalesOpen, hasClassAccess, progressForUser, publishedLessons } from "@/lib/classes.server";
 import { INFANT_COURSE } from "@/lib/classes";
-import { Eyebrow } from "@/components/class-chrome";
 import { ClassOutline, ClassResume } from "@/components/class-outline";
 import { Card, buttonClasses } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
@@ -30,13 +29,12 @@ export default async function InfantClassPage({ searchParams }: {
     <main className="mx-auto flex max-w-3xl flex-col gap-7 px-6 py-10">
       <header>
         <Link href="/app/classes" className="inline-flex min-h-11 items-center text-sm text-ink-muted underline">← My classes</Link>
-        <Eyebrow className="mt-2">Self-paced class · birth to 12 months</Eyebrow>
         <h1 className="mt-2 text-3xl text-ink-deep sm:text-4xl">{INFANT_COURSE.title}</h1>
-        <p className="mt-3 text-ink">Four modules on the first year of development and everyday connection.</p>
+        <p className="mt-3 text-ink">A self-paced class for birth to 12 months. Four modules on the first year of development and everyday connection.</p>
       </header>
       {!owned ? (
         <Card>
-          <h2 className="text-xl font-semibold text-ink-deep">Get lifetime access</h2>
+          <h2 className="text-xl text-ink-deep">Get lifetime access</h2>
           <p className="mt-2 text-sm text-ink">One payment of {INFANT_COURSE.priceDisplay} includes {lessons.length ? `all ${lessonCount(lessons)} lessons` : "every lesson"} and lifetime access. {CLASS_REFUND_POLICY}</p>
           {error === "not-open" && <p role="alert" className="mt-3 text-sm text-coral-deep">Enrollment is not open for this account yet.</p>}
           {error === "checkout-unavailable" && <p role="alert" className="mt-3 text-sm text-coral-deep">Checkout is unavailable right now. Please try again later.</p>}

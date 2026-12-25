@@ -49,7 +49,7 @@ export default async function ActivitiesPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 px-6 py-10">
       <header>
-        <h1 className="text-3xl font-semibold text-ink-deep">
+        <h1 className="text-3xl text-ink-deep">
           Activity Library
         </h1>
         <p className="mt-2 max-w-xl text-ink">
@@ -194,9 +194,8 @@ export default async function ActivitiesPage({
                     </h2>
                     <p className="mt-1 text-[0.9375rem] text-ink-soft">{a.intention}</p>
                     <p className="mt-2 text-xs text-ink-muted">
-                      {a.months_min}–{a.months_max} months ·{" "}
-                      {a.domains.map((d) => DOMAIN_LABEL[d]).join(", ")} ·{" "}
-                      {a.duration_min} min
+                      {a.months_min}–{a.months_max} months, {a.duration_min} min.{" "}
+                      {a.domains.map((d) => DOMAIN_LABEL[d]).join(", ")}.
                     </p>
                   </div>
                   {a.is_free && (

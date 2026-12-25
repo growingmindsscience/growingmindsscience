@@ -259,7 +259,8 @@ function rewriteLanding(calendar) {
     const when = new Date(p.published_at).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "America/New_York" });
     const kind = (spec.link.label || "").replace(/,?\s*link in bio\s*$/i, "").trim();
     const age = spec.age || p.age;
-    const meta = [kind, age && `Ages ${age}`, `Posted ${when}`].filter(Boolean).map(landingText).join(" &middot; ");
+    const about = [kind, age && `ages ${age}`].filter(Boolean).join(", ");
+    const meta = landingText(`${about ? `${about.charAt(0).toUpperCase()}${about.slice(1)}. ` : ""}Posted ${when}.`);
     const src = sourceOf(spec);
     return `        <li class="row row--link fi-item">
           <h3 class="row__name"><a href="${utm(spec.link.url, p.id)}">${landingText(hookOf(spec))}</a></h3>

@@ -28,21 +28,21 @@ export default async function EditClassLesson({ params, searchParams }: {
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-7 px-6 py-10">
       <header>
         <Link href={`/admin/classes?course=${course.slug}`} className="text-sm text-ink-muted underline">← All lessons</Link>
-        <h1 className="mt-5 text-2xl font-semibold text-ink-deep">{lesson.title}</h1>
+        <h1 className="mt-5 text-2xl text-ink-deep">{lesson.title}</h1>
         <p className="mt-1 text-sm text-ink-muted">{course.shortTitle} · {lesson.status} · /{lesson.slug}</p>
       </header>
       {error && <p role="alert" className="rounded-xl bg-rung-glow p-4 text-sm text-danger">{error}</p>}
       {saved && <p role="status" className="rounded-xl bg-sea-glass/40 p-4 text-sm text-ink">Lesson saved.</p>}
 
       <Card>
-        <h2 className="text-lg font-semibold text-ink-deep">Video</h2>
+        <h2 className="text-lg text-ink-deep">Video</h2>
         <p className="mt-2 text-sm text-ink">MP4s upload directly to a private Mux asset. Keep this page open until the upload reaches 100%.</p>
         <div className="mt-5"><ClassUpload lessonId={lesson.id} /></div>
         <p className="mt-4 text-xs text-ink-muted">{lesson.mux_playback_id ? `Signed video ready · ${lesson.duration_seconds ?? "?"} seconds` : "No ready video attached yet."}</p>
       </Card>
 
       <Card>
-        <h2 className="text-lg font-semibold text-ink-deep">Lesson content and publishing</h2>
+        <h2 className="text-lg text-ink-deep">Lesson content and publishing</h2>
         <form action={saveLesson.bind(null, lesson.id)} className="mt-5 flex flex-col gap-5">
           <Field label="Title" htmlFor="title"><Input id="title" name="title" defaultValue={lesson.title} required maxLength={160} /></Field>
           <Field label="Short summary" htmlFor="summary">

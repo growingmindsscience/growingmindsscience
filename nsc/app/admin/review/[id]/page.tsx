@@ -49,7 +49,7 @@ export default async function ReviewItemPage({
         <Link href="/admin" className="text-sm text-ink-muted underline">
           ← Queue
         </Link>
-        <h1 className="mt-1 text-2xl font-semibold text-ink-deep">
+        <h1 className="mt-1 text-2xl text-ink-deep">
           {(item.payload as { title?: string }).title ?? item.id}
         </h1>
         <p className="mt-1 text-sm text-ink-muted">

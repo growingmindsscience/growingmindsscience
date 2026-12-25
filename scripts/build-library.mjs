@@ -38,14 +38,14 @@ const CLASS_META = {
   "family-systems": { href: "/classes/family-systems", title: "Family Systems & Stress", tag: "Available now" },
 };
 const ARTICLE_TITLE = {
-  "serve-and-return": "What “serve and return” actually means",
-  "parents-nervous-system": "When your own nervous system is the variable",
+  "serve-and-return": "What “serve and return” means",
+  "parents-nervous-system": "Your child borrows your calm",
   "milestone-worry": "What to do with milestone worry",
-  "toddler-no": "The toddler “no” is not the war you think it is",
+  "toddler-no": "Why toddlers say no to everything",
   "self-regulation": "Self-regulation, briefly",
   "counting-ladder": "The counting ladder",
   "cliff-at-three": "The cliff at three",
-  "screen-time": "A short, honest take on screen time",
+  "screen-time": "What the research says about screen time",
 };
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -117,7 +117,7 @@ function shell({ title, description, canonical, draft, body, extraHead = "" }) {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
-  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */try{var t=localStorage.getItem('gms-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');</script>
   <title>${esc(title)} | From Little Onward</title>
   <meta name="description" content="${escAttr(description)}" />
   <meta name="theme-color" content="#FFFFFF" />
@@ -130,20 +130,20 @@ function shell({ title, description, canonical, draft, body, extraHead = "" }) {
   <meta property="og:url" content="${canonical}" />
   <meta property="og:title" content="${escAttr(title)} | From Little Onward" />
   <meta property="og:description" content="${escAttr(description)}" />
-  <meta property="og:image" content="${ORIGIN}/assets/flo/site-brand.png" />
+  <meta property="og:image" content="${ORIGIN}/assets/img/og/site-brand.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="${ORIGIN}/assets/flo/site-brand.png" />
+  <meta name="twitter:image" content="${ORIGIN}/assets/img/og/site-brand.jpg" />
 ${extraHead}
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=d83a2ba776" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=de6aec6793" />
-  <link rel="stylesheet" href="/assets/css/article.css?v=dd74789e55" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=8614660123" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=641072f7fb" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=b363ab9b3b" />
+  <link rel="stylesheet" href="/assets/css/article.css?v=774e63195f" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=896edf522a" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
 </head>
 <body class="fg fg--page hub art">
   ${header}
@@ -154,9 +154,9 @@ ${body}
 
   ${footer}
 
-  <script src="/assets/js/chrome.js?v=bbecc68a41"></script>
+  <script src="/assets/js/chrome.js?v=f422f987a7"></script>
   <script src="/assets/js/main.js?v=b5c8e48c2d" defer></script>
-  <script src="/assets/js/home.js?v=1c016151ee" defer></script>
+  <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -266,7 +266,7 @@ ${rows}
       <div class="hub-title__grid">
         <div data-rise>
           <h1 class="hb-display" id="page-heading">Plain answers to common worries</h1>
-          <p class="hb-lead">Calm, research-grounded answers to the questions parents of children 0–5 actually search, grounded in the same developmental science behind our classes and tools.</p>
+          <p class="hb-lead">Answers to the questions parents of children 0–5 search for, based on the same developmental science as our classes and tools.</p>
           <p class="hub-title__fine">${NOTE}</p>
         </div>
       </div>
@@ -280,7 +280,7 @@ ${bands || `        <p>No published answers yet.</p>`}
 
   return shell({
     title: "Plain answers to common worries",
-    description: "Calm, research-grounded answers to the questions parents of 0–5s actually search: talking, walking, tantrums, pointing, potty, screens, and more.",
+    description: "Answers to the questions parents of 0–5s search for: talking, walking, tantrums, pointing, potty, screens, and more.",
     canonical: `${ORIGIN}/answers/`,
     draft,
     body,

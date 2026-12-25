@@ -32,7 +32,8 @@ async function run(browser) {
   assert.equal(page.url(), base);
   await page.click('.start');
   assert.ok(await page.isVisible('.painting.first'));
-  assert.equal(await page.locator('#moment .category').count(), 0, 'no label line above the headline');
+  assert.equal(await page.evaluate(() => document.querySelector('#moment .pitch').firstElementChild.tagName), 'H1');
+  assert.match(await page.innerText('#moment .lede'), /birth to five/);
   assert.deepEqual(await page.locator('.welcome-actions a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['#questions', '/classes/', '/tools/right-now']);
 
   // The classes and their price come straight after the opening.
@@ -117,7 +118,8 @@ async function run(browser) {
       for (const object of [0, 1, 2, 3]) {
         await page.click(`${group} [data-obj="${object}"]`);
         assert.ok(await page.isVisible(`[data-case="${object}${stage}"] .invitation`));
-        assert.equal(await page.locator('[data-effect]:not([hidden])').getAttribute('data-effect'), String(object * 3 + stage));
+        assert.equal(await page.locator('[data-case]:not([hidden])').getAttribute('data-case'), `${object}${stage}`);
+        assert.equal(await page.getAttribute(`${group} [data-obj="${object}"]`, 'aria-pressed'), 'true');
       }
     }
   }
@@ -183,7 +185,8 @@ async function run(browser) {
     assert.ok(total > 1, selector);
     assert.equal(await page.locator(selector + ':visible').count(), total, selector);
   }
-  assert.equal(await page.locator('main button:visible').count(), 0);
+  // The hidden cat belongs to the shared script, so it is the one button that still answers.
+  assert.equal(await page.locator('main button:not(.cat):visible').count(), 0);
   assert.ok(await page.isVisible('#room img'));
   console.log('Passed full reading without the homepage script');
 }

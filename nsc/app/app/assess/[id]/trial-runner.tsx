@@ -146,7 +146,7 @@ export function TrialRunner({
     return (
       <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
         <div className="text-center">
-          <h1 className="text-2xl font-semibold text-ink-deep">Before you start</h1>
+          <h1 className="text-2xl text-ink-deep">Before you start</h1>
         </div>
         <Card>
           <h2 className="mb-3 text-[0.9375rem] font-semibold text-amber-deep">
@@ -226,7 +226,7 @@ export function TrialRunner({
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="text-lg font-semibold text-ink-deep focus:outline-none"
+              className="text-lg text-ink-deep focus:outline-none"
             >
               {headline || "All done. Thank you for playing."}
             </h1>
@@ -360,7 +360,7 @@ export function TrialRunner({
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="text-lg font-semibold text-ink-deep focus:outline-none"
+              className="text-lg text-ink-deep focus:outline-none"
             >
               {pauseHeadline ?? "Good stopping point."}
             </h1>

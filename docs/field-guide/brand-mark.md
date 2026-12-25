@@ -40,4 +40,4 @@ After the rename, the lockups were redrawn to match the site header: "from littl
 
 ## Not done yet
 
-The mark is wired in (PR 122, then PR 129 for the /nsc app): the header and footer lockups, `favicon.svg`, the 32px icon and the touch icon on every page. The site-wide social preview is `assets/img/og/site-brand.png` (PR 187, `scripts/build-site-og-card.mjs`). Still to do: the web manifest.
+The mark is wired in (PR 122, then PR 129 for the /nsc app): the header and footer lockups, `favicon.svg`, the 32px icon and the touch icon on every page. The site-wide social preview is `assets/img/og/site-brand.jpg` (`scripts/build-og-cards.mjs`). Still to do: the web manifest.

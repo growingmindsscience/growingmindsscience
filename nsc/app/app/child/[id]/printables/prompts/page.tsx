@@ -31,7 +31,7 @@ export default async function PromptsSheet({
     <main className="min-h-screen bg-white p-8 text-ink-deep">
       <div className="mx-auto max-w-3xl">
         <div className="mb-6 flex items-center justify-between print:hidden">
-          <h1 className="text-2xl font-semibold">Number-talk cards</h1>
+          <h1 className="text-2xl">Number-talk cards</h1>
           <PrintButton />
         </div>
         <p className="mb-6 text-sm text-ink print:mb-3">

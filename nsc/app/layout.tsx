@@ -23,12 +23,12 @@ const dmSans = DM_Sans({
 });
 
 const THEME_SCRIPT =
-  "try{var t=localStorage.getItem('gms-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}";
+  "var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');";
 
 export const metadata: Metadata = {
   title: `${brand.productName} | ${brand.parentSite}`,
   description:
-    "A parent-run early-math check-in that places your child on the counting ladder, then serves a personalized plan of household games and daily number talk.",
+    "A parent-run early-math check-in that places your child on the counting ladder, then gives you household games and daily number talk to match.",
 };
 
 export default function RootLayout({

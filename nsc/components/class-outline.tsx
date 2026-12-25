@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { type ClassCourseSlug, type ClassLesson, lessonPath } from "@/lib/classes";
 import { classJourney, journeyActionLabel, type JourneyProgressRow } from "@/lib/class-journey";
+import { LessonMarks } from "@/components/lesson-marks";
 import { rowNoun } from "@/lib/class-parts";
 import { Card, LinkButton } from "@/components/ui";
 import { sitePath } from "@/lib/site";
@@ -27,14 +28,8 @@ export function ClassResume({ lessons, progress, courseSlug, modules }: {
   const { next, total, complete } = journey;
   if (journey.status === "empty") return null;
   const progressLine = (
-    <div className="mt-5 flex items-center gap-3">
-      <div
-        role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={complete}
-        aria-label="Class progress"
-        className="h-1.5 flex-1 overflow-hidden rounded-sm bg-tint"
-      >
-        <div className="h-full rounded-sm bg-teal" style={{ width: `${Math.round((complete / total) * 100)}%` }} />
-      </div>
+    <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <LessonMarks complete={complete} total={total} label="Class progress" />
       <p className="shrink-0 text-sm text-ink-muted">{complete} of {total} {rowNoun(lessons)} done</p>
     </div>
   );
@@ -62,7 +57,7 @@ export function ClassResume({ lessons, progress, courseSlug, modules }: {
       <h2 className="mt-1 text-xl text-ink-deep">{next.title}</h2>
       <p className="mt-1 text-sm text-ink-soft">
         Module {next.module_number}: {modules[next.module_number - 1]}
-        {timing ? ` · ${timing}` : ""}
+        {timing ? ` (${timing})` : ""}
       </p>
       <LinkButton href={lessonPath(next.slug, courseSlug)} className="mt-4 w-full sm:w-auto">
         {journeyActionLabel(journey)}
@@ -104,9 +99,9 @@ function ModuleIndex({ modules, lessons, byLesson, journey }: {
                 className={`flex min-h-11 w-full flex-col justify-center border-l-2 py-1.5 pl-3 pr-2 transition-colors hover:bg-tint/60 ${here ? "border-teal bg-tint/40" : "border-line"}`}
               >
                 <span className="text-sm leading-snug text-ink-muted">
-                  Module {group.number}
-                  {here && <span className="font-semibold text-teal"> · {hereLabel}</span>}
-                  {done && <span className="font-semibold text-teal"> · <span aria-hidden="true">✓ </span>Done</span>}
+                  Module {group.number}{here || done ? "," : ""}
+                  {here && <span className="font-semibold text-teal"> {hereLabel.toLowerCase()}</span>}
+                  {done && <span className="font-semibold text-teal"> <span aria-hidden="true">✓ </span>done</span>}
                 </span>
                 <span className="text-sm font-semibold leading-snug text-ink-deep underline decoration-field-line underline-offset-4 [text-wrap:pretty]">{group.title}</span>
               </a>

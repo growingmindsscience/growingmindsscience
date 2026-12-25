@@ -4,9 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
-  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */try{var t=localStorage.getItem('gms-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
+  /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/mailbox'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
   <title>Evidence-Graded Claims Library | From Little Onward</title>
-  <meta name="description" content="Parenting claims stated the way parents say them, graded on evidence strength and scientific consensus, with sources on every page." />
+  <meta name="description" content="Things parents hear all the time, graded on how strong the evidence is and how much researchers agree. Every page lists its sources." />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />
 
@@ -18,21 +19,25 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.fromlittleonward.com/claims/" />
   <meta property="og:title" content="Evidence-Graded Claims Library | From Little Onward" />
-  <meta property="og:description" content="Parenting claims stated the way parents say them, graded on evidence strength and scientific consensus, with sources on every page." />
-  <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/claims-library.png" />
+  <meta property="og:description" content="Things parents hear all the time, graded on how strong the evidence is and how much researchers agree. Every page lists its sources." />
+  <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/claims-library.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Evidence-Graded Claims Library. A painted hill with a family on it." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/og/claims-library.png" />
+  <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/og/claims-library.jpg" />
 
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=d83a2ba776" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=de6aec6793" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=641072f7fb" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=b363ab9b3b" />
   <link rel="stylesheet" href="/assets/css/claims.css?v=0d7ec4d9d3" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=8614660123" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=896edf522a" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=cc182ea337" />
 </head>
 <body class="fg fg--page hub claims">
   <!-- header:start -->
@@ -55,7 +60,7 @@
               <summary class="nav__link nav__summary">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
                 <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">A calm, research-grounded answer to a parenting question.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
                   <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
                   <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
                   <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication Snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
@@ -81,14 +86,14 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hub-title">
+    <section class="hub-title on-hill">
       <div class="hb-container hub-title__grid">
         <div data-rise>
           <h1 class="hb-display">Parenting claims, graded</h1>
-          <p class="hb-lead"><b>Clear about what&rsquo;s known. Honest about what&rsquo;s not.</b> The internet states every parenting claim with the same confidence. The research does not. Each claim here is stated the way a parent would say it, then graded on two axes: how strong the evidence actually is, and how united the field actually is.</p>
-          <p class="hub-title__fine">Free &middot; Evidence-graded &middot; 9 claims and growing</p>
+          <p class="hb-lead">The internet states every parenting claim with the same confidence. The research doesn&rsquo;t. Here, each claim is worded the way a parent would say it, then graded on two things: how strong the evidence is, and how much researchers agree.</p>
+          <p class="hub-title__fine">9 claims so far, all free to read.</p>
         </div>
-        <nav class="cl-glance" aria-labelledby="glance-h" data-rise style="--i:1">
+        <nav class="cl-glance patch" aria-labelledby="glance-h" data-rise style="--i:1">
           <h2 class="cl-glance__title" id="glance-h">By evidence strength</h2>
           <ol class="cl-glance__list">
             <li><a href="#strong"><span class="cl-glance__name">Strong evidence</span> <span class="cl-glance__n">2</span></a></li>
@@ -100,6 +105,7 @@
           <p class="cl-glance__more"><a href="#how-claims-get-graded">How claims get graded</a></p>
         </nav>
       </div>
+      <div class="horizon horizon--mailbox" aria-hidden="true"><span class="horizon__who" style="--tall:145px"><img src="/assets/flo/hill/point.webp" alt="" width="333" height="290" decoding="async"></span></div>
     </section>
     <div class="cl-body cl-body--hub">
       <div class="hb-container">
@@ -112,14 +118,14 @@
             <div class="row row--link">
               <div>
                 <h3 class="row__name"><a href="/claims/talking-to-baby">&ldquo;Talking to my baby, even before they can respond, builds their language.&rdquo;</a></h3>
-                <p class="row__meta">Scientific consensus <span aria-hidden="true">&middot;</span> Language</p>
+                <p class="row__meta">Scientific consensus</p>
               </div>
               <p class="row__desc">Yes. Talking with your baby builds language, and back-and-forth exchanges look especially important.</p>
             </div>
             <div class="row row--link">
               <div>
                 <h3 class="row__name"><a href="/claims/shared-reading">&ldquo;Reading to my toddler actually changes their language development.&rdquo;</a></h3>
-                <p class="row__meta">Scientific consensus <span aria-hidden="true">&middot;</span> Language</p>
+                <p class="row__meta">Scientific consensus</p>
               </div>
               <p class="row__desc">Yes. Reading together builds language, and reading interactively, with questions and pauses, can add to the benefit.</p>
             </div>
@@ -134,14 +140,14 @@
             <div class="row row--link">
               <div>
                 <h3 class="row__name"><a href="/claims/tummy-time">&ldquo;Tummy time actually matters for my baby’s development.&rdquo;</a></h3>
-                <p class="row__meta">Scientific consensus <span aria-hidden="true">&middot;</span> Milestones</p>
+                <p class="row__meta">Scientific consensus</p>
               </div>
               <p class="row__desc">Yes: awake tummy time is linked to better motor development; the head-shape evidence is mixed.</p>
             </div>
             <div class="row row--link">
               <div>
                 <h3 class="row__name"><a href="/claims/screen-time-language">&ldquo;Screen time is harming my toddler’s language development.&rdquo;</a></h3>
-                <p class="row__meta">Majority view <span aria-hidden="true">&middot;</span> Screens</p>
+                <p class="row__meta">Majority view</p>
               </div>
               <p class="row__desc">Heavy, passive, background screen use is linked to less language input; the dose and the type matter more than the screen.</p>
             </div>
@@ -156,7 +162,7 @@
             <div class="row row--link">
               <div>
                 <h3 class="row__name"><a href="/claims/baby-led-weaning">&ldquo;Baby-led weaning is better than spoon-feeding purées.&rdquo;</a></h3>
-                <p class="row__meta">Majority view <span aria-hidden="true">&middot;</span> Feeding</p>
+                <p class="row__meta">Majority view</p>
               </div>
               <p class="row__desc">A reasonable option, not a clearly better one; the few trials so far show mixed results on growth.</p>
             </div>
@@ -171,7 +177,7 @@
             <div class="row row--link">
               <div>
                 <h3 class="row__name"><a href="/claims/pacifiers-speech">&ldquo;Pacifier use will delay my child’s speech.&rdquo;</a></h3>
-                <p class="row__meta">Majority view <span aria-hidden="true">&middot;</span> Language</p>
+                <p class="row__meta">Majority view</p>
               </div>
               <p class="row__desc">There is not enough evidence that ordinary pacifier use delays speech; the clearer tradeoffs are ear infections and, with long use, teeth.</p>
             </div>
@@ -186,21 +192,21 @@
             <div class="row row--link">
               <div>
                 <h3 class="row__name"><a href="/claims/bilingual-confusion">&ldquo;Hearing two languages will confuse my baby and delay their speech.&rdquo;</a></h3>
-                <p class="row__meta">Scientific consensus <span aria-hidden="true">&middot;</span> Language</p>
+                <p class="row__meta">Scientific consensus</p>
               </div>
               <p class="row__desc">Bilingual children babble on time, and their vocabulary is on track when you count both languages.</p>
             </div>
             <div class="row row--link">
               <div>
                 <h3 class="row__name"><a href="/claims/baby-walkers">&ldquo;A baby walker will help my baby learn to walk sooner.&rdquo;</a></h3>
-                <p class="row__meta">Scientific consensus <span aria-hidden="true">&middot;</span> Products &amp; gear</p>
+                <p class="row__meta">Scientific consensus</p>
               </div>
               <p class="row__desc">Walkers don’t help babies walk sooner, and the injury record led the AAP to call for a ban.</p>
             </div>
             <div class="row row--link">
               <div>
                 <h3 class="row__name"><a href="/claims/teething-fever">&ldquo;Teething causes fevers.&rdquo;</a></h3>
-                <p class="row__meta">Majority view <span aria-hidden="true">&middot;</span> Milestones</p>
+                <p class="row__meta">Majority view</p>
               </div>
               <p class="row__desc">Teething can nudge temperature up slightly; a real fever should not be blamed on teeth.</p>
             </div>
@@ -208,14 +214,14 @@
         </section>
       </div>
     </div>
-    <section class="hub-sec hub-sec--mist cl-method-sec" id="how-claims-get-graded" aria-labelledby="method-h">
+    <section class="hub-sec hub-sec--mist cl-method-sec wash wash--night" id="how-claims-get-graded" aria-labelledby="method-h">
       <div class="hb-container hub-split">
         <div class="hub-split__head" data-rise>
           <h2 id="method-h">How claims get graded</h2>
-          <p>Two questions, asked of every claim, and the same honesty rules for all of them.</p>
+          <p>Every claim gets the same two questions, and the same rules.</p>
         </div>
         <div class="cl-method" data-rise style="--i:1">
-          <p>Every claim is graded on two independent axes. <strong>What the research says</strong> (evidence strength) asks: how good is the research behind the claim as parents actually state it, and does it point for or against? Randomized trials and meta-analyses outrank single observational studies, which outrank expert opinion. <strong>How settled it is</strong> (consensus) asks a different question: where does the field actually sit? A claim can rest on limited evidence while researchers still broadly agree, and both facts belong on the label.</p>
+          <p>Every claim is graded on two independent axes. <strong>What the research says</strong> (evidence strength) asks: how good is the research behind the claim as parents state it, and does it point for or against? Randomized trials and meta-analyses outrank single observational studies, which outrank expert opinion. <strong>How settled it is</strong> (consensus) asks a different question: how much do researchers agree? A claim can rest on limited evidence while researchers still broadly agree, and both facts belong on the label.</p>
           <figure class="cl-key" aria-labelledby="key-cap">
             <div class="cl-key__axis cl-key__axis--5">
               <p class="cl-key__name">What the research says</p>
@@ -238,7 +244,7 @@
             </div>
             <figcaption id="key-cap">The two scales, from evidence against to strong evidence and from a fringe position to scientific consensus. Each claim page fills in its own step on both. A low step on the first scale means the research points against the claim, not that the research is weak.</figcaption>
           </figure>
-          <p>Every empirical statement in a summary is tied to the sources listed on its page, and an automated check enforces the honesty rules: claims below strong evidence cannot use proof-language, and claims with limited or insufficient evidence must say so in plain words. The check runs on every update to this site; a summary that overclaims cannot ship.</p>
+          <p>Every empirical statement in a summary is tied to the sources listed on its page, and an automated check enforces the honesty rules: claims below strong evidence cannot use proof-language, and claims with limited or insufficient evidence must say so in plain words. The check runs on every update to this site, and a summary that overclaims doesn’t get published.</p>
           <p>The grades are educational summaries of published research, not medical advice, and they can change; each page shows when it was last reviewed.</p>
           <p class="cl-note">Educational summaries of published research, not medical advice. Grades reflect the cited literature at the review date shown on each page.</p>
         </div>
@@ -248,7 +254,7 @@
       <div class="hb-container">
         <div data-rise>
           <h2 class="hb-display" id="close-heading">Heard a claim that isn&rsquo;t here yet?</h2>
-          <p>Ask the research answers parenting questions with developmental science, not judgment and not generic advice.</p>
+          <p>Try Ask the research. It answers parenting questions from a research library.</p>
         </div>
         <div class="hub-close__act" data-rise style="--i:1">
           <a class="hb-btn hb-btn--paper" href="/tools/ask-the-research">Ask the research</a>
@@ -264,7 +270,9 @@
       <div class="site-footer__brand">
         <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
         <p class="site-footer__line">Every grown-up starts little.</p>
-        <p class="site-footer__tag">Science-backed parent education, open to any parent who seeks it.</p>
+        <p class="site-footer__tag">Child development classes and free tools for anyone raising a child from birth to five.</p>
+        <p class="site-footer__note">Up with a baby at 3 a.m.? <a href="/tools/right-now">Start here</a>.</p>
+        <p class="site-footer__note site-footer__cat" hidden>There&rsquo;s a cat hiding on this page. See who spots it first, you or your child.</p>
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
@@ -273,7 +281,7 @@
             <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
             <li><a href="/classes/toddlerhood">Toddler years</a></li>
             <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">Family systems</a></li>
+            <li><a href="/classes/family-systems">The whole family</a></li>
             <li><a href="/pricing">Pricing</a></li>
           </ul>
         </div>
@@ -285,7 +293,7 @@
             <li><a href="/milestones">Milestone tracker</a></li>
             <li><a href="/claims/">Claims library</a></li>
             <li><a href="/tools/communication-snapshot">Communication Snapshot</a></li>
-            <li><a href="/nsc">Tallykin</a></li>
+            <li><a href="/nsc">Tallykin, for counting</a></li>
             <li><a href="/tools/">All tools and guides</a></li>
           </ul>
         </div>
@@ -303,26 +311,26 @@
           <h2 class="site-footer__heading">Elsewhere</h2>
           <ul class="footer-list">
             <li><a href="https://www.instagram.com/fromlittleonward/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade</a></li>
+            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
     </div>
+    <div class="night" aria-hidden="true"><i class="night__window"></i></div>
     <div class="container site-footer__close">
-      <p class="site-footer__wordmark" aria-hidden="true">From Little <em>Onward</em></p>
       <div class="footer-bottom">
         <p>&copy; <span data-year>2026</span> From Little Onward</p><!-- TODO legal: confirm entity name and structure with attorney -->
-        <p><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms of use</a> &middot; <a href="/terms-of-sale/">Terms of sale</a></p>
+        <p class="footer-legal"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of use</a> <a href="/terms-of-sale/">Terms of sale</a></p>
         <p>Educational content only. Not medical or psychological advice.</p>
       </div>
     </div>
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=bbecc68a41"></script>
+  <script src="/assets/js/chrome.js?v=f422f987a7"></script>
 
   <script src="/assets/js/main.js?v=b5c8e48c2d" defer></script>
-  <script src="/assets/js/home.js?v=1c016151ee" defer></script>
+  <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

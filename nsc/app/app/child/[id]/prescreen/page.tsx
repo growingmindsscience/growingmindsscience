@@ -41,7 +41,7 @@ export default async function PrescreenPage({
     return (
       <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
         <div className="text-center">
-          <h1 className="text-2xl font-semibold text-ink-deep">
+          <h1 className="text-2xl text-ink-deep">
             No check-in needed yet
           </h1>
         </div>
@@ -70,7 +70,7 @@ export default async function PrescreenPage({
     return (
       <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
         <div className="text-center">
-          <h1 className="text-2xl font-semibold text-ink-deep">
+          <h1 className="text-2xl text-ink-deep">
             Built for ages two to five
           </h1>
         </div>
@@ -128,7 +128,7 @@ export default async function PrescreenPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
       <div className="text-center">
-        <h1 className="text-2xl font-semibold text-ink-deep">One quick question</h1>
+        <h1 className="text-2xl text-ink-deep">One quick question</h1>
         <p className="mt-2 text-sm text-ink-muted">
           So the game uses the number words {child.nickname} knows best.
         </p>

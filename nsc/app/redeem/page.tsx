@@ -18,7 +18,7 @@ export default async function RedeemPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-6 py-12">
       <div className="text-center">
-        <h1 className="text-3xl font-semibold text-ink-deep">
+        <h1 className="text-3xl text-ink-deep">
           Redeem your gift
         </h1>
         <p className="mt-1 text-[0.9375rem] font-semibold text-amber-deep">
@@ -50,8 +50,8 @@ export default async function RedeemPage({
       ) : (
         <Card className="text-center">
           <p className="text-ink">
-            First, sign in or create a free account for your child &mdash; the
-            gift unlocks on that account, yours for good.
+            First, sign in or create a free account for your child. The
+            gift unlocks on that account, and it&rsquo;s yours for good.
           </p>
           <div className="mt-4 flex justify-center gap-3">
             <Link

@@ -4,9 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
-  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */try{var t=localStorage.getItem('gms-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
+  /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/house'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
   <title>About | From Little Onward</title>
-  <meta name="description" content="Science-backed parent education, open to any parent who seeks it. Founded by Matthew McArthur, child development specialist and parent coach." />
+  <meta name="description" content="From Little Onward was started by Matthew McArthur, a child development specialist and parent coach who has worked with more than 100 families in early intervention." />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />
 
@@ -18,7 +19,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.fromlittleonward.com/about/" />
   <meta property="og:title" content="About | From Little Onward" />
-  <meta property="og:description" content="Science-backed parent education, open to any parent who seeks it. Founded by Matthew McArthur, child development specialist and parent coach." />
+  <meta property="og:description" content="From Little Onward was started by Matthew McArthur, a child development specialist and parent coach who has worked with more than 100 families in early intervention." />
   <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/matthew-photo.jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/matthew-photo.jpeg" />
@@ -61,7 +62,7 @@
         "@type": "Organization",
         "name": "From Little Onward",
         "url": "https://www.fromlittleonward.com",
-        "description": "Science-backed parent education, open to any parent who seeks it."
+        "description": "Child development classes and free tools for anyone raising a child from birth to five."
       }
     },
     {
@@ -75,11 +76,12 @@
   ]
   </script>
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=27d30a5c46" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=d83a2ba776" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=de6aec6793" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=eacaf2a72e" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=8614660123" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=641072f7fb" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=b363ab9b3b" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=896edf522a" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=cc182ea337" />
 </head>
 <body class="fg fg--page hub">
   <!-- header:start -->
@@ -102,7 +104,7 @@
               <summary class="nav__link nav__summary">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
                 <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">A calm, research-grounded answer to a parenting question.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
                   <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
                   <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
                   <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication Snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
@@ -129,26 +131,26 @@
 <!-- header:end -->
 
   <main id="main" tabindex="-1">
-    <section class="hb-container hub-title" aria-labelledby="page-heading">
+    <section class="hb-container hub-title on-hill" aria-labelledby="page-heading">
       <div class="hub-title__grid">
         <div>
-          <h1 class="hb-display" id="page-heading">Mental models, not scripts.</h1>
-          <p class="hb-lead" data-rise style="--i:1">Working with more than 100 families in early intervention, Matthew saw a pattern: when parents understood what was happening developmentally, hard moments made more sense, and they had more ideas for what to try next.</p>
+          <h1 class="hb-display" id="page-heading">Why I started From Little Onward</h1>
+          <p class="hb-lead" data-rise style="--i:1">I coached more than 100 families in early intervention, and I kept seeing the same thing. When parents understood what was happening developmentally, hard moments made more sense, and they had more ideas for what to try next.</p>
         </div>
         <figure class="hub-photo" data-rise style="--i:2"><img src="/assets/img/site/matthew-reading-1000.jpg" srcset="/assets/img/site/matthew-reading-1000.jpg 1000w, /assets/img/site/matthew-reading.jpg 2000w" sizes="(min-width: 901px) 46vw, 100vw" width="2000" height="1500" alt="Matthew McArthur sits on a rug reading a board book with three young children; one toddler reaches for the page he is pointing to." fetchpriority="high" decoding="async" /></figure>
       </div>
+      <div class="horizon horizon--on" aria-hidden="true"><span class="horizon__who" style="--tall:200px"><img src="/assets/flo/hill/walk.webp" alt="" width="346" height="420" decoding="async"></span></div>
     </section>
 
-    <section class="hub-sec hub-sec--white" aria-labelledby="why-heading">
+    <section class="hub-sec hub-sec--white wash wash--ground" aria-labelledby="why-heading">
       <div class="hb-container hub-split">
         <div class="hub-split__head" data-rise>
-          <h2 class="hb-display" id="why-heading">Parents don&rsquo;t need more pressure.</h2>
-          <p>They need better explanations.</p>
+          <h2 class="hb-display" id="why-heading">What parents are usually told</h2>
         </div>
         <div class="bio__text" data-rise style="--i:1">
-          <p class="hb-lead bio__lead">Most parenting content is either rigid scripts, vague slogans, or a single personal philosophy with very strong opinions. Meanwhile, the actual research on early development is rich, careful, and full of things that would help parents, but it sits inside academic papers most parents never see.</p>
-          <p>From Little Onward is the bridge. It translates developmental science into classes and tools that respect parents as adults, recognize how exhausting early childhood is, and stay calm about uncertainty when uncertainty is honest.</p>
-          <p>It exists to make high-quality, science-backed parent education accessible to any parent who seeks it, not only those who can enroll in a graduate program or pay for a specialist. The reason reaches past any one hard afternoon. Children build the adults they become one ordinary day at a time, and understanding that work makes it lighter to carry.</p>
+          <p class="hb-lead bio__lead">Most parenting content is a rigid script, a slogan, or one person&rsquo;s philosophy with very strong opinions. Meanwhile, the research on early development is full of things that would help parents, but it sits inside academic papers most parents never see.</p>
+          <p>So I started From Little Onward. I take that research and turn it into classes and tools you can use at home. When the evidence is thin, or researchers disagree, I say so.</p>
+          <p>You shouldn&rsquo;t have to enroll in a graduate program or pay for a specialist to understand your own child. That&rsquo;s why the guides and tools are free.</p>
         </div>
       </div>
     </section>
@@ -163,9 +165,9 @@
             <li><b>UCLA</b><span>B.A. in Psychology</span></li>
             <li><b>SDSU</b><span>M.A. in Developmental Psychology</span></li>
           </ul>
-          <p>At San Diego State University, Matthew studied how parent stress, changes to the home, screen time, and back-and-forth interaction shape language and cognitive development from 6 months to 5 years, after working with developmental researchers at UCLA during the pandemic. With Dr. Margaret Friend, a professor at SDSU for more than 25 years who runs its Infant and Child Development Lab, he wrote &ldquo;Why Early Chatter Matters: The Role of Language in Shaping Futures&rdquo; for Frontiers for Young Minds, a journal written for families and reviewed by young readers.</p>
-          <p>That work includes two years in state-funded early intervention, coaching families with children under 3 who were experiencing delays, more than 100 families in all.</p>
-          <p>He is now a JD candidate at Boston University, working on education reform and child policy to win more resources for families with young children.</p>
+          <p>At San Diego State University, I studied how parent stress, changes to the home, screen time, and back-and-forth interaction shape language and cognitive development from 6 months to 5 years, after working with developmental researchers at UCLA during the pandemic. With Dr. Margaret Friend, a professor at SDSU for more than 25 years who runs its Infant and Child Development Lab, I wrote &ldquo;Why Early Chatter Matters: The Role of Language in Shaping Futures&rdquo; for Frontiers for Young Minds, a journal written for families and reviewed by young readers.</p>
+          <p>I also spent two years in state-funded early intervention, coaching more than 100 families whose children were under 3 and experiencing delays.</p>
+          <p>I&rsquo;m now a JD candidate at Boston University, working on education reform and child policy to win more resources for families with young children.</p>
           <div class="bio__src">
           <div class="hub-src">
             <h3 class="hub-src__title">Published</h3>
@@ -180,15 +182,15 @@
     </section>
 
     <!-- quotes:about:start -->
-    <section class="hb-section pq" aria-labelledby="pq-heading">
+    <section class="hb-section pq wash wash--dawn" aria-labelledby="pq-heading">
       <div class="hb-container">
-        <h2 class="hb-display hb-display--m" id="pq-heading">From families Matthew has worked with</h2>
-        <p class="pq__intro">Shared with the families’ written permission. Each one worked with Matthew in person.</p>
+        <h2 class="hb-display hb-display--m" id="pq-heading">From families I’ve worked with</h2>
+        <p class="pq__intro">Shared with the families’ written permission. Each of them worked with me in person.</p>
         <ul class="pq__list">
-          <li class="pq__li"><figure class="pq__item"><p class="pq__pull" aria-hidden="true">My child was completely fine with it</p><blockquote class="pq__text"><p>Before, my toddler would just take off in parking lots. But using the boundaries we practiced, calmly explaining, ‘You’re going to hold my hand and we’re going to walk, we’re not running here,’ <span class="pq__mark">my child was completely fine with it</span>. I definitely see improvement in how my child understands expectations and responds to direction.</p></blockquote><figcaption class="pq__who"><span class="pq__role">Parent of a toddler</span><span class="pq__ctx">In-home coaching</span></figcaption></figure></li>
-          <li class="pq__li"><figure class="pq__item"><p class="pq__pull" aria-hidden="true">Built confidence so fast</p><blockquote class="pq__text"><p>Stepping back and letting my child do things independently, rather than stepping in and over-helping, <span class="pq__mark">built confidence so fast</span>. My toddler insists on using the spoon alone now, and watching those fine motor skills take off has been amazing.</p></blockquote><figcaption class="pq__who"><span class="pq__role">Parent of a toddler</span><span class="pq__ctx">In-home coaching</span></figcaption></figure></li>
-          <li class="pq__li"><figure class="pq__item"><p class="pq__pull" aria-hidden="true">Gave my baby so much security</p><blockquote class="pq__text"><p>I was worried starting new milestones would cause a regression, but having that structured scaffolding <span class="pq__mark">gave my baby so much security</span>. There’s incredible eye contact, social babbling, and thriving around other children.</p></blockquote><figcaption class="pq__who"><span class="pq__role">Parent of a baby</span><span class="pq__ctx">In-person infant class</span></figcaption></figure></li>
-          <li class="pq__li"><figure class="pq__item"><p class="pq__pull" aria-hidden="true">Learning that the world is a safe place to try</p><blockquote class="pq__text"><p>With my older child, I was much more of a helicopter parent. Through this guidance, I learned to let my toddler explore, test limits, and figure things out naturally without constantly saying ‘no.’ My child is curious, confident, and <span class="pq__mark">learning that the world is a safe place to try</span>.</p></blockquote><figcaption class="pq__who"><span class="pq__role">Parent of a toddler</span><span class="pq__ctx">In-home coaching</span></figcaption></figure></li>
+          <li class="pq__li"><figure class="pq__item"><blockquote class="pq__text"><p>Before, my toddler would just take off in parking lots. But using the boundaries we practiced, calmly explaining, ‘You’re going to hold my hand and we’re going to walk, we’re not running here,’ my child was completely fine with it. I definitely see improvement in how my child understands expectations and responds to direction.</p></blockquote><figcaption class="pq__who"><span class="pq__role">Parent of a toddler</span><span class="pq__ctx">In-home coaching</span></figcaption></figure></li>
+          <li class="pq__li"><figure class="pq__item"><blockquote class="pq__text"><p>Stepping back and letting my child do things independently, rather than stepping in and over-helping, built confidence so fast. My toddler insists on using the spoon alone now, and watching those fine motor skills take off has been amazing.</p></blockquote><figcaption class="pq__who"><span class="pq__role">Parent of a toddler</span><span class="pq__ctx">In-home coaching</span></figcaption></figure></li>
+          <li class="pq__li"><figure class="pq__item"><blockquote class="pq__text"><p>I was worried starting new milestones would cause a regression, but having that structured scaffolding gave my baby so much security. There’s incredible eye contact, social babbling, and thriving around other children.</p></blockquote><figcaption class="pq__who"><span class="pq__role">Parent of a baby</span><span class="pq__ctx">In-person infant class</span></figcaption></figure></li>
+          <li class="pq__li"><figure class="pq__item"><blockquote class="pq__text"><p>With my older child, I was much more of a helicopter parent. Through this guidance, I learned to let my toddler explore, test limits, and figure things out naturally without constantly saying ‘no.’ My child is curious, confident, and learning that the world is a safe place to try.</p></blockquote><figcaption class="pq__who"><span class="pq__role">Parent of a toddler</span><span class="pq__ctx">In-home coaching</span></figcaption></figure></li>
         </ul>
       </div>
     </section>
@@ -197,30 +199,30 @@
     <section class="hub-sec hub-sec--white" id="mental-model" aria-labelledby="model-heading">
       <div class="hb-container hub-split">
         <div class="hub-split__head" data-rise>
-          <h2 class="hb-display" id="model-heading">A mental model at work</h2>
-          <p>A script tells you what to say. A model tells you what might be happening, so you can still respond when the script runs out.</p>
-          <div class="hb-actions hub-split__act"><a class="hb-btn hb-btn--quiet" href="/lens/leaving-the-playground">Walk through the full Lens</a></div>
+          <h2 class="hb-display" id="model-heading">An example: leaving the playground</h2>
+          <p>I&rsquo;d rather explain why something happens than hand you a line to repeat. If you know the why, you can work out what to say on a day nobody wrote a script for.</p>
+          <div class="hb-actions hub-split__act"><a class="hb-btn hb-btn--quiet" href="/lens/leaving-the-playground">Walk through this moment</a></div>
         </div>
         <figure class="hb-fig model" data-rise style="--i:1" aria-labelledby="model-cap">
-          <div class="hb-fig__plate model__plate">
-            <picture class="model__photo"><source type="image/webp" srcset="/assets/img/site/lens-2-time-to-go-640.webp 640w, /assets/img/site/lens-2-time-to-go-1122.webp 1122w" sizes="(min-width: 1000px) 20vw, (min-width: 861px) 52vw, (min-width: 600px) 33vw, 83vw" /><img src="/assets/img/site/lens-2-time-to-go-640.jpg" width="640" height="800" alt="At the foot of the slide, the parent crouches beside the toddler with one hand open and low; the toddler stands with hands in pockets, looking away." loading="lazy" decoding="async" /></picture>
+          <div class="hb-fig__plate model__plate patch">
+            <span class="model__photo"><img src="/assets/flo/hill/playground-park-560.webp" srcset="/assets/flo/hill/playground-park-560.webp 560w, /assets/flo/hill/playground-park.webp 1000w" sizes="(min-width: 1000px) 20vw, (min-width: 861px) 52vw, (min-width: 600px) 33vw, 83vw" width="1000" height="1250" alt="A toddler stands with one hand on the slide and a wobbly face; a parent crouches facing them with one hand held out low." loading="lazy" decoding="async" /></span>
             <ol class="model__steps">
               <li>
-                <h3 class="model__step"><span class="model__n" aria-hidden="true">1</span> Observe</h3>
-                <p>A happy child, absorbed in play. An announcement: &ldquo;Time to go.&rdquo; Then a run back to the slide.</p>
+                <h3 class="model__step">What you see</h3>
+                <p>Your child is happily playing. You say, &ldquo;Time to go.&rdquo; They run back to the slide.</p>
               </li>
               <li>
-                <h3 class="model__step"><span class="model__n" aria-hidden="true">2</span> Understand</h3>
-                <p>Switching rules, from &ldquo;play&rdquo; to &ldquo;go&rdquo;, is hard at three. The brakes arrive last: stopping an action under way develops slowly.</p>
+                <h3 class="model__step">What may be happening</h3>
+                <p>Switching rules, from &ldquo;play&rdquo; to &ldquo;go,&rdquo; is hard at three. Stopping an action that&rsquo;s already under way is a skill that develops slowly.</p>
                 <p class="model__ev">Well established. Zelazo, 2006; Diamond, 2013.</p>
               </li>
               <li>
-                <h3 class="model__step"><span class="model__n" aria-hidden="true">3</span> Respond</h3>
-                <p>Say what is next before the end: &ldquo;Two more slides, then we go home for lunch.&rdquo;</p>
+                <h3 class="model__step">What you could say</h3>
+                <p>Say what&rsquo;s next before the end. &ldquo;Two more slides, then we go home for lunch.&rdquo;</p>
               </li>
               <li>
-                <h3 class="model__step"><span class="model__n" aria-hidden="true">4</span> Reflect</h3>
-                <p>Next time, notice what came just before.</p>
+                <h3 class="model__step">For next time</h3>
+                <p>Notice what came just before.</p>
               </li>
             </ol>
           </div>
@@ -230,18 +232,18 @@
       </div>
     </section>
 
-    <section class="hub-sec hub-sec--mist" id="how-we-teach" aria-labelledby="teach-heading">
+    <section class="hub-sec hub-sec--mist wash wash--late wash--night" id="how-we-teach" aria-labelledby="teach-heading">
       <div class="hb-container hub-split">
         <div class="hub-split__head" data-rise>
-          <h2 class="hb-display" id="teach-heading">How we teach</h2>
-          <p>Clear about what&rsquo;s known. Honest about what&rsquo;s not.</p>
+          <h2 class="hb-display" id="teach-heading">How I teach</h2>
+          <p>These are the rules I hold myself to.</p>
         </div>
         <div class="principles" data-rise style="--i:1">
-          <div><h3>Translate the research, don&rsquo;t replace it</h3><p>Honest about what the evidence is and isn&rsquo;t.</p></div>
-          <div><h3>Respect the parent</h3><p>Parents are adults, already trying hard and capable of nuance.</p></div>
-          <div><h3>Mental models over scripts</h3><p>Mental models travel; scripts don&rsquo;t. <a href="#mental-model">See one at work</a>.</p></div>
-          <div><h3>Calm by default</h3><p>No urgency manufactured for engagement, and no shame.</p></div>
-          <div><h3>Built for ordinary days</h3><p>Every recommendation has to work on a normal weekday.</p></div>
+          <div><h3>Say what the evidence shows</h3><p>And say so when there isn&rsquo;t much of it.</p></div>
+          <div><h3>Respect the parent</h3><p>You&rsquo;re already trying hard, and you can handle a complicated answer.</p></div>
+          <div><h3>Explain the why</h3><p>You can use a reason in a new situation. That&rsquo;s harder with a script. <a href="#mental-model">See the example</a>.</p></div>
+          <div><h3>No pressure</h3><p>I don&rsquo;t use false urgency to keep you clicking, and I don&rsquo;t shame parents.</p></div>
+          <div><h3>Keep it doable</h3><p>Every suggestion has to work on a normal weekday.</p></div>
         </div>
       </div>
     </section>
@@ -249,8 +251,8 @@
     <section class="hub-sec hub-close" aria-labelledby="close-heading">
       <div class="hb-container">
         <div data-rise>
-          <h2 class="hb-display" id="close-heading">Start with the window you&rsquo;re in.</h2>
-          <p>Each class is $49, all four are $159, and the three age classes are $119, self-paced with lifetime access. The tools, articles, milestone tracker, and five AI questions a day are free, with no account and no card.</p>
+          <h2 class="hb-display" id="close-heading">Start with your child&rsquo;s age</h2>
+          <p>Each class is $49. The three age classes together are $119, and all four are $159. They&rsquo;re self-paced, with lifetime access. The tools, articles, milestone tracker and five AI questions a day are free, with no account and no card.</p>
         </div>
         <div class="hub-close__act" data-rise style="--i:1"><a class="hb-btn hb-btn--paper" href="/classes/">Browse the classes</a><a class="hb-btn hb-btn--quiet" href="/tools/">See the free tools</a></div>
       </div>
@@ -263,7 +265,9 @@
       <div class="site-footer__brand">
         <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
         <p class="site-footer__line">Every grown-up starts little.</p>
-        <p class="site-footer__tag">Science-backed parent education, open to any parent who seeks it.</p>
+        <p class="site-footer__tag">Child development classes and free tools for anyone raising a child from birth to five.</p>
+        <p class="site-footer__note">Up with a baby at 3 a.m.? <a href="/tools/right-now">Start here</a>.</p>
+        <p class="site-footer__note site-footer__cat" hidden>There&rsquo;s a cat hiding on this page. See who spots it first, you or your child.</p>
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
@@ -272,7 +276,7 @@
             <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
             <li><a href="/classes/toddlerhood">Toddler years</a></li>
             <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">Family systems</a></li>
+            <li><a href="/classes/family-systems">The whole family</a></li>
             <li><a href="/pricing">Pricing</a></li>
           </ul>
         </div>
@@ -284,7 +288,7 @@
             <li><a href="/milestones">Milestone tracker</a></li>
             <li><a href="/claims/">Claims library</a></li>
             <li><a href="/tools/communication-snapshot">Communication Snapshot</a></li>
-            <li><a href="/nsc">Tallykin</a></li>
+            <li><a href="/nsc">Tallykin, for counting</a></li>
             <li><a href="/tools/">All tools and guides</a></li>
           </ul>
         </div>
@@ -302,26 +306,26 @@
           <h2 class="site-footer__heading">Elsewhere</h2>
           <ul class="footer-list">
             <li><a href="https://www.instagram.com/fromlittleonward/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade</a></li>
+            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
     </div>
+    <div class="night" aria-hidden="true"><i class="night__window"></i></div>
     <div class="container site-footer__close">
-      <p class="site-footer__wordmark" aria-hidden="true">From Little <em>Onward</em></p>
       <div class="footer-bottom">
         <p>&copy; <span data-year>2026</span> From Little Onward</p><!-- TODO legal: confirm entity name and structure with attorney -->
-        <p><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms of use</a> &middot; <a href="/terms-of-sale/">Terms of sale</a></p>
+        <p class="footer-legal"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of use</a> <a href="/terms-of-sale/">Terms of sale</a></p>
         <p>Educational content only. Not medical or psychological advice.</p>
       </div>
     </div>
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=bbecc68a41"></script>
+  <script src="/assets/js/chrome.js?v=f422f987a7"></script>
 
   <script src="../assets/js/main.js?v=b5c8e48c2d" defer></script>
-  <script src="/assets/js/home.js?v=1c016151ee" defer></script>
+  <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

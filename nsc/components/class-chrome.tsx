@@ -87,20 +87,6 @@ export function ClassAuthFrame({ title, lede, children, footer, context, back }:
   );
 }
 
-/**
- * The one label style for the classes area: sentence case, 15px, weight 600,
- * amber-deep (DESIGN.md has no uppercase tracked eyebrows). It should always
- * say something real, such as the ages or the module. `className` is for
- * spacing only.
- */
-export function Eyebrow({ children, className, as: Tag = "p" }: { children: ReactNode; className?: string; as?: "p" | "h2" }) {
-  return (
-    <Tag className={`font-body text-[0.9375rem] font-semibold leading-snug text-amber-deep ${className ?? ""}`}>
-      {children}
-    </Tag>
-  );
-}
-
 type EnrollCourse = { shortTitle: string; priceDisplay: string; heading?: string; detailsPath?: string };
 
 /**

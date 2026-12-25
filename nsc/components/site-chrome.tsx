@@ -1,5 +1,6 @@
 import { sitePath } from "@/lib/site";
 import { CurrentYear } from "@/components/current-year";
+import { Night } from "@/components/horizon";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 /**
@@ -68,7 +69,7 @@ export function SiteHeader() {
 }
 
 const FOOTER_COLS: [string, [string, string][]][] = [
-  ["Classes", [["Birth to 12 months", "/classes/birth-to-12-months"], ["Toddler years", "/classes/toddlerhood"], ["Preschool years", "/classes/preschool"], ["Family systems", "/classes/family-systems"], ["Pricing", "/pricing"]]],
+  ["Classes", [["Birth to 12 months", "/classes/birth-to-12-months"], ["Toddler years", "/classes/toddlerhood"], ["Preschool years", "/classes/preschool"], ["The whole family", "/classes/family-systems"], ["Pricing", "/pricing"]]],
   ["Tools", [["It’s hard right now", "/tools/right-now"], ["Ask the research", "/tools/ask-the-research"], ["Milestone tracker", "/milestones"], ["All tools and guides", "/tools/"]]],
   ["About", [["Our approach", "/about/"], ["Articles", "/articles/"], ["FAQ", "/faq/"], ["For programs", "/programs/"], ["Contact", "/contact/"]]],
 ];
@@ -82,11 +83,12 @@ const LEGAL_LINKS: [string, string][] = [
 const FOOTER_LINK =
   "inline-flex min-h-11 items-center text-ink-soft underline decoration-transparent decoration-1 underline-offset-[0.35em] transition-colors hover:text-ink-deep hover:decoration-current";
 
-/** The site footer: a pale sage band, the wordmark, the main site's sections, and the one disclaimer. */
+/** The site footer: the hill after dark, as on the main site. The wordmark and the site's
+ *  sections are on the sky; the one disclaimer is on the grass. Its colors are in globals.css. */
 export function SiteFooter() {
   return (
-    <footer className="site-footer border-t border-line bg-band text-ink-soft print:hidden">
-      <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+    <footer className="site-footer relative isolate mt-14 text-ink-soft print:hidden">
+      <div className="relative z-10 mx-auto grid max-w-5xl gap-10 px-4 pt-8 pb-4 sm:px-6 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:pb-12">
         <div className="flex flex-col gap-4">
           <SiteWordmark href={sitePath("/")} />
           <div className="flex flex-col gap-1.5">
@@ -94,7 +96,11 @@ export function SiteFooter() {
               Every grown-up starts little.
             </p>
             <p className="max-w-[30ch] text-[0.9375rem] text-ink-soft">
-              Science-backed parent education, open to any parent who seeks it.
+              Child development classes and free tools for anyone raising a child from birth to five.
+            </p>
+            <p className="mt-3 max-w-[34ch] text-[0.9375rem] text-ink-soft">
+              Up with a baby at 3 a.m.?{" "}
+              <a href={sitePath("/tools/right-now")} className="site-footer__lamp font-semibold underline underline-offset-[3px]">Start here</a>.
             </p>
           </div>
         </div>
@@ -111,15 +117,18 @@ export function SiteFooter() {
           ))}
         </nav>
       </div>
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line px-4 py-4 text-xs text-ink-muted sm:px-6">
+      <Night />
+      <div className="site-footer__grass">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 pb-5 text-xs text-ink-muted sm:px-6">
         {/* TODO legal: confirm entity name and structure with attorney */}
-        <p>&copy; <CurrentYear rendered={new Date().getFullYear()} /> From Little Onward &middot; Educational content only. Not medical or psychological advice.</p>
+        <p>&copy; <CurrentYear rendered={new Date().getFullYear()} /> From Little Onward. Educational content only. Not medical or psychological advice.</p>
         <p className="flex flex-wrap gap-x-4">
           {LEGAL_LINKS.map(([label, path]) => (
             <a key={path} href={sitePath(path)} className={FOOTER_LINK}>{label}</a>
           ))}
         </p>
         <ThemeToggle className={FOOTER_LINK} />
+      </div>
       </div>
     </footer>
   );
