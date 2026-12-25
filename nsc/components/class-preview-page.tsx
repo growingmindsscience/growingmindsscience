@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getUser } from "@/lib/auth";
 import { classSalesOpen, hasClassAccess } from "@/lib/classes.server";
-import { CLASS_COURSES, lessonPath, transcriptParagraphs, type ClassCourseSlug } from "@/lib/classes";
+import { CLASS_COURSES, PARTS_PER_LESSON, lessonPath, transcriptParagraphs, type ClassCourseSlug } from "@/lib/classes";
+import { lessonPart } from "@/lib/class-parts";
 import { CLASS_PREVIEW_PATHS, classLessonNumber, type FreePreviewLesson } from "@/lib/class-preview";
 import { CLASS_REFUND_POLICY } from "@/lib/refund-policy";
 import { thisWeekPlan } from "@/lib/class-this-week";
@@ -15,6 +16,7 @@ import { LinkButton, buttonClasses } from "@/components/ui";
 /** What differs between the classes' free lesson pages. */
 export type ClassPreviewConfig = {
   courseSlug: ClassCourseSlug;
+  /** Published rows per module; each lesson is two of them (PARTS_PER_LESSON). */
   moduleLessonCounts: readonly number[];
   /** The /app/classes/<slug>/enroll path; signup sends the parent there after an account is made. */
   enrollPath: string;
@@ -30,30 +32,47 @@ export type ClassPreviewConfig = {
   leadIns: Record<string, string>;
 };
 
-export function classPreviewMetadata(config: ClassPreviewConfig, lesson: FreePreviewLesson | null): Metadata {
+/**
+ * The lesson's name and whether all of it is here. With only one of its two
+ * parts published, the page keeps that part's own title and never calls it
+ * the full lesson.
+ */
+function previewLesson(parts: readonly FreePreviewLesson[]): { title: string; whole: boolean } {
+  const { title, part } = lessonPart(parts[0].title);
+  const whole = part === null || parts.length >= PARTS_PER_LESSON;
+  return { title: whole ? title : parts[0].title, whole };
+}
+
+function minutes(seconds: number | null): number | null {
+  return seconds ? Math.max(1, Math.round(seconds / 60)) : null;
+}
+
+export function classPreviewMetadata(config: ClassPreviewConfig, parts: readonly FreePreviewLesson[]): Metadata {
   const course = CLASS_COURSES[config.courseSlug];
-  if (!lesson) {
+  if (!parts.length) {
     return {
       title: "Free lesson coming soon · From Little Onward Classes",
       description: `A free lesson from the ${course.shortTitle} class is coming soon.`,
       robots: { index: false },
     };
   }
+  const { title, whole } = previewLesson(parts);
   return {
-    title: `Free lesson: ${lesson.title} · From Little Onward Classes`,
-    description: `Watch ${lesson.title}, a full lesson from the ${course.shortTitle} class, free. No account needed.`,
+    title: `Free lesson: ${title} · From Little Onward Classes`,
+    description: `Watch ${title}, ${whole ? "a full lesson" : "part of a lesson"} from the ${course.shortTitle} class, free. No account needed.`,
     alternates: { canonical: sitePath(`/nsc${CLASS_PREVIEW_PATHS[config.courseSlug]}`) },
   };
 }
 
 /**
- * One lesson of a class, free to watch with no account, so a parent can try
- * the class before paying. Public in the middleware; the lesson and its
- * playback come only from the class's row flagged is_free_preview. While a
- * class's sales are closed, the next step is its class page instead of checkout.
+ * One whole lesson of a class, free to watch with no account, so a parent can
+ * try the class before paying. Public in the middleware; the lesson's parts and
+ * their playback come only from freePreviewPartsWith. While a class's sales
+ * are closed, the next step is its class page instead of checkout.
  */
-export async function ClassPreviewPage({ config, lesson }: { config: ClassPreviewConfig; lesson: FreePreviewLesson | null }) {
+export async function ClassPreviewPage({ config, parts }: { config: ClassPreviewConfig; parts: readonly FreePreviewLesson[] }) {
   const course = CLASS_COURSES[config.courseSlug];
+  const lesson = parts.length ? parts[0] : null;
   const user = await getUser();
   // An owner watches it in the class itself, where their place is saved.
   if (lesson && user && await hasClassAccess(user.id, course.slug).catch(() => false)) {
@@ -61,9 +80,13 @@ export async function ClassPreviewPage({ config, lesson }: { config: ClassPrevie
   }
   // The signed-in parent's id lets the gate open for the preview-env test account.
   const salesOpen = lesson ? await classSalesOpen(course.slug, user?.id).catch(() => false) : false;
-  const lessonCount = config.moduleLessonCounts.reduce((sum, count) => sum + count, 0);
+  const lessonCount = config.moduleLessonCounts.reduce((sum, count) => sum + count, 0) / PARTS_PER_LESSON;
   const lessonNumber = lesson ? classLessonNumber(config.moduleLessonCounts, lesson.module_number, lesson.position) : 0;
-  const paragraphs = lesson ? transcriptParagraphs(lesson.transcript) : [];
+  // The parts read as one lesson, so Practice can point into either of them.
+  const written = parts.map((part) => transcriptParagraphs(part.transcript));
+  const paragraphs = written.flat();
+  const partStarts = parts.length > 1 ? written.map((_, index) => written.slice(0, index).flat().length) : [];
+  const totalSeconds = parts.every((part) => part.duration_seconds) ? parts.reduce((sum, part) => sum + (part.duration_seconds ?? 0), 0) : null;
   const leadIn = lesson ? config.leadIns[lesson.slug] : undefined;
   const nextHref = salesOpen
     ? `/class-signup?next=${encodeURIComponent(config.enrollPath)}`
@@ -93,24 +116,33 @@ export async function ClassPreviewPage({ config, lesson }: { config: ClassPrevie
             <Eyebrow>
               Free lesson · Module {lesson.module_number}: {course.modules[lesson.module_number - 1]}
             </Eyebrow>
-            <h1 className="text-3xl text-ink-deep sm:text-5xl">{lesson.title}</h1>
+            <h1 className="text-3xl text-ink-deep sm:text-5xl">{previewLesson(parts).title}</h1>
             {lesson.summary && <p className="max-w-[60ch] text-ink-soft [text-wrap:pretty] sm:text-lg">{lesson.summary}</p>}
-            <p className="text-sm text-ink-muted">From the {course.shortTitle} class. Free to watch, no account needed.</p>
+            <p className="text-sm text-ink-muted [text-wrap:pretty]">
+              {parts.length > 1
+                ? `A full lesson from the ${course.shortTitle} class, ${totalSeconds ? `${minutes(totalSeconds)} minutes ` : ""}in two parts.`
+                : `From the ${course.shortTitle} class.`}{" "}
+              Free to watch, no account needed.
+            </p>
           </header>
           {/* Video first; the Watch / Practice / Read row sits right above it so the
               rest of the page is one tap away on a phone. Plain hash links. */}
           <div className="-mt-3 flex flex-col gap-2 sm:-mt-5">
             <ClassLessonNav courseSlug={course.slug} lessonSlug={lesson.slug} always />
-            <div id="watch" className="scroll-mt-6">
-              <ClassPlayer
-                lessonId={lesson.id}
-                title={lesson.title}
-                startTime={0}
-                courseSlug={course.slug}
-                preview
-                posterLabel={`Free lesson · Module ${lesson.module_number}, lesson ${lessonNumber} of ${lessonCount}`}
-                posterMinutes={lesson.duration_seconds ? Math.max(1, Math.round(lesson.duration_seconds / 60)) : null}
-              />
+            <div id="watch" className="flex scroll-mt-6 flex-col gap-4">
+              {parts.map((part, index) => (
+                <ClassPlayer
+                  key={part.id}
+                  lessonId={part.id}
+                  title={part.title}
+                  startTime={0}
+                  courseSlug={course.slug}
+                  preview
+                  previewPart={index + 1}
+                  posterLabel={`Free lesson · Module ${lesson.module_number}, lesson ${lessonNumber} of ${lessonCount}`}
+                  posterMinutes={minutes(part.duration_seconds)}
+                />
+              ))}
             </div>
           </div>
           {/* After the video, so the player arrives on the first screen; the lesson itself still stands on its own. */}
@@ -125,7 +157,7 @@ export async function ClassPreviewPage({ config, lesson }: { config: ClassPrevie
             config={config} salesOpen={salesOpen} lessonNumber={lessonNumber} lessonCount={lessonCount}
             nextHref={nextHref} nextLabel={nextLabel}
           />
-          <ClassLessonText courseSlug={course.slug} lessonSlug={lesson.slug} paragraphs={paragraphs} />
+          <ClassLessonText courseSlug={course.slug} lessonSlug={lesson.slug} paragraphs={paragraphs} partStarts={partStarts} />
           {/* The written lesson runs long: a short way back up, not a second sales block. */}
           <nav aria-label="After this lesson" className="-mt-2 flex flex-wrap gap-x-5 border-t border-line pt-4 text-sm font-semibold">
             <a href="#watch" className={JUMP_LINK}>Back to the video</a>

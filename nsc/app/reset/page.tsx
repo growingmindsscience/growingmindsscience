@@ -4,7 +4,7 @@ import { requestPasswordReset } from "@/app/auth/actions";
 import { Card, Field, Input } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
 import { brand } from "@/lib/config/brand";
-import { ClassShell, ClassWordmark } from "@/components/class-chrome";
+import { ClassShell } from "@/components/class-chrome";
 import { classDestination } from "@/lib/class-paths";
 
 export async function generateMetadata({ searchParams }: {
@@ -30,9 +30,7 @@ export default async function ResetPage({
   const page = (
     <main className={`mx-auto flex w-full max-w-md flex-col justify-center gap-6 px-6 py-12 ${classFlow ? "flex-1" : "min-h-screen"}`}>
       <div className="text-center">
-        {classFlow
-          ? <div className="mb-4 flex justify-center"><ClassWordmark href={`/class-login?next=${encodeURIComponent(destination)}`} /></div>
-          : <p className="text-[0.9375rem] font-semibold text-amber-deep">{brand.productName}</p>}
+        {!classFlow && <p className="text-[0.9375rem] font-semibold text-amber-deep">{brand.productName}</p>}
         <h1 className="mt-1 text-3xl text-ink-deep sm:text-4xl">
           Reset your password
         </h1>

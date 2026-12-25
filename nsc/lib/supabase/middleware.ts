@@ -5,8 +5,9 @@ import { CLASS_PREVIEW_PATHS } from "@/lib/class-preview";
 
 /**
  * Refreshes the Supabase session on every request and guards the app.
- * Unauthenticated users hitting anything other than the public marketing/auth
- * routes are redirected to /login. Paths here are relative to basePath (/nsc).
+ * Signed-out visitors to a signed-in section are redirected to sign in; an
+ * address the app does not have gets the not-found page. Paths here are
+ * relative to basePath (/nsc).
  */
 // Exact-match public routes plus prefix-match public sections.
 const PUBLIC_EXACT = new Set([
@@ -41,6 +42,29 @@ export function isPublicPath(path: string): boolean {
     PUBLIC_PREFIXES.some((p) => path === p || path.startsWith(p + "/"));
 }
 
+/**
+ * The sections that need an account. Every route in app/ is either public
+ * above or inside one of these; tests/public-paths.test.ts fails when a new
+ * route is neither, so a page cannot slip past the sign-in by being forgotten.
+ */
+const SIGNED_IN_SECTIONS = ["/app", "/admin", "/api"];
+
+/**
+ * Whether a signed-out visitor to `path` is sent to sign in first. Anything
+ * else that is not public is no page at all: an old or mistyped link used to
+ * land on the Tallykin sign-in, whichever part of the site it was for.
+ */
+export function needsSignIn(path: string): boolean {
+  if (isPublicPath(path)) return false;
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(path);
+  } catch {
+    return true;
+  }
+  return SIGNED_IN_SECTIONS.some((section) => decoded === section || decoded.startsWith(`${section}/`));
+}
+
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
 
@@ -70,7 +94,7 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  if (!user && !isPublicPath(path)) {
+  if (!user && needsSignIn(path)) {
     const url = request.nextUrl.clone();
     url.pathname = isClassPath(path) ? "/class-login" : "/login";
     // Drop the original query: it travels inside `next`, never beside it.

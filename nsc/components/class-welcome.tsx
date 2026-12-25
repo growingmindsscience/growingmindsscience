@@ -120,7 +120,7 @@ export function ClassWelcome({ state, courseSlug, firstLessonSlug }: {
   return (
     <Card>
       <h1 className="text-2xl text-ink-deep sm:text-3xl">Welcome. Your class is ready.</h1>
-      <p className="mt-3 text-ink">{`${course.shortTitle} is yours to keep. Each lesson is about ten minutes, and your place is saved as you go.`}</p>
+      <p className="mt-3 text-ink">{`${course.shortTitle} is yours to keep. Each lesson comes in two short parts, and your place is saved as you go.`}</p>
       <div className="mt-5 flex flex-col items-center gap-2">
         <LinkButton href={firstLessonSlug ? lessonPath(firstLessonSlug, courseSlug) : classHref}>
           {firstLessonSlug ? "Start the first lesson" : "Open class"}

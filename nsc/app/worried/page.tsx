@@ -2,16 +2,53 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { NAVIGATOR_DOMAINS } from "@/lib/navigator-types";
 import { visibleDomains } from "@/lib/navigator.server";
+import { sitePath } from "@/lib/site";
 import { Card } from "@/components/ui";
 
-export const metadata: Metadata = {
-  title: "Should I Be Worried? | From Little Onward",
-  description:
-    "A calm, citation-backed guide for the 2am worry: what's typical at your child's age, exactly what to say to your pediatrician, and how free early intervention works.",
-};
+export function generateMetadata(): Metadata {
+  return {
+    title: "Should I Be Worried? | From Little Onward",
+    description:
+      "A calm, citation-backed guide for the 2am worry: what's typical at your child's age, exactly what to say to your pediatrician, and how free early intervention works.",
+    // Out of search results until a topic is published.
+    ...(visibleDomains().size ? {} : { robots: { index: false } }),
+  };
+}
+
+/** What already answers part of the question, for as long as no topic is published. */
+const MEANWHILE: [title: string, path: string, note: string][] = [
+  ["Milestone tracker", "/milestones", "Development from birth to 36 months, stage by stage, and when not to wait."],
+  ["What to do with milestone worry", "/articles/milestone-worry", "What the ranges mean, and when a missed milestone is worth a conversation."],
+  ["Communication Snapshot", "/tools/communication-snapshot", "A few questions about words, gestures and understanding, with notes to print."],
+  ["Before your child’s checkup", "/tools/checkup-prep", "Write down what you have noticed and want to ask, then print one page for the visit."],
+];
 
 export default async function WorriedIndexPage() {
   const visible = visibleDomains();
+  if (!visible.size) {
+    return (
+      <main className="tallykin-public mx-auto flex max-w-2xl flex-col gap-8 px-6 py-10">
+        <header>
+          <h1 className="text-3xl font-semibold text-ink-deep">Should I be worried?</h1>
+          <p className="mt-3 max-w-xl text-ink">
+            These guides are still being written and reviewed, so none is open yet. The pages below
+            can help today. If something about your child worries you, you can call your pediatrician
+            now; there is no need to wait for the next checkup.
+          </p>
+        </header>
+        <ul className="flex flex-col gap-3">
+          {MEANWHILE.map(([title, path, note]) => (
+            <li key={path}>
+              <a href={sitePath(path)} className="block rounded-card border border-line bg-surface p-5 transition-colors hover:border-teal">
+                <span className="font-semibold text-ink-deep underline underline-offset-4">{title}</span>
+                <span className="mt-1 block text-sm text-ink-soft">{note}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </main>
+    );
+  }
 
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-6 py-10">

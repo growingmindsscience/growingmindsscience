@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CLASS_COURSES, lessonPath, transcriptParagraphs, type ClassCourseSlug, type ClassLesson } from "@/lib/classes";
 import type { JourneyProgressRow } from "@/lib/class-journey";
+import { lessonNumbers, sameLesson } from "@/lib/class-parts";
 import { Eyebrow } from "@/components/class-chrome";
 import { ClassPlayer } from "@/components/class-player";
 import { ClassLessonNav, ClassLessonText, ClassThisWeek } from "@/components/class-this-week";
@@ -34,11 +35,14 @@ export function ClassLessonView({ courseSlug, lessons, index, place }: {
   const previous = index > 0 ? lessons[index - 1] : null;
   const upcoming = index + 1 < lessons.length ? lessons[index + 1] : null;
   const paragraphs = transcriptParagraphs(lesson.transcript);
-  const position = `Lesson ${index + 1} of ${lessons.length}`;
+  // Counted the way the class is sold: two parts are one lesson.
+  const numbers = lessonNumbers(lessons);
+  const position = `Lesson ${numbers[index]} of ${numbers.at(-1)}`;
   const outlineHref = `/app/classes/${courseSlug}#module-${lesson.module_number}`;
   // Name the module only when a neighbour sits in a different one.
   const moduleNote = (other: ClassLesson) =>
     other.module_number !== lesson.module_number ? ` · Module ${other.module_number}` : "";
+  const unit = (other: ClassLesson) => (sameLesson(other, lesson) ? "part" : "lesson");
 
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-7 px-6 py-10">
@@ -76,14 +80,14 @@ export function ClassLessonView({ courseSlug, lessons, index, place }: {
             <li>
               <PagerLink
                 href={lessonPath(previous.slug, courseSlug)}
-                label={<><span aria-hidden="true">← </span>Previous lesson{moduleNote(previous)}</>}
+                label={<><span aria-hidden="true">← </span>Previous {unit(previous)}{moduleNote(previous)}</>}
                 title={previous.title}
               />
             </li>
           )}
           <li className={`${previous ? "border-t border-line sm:border-l sm:border-t-0" : "sm:col-start-2"} sm:text-right`}>
             {upcoming
-              ? <PagerLink href={lessonPath(upcoming.slug, courseSlug)} label={<>Next lesson{moduleNote(upcoming)}<span aria-hidden="true"> →</span></>} title={upcoming.title} />
+              ? <PagerLink href={lessonPath(upcoming.slug, courseSlug)} label={<>Next {unit(upcoming)}{moduleNote(upcoming)}<span aria-hidden="true"> →</span></>} title={upcoming.title} />
               : <PagerLink href="/app/classes" label={<>Last lesson of the class<span aria-hidden="true"> →</span></>} title="My classes" />}
           </li>
         </ul>

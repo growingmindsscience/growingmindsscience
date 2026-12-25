@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { ClassCourseSlug } from "@/lib/classes";
 import { lessonJumpPoints, lessonParagraphId, thisWeekPlan } from "@/lib/class-this-week";
 
@@ -112,10 +113,13 @@ export function ClassLessonText({
   courseSlug,
   lessonSlug,
   paragraphs,
+  partStarts = [],
 }: {
   courseSlug: ClassCourseSlug;
   lessonSlug: string;
   paragraphs: readonly string[];
+  /** Where each part begins in `paragraphs`, when both parts of a lesson are read together. */
+  partStarts?: readonly number[];
 }) {
   const targets = new Set(lessonJumpPoints(courseSlug, lessonSlug, paragraphs).map((jump) => jump.index));
   return (
@@ -123,9 +127,14 @@ export function ClassLessonText({
       <h2 id="read-heading" className="text-2xl text-ink-deep">Read this lesson</h2>
       <div className="mt-5 flex max-w-[62ch] flex-col gap-4 text-base leading-relaxed text-ink [text-wrap:pretty]">
         {paragraphs.map((paragraph, i) => (
-          <p key={i} id={targets.has(i) ? lessonParagraphId(i) : undefined} className={targets.has(i) ? "-ml-4 scroll-mt-6 border-l-2 border-transparent pl-4 target:border-field-line" : undefined} tabIndex={targets.has(i) ? -1 : undefined}>
-            {paragraph}
-          </p>
+          <Fragment key={i}>
+            {partStarts.includes(i) && (
+              <h3 className="text-xl text-ink-deep [&:not(:first-child)]:mt-4">Part {partStarts.indexOf(i) + 1}</h3>
+            )}
+            <p id={targets.has(i) ? lessonParagraphId(i) : undefined} className={targets.has(i) ? "-ml-[1.125rem] scroll-mt-6 border-l-2 border-transparent pl-4 target:border-field-line" : undefined} tabIndex={targets.has(i) ? -1 : undefined}>
+              {paragraph}
+            </p>
+          </Fragment>
         ))}
       </div>
     </section>

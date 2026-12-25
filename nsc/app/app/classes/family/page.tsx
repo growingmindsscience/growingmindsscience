@@ -9,6 +9,7 @@ import { SubmitButton } from "@/components/submit-button";
 import { sitePath } from "@/lib/site";
 import { startFamilyClassCheckout } from "./actions";
 import { CLASS_REFUND_POLICY } from "@/lib/refund-policy";
+import { lessonCount } from "@/lib/class-parts";
 import { PurchaseTerms } from "@/components/purchase-terms";
 
 export const dynamic = "force-dynamic";
@@ -36,7 +37,7 @@ export default async function FamilyClassPage({ searchParams }: {
       {!owned ? (
         <Card>
           <h2 className="text-xl font-semibold text-ink-deep">Get lifetime access</h2>
-          <p className="mt-2 text-sm text-ink">One payment of {FAMILY_COURSE.priceDisplay} includes {lessons.length ? `all ${lessons.length} lessons` : "every lesson"} and lifetime access. {CLASS_REFUND_POLICY}</p>
+          <p className="mt-2 text-sm text-ink">One payment of {FAMILY_COURSE.priceDisplay} includes {lessons.length ? `all ${lessonCount(lessons)} lessons` : "every lesson"} and lifetime access. {CLASS_REFUND_POLICY}</p>
           {error === "not-open" && <p role="alert" className="mt-3 text-sm text-coral-deep">Enrollment is not open for this account yet.</p>}
           {error === "checkout-unavailable" && <p role="alert" className="mt-3 text-sm text-coral-deep">Checkout is unavailable right now. Please try again later.</p>}
           {salesOpen ? <form action={startFamilyClassCheckout} className="mt-5"><SubmitButton pendingLabel="Opening checkout…">Enroll now</SubmitButton></form> : (

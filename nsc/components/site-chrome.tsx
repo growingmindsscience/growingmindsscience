@@ -74,7 +74,7 @@ export function SiteHeader() {
 }
 
 const FOOTER_COLS: [string, [string, string][]][] = [
-  ["Classes", [["Birth to 12 months", "/classes/birth-to-12-months"], ["Toddler years", "/classes/toddlerhood"], ["Preschool years", "/classes/preschool"], ["Pricing", "/pricing"]]],
+  ["Classes", [["Birth to 12 months", "/classes/birth-to-12-months"], ["Toddler years", "/classes/toddlerhood"], ["Preschool years", "/classes/preschool"], ["Family systems", "/classes/family-systems"], ["Pricing", "/pricing"]]],
   ["Tools", [["It’s hard right now", "/tools/right-now"], ["Ask the research", "/tools/ask-the-research"], ["Milestone tracker", "/milestones"], ["All tools and guides", "/tools/"]]],
   ["About", [["Our approach", "/about/"], ["Articles", "/articles/"], ["FAQ", "/faq/"], ["For programs", "/programs/"], ["Contact", "/contact/"]]],
 ];

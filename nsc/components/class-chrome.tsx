@@ -3,40 +3,39 @@ import { type ReactNode } from "react";
 import { signoutClasses } from "@/app/auth/actions";
 import { sitePath } from "@/lib/site";
 import { CLASS_REFUND_POLICY } from "@/lib/refund-policy";
-import { SiteWordmark } from "@/components/site-chrome";
 
-const NAV_LINK =
-  "inline-flex min-h-11 items-center rounded-control px-3 text-sm font-medium text-ink-soft underline decoration-transparent decoration-1 underline-offset-[0.35em] transition-colors hover:text-ink-deep hover:decoration-current";
-
-/**
- * The site wordmark lockup (the mark, "from little", ONWARD), the same as
- * the site header's, for the centered sign-in and sign-up frames.
- */
-export function ClassWordmark({ href = "/app/classes" }: { href?: string }) {
-  return <SiteWordmark href={href} label="From Little Onward classes" />;
-}
+const NAV_BASE =
+  "inline-flex min-h-11 items-center rounded-control text-sm underline decoration-transparent decoration-1 underline-offset-[0.35em] transition-colors hover:text-ink-deep hover:decoration-current";
+const NAV_LINK = `${NAV_BASE} px-3 font-medium text-ink-soft`;
 
 /**
  * The classes area's own navigation, a quiet bar under the site header.
  * Classes and Tallykin share an account and nothing else, so no Number
  * Path navigation appears here unless the account owns both (`showNumberPath`).
+ * A visitor on a free lesson sees only the way in for people who own a class.
  */
 export function ClassHeader({ email, showNumberPath }: { email?: string; showNumberPath: boolean }) {
   return (
     <div className="border-b border-line bg-ground print:hidden">
-      <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-1">
-        <p className="text-sm font-semibold text-ink-deep">Your classes</p>
-        <nav aria-label="Classes" className="flex flex-wrap items-center gap-x-1">
-          <Link href="/app/classes" className={NAV_LINK}>My classes</Link>
-          {email && <Link href="/app/classes/account" className={NAV_LINK}>Account</Link>}
-          {showNumberPath && <Link href="/app" className={NAV_LINK}>Tallykin</Link>}
-          {email && (
-            <form action={signoutClasses}>
-              <button type="submit" className={NAV_LINK}>Sign out</button>
-            </form>
-          )}
-        </nav>
-      </div>
+      <nav aria-label="Classes" className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-4 px-6 py-1">
+        {email ? (
+          <>
+            <Link href="/app/classes" className={`${NAV_BASE} font-semibold text-ink-deep`}>My classes</Link>
+            <div className="-mr-3 flex flex-wrap items-center">
+              <Link href="/app/classes/account" className={NAV_LINK}>Account</Link>
+              {showNumberPath && <Link href="/app" className={NAV_LINK}>Tallykin</Link>}
+              <form action={signoutClasses}>
+                <button type="submit" className={NAV_LINK}>Sign out</button>
+              </form>
+            </div>
+          </>
+        ) : (
+          <p className="ml-auto text-sm text-ink-soft">
+            Already enrolled?{" "}
+            <Link href="/class-login" className="inline-flex min-h-11 items-center font-semibold text-teal underline underline-offset-4">Sign in</Link>
+          </p>
+        )}
+      </nav>
     </div>
   );
 }
@@ -56,8 +55,8 @@ export function ClassShell({ header, children }: { header?: ReactNode; children:
   );
 }
 
-/** Shared frame for the class sign-in and sign-up pages. */
-export function ClassAuthFrame({ title, lede, children, footer, context, back, wordmarkHref = "/class-login" }: {
+/** Shared frame for the class sign-in and sign-up pages. The site header above it carries the logo. */
+export function ClassAuthFrame({ title, lede, children, footer, context, back }: {
   title: string;
   lede?: string;
   children: ReactNode;
@@ -66,21 +65,14 @@ export function ClassAuthFrame({ title, lede, children, footer, context, back, w
   context?: ReactNode;
   /** The quiet way back out: the class catalog unless the parent is enrolling (see enrollBack). */
   back?: { href: string; label: string };
-  /** Keeps the page's `next` when the wordmark is tapped mid-enrollment. */
-  wordmarkHref?: string;
 }) {
   const way = back ?? { href: sitePath("/classes/"), label: "Back to the class catalog" };
   return (
     <ClassShell>
     <main className={`mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 ${back ? "gap-5 py-6 sm:gap-7 sm:py-12" : "gap-7 py-12"}`}>
-      <div className="flex flex-col items-center gap-6 text-center">
-        {back ? (
-          <div className="hidden sm:block"><ClassWordmark href={wordmarkHref} /></div>
-        ) : <ClassWordmark href={wordmarkHref} />}
-        <div>
-          <h1 className="text-3xl text-ink-deep sm:text-4xl">{title}</h1>
-          {lede && <p className="mt-3 text-base text-ink-soft [text-wrap:pretty]">{lede}</p>}
-        </div>
+      <div className="text-center">
+        <h1 className="text-3xl text-ink-deep sm:text-4xl">{title}</h1>
+        {lede && <p className="mt-3 text-base text-ink-soft [text-wrap:pretty]">{lede}</p>}
       </div>
       {context}
       {children}
