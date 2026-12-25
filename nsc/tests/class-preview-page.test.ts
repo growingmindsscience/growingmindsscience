@@ -62,6 +62,28 @@ describe("the free lesson page", () => {
     expect(state.players[1].posterLabel).toBe(state.players[0].posterLabel);
   });
 
+  it("puts the offer straight under the videos, its button first, and shows it as the last one ends", async () => {
+    const html = await render(parts);
+    const order = ['data-player="p1"', 'data-player="p2"', 'id="class-offer"', "Enroll, $49", "It walks through", "4 lessons (8 parts) or fewer", "Where this fits", 'id="practice"', 'id="read"'];
+    const at = order.map((mark) => html.indexOf(mark));
+    expect(at).not.toContain(-1);
+    expect(at).toEqual([...at].sort((a, b) => a - b));
+    expect(html).toContain("/class-signup?next=%2Fapp%2Fclasses%2Ftoddlerhood%2Fenroll");
+    // Only the last video leads on to the offer, and what it points at is on the page.
+    expect(state.players.map((p) => p.revealOnEnd)).toEqual([undefined, "class-offer-action"]);
+    const lead = html.slice(html.indexOf('id="class-offer-action"'), html.indexOf("It walks through"));
+    expect(text(lead)).toContain("This is lesson 10 of 13 The full class is $49 once");
+    expect(lead).toContain("Enroll, $49");
+  });
+
+  it("leads to the class page, with no price, while sales are closed", async () => {
+    state.salesOpen = false;
+    const html = await render(parts);
+    const offer = html.slice(html.indexOf('id="class-offer"'), html.indexOf("Where this fits"));
+    expect(offer).toMatch(/href="[^"]*\/classes\/toddlerhood(\.html)?"[^>]*>See class details/);
+    expect(offer).not.toMatch(/Enroll,|\$49|refund/);
+  });
+
   it("prints both parts under headings, and Practice finds its places in either", async () => {
     const html = await render(parts);
     const read = html.slice(html.indexOf('id="read"'));
@@ -82,7 +104,7 @@ describe("the free lesson page", () => {
 
   it("is titled for the lesson, and says it is coming soon when there is none", async () => {
     const meta = classPreviewMetadata(CLASS_PREVIEW_CONFIGS.toddlerhood, parts);
-    expect(meta.title).toBe("Free lesson: Inside a Tantrum · From Little Onward Classes");
+    expect(meta.title).toBe("Free lesson: Inside a Tantrum · From Little Onward");
     expect(meta.description).toContain("Watch Inside a Tantrum, a full lesson from the Toddler years class, free.");
     expect(classPreviewMetadata(CLASS_PREVIEW_CONFIGS.toddlerhood, []).robots).toEqual({ index: false });
     expect(text(await render([]))).toContain("The free lesson is coming soon");

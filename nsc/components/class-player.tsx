@@ -72,7 +72,25 @@ function LessonPoster({ label, title, unit, note, minutes, resume, loading, onPl
   );
 }
 
-export function ClassPlayer({ lessonId, title, startTime, completed = false, courseSlug = "toddlerhood", next, preview = false, previewPart = 1, posterLabel, posterMinutes }: {
+/**
+ * Brings what comes after the free lesson on screen as its last video ends: on
+ * a phone the video often sits at the bottom edge, with the next step just out
+ * of sight. Moves the page only as far as that takes, and not at all for a
+ * parent who has scrolled on to read. In full screen it waits for the way out.
+ */
+function showNextStep(video: HTMLElement | null, id: string) {
+  const show = () => {
+    const step = document.getElementById(id);
+    const box = video?.getBoundingClientRect();
+    if (!step || !box || box.bottom <= 0 || box.top >= window.innerHeight) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    step.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
+  };
+  if (document.fullscreenElement) document.addEventListener("fullscreenchange", () => requestAnimationFrame(show), { once: true });
+  else show();
+}
+
+export function ClassPlayer({ lessonId, title, startTime, completed = false, courseSlug = "toddlerhood", next, preview = false, previewPart = 1, revealOnEnd, posterLabel, posterMinutes }: {
   lessonId: string;
   title: string;
   startTime: number;
@@ -88,6 +106,8 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
   preview?: boolean;
   /** Which part of the free lesson this player shows, counting from 1. */
   previewPart?: number;
+  /** In a preview, the id of what to bring on screen when this video ends. */
+  revealOnEnd?: string;
   /** Line above the title on the poster, e.g. "Module 1 · Lesson 3 of 16". */
   posterLabel?: string;
   /** Length shown on the Play button. */
@@ -277,6 +297,7 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
               onEnded={(event) => {
                 position.current = (event.target as HTMLMediaElement).currentTime;
                 if (!preview) void markComplete();
+                else if (revealOnEnd) showNextStep(playerRegion.current, revealOnEnd);
               }}
             />
           </div>

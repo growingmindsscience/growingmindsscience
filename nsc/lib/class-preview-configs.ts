@@ -42,7 +42,7 @@ export const CLASS_PREVIEW_CONFIGS: Record<ClassCourseSlug, ClassPreviewConfig> 
     courseSlug: "family",
     moduleLessonCounts: FAMILY_MODULE_LESSON_COUNTS,
     enrollPath: FAMILY_ENROLL_PATH,
-    span: "the whole family, at any age",
+    span: "the whole family, at any age,",
     modulesSentence: "the family as a system, the adults, siblings, and stress, work, and recovery.",
     leadIns: {
       "when-parents-argue":

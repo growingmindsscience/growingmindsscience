@@ -7,7 +7,10 @@
 //   node scripts/build-listen.mjs record [hash...]
 //                                            record every Listen text that has no MP3 yet (or just
 //                                            the hashes given) through the ElevenLabs API, saving
-//                                            assets/audio/listen/<hash>.mp3
+//                                            assets/audio/listen/<hash>.mp3 at the site's loudness
+//   node scripts/build-listen.mjs level [hash...]
+//                                            bring every recording (or just the hashes given) to
+//                                            the site's loudness; one already there is left alone
 //   node scripts/build-listen.mjs manifest   write assets/audio/listen/manifest.json from the MP3s
 //                                            that exist for the current texts
 //   node scripts/build-listen.mjs --check    exit 1 if a Listen text has no recording
@@ -26,13 +29,14 @@
 //
 // The page side is GMS.mountListen in gms-tools.js: every text a Listen button is asked for lands in
 // GMS._listenSeen, which extract reads. Needs Playwright (the global @playwright/cli install works)
-// and Chrome for extract and --check.
+// and Chrome for extract and --check, and ffmpeg for record and level.
 
-import { spawn, execSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync, mkdirSync, statSync } from 'node:fs';
+import { spawn, execSync, execFile } from 'node:child_process';
+import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
+import { promisify } from 'node:util';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const CLIPS = path.join(ROOT, 'scripts/listen/clips.json');
@@ -43,6 +47,11 @@ const VOICE = {
   model: 'eleven_v4',
   settings: { stability: 0.3, similarity_boost: 0.9, speed: 1.05 },
 };
+// How loud every recording plays: level with the reels and with Tallykin's narration. Measured as
+// people hear a mono file, through two speakers, which is 3 dB above the file's own number. This
+// voice comes back from ElevenLabs about 7 dB quieter. `ceiling` is where the limiter holds the
+// loudest syllables, so that `peak` still holds after the MP3 is encoded.
+const LOUDNESS = { lufs: -16, within: 0.5, peak: -1, ceiling: -2 };
 
 // Pages whose answers carry a Listen button. right-now renders one answer per #situation.
 const DECODER_PAGES = [
@@ -202,7 +211,9 @@ async function record(hashes) {
   const clips = readClips().filter((c) => (hashes.length ? hashes.includes(c.hash) : !recorded(c.hash)));
   if (!clips.length) { console.log('nothing to record'); return; }
   const key = apiKey();
+  await needFfmpeg(); // before any credits are spent
   mkdirSync(AUDIO_DIR, { recursive: true });
+  const made = [];
   for (const c of clips) {
     const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE.id}?output_format=mp3_44100_128`, {
       method: 'POST',
@@ -211,12 +222,72 @@ async function record(hashes) {
     });
     if (!res.ok) {
       console.log(`failed ${c.hash} ${c.page}#${c.key}: ${res.status} ${(await res.text()).slice(0, 300)}`);
-      if ([401, 402, 403, 422].includes(res.status)) process.exit(1); // bad key, no credits, or bad settings: stop
+      if ([401, 402, 403, 422].includes(res.status)) { process.exitCode = 1; break; } // bad key, no credits, or bad settings: stop
       continue;
     }
     writeFileSync(path.join(AUDIO_DIR, c.hash + '.mp3'), Buffer.from(await res.arrayBuffer()));
+    made.push(c.hash);
     console.log(`recorded ${c.hash} ${c.page}#${c.key} (${c.chars} characters)`);
   }
+  if (made.length) await level(made);
+}
+
+const run = promisify(execFile);
+const ffmpeg = (args) => run('ffmpeg', ['-hide_banner', '-nostats', ...args], { maxBuffer: 1 << 26 });
+
+async function needFfmpeg() {
+  try { await run('ffmpeg', ['-version']); } catch {
+    console.error('ffmpeg is needed to set the loudness of a recording. Install it (brew install ffmpeg), then run this again.');
+    process.exit(2);
+  }
+}
+
+// Loudness (LUFS, as heard through two speakers) and true peak (dBFS) of one file.
+async function loudness(file) {
+  const { stderr } = await ffmpeg(['-i', file, '-af', 'ebur128=peak=true:dualmono=true', '-f', 'null', '-']);
+  const summary = stderr.slice(stderr.lastIndexOf('Summary:'));
+  return { lufs: Number(/I:\s+(\S+) LUFS/.exec(summary)[1]), peak: Number(/Peak:\s+(\S+) dBFS/.exec(summary)[1]) };
+}
+
+// Sets one recording to LOUDNESS: one even gain, with a limiter that touches only the loudest
+// syllables. The limiter takes a little loudness with it, so another pass, always from the
+// recording as it was, makes up the difference. Returns what it did, or throws and changes nothing.
+async function levelOne(file, tmp) {
+  const before = await loudness(file);
+  const onTarget = (m) => Math.abs(m.lufs - LOUDNESS.lufs) <= LOUDNESS.within && m.peak <= LOUDNESS.peak;
+  if (onTarget(before)) return { before, after: before, changed: false };
+  let gain = LOUDNESS.lufs - before.lufs, after;
+  for (let pass = 0; pass < 3; pass++) {
+    // Limited at four times the sample rate, so peaks between samples are caught too.
+    const filter = `volume=${gain.toFixed(2)}dB,aresample=176400,alimiter=limit=${LOUDNESS.ceiling}dB:level=0:attack=5:release=80:latency=1,aresample=44100`;
+    await ffmpeg(['-y', '-i', file, '-map', '0:a', '-map_metadata', '-1', '-af', filter, '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '128k', tmp]);
+    after = await loudness(tmp);
+    if (Math.abs(after.lufs - LOUDNESS.lufs) <= 0.1) break;
+    gain += LOUDNESS.lufs - after.lufs;
+  }
+  if (!onTarget(after)) throw new Error(`came out at ${after.lufs} LUFS, peak ${after.peak} dB`);
+  copyFileSync(tmp, file);
+  return { before, after, changed: true };
+}
+
+async function level(hashes) {
+  await needFfmpeg();
+  const queue = readdirSync(AUDIO_DIR).filter((f) => f.endsWith('.mp3') && (!hashes.length || hashes.includes(f.slice(0, -4)))).sort();
+  const total = queue.length;
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'listen-'));
+  let changed = 0, failed = 0;
+  const worker = async () => {
+    for (let f; (f = queue.shift()); ) {
+      try {
+        const r = await levelOne(path.join(AUDIO_DIR, f), path.join(dir, f));
+        if (r.changed) { changed++; console.log(`levelled ${f.slice(0, -4)}: ${r.before.lufs} to ${r.after.lufs} LUFS, peak ${r.after.peak} dB`); }
+      } catch (err) { failed++; console.log(`failed ${f.slice(0, -4)}: ${String(err.message).slice(0, 300)}`); }
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  rmSync(dir, { recursive: true, force: true });
+  console.log(`${total} recordings: ${changed} levelled, ${total - changed - failed} already there, ${failed} failed`);
+  if (failed) process.exitCode = 1;
 }
 
 function readClips() {
@@ -251,6 +322,7 @@ async function check() {
 const cmd = process.argv[2];
 if (cmd === 'extract') await extract();
 else if (cmd === 'record') await record(process.argv.slice(3));
+else if (cmd === 'level') await level(process.argv.slice(3));
 else if (cmd === 'manifest') manifest();
 else if (cmd === '--check') await check();
-else { console.error('usage: build-listen.mjs extract | record [hash...] | manifest | --check'); process.exit(2); }
+else { console.error('usage: build-listen.mjs extract | record [hash...] | level [hash...] | manifest | --check'); process.exit(2); }

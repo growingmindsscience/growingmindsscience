@@ -136,6 +136,10 @@ if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true });
 const requested = process.argv.slice(2).filter((a) => !a.startsWith("-"));
 const wants = (slug) => requested.length === 0 || requested.includes(slug);
 
+// A card carries the page's own name, as it is shared; the <title> may be a shorter one for search results.
+const shareTitle = (html) =>
+  decode(pick(html, /<meta\s+property="og:title"\s+content="([^"]*)"/i) || pick(html, /<title>([^<]*)<\/title>/i) || "");
+
 const dir = join(ROOT, "articles");
 const files = readdirSync(dir).filter((f) => f.endsWith(".html") && f !== "index.html");
 let made = 0;
@@ -143,7 +147,7 @@ for (const file of files) {
   if (!wants(file.replace(/\.html$/, ""))) continue;
   const path = join(dir, file);
   const html = readFileSync(path, "utf8");
-  const rawTitle = decode(pick(html, /<title>([^<]*)<\/title>/i) || "");
+  const rawTitle = shareTitle(html);
   const title = rawTitle.replace(/\s*[-–—|]\s*From Little Onward\s*$/i, "").trim();
   const kicker = decode(pick(html, /<p class="article-kicker"[^>]*>([^<]*)<\/p>/i) || "Research, explained");
   const slug = file.replace(/\.html$/, "");
@@ -174,7 +178,7 @@ for (const t of TOOL_PAGES) {
   const path = join(ROOT, t.rel);
   if (!existsSync(path)) continue;
   const html = readFileSync(path, "utf8");
-  const rawTitle = decode(pick(html, /<title>([^<]*)<\/title>/i) || "");
+  const rawTitle = shareTitle(html);
   const title = rawTitle.replace(/\s*[-–—|]\s*From Little Onward\s*$/i, "").trim();
   const outPng = join(OUT_DIR, `${slug}.png`);
   render(cardHtml({ title, kicker: t.kicker }), outPng);

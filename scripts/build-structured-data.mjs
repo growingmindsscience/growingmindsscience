@@ -73,7 +73,8 @@ const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const markerRe = () => new RegExp(`\\s*${reEsc(START)}[\\s\\S]*?${reEsc(END)}`);
 
 function buildArticleLd(file, html) {
-  const rawTitle = decode(pick(html, /<title>([^<]*)<\/title>/i) || "");
+  // The article's own name, as it is shared; its <title> may be a shorter one for search results.
+  const rawTitle = decode(pick(html, /<meta\s+property="og:title"\s+content="([^"]*)"/i) || pick(html, /<title>([^<]*)<\/title>/i) || "");
   const title = rawTitle.replace(/\s*[-–—|]\s*From Little Onward\s*$/i, "").trim();
   const description = decode(pick(html, /<meta\s+name="description"\s+content="([^"]*)"/i) || "");
   const canonicalPath = pick(html, /<link\s+rel="canonical"\s+href="([^"]*)"/i);

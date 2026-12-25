@@ -28,7 +28,7 @@ const THEME_SCRIPT =
 export const metadata: Metadata = {
   title: `${brand.productName} | ${brand.parentSite}`,
   description:
-    "A parent-run early-math check-in that places your child on the counting ladder, then serves a personalized, evidence-tagged plan of household games and daily number talk.",
+    "A parent-run early-math check-in that places your child on the counting ladder, then serves a personalized plan of household games and daily number talk.",
 };
 
 export default function RootLayout({

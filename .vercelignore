@@ -22,6 +22,10 @@
 !/keel/lib
 !/keel/artifacts
 
+# Design drafts and the database's own files. No page links to them.
+/lab
+/supabase
+
 # Working folders and tooling.
 /docs
 /marketing

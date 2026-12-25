@@ -1,4 +1,5 @@
 import { sitePath } from "@/lib/site";
+import { CurrentYear } from "@/components/current-year";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 /**
@@ -112,7 +113,7 @@ export function SiteFooter() {
       </div>
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line px-4 py-4 text-xs text-ink-muted sm:px-6">
         {/* TODO legal: confirm entity name and structure with attorney */}
-        <p>&copy; 2026 From Little Onward &middot; Educational content only. Not medical or psychological advice.</p>
+        <p>&copy; <CurrentYear rendered={new Date().getFullYear()} /> From Little Onward &middot; Educational content only. Not medical or psychological advice.</p>
         <p className="flex flex-wrap gap-x-4">
           {LEGAL_LINKS.map(([label, path]) => (
             <a key={path} href={sitePath(path)} className={FOOTER_LINK}>{label}</a>
