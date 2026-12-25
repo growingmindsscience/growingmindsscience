@@ -54,9 +54,9 @@ export default async function Home() {
   const start = user ? "/app" : "/signup";
 
   return (
-    <main className="tallykin-public mx-auto flex min-h-screen max-w-3xl flex-col gap-20 px-6 py-16">
+    <main className="tallykin-public mx-auto flex min-h-screen max-w-3xl flex-col gap-14 px-6 py-10 sm:gap-20 sm:py-16">
       {/* Hero */}
-      <section className="flex flex-col items-center gap-6 text-center">
+      <section className="flex flex-col gap-4 sm:items-center sm:gap-6 sm:text-center">
         <h1 className="text-4xl text-ink-deep sm:text-5xl">
           {brand.productName}
         </h1>
@@ -65,9 +65,9 @@ export default async function Home() {
           counting ladder, then gives you a week of counting games to play with
           things around the house.
         </p>
-        <p className="-mt-3 text-sm text-ink-muted">A From Little Onward tool</p>
+        <p className="text-sm text-ink-muted sm:-mt-3">A From Little Onward tool</p>
         <p className="text-sm text-ink-muted">You need a bowl, ten blocks and any stuffed animal.</p>
-        <LinkButton href={start}>Start the game</LinkButton>
+        <LinkButton href={start} className="max-sm:w-full">Start the game</LinkButton>
         <p className="text-sm text-ink-muted">
           The check-in is free.{" "}
           {!user && (
@@ -80,24 +80,20 @@ export default async function Home() {
           )}
         </p>
         <Horizon who="blocks" className="-mt-4 sm:-mt-8" />
-        <div className="grid w-full items-start gap-6 sm:grid-cols-2">
-          <Ladder className="w-full" />
-          <LadderGloss className="text-left" />
-        </div>
       </section>
 
       {/* How it works */}
       <section className="flex flex-col gap-4">
-        <h2 className="text-center text-2xl text-ink-deep">
+        <h2 className="text-2xl text-ink-deep sm:text-center">
           How it works
         </h2>
-        <div className="mt-2 grid gap-4 sm:grid-cols-3">
+        <div className="grid sm:mt-2 sm:grid-cols-3 sm:gap-4">
           {STEPS.map((s) => (
-            <Card key={s.title}>
-              <h3 className="mb-2 text-[0.9375rem] font-semibold text-ink-deep">
+            <Card key={s.title} className="row-on-phones">
+              <h3 className="mb-1 text-lg text-ink-deep sm:mb-2">
                 {s.title}
               </h3>
-              <p className="text-sm leading-relaxed text-ink">{s.body}</p>
+              <p className="leading-relaxed text-ink sm:text-sm">{s.body}</p>
             </Card>
           ))}
         </div>
@@ -120,6 +116,10 @@ export default async function Home() {
           thirty years using a simple game called Give-N:
           &ldquo;can you give me three?&rdquo;
         </p>
+        <div className="my-2 grid w-full items-start gap-6 sm:my-4 sm:grid-cols-2">
+          <Ladder className="w-full" meaningsOnPhones />
+          <LadderGloss className="max-sm:sr-only" />
+        </div>
         <p className="text-ink">
           The Feed-the-Bear check-in is that same game, scripted for your
           kitchen. The question engine behind it adjusts to each answer and was
@@ -147,7 +147,7 @@ export default async function Home() {
           re-routes as they climb.
         </p>
         <Card className="bg-sea-glass/30">
-          <p className="text-sm text-ink">
+          <p className="text-ink sm:text-sm">
             <span className="font-semibold text-ink-deep">
               Nervous about math yourself?
             </span>{" "}
@@ -165,7 +165,7 @@ export default async function Home() {
         <h2 className="text-2xl text-ink-deep">
           What Tallykin will and won&rsquo;t do
         </h2>
-        <Card className="bg-sea-glass/30">
+        <Card className="row-on-phones bg-sea-glass/30">
           <h3 className="mb-2 text-lg text-ink-deep">
             What we left out
           </h3>
@@ -179,7 +179,7 @@ export default async function Home() {
             together.
           </p>
         </Card>
-        <Card>
+        <Card className="row-on-phones">
           <h3 className="mb-2 text-lg text-ink-deep">
             No score and no ranking
           </h3>
@@ -204,10 +204,10 @@ export default async function Home() {
 
       {/* Price */}
       <section className="flex flex-col gap-4">
-        <h2 className="text-center text-2xl text-ink-deep">
+        <h2 className="text-2xl text-ink-deep sm:text-center">
           One price, no subscription
         </h2>
-        <Card className="text-center">
+        <Card className="sm:text-center">
           <p className="text-[0.9375rem] font-semibold text-amber-deep">
             Free
           </p>
@@ -215,7 +215,7 @@ export default async function Home() {
             The full Feed-the-Bear check-in, your child&rsquo;s place on the
             ladder, one matched game, and a number-talk prompt.
           </p>
-          <div className="mx-auto my-5 h-px w-24 bg-sea-glass" />
+          <div className="my-5 h-px bg-line sm:mx-auto sm:w-24" />
           <p className="text-[0.9375rem] font-semibold text-amber-deep">
             The whole thing, {PRICE} once
           </p>
@@ -224,7 +224,7 @@ export default async function Home() {
             to read ahead, where they sit for their age, and the printable
             pack. Yours for good.
           </p>
-          <LinkButton href={start} className="mt-6">
+          <LinkButton href={start} className="mt-6 max-sm:w-full">
             Start the free check-in
           </LinkButton>
           <p className="mt-4 text-sm text-ink-muted">
@@ -242,17 +242,21 @@ export default async function Home() {
         <h2 className="text-2xl text-ink-deep">
           Questions parents ask
         </h2>
-        <div className="flex flex-col gap-3">
-          {FAQ.map((f) => (
-            <Card key={f.q}>
-              <h3 className="font-semibold text-ink-deep">{f.q}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-ink">{f.a}</p>
-            </Card>
+        {/* The same folded questions as the class pages, with the first one open: is this for my child? */}
+        <div className="border-b border-line">
+          {FAQ.map((f, index) => (
+            <details key={f.q} open={index === 0} className="group border-t border-line">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg text-ink-deep [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span aria-hidden="true" className="shrink-0 text-xl text-teal group-open:rotate-45">+</span>
+              </summary>
+              <p className="max-w-[60ch] pb-5 leading-relaxed text-ink">{f.a}</p>
+            </details>
           ))}
         </div>
       </section>
 
-      <EnrichmentFooter text={brand.enrichmentFooter} />
+      <EnrichmentFooter text={brand.enrichmentFooter} leftOnPhones />
     </main>
   );
 }

@@ -54,6 +54,12 @@ describe("ClassOutline module index", () => {
     expect(locked).not.toContain("/app/classes/infant/lessons/");
   });
 
+  it("gives a phone the index only once the class is yours: before that the outline is short enough to scroll", () => {
+    const nav = (locked: boolean) => index(renderToStaticMarkup(createElement(ClassOutline, { modules, lessons, courseSlug: "infant", locked })));
+    expect(nav(true)).toContain('class="max-sm:hidden"');
+    expect(nav(false)).not.toContain("max-sm:hidden");
+  });
+
   it("marks finished modules and the module to resume from real progress", () => {
     const html = renderToStaticMarkup(createElement(ClassOutline, {
       modules, lessons, courseSlug: "infant",
@@ -69,6 +75,37 @@ describe("ClassOutline module index", () => {
     expect(nav).toMatch(/Module 3 Third module/);
     // Every lesson route is still linked from the outline itself.
     for (const slug of ["a", "b", "c", "d"]) expect(html).toContain(`href="/app/classes/infant/lessons/${slug}"`);
+  });
+});
+
+describe("the outline before you enroll", () => {
+  const part = (slug: string, module_number: number, title: string, extra: Partial<ClassLesson> = {}): ClassLesson => ({ ...lesson(slug, module_number), title, ...extra });
+  const parted = [
+    part("serve-1", 1, "Serve and Return, Part 1", { duration_seconds: 480, is_free_preview: true }), part("serve-2", 1, "Serve and Return, Part 2", { duration_seconds: 480 }),
+    part("sleep-1", 1, "Sleep, Part 1"), part("sleep-2", 1, "Sleep, Part 2"),
+    part("alone-1", 2, "On Its Own, Part 1"),
+  ];
+
+  it("lists whole lessons, the way the class is sold, with one length each", () => {
+    const html = renderToStaticMarkup(createElement(ClassOutline, { modules, lessons: parted, courseSlug: "infant", locked: true }));
+    const t = text(html);
+    expect(t).toMatch(/Serve and Return Free to watch 16 min/);
+    expect(t).toMatch(/Sleep 10 min/);
+    // A lone part keeps its own name: half a lesson is never listed as a whole one.
+    expect(t).toContain("On Its Own, Part 1");
+    expect(t).not.toMatch(/Serve and Return, Part|Sleep, Part/);
+  });
+
+  it("links the free lesson to its public page and nothing else to a lesson", () => {
+    const html = renderToStaticMarkup(createElement(ClassOutline, { modules, lessons: parted, courseSlug: "infant", locked: true }));
+    const links = [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]).filter((href) => !href.startsWith("#"));
+    expect(links).toEqual(["/classes/infant/preview"]);
+  });
+
+  it("still lists every part for an owner, who opens and finishes them one by one", () => {
+    const html = renderToStaticMarkup(createElement(ClassOutline, { modules, lessons: parted, courseSlug: "infant" }));
+    for (const { slug } of parted) expect(html).toContain(`href="/app/classes/infant/lessons/${slug}"`);
+    expect(text(html)).not.toContain("Free to watch");
   });
 });
 

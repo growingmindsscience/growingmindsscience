@@ -246,6 +246,21 @@ try {
   const csAsk = await page.locator('.cs-report a', { hasText: 'Ask the research' }).getAttribute('href');
   ok(decodeURIComponent(csAsk.split('?q=')[1]).length <= 500 && /while%20we%20wait/.test(csAsk), 'snapshot: AI question fits the 500-character prefill and keeps its ask');
 
+  ok(await page.locator('.cs-now').count() === 0, 'snapshot: the emergency sentence is not shown where nothing calls for it');
+  // The same answers with lost skills: the parent is told when that can't wait.
+  await page.locator('.gms-link', { hasText: 'Start over' }).click();
+  await page.locator('.cs-nav .btn--primary', { hasText: 'Continue' }).click();
+  await page.locator('.cs-item').nth(0).locator('.cs-chip', { hasText: '50 to 99' }).click();
+  await page.locator('.cs-item').nth(1).locator('.cs-chip', { hasText: '50 to 199' }).click();
+  await page.locator('.cs-nav .btn--primary', { hasText: 'Continue' }).click();
+  for (const item of await page.locator('.cs-item[data-behavior]').all()) {
+    const labels = (await item.locator('.cs-chip').allTextContents()).map(t => t.trim());
+    const lost = await item.getAttribute('data-behavior') === 'lost_skills';
+    await item.locator('.cs-chip', { hasText: !lost && labels.includes('No') ? /^\s*No\s*$/ : /^\s*Yes\s*$/ }).first().click();
+  }
+  await page.locator('.cs-nav .btn--primary', { hasText: 'See the snapshot' }).click();
+  ok(await page.locator('.cs-now strong', { hasText: 'call your local emergency number now' }).isVisible(), 'snapshot: lost skills says when a sudden change is an emergency');
+
   // --- Milestone Navigator: hearing concern routes discuss (audiology-led) ---
   await page.goto(`${BASE}/tools/milestone-navigator.html`, { waitUntil: 'networkidle' });
   ok(await page.locator('.nv-domain').count() === 8, 'navigator: 8 worry domains render');

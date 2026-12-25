@@ -5,6 +5,7 @@ import { startCheckout } from "./actions";
 import { PurchaseTerms } from "@/components/purchase-terms";
 import { Card, LinkButton } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
+import { TALLYKIN_REFUND_POLICY } from "@/lib/refund-policy";
 import { PRICE_DISPLAY } from "@/lib/stripe";
 import { brand } from "@/lib/config/brand";
 
@@ -35,8 +36,8 @@ export default async function UpgradePage({
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-6 py-12">
-      <div className="text-center">
+    <main className="mx-auto flex max-w-md flex-col gap-6 px-6 py-8 sm:min-h-screen sm:justify-center sm:py-12">
+      <div className="sm:text-center">
         <h1 className="text-3xl text-ink-deep">
           Unlock the whole thing
         </h1>
@@ -47,7 +48,7 @@ export default async function UpgradePage({
       </div>
 
       <Card>
-        <p className="text-center text-4xl font-bold text-ink-deep">{PRICE_DISPLAY}</p>
+        <p className="font-display text-4xl text-ink-deep sm:text-center">{PRICE_DISPLAY}</p>
         <ul className="mt-5 flex flex-col gap-3">
           {INCLUDED.map((item) => (
             <li key={item} className="flex gap-2 text-ink">
@@ -68,16 +69,17 @@ export default async function UpgradePage({
         )}
         <form action={startCheckout} className="mt-6">
           <SubmitButton className="w-full" pendingLabel="Opening checkout…">
-            Get {brand.productName}
+            Get {brand.productName}, {PRICE_DISPLAY}
           </SubmitButton>
         </form>
-        <PurchaseTerms className="mt-3 text-center" />
+        <p className="mt-3 text-[0.9375rem] text-ink-soft sm:text-center">{TALLYKIN_REFUND_POLICY}</p>
+        <PurchaseTerms className="mt-1 sm:text-center" />
       </Card>
 
-      <Link href="/app" className="mx-auto inline-flex min-h-11 items-center text-sm text-ink-muted underline">
+      <Link href="/app" className="inline-flex min-h-11 items-center self-start text-sm text-ink-muted underline sm:mx-auto">
         Maybe later
       </Link>
-      <p className="text-center text-xs text-ink-muted">
+      <p className="text-sm text-ink-muted sm:text-center">
         Buying it for someone else?{" "}
         <Link href="/gift" className="font-semibold text-teal underline">
           Give it as a gift

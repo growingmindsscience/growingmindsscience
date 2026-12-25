@@ -231,5 +231,5 @@ export function lessonJumpPoints(courseSlug: ClassCourseSlug, lessonSlug: string
   return plan ? resolveJumpPoints(plan.jumps, paragraphs) : [];
 }
 
-/** The element id of a written paragraph that a jump point targets. */
+/** The element id of the heading over a written paragraph that a jump point targets. */
 export const lessonParagraphId = (index: number) => `lesson-text-${index + 1}`;

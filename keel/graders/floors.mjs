@@ -502,6 +502,20 @@ export function checkPolicyFloors(a) {
       violate(rep, "sudden_change_exception", `${k}.priority_discuss`, "unqualified", "qualified by built up gradually");
     }
   }
+  /* The Snapshot asks about lost skills too, so its own Talk soon result keeps
+     the same rule: the Navigator's sentence word for word, shown by the engine. */
+  const lmcSudden = (a.interpretation.required_copy || {}).sudden_change;
+  const soonLead = (a.interpretation.severity_templates.priority_discuss || {}).lead || "";
+  rep.coverage.cases_evaluated += 2;
+  if (!sc || lmcSudden !== sc) violate(rep, "sudden_change_exception", "lmc required_copy", lmcSudden ? "different" : "missing", "the Navigator's sudden-change sentence");
+  if (/does not mean emergency/.test(soonLead) && !/built up gradually/.test(soonLead)) {
+    violate(rep, "sudden_change_exception", "lmc severity_templates.priority_discuss", "unqualified", "qualified by built up gradually");
+  }
+  const lost = compile({ age_months: 20, weeks_early: 0, vocab_says: 300, vocab_understands: 300, behaviors: { ...cleanBehaviors, lost_skills: "yes" } }, a.interpretation);
+  rep.coverage.cases_evaluated++;
+  if (lost.severity !== "priority_discuss" || !lost.sudden_change || lost.sudden_change !== sc || clean.sudden_change) {
+    violate(rep, "sudden_change_exception", "engine lost-skills case", String(lost.sudden_change), "sentence surfaced on Talk soon, and only there");
+  }
 
   /* sometimes_never_outranks_not_yet: on every three-way skill question at
      every age, answering "sometimes" never lands higher than "not yet". */

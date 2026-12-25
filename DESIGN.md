@@ -268,6 +268,7 @@ The brand is From Little Onward, with the sunrise signature. The values at the t
 | Verdigris | Forest (`#154E48`), with leaf (`#316E59`) on hover |
 | Clay and ochre marks | Gold (`#E3A036`), and brown (`#8D5413`) for small warm text |
 | 6px buttons and chips | Fully round. Taller choices take 14px |
+| A chosen option fills with verdigris | On phones it is pale sage with a green outline ("On a phone", below) |
 | 10px panels and photographs | 14px |
 | The dark ink footer, the ink close band | The hill at night (next section) |
 | Photographs only, no illustration | Watercolors, with handwritten notes in Caveat, on every kind of page. The only photographs are the real ones of Matthew |
@@ -307,6 +308,41 @@ The brand is From Little Onward, with the sunrise signature. The values at the t
 **Motion.** The sun rises once when the homepage opens. The family arrives once when a page opens. The parent in the window rocks for about five seconds when the footer comes into view, and again when a pointer rests on it. The cat ducks and comes back when pressed. Nothing loops, and with reduced motion everything is simply in place.
 
 **Where the art comes from.** Our own code, `scripts/paint/` (numpy and Pillow): it lays washes on simulated cotton paper, so edges pool, dry brush breaks and glazes deepen the way they do in paint. Repaint one file with `python3 scripts/paint/paint.py <name>`. No image generator, no stock and no stretched copies: add a size in the script instead.
+
+## On a phone (December 2026)
+
+**Most parents are here on a phone, often with one hand and a child nearby, so the phone is designed first.** Each screen has one thing to look at first and one thing to press. Color, weight and size say which. When a wider layout and a phone want different things, the phone decides, and nothing factual, legal, medical or quoted is dropped to make room.
+
+**What each signal means.** One meaning each, on every page:
+
+| Signal | Means | Never |
+| --- | --- | --- |
+| A green filled button | The next step. One per screen or section, full width. The Enroll strip on a class page counts as that one | Two choices side by side, both filled |
+| An outlined button | One of several equals, such as the classes in a list (`peer` in the class app) | The main step |
+| A plain underlined link, regular weight, in ink | Every other way on, including the second choice in an opening | Bold, underlined and green together |
+| Pale sage with a green outline and bold words | What you have chosen: an age, a chip, a tab, a filter | A green fill. That is for the next step |
+| A sage block or tile, or a white one on sage | Something to pick: an age, a situation, "It's hard right now". The answers to a question also have a green outline | Decoration |
+| A row with an arrow beside the name | Somewhere to go. The whole row can be tapped, and a link inside its description still opens its own page | A box around each one |
+| The small amber sun (`.try-this`) | Something to try or say with your child | Marking what is selected, or a highlight behind words |
+| A painted sage patch (`.patch`) | The short answer, or the class you picked | More than one on a screen |
+| Blue | Where a fact comes from | Any other link |
+| Night | The page is ending. The lamp-yellow link there is the way back in | The middle of a page. The door to the hard-moment page is a night card only on wide screens |
+
+**Size and weight.** The page title is 34 to 36px, a section's heading 28px (the one over a page's closing links too), and headings inside a section 20 to 24px, all in Lora. Body text is 17px, supporting text 15 or 16px, and nothing is under 14px. A section's heading is the largest thing in it. Labels go under headings, in regular weight and in ink, because green words look tappable. Bold is for buttons, form labels, grades, prices, the chosen item, the key words of a fact, and the first words of something to try.
+
+**Order.** The question or title, then what to do, then the picture, then the detail. Five rules follow from it:
+
+- A picture never comes between a heading and the thing it introduces, and the same people never appear twice in a row.
+- What a parent pays, what that includes and how to get it back sit beside the button that charges them, at 15px or more.
+- Lists of parallel things are rows with a line between them, not a stack of boxes.
+- A result says how serious it is once, in its heading, and then what to do. What the parent told us, and advice that fits every result, come after.
+- A screen reader and a keyboard meet things in the order the page shows them. Change the order in the HTML; use CSS `order` only where a wider layout needs the other one.
+
+**Fold what is optional.** Extra filters (`.more-filters`, `.ms-narrow`), a list of seven or more sources past its third entry (`shortenSources` in `chrome.js`) and the homepage's five answers start closed and open with one tap. Safety lines, prices, refund terms and what to do in a hard moment are never folded, and a crisis line in a list of sources always shows. A claim page never folds its sources: they are what the page is for. Print, wider screens and a page without its script always show everything.
+
+**Thumbs.** Anything to press is at least 44px tall, and links in small print sit on lines 44px apart.
+
+**Where the rules live.** Shared phone rules are in `assets/css/hill.css`, the last stylesheet on every page with a footer: places to go, what you picked, sources, small print and the footer. The homepage's are the last block of `flo-home.css`, and the class app's the last block of `nsc/app/globals.css`, on the same condition as Tailwind's `max-sm:` so that both follow a reader's text size. Each page's own sheet keeps what is only true there.
 
 ## Overview
 
@@ -529,7 +565,7 @@ The games on `/arcade` keep their own isolated retro palettes in `arcade.css` an
 - **Do** put sources in the research-blue module: a 2px research-blue rule, an Inter 600 heading, research-blue links.
 - **Do** set names, headings and statements in Newsreader and everything a parent reads, taps or fills in, in Inter (The Two Hands Rule).
 - **Do** use the three button shapes only: forest, paper, and quiet with a 1.5px inset outline; 48px tall, 6px corners.
-- **Do** draw choices as calm outlined buttons that fill forest when chosen.
+- **Do** draw choices as calm outlined buttons that fill forest when chosen (on phones, pale sage with a green outline: see "On a phone").
 - **Do** close each inner page with one statement and one action on the ink field, flowing into the footer.
 - **Do** use real, observational photographs at 10px corners, or none.
 - **Do** keep entrances gated by `html.anim` and by scroll, put `data-rise` on groups rather than rows, honor reduced motion, and keep every panel visible without script.

@@ -28,7 +28,7 @@
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=641072f7fb" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=469ee02ae6" />
   <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
 
   <style>
@@ -509,6 +509,9 @@
     .plans-strip__cta { display: flex; gap: .625rem; flex-shrink: 0; flex-wrap: wrap; }
 
     /* ── Responsive ────────────────────────────────── */
+    @media (max-width: 350px) {
+      .chat-welcome .topic-tabs--ages { grid-template-columns: repeat(3, auto); }
+    }
     @media (max-width: 640px) {
       .topic-cards { grid-template-columns: 1fr; }
       .topic-sheet { max-height: 88vh; padding: 1rem 1.125rem 1.75rem; }
@@ -519,6 +522,21 @@
       .topic-browser__hint { font-size: 1.25rem; }
       .chat-welcome .topic-tabs--ages { gap: .375rem; }
       .chat-welcome .topic-tabs--ages .topic-tab { padding: .5rem .375rem; }
+      /* The question box is the one strong thing on the screen; everything under it is quieter. */
+      .chat-input-box { border: 2px solid var(--teal); padding: .625rem .625rem .625rem 1rem; }
+      .chat-textarea { font-size: 1.0625rem; }
+      .chat-send:disabled { background: var(--teal-wash); color: var(--teal); }
+      .topic-tab[aria-selected="true"] { background: var(--teal-wash); border-color: var(--teal); color: var(--ink); }
+      .topic-tab:not([aria-selected="true"]) { font-weight: 400; }
+      .topic-tab__sub { font-size: .875rem; font-weight: 400; opacity: 1; }
+      .chat-about summary, .access-code-toggle { color: var(--ink); }
+      .topic-toggle, .topic-more { font-weight: 400; font-size: 1rem; }
+      .topic-cards { gap: 0; border-top: 1px solid var(--line); }
+      :root body.fg .topic-cards .topic-card { min-height: 52px; padding: .875rem 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; font-size: 1rem; }
+      .topic-card__arrow { opacity: 1; }
+      .plans-strip__card { padding: 0; border: 0; background: none; }
+      .plans-strip__cta, .plans-strip__cta .btn { width: 100%; }
+      .plans-strip__cta .btn--teal { background: none; border-color: var(--teal); color: var(--ink); }
     }
 
     /* ── Utilities and accessibility ───────────────── */
@@ -559,9 +577,9 @@
       .topic-card:active, .topic-card:hover .topic-card__arrow { transform: none; }
     }
   </style>
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=896edf522a" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=db2663fb02" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=cc182ea337" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=2756efd5a0" />
 </head>
 <body class="fg fg--page gm-ai">
 
@@ -820,7 +838,7 @@
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=f422f987a7"></script>
+  <script src="/assets/js/chrome.js?v=353be381d1"></script>
 
   <script>
   (function () {

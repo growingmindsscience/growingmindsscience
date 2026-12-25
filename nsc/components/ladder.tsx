@@ -29,7 +29,11 @@ const GLOSSES: { code: Placement; label: string; meaning: string }[] = [
   { code: "L0", label: "Just starting", meaning: "The number words are still a song." },
 ];
 
-/** A short reading guide to sit beside the ladder; read it from the top rung down, as the ladder is drawn. */
+/**
+ * A short reading guide to sit beside the ladder; read it from the top rung down, as the ladder is drawn.
+ * Where the rungs carry their own meanings on a phone, keep this for screen readers there (`max-sm:sr-only`):
+ * the ladder is one picture to them.
+ */
 export function LadderGloss({ className }: { className?: string }) {
   return (
     <dl className={["flex flex-col gap-3 text-sm text-ink", className].filter(Boolean).join(" ")} aria-label="What each rung means">
@@ -47,11 +51,14 @@ export function Ladder({
   current,
   nearCP = false,
   animate = false,
+  meaningsOnPhones = false,
   className,
 }: {
   current?: Placement | "CPX";
   nearCP?: boolean;
   animate?: boolean;
+  /** On a phone, print what each rung means inside it, so a parent reads one ladder and not two lists. */
+  meaningsOnPhones?: boolean;
   className?: string;
 }) {
   // Bottom rung at the bottom: render high-to-low.
@@ -66,7 +73,7 @@ export function Ladder({
           : "Counting ladder"
       }
     >
-      <div className="relative mx-auto flex w-full max-w-xs flex-col gap-2">
+      <div className={`relative mx-auto flex w-full max-w-xs flex-col gap-2 ${meaningsOnPhones ? "max-sm:max-w-none" : ""}`}>
         {/* rails */}
         <div className="pointer-events-none absolute inset-y-2 left-6 w-1 rounded bg-teal" />
         <div className="pointer-events-none absolute inset-y-2 right-6 w-1 rounded bg-teal" />
@@ -77,11 +84,12 @@ export function Ladder({
             current &&
             RUNGS.findIndex((r) => r.code === rung.code) <
               RUNGS.findIndex((r) => r.code === current);
+          const meaning = meaningsOnPhones && GLOSSES.find((g) => g.code === rung.code)?.meaning;
           return (
             <div
               key={rung.code}
               className={[
-                "relative z-10 flex items-center justify-center rounded-xl px-4 py-3 text-center text-sm font-medium transition-all",
+                "relative z-10 flex flex-col items-center justify-center rounded-xl px-4 py-3 text-center text-sm font-medium transition-all",
                 isCurrent
                   ? "bg-rung-glow text-ink-deep ring-2 ring-teal"
                   : isNear
@@ -92,7 +100,8 @@ export function Ladder({
                 isCurrent && animate ? "motion-safe:animate-rung-arrive" : "",
               ].join(" ")}
             >
-              {rung.label}
+              {meaningsOnPhones ? <span className="max-sm:text-base max-sm:text-ink-deep">{rung.label}</span> : rung.label}
+              {meaning && <span className="mt-0.5 font-normal text-ink-soft sm:hidden">{meaning}</span>}
             </div>
           );
         })}

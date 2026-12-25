@@ -6,6 +6,7 @@
 .pl-index { margin-top: 20px; max-width: 40rem; }
 .pl-index__list { display: grid; column-gap: 32px; border-top: 1px solid var(--border-soft); }
 .pl-index__list li { border-bottom: 1px solid var(--border-soft); }
+.pl-index__list .pl-index__group { display: none; }
 .pl-index__list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 46px; padding-block: 6px; text-decoration: none; }
 .pl-index__list a:hover > span:first-child { color: var(--forest); text-decoration: underline; text-underline-offset: 0.16em; }
 .pl-index__price { font-family: var(--font-display); font-size: 1.25rem; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -36,6 +37,7 @@
 .pl-row--free { grid-template-areas: "body body" "act act"; }
 @media (max-width: 640px) {
   .pl-row__act .hb-btn { flex: 1 1 100%; }
+  .pl-row__act .hb-btn + .pl-row__link { flex: 1 1 100%; justify-content: center; }
   .pl-row--bundle { padding: 18px; margin-inline: -6px; }
 }
 @media (min-width: 1000px) {
@@ -43,4 +45,27 @@
   .pl-row--free { grid-template-areas: "body body act"; }
   .pl-row__act { flex-direction: column; align-items: stretch; }
   .pl-row__act .hb-btn { width: 100%; }
+}
+
+/* ---------- Prices on phones ----------
+   Each class reads straight down the left edge: its name, what it costs, what it is, then the button. */
+@media (max-width: 640px) {
+  .pl-index { margin-top: 14px; }
+  .pl-index__list { border-top: 0; }
+  .pl-index__list .pl-index__group { display: block; padding: 14px 0 5px; border-bottom: 2px solid var(--ink); font-size: 15px; font-weight: 700; color: var(--ink); }
+  .pl-index__list a { min-height: 48px; padding-right: 26px; position: relative; }
+  .pl-index__list a::after { content: ""; position: absolute; right: 0; top: 50%; width: 16px; height: 16px; margin-top: -8px; background: var(--leaf); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4.5v15M6 13.5l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4.5v15M6 13.5l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .pl-row { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-block: 28px; }
+  .pl-row__body { display: contents; }
+  .pl-row .row__name { order: 0; font-size: 1.375rem; }
+  .pl-row__price { order: 1; margin-top: 6px; text-align: left; font-size: 1.5rem; line-height: 1.3; white-space: normal; }
+  .pl-row__price small { display: inline; max-width: none; margin: 0 0 0 7px; font-size: 15px; color: var(--ink-soft); }
+  .pl-row .pl-save { display: block; margin: 2px 0 0; padding: 0; background: none; font-size: 15px; font-weight: 400; color: var(--ink-soft); }
+  .pl-row__body .row__desc { order: 2; margin-top: 8px; }
+  .pl-facts { order: 3; font-size: 15px; color: var(--ink-soft); }
+  .pl-row__note { order: 4; font-size: 15px; }
+  .pl-row__act { order: 5; margin-top: 18px; }
+  .pl-row__link { font-size: 16px; }
+  .pl-row--bundle { margin: 0; padding-inline: 0; border-radius: 0; background: none; border-top: 1px solid var(--border-soft); }
+  .pl-row--bundle + .pl-row { border-top: 1px solid var(--border-soft); }
 }

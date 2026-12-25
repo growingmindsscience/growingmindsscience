@@ -5,7 +5,7 @@ function cx(...parts: (string | false | null | undefined)[]) {
   return parts.filter(Boolean).join(" ");
 }
 
-export type ButtonVariant = "primary" | "ghost" | "amber";
+export type ButtonVariant = "primary" | "peer" | "ghost" | "amber";
 export type ButtonSize = "md" | "sm";
 
 // Seminar buttons (DESIGN.md): 10px-radius rectangles, never pills, at least
@@ -24,6 +24,9 @@ const BUTTON_SIZE: Record<ButtonSize, string> = {
 const BUTTON_VARIANT: Record<ButtonVariant, string> = {
   // The action on light grounds: teal fill, deepening to ink on hover.
   primary: "border-transparent bg-teal text-on-teal shadow-primary hover:-translate-y-0.5 hover:bg-teal-hover",
+  // One of several equals, like Enroll in a list of classes. On a phone it is outlined, so the
+  // filled button on the page stays the next step; from the sm breakpoint up it is the primary.
+  peer: "border-transparent bg-teal text-on-teal shadow-primary hover:-translate-y-0.5 hover:bg-teal-hover max-sm:border-teal max-sm:bg-transparent max-sm:text-ink-deep max-sm:hover:bg-tint",
   // Quiet: a hairline border and ink text, for the second action.
   ghost: "border-line bg-transparent text-ink-deep hover:border-teal hover:text-teal",
   // Amber is a highlighter: a button fill only on an ink band (add `ink-band` to the band).
@@ -128,9 +131,10 @@ export function Input({ className, ...props }: ComponentProps<"input">) {
 }
 
 /** Static neutral enrichment footer — rendered on every readout (spec §3.1.6). */
-export function EnrichmentFooter({ text }: { text: string }) {
+/** `leftOnPhones`: for pages whose text starts at the left edge on a phone. */
+export function EnrichmentFooter({ text, leftOnPhones = false }: { text: string; leftOnPhones?: boolean }) {
   return (
-    <p className="mx-auto max-w-md text-center text-sm leading-relaxed text-ink-muted">
+    <p className={`mx-auto max-w-md text-center text-sm leading-relaxed text-ink-muted ${leftOnPhones ? "max-sm:mx-0 max-sm:text-left" : ""}`}>
       {text}
     </p>
   );

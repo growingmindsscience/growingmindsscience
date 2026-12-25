@@ -258,6 +258,7 @@ html:not(.anim) .label { transition: none; }
   .lens__plate .label { position: relative; inset: auto; max-width: none; padding: 10px 12px 10px 30px; font-size: 14px; }
   .lens__plate .label::before { left: 12px; top: 14px; }
   .lens__plate .label[data-active="true"] { display: block; }
+  .lens__plate .label--note { padding-left: 12px; background: var(--sage-mist-2); color: var(--ink); }
 }
 
 /* The homepage Lens: a short introduction, one visit as a carousel of four frames. The rail fills

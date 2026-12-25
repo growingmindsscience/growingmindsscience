@@ -64,15 +64,90 @@
 .patch{position:relative;isolation:isolate;overflow:visible!important;background:none!important;border-radius:0!important}
 .patch::before{content:"";position:absolute;z-index:-1;inset:-20px;pointer-events:none;border:64px solid transparent;border-image:url(/assets/flo/world/panel.webp) 96 fill/64px round}
 html[data-theme="dark"] .patch::before{border-image-source:url(/assets/flo/world/panel-dark.webp)}
+/* The class you picked. An age or a price at the top of a page leads to its class further down, and that
+   one is waiting on a patch. On a phone a list of classes is a list of equals, so the buttons are outlined
+   and only the one you picked is green. */
+:is(.cl-stage,.pl-row):target{position:relative;isolation:isolate;border-color:transparent;background:none}
+:is(.cl-stage,.pl-row):target + *{border-top-color:transparent}
+:is(.cl-stage,.pl-row):target::before{content:"";position:absolute;z-index:-1;inset:-8px -22px;pointer-events:none;border:64px solid transparent;border-image:url(/assets/flo/world/panel.webp) 96 fill/64px round}
+html[data-theme="dark"] :is(.cl-stage,.pl-row):target::before{border-image-source:url(/assets/flo/world/panel-dark.webp)}
+@media(max-width:640px){
+  :root body :is(.cl-stage,.pl-row):target{padding-inline:12px}
+  :root body :is(.cl-stage,.cl-family,.pl-row):not(:target) > :is(.cl-stage__act,.pl-row__act,.cl-family__panel) .hb-btn{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--forest)}
+  /* The patch means "the one you picked", so the family class waits for it like the others. */
+  .cl-family:not(:target) .cl-family__panel.patch{padding-inline:0;border-top:1px solid var(--border-soft)}
+  .cl-family:not(:target) .cl-family__panel.patch::before{display:none}
+}
 /* The same patch after dark, for the way into the hard-moment page. */
 :root body .hard-door{position:relative;isolation:isolate;margin:16px;padding:clamp(20px,2.4vw,30px) clamp(16px,2vw,24px);border-radius:0;background:linear-gradient(var(--night),var(--night)) 50%/calc(100% - 32px) calc(100% - 32px) no-repeat;color:var(--night-ink)}
 .hard-door::before{content:"";position:absolute;z-index:-1;inset:-20px;pointer-events:none;border:64px solid transparent;border-image:url(/assets/flo/world/panel-night.webp) 96 fill/64px round}
 :root body .hard-door span{color:var(--night-soft)}
 :root body .hard-door > span::before{content:"";display:inline-block;width:11px;height:14px;margin-right:10px;vertical-align:-2px;background:linear-gradient(var(--night),var(--night)) 50% 0/1px 100% no-repeat,linear-gradient(var(--night),var(--night)) 0 45%/100% 1px no-repeat,var(--lamp)}   /* the lit window */
+@media(max-width:640px){   /* the same door as on the homepage: night is for the end of a page */
+  :root body .hard-door{grid-template-columns:minmax(0,1fr) 20px;align-items:center;gap:1px 16px;margin:4px 0 14px;padding:15px 18px 16px 20px;border-radius:14px;background:var(--sage-mist-2);color:var(--ink)}
+  :root body .hard-door strong{font:700 1.0625rem/1.35 var(--font-body);letter-spacing:0}
+  :root body .hard-door > span{font-size:1rem;color:var(--ink-soft)}
+  :root body .hard-door > span::before{display:none}
+  .hard-door::before{display:none}
+  .hard-door::after{content:"";grid-area:1/2/3/3;height:20px;background:var(--leaf);-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
+}
 /* The bit of ground a cut-out figure sits on. */
 .stands{position:relative;isolation:isolate}
 .stands::before{content:"";position:absolute;z-index:-1;left:-9%;right:-9%;bottom:-7%;height:32%;pointer-events:none;background:var(--pig);
   -webkit-mask:url(/assets/flo/world/puddle.webp) 0 0/100% 100% no-repeat;mask:url(/assets/flo/world/puddle.webp) 0 0/100% 100% no-repeat}
+
+/* ---------- Something to try ----------
+   The little sun from the signature means one thing on every page: here is something to do with your
+   child. It leads the words, which stand in ink beside softer explanation. Nothing else is amber. */
+.try-this{position:relative;padding-left:36px;color:var(--title,var(--ink))}
+.try-this::before,.g-say__label::before{content:"";width:26px;height:17px;background:var(--gold,var(--note-amber));-webkit-mask:var(--sun) center/contain no-repeat;mask:var(--sun) center/contain no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.try-this::before{position:absolute;left:0;top:calc(.5lh - 11px)}
+.g-say__label::before{display:inline-block;margin-right:10px;vertical-align:-1px}   /* the guides' "Try:" lines */
+:root{--sun:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 17'%3E%3Cpath d='M5.8 16a7.2 7.2 0 0 1 14.4 0z'/%3E%3Cpath d='M2.6 12.2l-1.4-.5M5.6 6.9 4.5 5.8M10.4 4 10 2.4M15.6 4l.4-1.6M20.4 6.9l1.1-1.1M23.4 12.2l1.4-.5' stroke='%23000' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* ---------- Places to go, on phones ----------
+   Every list of pages reads the same way: a name in Lora, one quiet line, an arrow. The whole row opens it. */
+:root{--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15M13.5 6l6 6-6 6'/%3E%3C/svg%3E")}
+@media(max-width:640px){
+  .hb-next__row,:is(.lens__conn-list,.lp-explore__ages) li{position:relative;padding-right:36px}
+  :is(.hb-next__row,.lens__conn-list li,.lp-explore__ages li)::after{content:"";position:absolute;right:2px;top:50%;width:20px;height:20px;margin-top:-10px;pointer-events:none;background:var(--leaf);-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
+  :is(.lens__conn-list,.lp-explore__ages) a::after{content:"";position:absolute;inset:0}
+  :root .hb-next__row::after{top:21px;margin-top:0}   /* beside the name */
+  :root body :is(.hb-next__title,.lp-explore__title){font:400 1.75rem/1.14 var(--font-display);letter-spacing:-.02em}
+  :root body .hb-next__name{font-size:1.3125rem;line-height:1.2}
+  :root body .hb-next__line{font-size:1rem;line-height:1.5}
+  :root body .hb-next__meta{margin-top:1px;font-size:15px}
+}
+
+/* ---------- What you picked, on phones ----------
+   Dark green is kept for the next step. A choice that is already made is pale sage with a green edge. */
+@media screen and (max-width:640px){
+  :root body.fg :is(.decoder-btn,.pattern-btn,.scenario-btn,.stage-btn,.cs-chip,.nv-chip,.al-chip,.rp-chip,.nv-answer,.gms-chip,.gms-band).is-active,
+  :root body.fg :is(.tab-btn,.lens__tab)[aria-selected="true"],
+  :root body.fg :is(.chip,.mark-btn,.age-tabs button)[aria-pressed="true"],
+  :root body.fg .ex-line__stage.is-current{background:var(--sage-mist-2);color:var(--ink);box-shadow:inset 0 0 0 2px var(--forest);font-weight:700}
+  :root body.fg :is(.lens__tab[aria-selected="true"],.ex-line__stage.is-current) :is(small,span,strong){color:var(--ink)}
+  :root body.fg .ex-line__stage.is-current{border-radius:12px}
+  :root body.fg .ex-line__stage.is-current .ex-line__years{font-weight:700}
+  :root body.fg :is(.gms-chip,.gms-band).is-active{border-color:transparent}
+  :root body.fg .mark-btn[aria-pressed="true"] .mark-tick{box-shadow:inset 0 0 0 1.5px var(--forest)}
+}
+
+/* ---------- Small print on phones: never under 14px ---------- */
+@media(max-width:640px){
+  :root body :is(.gms-profile__privacy,.moment__after,.words .how,.ar-card__chip){font-size:14px}
+}
+
+/* ---------- Sources on phones ----------
+   A long list starts with its first three (chrome.js). Wider screens and print always have them all. */
+.src-more{display:none}
+@media screen and (max-width:640px){
+  :root body .sources-panel li{padding-block:14px}   /* room for a thumb between two links */
+  .src-short > :nth-child(n+4):not(.src-keep){display:none!important}
+  .src-more{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--research);font:inherit;font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;cursor:pointer}
+  .src-more:focus-visible{outline:2.5px solid var(--forest);outline-offset:3px}
+  [class] > li[tabindex="-1"]:focus{outline:none}
+}
 
 /* ---------- Sunrise ----------
    .dawn goes first inside a figure whose width is --fig. Everything is measured in figures, so the
@@ -251,6 +326,16 @@ html[data-theme="dark"] .horizon--bare{--wide:url(/assets/flo/world/hills-dark.w
 :root body .site-footer .site-footer__close{background:var(--night-hill);max-width:none;padding-block:0 22px;
   padding-inline:max(var(--fg-chrome-gutter),calc((100% - var(--fg-chrome-max))/2 + var(--fg-chrome-gutter)))}
 :root body .site-footer .footer-bottom{margin:0;padding:0;border:0}
+@media(max-width:640px){
+  /* Two even columns: About sits under Classes, and nothing in the small print is under 14px. */
+  :root body .site-footer .site-footer__nav{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;gap:20px 24px}
+  :root body .site-footer .site-footer__nav > div:nth-child(1){grid-area:1/1}
+  :root body .site-footer .site-footer__nav > div:nth-child(2){grid-area:1/2/3/3}
+  :root body .site-footer .site-footer__nav > div:nth-child(3){grid-area:2/1/4/2}
+  :root body .site-footer .site-footer__nav > div:nth-child(4){grid-area:3/2}
+  :root body .site-footer .footer-list a{line-height:1.25;padding-block:6px}
+  :root body .site-footer :is(.footer-bottom,.footer-bottom p,.footer-legal,.footer-legal a,.footer-legal button){font-size:.875rem}
+}
 @media(max-width:800px){
   .night{height:250px;margin-top:-8px;background-image:url(/assets/flo/world/night-phone.webp);background-size:640px 250px}
   .night__window{left:calc(50% + 98px);top:107px;width:21px;height:26px}

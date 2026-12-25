@@ -118,7 +118,7 @@ export async function ClassPreviewPage({ config, parts }: { config: ClassPreview
               {parts.length > 1
                 ? `A full lesson from the ${course.shortTitle} class, ${totalSeconds ? `${minutes(totalSeconds)} minutes ` : ""}in two parts.`
                 : `From the ${course.shortTitle} class.`}{" "}
-              Free to watch, no account needed. It&rsquo;s from Module {lesson.module_number}: {course.modules[lesson.module_number - 1]}.
+              <strong className="font-semibold text-ink-deep">Free to watch, no account needed.</strong> It&rsquo;s from Module {lesson.module_number}: {course.modules[lesson.module_number - 1]}.
             </p>
           </header>
           {/* Video first; the Watch / Practice / Read row sits right above it so the
@@ -155,11 +155,12 @@ export async function ClassPreviewPage({ config, parts }: { config: ClassPreview
           )}
           <ClassThisWeek courseSlug={course.slug} lessonSlug={lesson.slug} paragraphs={paragraphs} />
           <ClassLessonText courseSlug={course.slug} lessonSlug={lesson.slug} paragraphs={paragraphs} partStarts={partStarts} />
-          {/* The written lesson runs long: a short way back up, not a second sales block. */}
+          {/* The written lesson runs long: a short way back up, not a second sales block. On a phone the way on
+              to the class is the one button at the end. */}
           <nav aria-label="After this lesson" className="-mt-2 flex flex-wrap gap-x-5 border-t border-line pt-4 text-sm font-semibold">
             <a href="#watch" className={JUMP_LINK}>Back to the video</a>
             {hasPractice && <a href="#practice" className={JUMP_LINK}>Practice</a>}
-            <a href="#class-offer" className={JUMP_LINK}>
+            <a href="#class-offer" className={`${JUMP_LINK} button-on-phones`}>
               {salesOpen ? `Get the full class, ${course.priceDisplay}` : "About the full class"}
             </a>
           </nav>
@@ -205,8 +206,8 @@ function PreviewOffer({ config, salesOpen, lessonNumber, lessonCount, nextHref, 
         <LinkButton href={nextHref} className="w-full shrink-0 sm:w-auto">{nextLabel}</LinkButton>
       </div>
       <div className="mt-5 flex max-w-[68ch] flex-col gap-2 border-t border-line-soft pt-4 text-sm text-ink-soft [text-wrap:pretty]">
+        {salesOpen && <p className="text-[0.9375rem] text-ink">{CLASS_REFUND_POLICY}</p>}
         <p>It walks through {config.span} in four modules: {config.modulesSentence} Every lesson has captions and a written version.</p>
-        {salesOpen && <p>{CLASS_REFUND_POLICY}</p>}
         <p><a href={sitePath(`${course.detailsPath}#syllabus`)} className={`${JUMP_LINK} font-semibold`}>See the syllabus</a></p>
       </div>
     </section>

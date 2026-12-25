@@ -106,11 +106,10 @@
 .tool-app .cs-item__help { margin: 4px 0 12px; font-size: 15px; color: var(--ink-muted); max-width: 60ch; }
 .tool-app .cs-item.is-missing .cs-item__prompt::after { content: " \00B7 needs an answer"; font-family: var(--font-body); font-size: 14px; color: var(--danger); }
 
-/* The read: its level in words, then the lead, the invitation and the flags. */
-.tool-app :is(.cs-sev, .nv-class) { display: inline-flex; align-self: flex-start; align-items: center; min-height: 32px; padding: 4px 12px; margin-top: 14px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 600; }
-.tool-app :is(.cs-sev--none, .nv-class--typical_range) { background: var(--sage-mist); color: var(--forest); }
-.tool-app .cs-sev--watch { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink-muted); }
-.tool-app :is(.cs-sev--discuss, .cs-sev--priority_discuss, .nv-class--discuss, .nv-class--priority_discuss) { background: transparent; color: var(--clay-text); box-shadow: inset 0 0 0 1.5px var(--clay-text); }
+/* The read: the heading says it, then the lead, the invitation and the flags. The level in words is shown
+   only when it says how soon. It is text, not a box: an outline on this site is something to press. */
+.tool-app :is(.cs-sev, .nv-class) { display: none; }
+.tool-app :is(.cs-sev--priority_discuss, .nv-class--priority_discuss) { display: block; margin-top: 10px; font-weight: 700; color: var(--ink); }
 .tool-app .cs-report h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem); line-height: 1.1; letter-spacing: -0.015em; }
 .tool-app .cs-lead { margin-top: 10px; color: var(--ink-soft); max-width: 62ch; }
 .tool-app :is(.cs-invitation, .nv-invitation) { margin-top: 20px; padding: 16px 20px 18px; border-radius: var(--radius); background: var(--sage-mist); max-width: 58ch; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.005em; color: var(--ink); text-wrap: pretty; }
@@ -178,10 +177,12 @@
 .tool-app :is(.nv-flags, .nv-actions-list) { margin: 20px 0 0; padding-left: 1.25rem; display: grid; gap: 8px; color: var(--ink-soft); max-width: 62ch; }
 /* .fg ul[class] resets every classed list, so these restate their markers and indent. */
 .fg.tool-app ul.nv-flags { padding-left: 1.25rem; list-style: disc; }
-.fg.tool-app ol.nv-actions-list { padding-left: 1.5rem; list-style: decimal; }
+.fg.tool-app ol.nv-actions-list { padding-left: 1.5rem; list-style: decimal; color: var(--ink); }
 .tool-app :is(.nv-flags, .nv-actions-list) li::marker { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .tool-app .nv-note { padding-block: 14px; border-top: 1px solid var(--border-soft); color: var(--ink-soft); }
 .tool-app .nv-note:first-child { border-top: 0; padding-top: 0; }
+.tool-app :is(.nv-note--now, .cs-now) { color: var(--ink); }   /* when a sudden change can't wait */
+.tool-app .cs-now { margin-top: 16px; max-width: 62ch; }
 .tool-app .nv-script { margin-top: 24px; padding: clamp(18px, 2.4vw, 28px); border-radius: var(--radius-lg); background: var(--sage-mist); }
 .tool-app .nv-script strong { display: block; margin-bottom: 6px; font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; }
 @media (max-width: 760px) { .tool-app .nv-domains { grid-template-columns: minmax(0, 1fr); } }
@@ -205,7 +206,9 @@
 .tool-app .al-card h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.3125rem; line-height: 1.2; letter-spacing: -0.01em; }
 .tool-app .al-card__intent { font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
 .tool-app .al-card details { margin-top: 2px; }
-.tool-app .al-card summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-size: 15px; font-weight: 500; color: var(--forest); }
+.tool-app .al-card summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-size: 15px; font-weight: 500; color: var(--forest); }
+.tool-app .al-card summary::after { content: "+"; font-size: 1.25rem; line-height: 1; color: var(--ink-muted); }
+.tool-app .al-card details[open] > summary::after { content: "\2212"; }
 .tool-app .al-card summary:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
 .tool-app .al-detail :is(h4, h5) { margin: 14px 0 4px; font-size: 14px; font-weight: 600; color: var(--ink); }
 .tool-app :is(.al-detail ol, .al-detail ul) { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; font-size: 15px; color: var(--ink-soft); }
@@ -331,3 +334,34 @@
 .gpage .g-sec p.rp-card__prompt { line-height: 1.3; }
 .gpage .g-sec p.cs-item__prompt { line-height: 1.25; }
 .gpage .g-sec p:is(.cs-invitation, .nv-invitation) { line-height: 1.35; }
+
+/* ---------- On phones ----------
+   One dark green thing at a time: the button that moves you on, or the choice you've made. "All ages" and
+   "Any book" are the filter before anything is chosen, so they stay pale until something is. */
+@media (max-width: 640px) {
+  .tool-app :is(.cs-nav, .nv-nav) .btn--primary { flex: 1 1 100%; }
+  .fg.tool-app .nv-domain { position: relative; min-height: 64px; padding: 14px 48px 15px 18px; background: var(--paper); box-shadow: none; }
+  /* An answer is the one thing to press on its screen, so it stands out from the panel. */
+  .fg.tool-app :is(.nv-answer, .nv-chip, .cs-chip):not(.is-active) { background: var(--paper); }
+  .fg.tool-app .nv-answer:not(.is-active) { box-shadow: inset 0 0 0 1.5px var(--forest); }
+  .nv-domain::after { content: ""; position: absolute; right: 18px; top: 50%; width: 20px; height: 20px; margin-top: -10px; background: var(--leaf); -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; }
+  .fg.tool-app :is(.al-filter-row, .rp-filter-row) > .is-active:nth-child(2) { background: var(--sage-mist-2); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--forest); }
+  .tool-app .more-filters { border-block: 1px solid var(--border-soft); }
+  .tool-app .more-filters > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; cursor: pointer; list-style: none; }
+  .tool-app .more-filters > summary::-webkit-details-marker { display: none; }
+  .tool-app .more-filters > summary::after { content: "+"; font-size: 1.5rem; line-height: 1; }
+  .tool-app .more-filters[open] > summary::after { content: "\2212"; }
+  .tool-app .more-filters > summary:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+  .tool-app .more-filters > :is(.al-filter-row, .rp-filter-row) { margin: 4px 0 16px; }
+  .tool-app .more-filters .rp-explainers { margin: 0 0 12px; }
+  .tool-app .more-filters .rp-explainers details:last-child { border-bottom: 0; }
+
+  /* Printing is for later; the cards are what you came for. */
+  .fg.tool-app #rp-print { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--forest); width: 100%; }
+  .tool-app .rp-panel .cs-nav { margin-top: 14px; }
+
+  /* A card's type, age and book are one quiet line over the words to say. */
+  .tool-app .rp-card__meta { gap: 0 5px; }
+  .tool-app .rp-badge { padding: 0; background: none; font-size: 14px; color: var(--ink-muted); font-weight: 400; }
+  .tool-app .rp-badge:not(:last-child)::after { content: ","; }
+}

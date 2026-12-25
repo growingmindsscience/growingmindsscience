@@ -5,6 +5,7 @@ import { PurchaseTerms } from "@/components/purchase-terms";
 import { Card, EnrichmentFooter } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
 import { brand } from "@/lib/config/brand";
+import { GIFT_REFUND_POLICY } from "@/lib/refund-policy";
 import { PRICE_DISPLAY } from "@/lib/stripe";
 
 export const metadata = {
@@ -20,8 +21,8 @@ export default async function GiftPage({
 }) {
   const { error } = await searchParams;
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-10 px-6 py-16">
-      <section className="flex flex-col items-center gap-5 text-center">
+    <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-6 py-10 sm:gap-10 sm:py-16">
+      <section className="flex flex-col gap-3 sm:items-center sm:gap-5 sm:text-center">
         <h1 className="text-4xl text-ink-deep">
           Give Tallykin
         </h1>
@@ -34,10 +35,8 @@ export default async function GiftPage({
 
       <Horizon who="wave" at="mailbox" className="-mt-4 -mb-4 sm:-mt-10" />
 
-      <Card className="text-center">
-        <p className="text-[0.9375rem] font-semibold text-amber-deep">
-          How the gift works
-        </p>
+      <Card className="sm:text-center">
+        <h2 className="text-xl text-ink-deep">How the gift works</h2>
         <p className="mt-2 text-ink">
           You pay once ({PRICE_DISPLAY}) and get a redemption code to hand over
           (on a printable card, or forwarded by email). The family redeems it
@@ -45,7 +44,7 @@ export default async function GiftPage({
           renews.
         </p>
         <form action={startGiftCheckout}>
-          <SubmitButton className="mt-5" pendingLabel="Opening checkout…">
+          <SubmitButton className="mt-5 max-sm:w-full" pendingLabel="Opening checkout…">
             Buy a gift, {PRICE_DISPLAY}
           </SubmitButton>
         </form>
@@ -54,21 +53,22 @@ export default async function GiftPage({
             {error}
           </p>
         )}
-        <p className="mt-3 text-xs text-ink-muted">
+        <p className="mt-3 text-[0.9375rem] text-ink-soft">{GIFT_REFUND_POLICY}</p>
+        <p className="mt-2 text-sm text-ink-muted">
           No account needed to buy. We&rsquo;ll email your code and a card to
           print.
         </p>
         <PurchaseTerms className="mt-2" />
       </Card>
 
-      <p className="text-center text-sm text-ink-muted">
+      <p className="text-sm text-ink-muted sm:text-center">
         Have a code to redeem?{" "}
         <Link href="/redeem" className="font-semibold text-teal underline">
           Redeem it here
         </Link>
       </p>
 
-      <EnrichmentFooter text={brand.enrichmentFooter} />
+      <EnrichmentFooter text={brand.enrichmentFooter} leftOnPhones />
     </main>
   );
 }

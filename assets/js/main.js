@@ -355,13 +355,13 @@
   });
 
   // Class pages, phones: a slim enroll bar appears once the hero buttons have
-  // scrolled away, and steps aside for the enroll section and the footer.
+  // scrolled away, and steps aside for any other Enroll button and the footer.
   ready(function () {
     var bar = document.querySelector("[data-enroll-bar]");
     var hero = document.querySelector(".class-hero .hero__ctas");
     if (!bar || !hero || !("IntersectionObserver" in window)) return;
     var seen = { hero: true, end: false };
-    var ends = [document.getElementById("enroll"), document.querySelector(".site-footer")].filter(Boolean);
+    var ends = [document.querySelector(".cp-try__cta"), document.getElementById("enroll"), document.querySelector(".site-footer")].filter(Boolean);
     var visibleEnds = new Set();
     function update() {
       var show = !seen.hero && !seen.end;

@@ -457,6 +457,24 @@ accurate; no floor was softened. `navigator/floors`, `navigator/trees` and
   activities done longest ago when a young band runs short; the grader checks
   three picks at every month and over 16 days of marking everything done.
 
+## 2026-12-25 — Communication Snapshot: when lost skills are an emergency (needs your sign-off)
+
+The Navigator has said this since 2026-11-02. The Snapshot asks the same
+question about lost words or skills, and its Talk soon result said "Soon does
+not mean emergency" with nothing about a sudden change.
+
+- [ ] `lmc/interpretation.v1.json` `required_copy.sudden_change`: the
+  Navigator's sentence, word for word (`aha_first_aid_2024`), shown under the
+  opening paragraph of the Snapshot's Talk soon result and on the visit sheet.
+- [ ] The Talk soon lead now says "For a change that has built up gradually,
+  soon does not mean emergency", as the Navigator's do.
+- [ ] Grader (`keel/graders/floors.mjs`, stricter): `sudden_change_exception`
+  covers the Snapshot too. The two sentences must match, and the engine must
+  show it on every Talk soon result and on no other. Two new planted fixtures,
+  both caught: `lmc_unqualified_emergency`, `lmc_missing_sudden_change`.
+- [ ] Both pages set "call your local emergency number now" in bold. No other
+  word changed.
+
 ## 2026-11-02 — Prompt card edits (needs your sign-off)
 
 `artifacts/drc/prompt-cards.v1.json` stays

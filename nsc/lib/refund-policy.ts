@@ -8,3 +8,7 @@
  * two parts, so it says the parts too: the app lists and plays them one by one.
  */
 export const CLASS_REFUND_POLICY = "Full refund within 14 days if you’ve watched 4 lessons (8 parts) or fewer.";
+
+/** Tallykin and its gift codes, in the words of the terms of sale (terms-of-sale/index.html). */
+export const TALLYKIN_REFUND_POLICY = "Full refund within 14 days of buying.";
+export const GIFT_REFUND_POLICY = "Refund within 14 days of buying, if the code hasn’t been redeemed.";

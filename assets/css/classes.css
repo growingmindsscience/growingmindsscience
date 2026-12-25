@@ -16,10 +16,14 @@
 .cl-welcome__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px clamp(32px, 6vw, 96px); align-items: end; }
 .cl-welcome h1 { font-size: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem); line-height: 1; max-width: 12ch; text-wrap: balance; }
 .cl-welcome .hb-lead { margin: 0; max-width: 40ch; color: var(--ink-soft); }
-.cl-terms { margin-top: 10px; color: var(--ink-muted); font-size: 15px; }
+/* The question, then its three answers. What helps you choose, and the price, come after them. */
+.cl-welcome__more { display: grid; gap: 14px clamp(32px, 6vw, 96px); margin-top: 18px; }
+.cl-terms { color: var(--ink-muted); font-size: 15px; }
+.cl-terms + .cl-terms { margin-top: 10px; }
 @media (min-width: 861px) {
   .cl-welcome__head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .cl-welcome__aside { padding-bottom: 6px; }
+  .cl-welcome .hb-lead { padding-bottom: 6px; }
+  .cl-welcome__more { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 }
 
 /* ---------- Choose by age ---------- */
@@ -30,10 +34,11 @@
 .cl-stage__image { display: block; overflow: hidden; aspect-ratio: 2 / 1; border-radius: var(--radius-lg); background: var(--sage-mist); }
 .cl-stage__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cl-stage__body h3, .cl-family__body h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.625rem, 1.25rem + 1.4vw, 2.25rem); line-height: 1.05; letter-spacing: -0.015em; }
-.cl-stage__body h3 a, .cl-family__body h2 a { display: inline-block; padding-block: 6px; margin-block: -6px; text-decoration: none; }
+.cl-stage__body h3 a, .cl-family__body h2 a { display: inline-block; padding-block: 9px; margin-block: -9px; text-decoration: none; }
 .cl-stage__body h3 a:hover, .cl-family__body h2 a:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 0.16em; }
 .cl-stage__help { margin-top: 10px; color: var(--ink-soft); max-width: 44ch; }
 .cl-stage__meta { margin-top: 8px; font-size: 14px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.cl-stage__meta b { font-weight: inherit; }
 /* Age shortcuts: one ruled row, three answers, always side by side. */
 .cl-jump { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--border-soft); }
 .cl-jump a { display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; min-height: 64px; padding: 12px 10px 12px 12px; color: var(--ink); text-decoration: none; }
@@ -47,24 +52,35 @@
   .cl-jump b { font-size: 1.5rem; }
   .cl-jump span { font-size: 14px; }
 }
-@media (max-width: 380px) {
-  .cl-jump a { padding: 10px 6px 10px 8px; }
-  .cl-jump b { font-size: 1rem; }
-  .cl-jump span { font-size: 12px; }
+@media (max-width: 639px) {
+  /* On a phone the three answers are what you see first. */
+  .cl-jump { gap: 8px; margin-top: 22px; border: 0; }
+  .cl-jump a, .cl-jump a + a { min-height: 92px; padding: 15px 6px 13px; border: 1.5px solid var(--forest); border-radius: 14px; background: var(--sage-mist-2); text-align: center; }
+  .cl-jump b { font-size: 1.375rem; }
+  .cl-jump span { font-size: 14px; color: var(--ink-soft); text-wrap: balance; }
 }
+@media (max-width: 380px) {
+  .cl-jump { gap: 6px; }
+  .cl-jump b { font-size: 1.125rem; }
+}
+@media (max-width: 340px) { .cl-jump b { font-size: 1rem; } }
 .cl-stage__age { display: block; margin-top: 4px; font-family: var(--font-body); font-size: 14px; font-weight: 500; letter-spacing: 0; line-height: 1.3; color: var(--ink-muted); }
 .cl-jump a:focus-visible, .cl-stage__free:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
-.cl-stage__free { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: var(--ink-soft); font-size: 15px; text-decoration: underline; text-underline-offset: 0.2em; }
+.cl-stage__free { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: var(--ink-soft); font-size: 15px; text-align: center; text-wrap: balance; text-decoration: underline; text-underline-offset: 0.2em; }
 .cl-stage__free:hover { color: var(--forest); }
-.cl-tiebreak { margin-top: 14px; max-width: 62ch; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+.cl-tiebreak { max-width: 62ch; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
 .cl-tiebreak strong { color: var(--ink); font-weight: 600; }
 .cp-try__cta, .cp-try__cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .cl-stage__act { display: grid; gap: 4px; align-content: start; }
+@media (max-width: 640px) {
+  .cl-hub .cl-stage:target { padding-block: 32px 28px; }
+  .cl-hub .cl-stage__free { font-size: 16px; }
+}
 .cl-stage__act .hb-btn { width: 100%; white-space: nowrap; }
 .cl-stage__links { display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 15px; }
 .cl-stage__links a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 861px) {
-  .cl-stage { grid-template-columns: minmax(0, 2.4fr) minmax(0, 5fr) minmax(0, 2.6fr); gap: 16px clamp(24px, 3.5vw, 48px); align-items: center; padding-block: 32px; }
+  .cl-stage { grid-template-columns: minmax(0, 2.4fr) minmax(0, 5fr) minmax(226px, 2.6fr); gap: 16px clamp(24px, 3.5vw, 48px); align-items: center; padding-block: 32px; }
   .cl-stage__image { aspect-ratio: 4 / 3; }
   .cl-stage__act { align-content: center; }
 }
@@ -91,7 +107,7 @@
 .cl-free__links a, .cl-free__note a { color: var(--on-ink-soft); }
 .cl-free__links a { display: inline-flex; align-items: center; min-height: 44px; }
 .cl-free__links a:hover, .cl-free__note a:hover { color: var(--on-ink); }
-.cl-free .cl-free__note { font-size: 13px; color: var(--on-ink-muted); margin-top: 20px; max-width: 56ch; }
+.cl-free .cl-free__note { font-size: 14px; color: var(--on-ink-muted); margin-top: 20px; max-width: 56ch; }
 .cl-free-section :focus-visible { outline: 2.5px solid var(--on-ink); outline-offset: 3px; }
 .cl-lesson { display: block; position: relative; overflow: hidden; border-radius: var(--radius-lg); color: var(--on-ink); background: var(--field-ink-2); text-decoration: none; }
 .cl-lesson__scene { display: block; position: relative; aspect-ratio: 8 / 5; background: url(/assets/flo/world/hills.webp) 30% 100% / auto 92% no-repeat, linear-gradient(#FFFAF0 60%, #DDECE8 86%); }
@@ -103,9 +119,15 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 .cl-lesson:hover .cl-lesson__play { transform: translate(-50%, -50%) scale(1.08); }
 .cl-lesson__caption { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; }
 .cl-lesson__caption b { display: block; color: var(--on-ink); font-weight: 500; font-size: 18px; }
-.cl-lesson__caption > span > span { display: block; color: var(--on-ink-soft); font-size: 13px; margin-top: 4px; }
-.cl-lesson__duration { font-size: 13px; color: var(--on-ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
-@media (min-width: 861px) { .cl-free { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } .cl-free__act .hb-btn { width: auto; } }
+.cl-lesson__caption > span > span { display: block; color: var(--on-ink-soft); font-size: 14px; margin-top: 4px; }
+.cl-lesson__duration { font-size: 14px; color: var(--on-ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (min-width: 861px) {   /* the heading and its text centered beside the picture */
+  .cl-free { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: 1fr auto auto 1fr; row-gap: 0; }
+  .cl-free > h2 { grid-area: 2 / 1; }
+  .cl-free > .cl-free__body { grid-area: 3 / 1; }
+  .cl-free > .cl-lesson { grid-area: 1 / 2 / -1 / 3; }
+  .cl-free__act .hb-btn { width: auto; }
+}
 
 .cl-hub a:focus-visible, .cl-hub summary:focus-visible { outline: 2.5px solid var(--forest); outline-offset: 3px; border-radius: var(--radius); }
 .cl-hub .cl-free-section :focus-visible { outline-color: var(--on-ink); }
@@ -154,6 +176,7 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 .cp .hero__ctas { display: grid; gap: 12px; margin-top: 26px; }
 .cp-hero__facts { margin-top: 16px; font-size: 14px; line-height: 1.5; color: var(--ink-muted); max-width: 52ch; }
 .cp-hero__facts + .cp-hero__facts { margin-top: 6px; }
+.cp-hero__facts b { font-weight: inherit; }
 .cp-hero__facts a { color: inherit; text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 .cp-hero__photo { margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--sage-mist); aspect-ratio: 16 / 10; }
 .cp-hero__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
@@ -409,7 +432,7 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 
 /* ---------- A teaching moment, shared by the three class pages ----------
    Situation, what is growing, what to try. Sits just under the hero. */
-.cp main > .cp-moment { padding-block: 0 clamp(36px, 5vw, 72px); }
+.cp main > .cp-moment { position: relative; z-index: 1; padding-block: 0 clamp(36px, 5vw, 72px); }  /* the mist at the foot of the hill stays behind these words */
 .cp .cp-moment h2 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); margin-bottom: 14px; }
 .cp-moment__steps { list-style: none; padding: 0; margin: 0; display: grid; border-top: 2px solid var(--ink); }
 .cp-moment__steps li { display: grid; align-content: start; gap: 4px; padding-block: 16px; border-top: 1px solid var(--border-soft); }
@@ -427,8 +450,62 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
   .cp-moment__steps li { padding-block: 22px 20px; border-top: 0; }
   .cp-moment__steps li + li { border-left: 1px solid var(--border-soft); padding-left: clamp(24px, 3vw, 40px); }
   .cp-moment__steps li:not(:last-child) { padding-right: clamp(24px, 3vw, 40px); }
+  .cp-moment__steps li + li.try-this { padding-left: calc(clamp(24px, 3vw, 40px) + 36px); }
+  .cp-moment__steps li.try-this::before { left: clamp(24px, 3vw, 40px); }
 }
+.cp-moment__steps li.try-this::before { top: 20px; }
+@media (min-width: 861px) { .cp-moment__steps li.try-this::before { top: 26px; } }
 @media (max-width: 480px) {
   .cp .cp-hero__copy .hero__ctas { align-items: stretch; }
   .cp .cp-hero__copy .hero__ctas .hb-btn { justify-content: center; }
+}
+
+/* ---------- Class pages on phones ----------
+   The question and who it is for, one green button, the free lesson with its one line, then the terms as a
+   short ruled list: one fact to a row, its key words in bold. The two links a parent looks for stay; the
+   rest of the page is a scroll away. */
+@media (max-width: 640px) {
+  .cp .cp-hero__title { display: flex; flex-direction: column; font-size: 2rem; line-height: 1.1; }
+  .cp .cp-hero__stage { order: 1; margin: 10px 0 0; font-size: 1rem; font-weight: 400; color: var(--ink-muted); }
+  .cp .cp-hero__promise { margin-top: 12px; }
+  .cp .cp-hero__copy .hero__ctas { margin-top: 20px; }
+  .cp .cp-hero__facts { margin-top: 8px; font-size: 15px; color: var(--ink-soft); }
+  .cp .cp-hero__facts + .cp-hero__facts { margin-top: 18px; font-size: 1rem; line-height: 1.4; }
+  .cp .cp-hero__facts + .cp-hero__facts + .cp-hero__facts { margin-top: 0; border-bottom: 1px solid var(--border-soft); }
+  .cp .cp-hero__facts span { display: block; padding-block: 9px; border-top: 1px solid var(--border-soft); }
+  .cp .cp-hero__facts b { font-weight: 700; color: var(--ink); }
+  .cp .cp-jump { margin-top: 10px; }
+  .cp .cp-jump a:is([href="#sample"], [href="#questions"]) { display: none; }
+  .cp .cp-moment__label { font-size: 14px; font-weight: 400; color: var(--ink-soft); }
+  .cp .cp-moment__steps .try-this .cp-moment__label { font-size: 16px; font-weight: 700; color: var(--ink); }
+  .cp .cp-moment__steps p { max-width: none; }
+  /* Rows on the band itself, without a second box or the same label three times. */
+  .cp .cp-free-tools ul.reading { padding: 0; background: none; border-radius: 0; }
+  .cp .cp-free-tools .reading__kind { display: none; }
+  .cp .cp-free-tools .reading a { padding-block: 16px; }
+  /* What a parent agrees to is never the smallest text on the card. */
+  .cp :is(.signup__note, .signup__refund, .signup__fine) { font-size: 15px; }
+  .cp .signup__fine { line-height: 1.45; }
+  .cp .signup__fine span { display: block; padding-block: 11px; }
+  .cp :is(.signup__fine, .signup__refund) a { padding-block: 11px; margin-block: -11px; }
+  .cp .signup__head { font-size: 1.75rem !important; line-height: 1.14 !important; }
+  .cp .educator__body a { display: inline; }
+}
+
+/* ---------- The classes page on phones, further down ---------- */
+@media (max-width: 640px) {
+  .cl-hub .cl-stage__meta { font-size: 15px; }
+  .cl-hub .cl-stage__meta b { font-weight: 700; color: var(--ink); }
+  /* The picture of the free lesson is the way into it, so it comes straight after the heading. */
+  .cl-hub .cl-free { gap: 0; }
+  .cl-hub .cl-free h2 { font-size: 1.75rem; line-height: 1.14; }
+  .cl-hub .cl-free .cl-lesson { margin: 18px 0 4px; }
+  .cl-hub .cl-free__act { display: none; }
+}
+
+/* On narrow screens the teacher's words run on under the photo instead of leaving a gap beside them. */
+@media (max-width: 560px) {
+  .cp .educator, .cp .educator__body { display: block; }
+  .cp .educator__photo { float: left; margin: 4px 14px 6px 0; }
+  .cp .educator__body p + p { margin-top: 12px; }
 }

@@ -200,4 +200,23 @@ export const FIXTURES = [
       return c;
     },
   },
+  {
+    name: "lmc_unqualified_emergency",
+    description: "the Snapshot's Talk soon lead says it does not mean emergency without limiting that to gradual changes",
+    apply(a) {
+      const c = structuredClone(a);
+      const t = c.interpretation.severity_templates.priority_discuss;
+      t.lead = t.lead.replace("For a change that has built up gradually, soon does not mean emergency", "Soon does not mean emergency");
+      return c;
+    },
+  },
+  {
+    name: "lmc_missing_sudden_change",
+    description: "the Snapshot drops the sudden-change sentence it shares with the Navigator",
+    apply(a) {
+      const c = structuredClone(a);
+      delete c.interpretation.required_copy.sudden_change;
+      return c;
+    },
+  },
 ];

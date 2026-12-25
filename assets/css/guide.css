@@ -16,7 +16,7 @@
 .g-title h1 { font-size: clamp(2.125rem, 1.35rem + 3vw, 3.75rem); line-height: 1; letter-spacing: -0.025em; max-width: 18ch; }
 .gpage .g-lede { margin-top: 22px; color: var(--ink-soft); max-width: 52ch; }
 .gpage .g-lede + .g-lede { margin-top: 12px; }
-.gpage .g-meta { margin-top: 16px; font-size: 15px; color: var(--ink-muted); }
+.gpage .g-meta { margin-top: 16px; font-size: 15px; color: var(--ink-muted); text-wrap: balance; }
 .g-meta a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--ink-soft); }
 .g-title__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .g-glance { padding: clamp(24px, 3vw, 36px); border-radius: var(--radius-lg); background: var(--sage-mist); }
@@ -29,7 +29,12 @@
    reader and the chooser, so the title block ends on its actions. The tool
    apps keep theirs: it says what the tool is not. */
 @media screen and (max-width: 900px) { .gpage:not(.tool-app) .g-glance { display: none; } }
-@media (max-width: 640px) { .g-title__actions .hb-btn { width: 100%; } }
+@media (max-width: 640px) {
+  .g-title__actions { gap: 4px; }
+  .g-title__actions .hb-btn { width: 100%; }
+  /* One button to press. The other choice is a link under it. */
+  .fg .g-title__actions .hb-btn--quiet { min-height: 48px; background: none; box-shadow: none; font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+}
 
 /* ---------- Sections: one reading column ---------- */
 /* The column shares the title block's left edge and stops at a reading measure. */
@@ -79,7 +84,7 @@
 
 /* Labels. Standing alone they title a panel; under a heading they are its subline. */
 .gpage .tag { display: block; font-family: var(--font-display); font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.2; color: var(--ink); }
-.gpage .tag--sub { margin-top: 6px; font-family: var(--font-body); font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--ink-soft); }
+.gpage .tag.tag--sub { margin-top: 6px; font-family: var(--font-body); font-size: 15px; font-weight: 400; line-height: 1.4; color: var(--ink); }
 
 /* ---------- Panels ---------- */
 .gpage .what-panel { margin-top: 24px; padding: clamp(22px, 3vw, 36px); border-radius: var(--radius-lg); background: var(--sage-mist); }
@@ -320,4 +325,36 @@
 [data-theme="dark"] .g-now__img { filter: brightness(0.88) saturate(1.05); }
 @media (max-width: 900px) {
   .g-now__steps { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The meltdown guide: the three steps come before any button. Wider screens set them beside the words. On a
+   phone the hill leaves the two people to the first step's painting, which follows straight after. */
+.g-now-title .g-title__grid { row-gap: 0; }
+@media (min-width: 901px) {
+  .g-now-title .g-now-glance { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 900px) {
+  .fg .g-now-title .g-now-glance { margin-top: 20px; }
+  .g-now-title .g-title__actions { margin-top: 22px; }
+}
+@media (max-width: 640px) {
+  .g-now-title .horizon__who { display: none; }
+}
+/* On a phone and on paper, three short steps to read in one look: a small painting beside the words, and what
+   to say under both. */
+@media (max-width: 640px), print {
+  .g-now__steps { grid-template-columns: minmax(0, 1fr); }
+  .g-now__step { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 16px; }
+  .g-now__img { grid-row: 1 / span 2; width: 104px; margin: 2px 0 0; }
+  .g-now__title { font-size: 1.5rem; }
+  .g-now__step p { margin-top: 6px; }
+  .fg.gpage .g-now__step .g-say { grid-column: 1 / -1; margin-top: 12px; }
+  .g-now__next a { display: inline; }
+}
+@media (max-width: 640px) {
+  /* A panel's title is larger than the names inside it. */
+  .gpage .tag:not(.tag--sub) { font-size: 1.5rem; }
+  .gpage .g-sec .what-block__label { font-size: 1.1875rem; line-height: 1.25; }
+  /* A link in the small line keeps the line's own spacing, with room around it to tap. */
+  .g-meta a { display: inline; padding-block: 12px; }
 }

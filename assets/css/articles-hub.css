@@ -74,3 +74,11 @@
   .feature__go { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .chip, .ask__q svg { transition: none; } .ask__q:hover svg { transform: none; } }
+
+/* On a phone the newest article is the first row of the list, so it isn't also shown above it. The hill
+   gets its own foot, because the band that carried it on is gone. */
+@media (max-width: 640px) {
+  .ah-newest { display: none; }
+  .ah-title .horizon--on { margin-bottom: 20px; }
+  .ah-title .horizon--on::after { content: ""; position: absolute; z-index: -2; left: 0; right: 0; top: 100%; height: 74px; background: var(--pig); -webkit-mask: url(/assets/flo/world/edge-b.webp) -240px 100% / 1500px 96px repeat-x; mask: url(/assets/flo/world/edge-b.webp) -240px 100% / 1500px 96px repeat-x; }
+}
