@@ -58,7 +58,8 @@
     { "source": "/claims/tummy-time.html",                       "destination": "/claims/tummy-time",                       "permanent": true },
     { "source": "/:page(pricing|milestones|login|account|thank-you|from-instagram)/", "destination": "/:page",          "permanent": true },
     { "source": "/:section(articles|claims|classes|explore|lens|tools)/:page/",       "destination": "/:section/:page", "permanent": true },
-    { "source": "/nsc/:path*/",                                                       "destination": "/nsc/:path*",     "permanent": true }
+    { "source": "/nsc/",                                                              "destination": "/nsc",            "permanent": true },
+    { "source": "/nsc/:path+/",                                                       "destination": "/nsc/:path+",     "permanent": true }
   ],
   "rewrites": [
     { "source": "/pricing",        "destination": "/pricing.html" },
