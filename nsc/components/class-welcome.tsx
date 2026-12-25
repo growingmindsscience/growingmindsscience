@@ -3,6 +3,7 @@ import { CLASS_BUNDLE, CLASS_COURSES, type ClassCourseSlug, lessonPath } from "@
 import { sitePath } from "@/lib/site";
 import { Card, LinkButton } from "@/components/ui";
 import { AwaitClassAccess } from "@/components/await-class-access";
+import { Horizon } from "@/components/horizon";
 
 /**
  * What a success page can honestly say.
@@ -91,8 +92,7 @@ export function FounderNote({ className = "" }: { className?: string }) {
         <h2 id="founder-note" className="text-base font-semibold text-ink-deep">A note from Matthew</h2>
         <p className="mt-1 text-sm text-ink">
           Thank you for trusting me with this. The only plan you need: watch one lesson this week,
-          then try one idea from it with your child. Small and steady works better than a weekend
-          of watching.
+          then try one idea from it with your child.
         </p>
         <p className="mt-2 text-sm text-ink">
           If anything in a lesson is unclear,{" "}
@@ -118,18 +118,21 @@ export function ClassWelcome({ state, courseSlug, firstLessonSlug }: {
   const classHref = `/app/classes/${courseSlug}`;
   if (state !== "ready") return <Card><NotReady state={state} subject={course.shortTitle} plural={false} /></Card>;
   return (
-    <Card>
-      <h1 className="text-2xl text-ink-deep sm:text-3xl">Welcome. Your class is ready.</h1>
-      <p className="mt-3 text-ink">{`${course.shortTitle} is yours to keep. Each lesson comes in two short parts, and your place is saved as you go.`}</p>
-      <div className="mt-5 flex flex-col items-center gap-2">
-        <LinkButton href={firstLessonSlug ? lessonPath(firstLessonSlug, courseSlug) : classHref}>
-          {firstLessonSlug ? "Start the first lesson" : "Open class"}
-        </LinkButton>
-        {firstLessonSlug && <Link href={classHref} className="inline-flex min-h-11 items-center text-sm font-semibold text-teal underline">See all lessons</Link>}
-      </div>
-      <FounderNote className="mt-6 border-t border-line pt-5" />
-      <ReturnLine />
-    </Card>
+    <>
+      <Horizon who="wave" className="-mt-10" />
+      <Card>
+        <h1 className="text-2xl text-ink-deep sm:text-3xl">Welcome. Your class is ready.</h1>
+        <p className="mt-3 text-ink">{`${course.shortTitle} is yours to keep. Each lesson comes in two short parts, and your place is saved as you go.`}</p>
+        <div className="mt-5 flex flex-col items-center gap-2">
+          <LinkButton href={firstLessonSlug ? lessonPath(firstLessonSlug, courseSlug) : classHref}>
+            {firstLessonSlug ? "Start the first lesson" : "Open class"}
+          </LinkButton>
+          {firstLessonSlug && <Link href={classHref} className="inline-flex min-h-11 items-center text-sm font-semibold text-teal underline">See all lessons</Link>}
+        </div>
+        <FounderNote className="mt-6 border-t border-line pt-5" />
+        <ReturnLine />
+      </Card>
+    </>
   );
 }
 
@@ -145,27 +148,30 @@ export function BundleWelcome({ title = CLASS_BUNDLE.title, state, starts }: {
 }) {
   if (state !== "ready") return <Card><NotReady state={state} subject="the classes in the bundle" plural /></Card>;
   return (
-    <Card>
-      <h1 className="text-2xl text-ink-deep sm:text-3xl">Welcome. {title} are ready.</h1>
-      <p className="mt-3 text-ink">They are yours to keep. Start with the class for your child&apos;s age today; the others will be here as they grow.</p>
-      <ul className="mt-5 flex flex-col border-b border-line text-left">
-        {starts.map(({ courseSlug, firstLessonSlug }) => {
-          const course = CLASS_COURSES[courseSlug];
-          return (
-            <li key={courseSlug} className="flex items-center justify-between gap-4 border-t border-line py-3">
-              <span className="min-w-0">
-                <strong className="block font-semibold text-ink-deep">{course.shortTitle}</strong>
-                <span className="block text-sm text-ink-muted">{course.ages}</span>
-              </span>
-              <LinkButton size="sm" className="shrink-0 whitespace-nowrap" href={firstLessonSlug ? lessonPath(firstLessonSlug, courseSlug) : `/app/classes/${courseSlug}`}>
-                {firstLessonSlug ? "Start lesson 1" : "Open class"}
-              </LinkButton>
-            </li>
-          );
-        })}
-      </ul>
-      <FounderNote className="mt-6" />
-      <ReturnLine />
-    </Card>
+    <>
+      <Horizon who="wave" className="-mt-10" />
+      <Card>
+        <h1 className="text-2xl text-ink-deep sm:text-3xl">Welcome. {title} are ready.</h1>
+        <p className="mt-3 text-ink">They are yours to keep. Start with the class for your child&apos;s age today; the others will be here as they grow.</p>
+        <ul className="mt-5 flex flex-col border-b border-line text-left">
+          {starts.map(({ courseSlug, firstLessonSlug }) => {
+            const course = CLASS_COURSES[courseSlug];
+            return (
+              <li key={courseSlug} className="flex items-center justify-between gap-4 border-t border-line py-3">
+                <span className="min-w-0">
+                  <strong className="block font-semibold text-ink-deep">{course.shortTitle}</strong>
+                  <span className="block text-sm text-ink-muted">{course.ages}</span>
+                </span>
+                <LinkButton size="sm" className="shrink-0 whitespace-nowrap" href={firstLessonSlug ? lessonPath(firstLessonSlug, courseSlug) : `/app/classes/${courseSlug}`}>
+                  {firstLessonSlug ? "Start lesson 1" : "Open class"}
+                </LinkButton>
+              </li>
+            );
+          })}
+        </ul>
+        <FounderNote className="mt-6" />
+        <ReturnLine />
+      </Card>
+    </>
   );
 }

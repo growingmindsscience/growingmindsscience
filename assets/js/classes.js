@@ -28,7 +28,7 @@
   // Keep in step with that file.
   const years = [
     { name: "Foundations", summary: "Attachment, the senses, and lots of back-and-forth with you. You don\u2019t need flashcards.", href: "/explore/birth-to-1" },
-    { name: "First words, first steps", summary: "Your child understands more than they can say. Looking at something together is how words get attached to things.", href: "/explore/1-to-2" },
+    { name: "First words, first steps", summary: "Most toddlers understand more than they can say. Looking at something together is how words get attached to things.", href: "/explore/1-to-2" },
     { name: "Autonomy and big feelings", summary: "Two-year-olds say \u201Cno\u201D a lot, and that\u2019s a milestone. Big feelings come faster than the skills to manage them.", href: "/explore/2-to-3" },
     { name: "The imagination years", summary: "Pretend play is serious work. Your child holds two realities at once and tries out other people\u2019s points of view.", href: "/explore/3-to-4" },
     { name: "Learning self-control", summary: "Working memory, flexible thinking and impulse control are still being built, and the normal range is wide.", href: "/explore/4-to-5" }

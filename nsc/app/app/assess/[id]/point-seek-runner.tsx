@@ -128,7 +128,7 @@ export function PointSeekRunner({
     return (
       <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
         <div className="text-center">
-          <h1 className="text-2xl font-semibold text-ink-deep">Point and Seek</h1>
+          <h1 className="text-2xl text-ink-deep">Point and Seek</h1>
           <p className="mt-1 text-sm text-ink-muted">A two-minute watching game</p>
         </div>
         <Card>
@@ -162,7 +162,7 @@ export function PointSeekRunner({
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="text-lg font-semibold text-ink-deep focus:outline-none"
+              className="text-lg text-ink-deep focus:outline-none"
             >
               {headline}
             </h1>

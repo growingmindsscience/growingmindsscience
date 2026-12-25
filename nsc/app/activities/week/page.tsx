@@ -37,7 +37,7 @@ export default async function WeeklyPlanPage({
     return (
       <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12 text-center">
         <div>
-          <h1 className="text-2xl font-semibold text-ink-deep">
+          <h1 className="text-2xl text-ink-deep">
             This week&rsquo;s plan
           </h1>
           <p className="mt-2 text-ink">
@@ -88,7 +88,7 @@ export default async function WeeklyPlanPage({
         <Link href="/activities" className="text-sm text-ink-muted underline">
           ← Activity Library
         </Link>
-        <h1 className="mt-1 text-3xl font-semibold text-ink-deep">
+        <h1 className="mt-1 text-3xl text-ink-deep">
           Week of {weekLabel}
         </h1>
         <p className="mt-2 text-ink">
@@ -97,7 +97,7 @@ export default async function WeeklyPlanPage({
           fridge.
         </p>
       </header>
-      <h1 className="hidden text-2xl font-semibold text-ink-deep print:block">
+      <h1 className="hidden text-2xl text-ink-deep print:block">
         Week of {weekLabel}
       </h1>
 

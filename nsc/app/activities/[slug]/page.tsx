@@ -48,7 +48,7 @@ export default async function ActivityPage({
           {a.months_min}–{a.months_max} months · {a.duration_min} min · mess{" "}
           {a.mess_level}/3
         </p>
-        <h1 className="mt-1 text-3xl font-semibold text-ink-deep">{a.title}</h1>
+        <h1 className="mt-1 text-3xl text-ink-deep">{a.title}</h1>
         <p className="mt-3 text-lg text-ink">{a.intention}</p>
       </header>
 

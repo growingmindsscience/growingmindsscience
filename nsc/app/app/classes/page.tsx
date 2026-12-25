@@ -5,6 +5,8 @@ import { CLASS_AI_FAIR_USE_PER_DAY, CLASS_BUNDLE, CLASS_BUNDLE_FOUR, CLASS_COURS
 import { getEntitlementSummary } from "@/lib/entitlements.server";
 import { sitePath } from "@/lib/site";
 import { Card, LinkButton, buttonClasses } from "@/components/ui";
+import { Horizon } from "@/components/horizon";
+import { LessonMarks } from "@/components/lesson-marks";
 import { SubmitButton } from "@/components/submit-button";
 import { startInfantClassCheckout } from "./infant/actions";
 import { startPreschoolClassCheckout } from "./preschool/actions";
@@ -71,6 +73,7 @@ export default async function MyClassesPage({ searchParams }: {
         {error === "checkout-unavailable" && <p role="alert" className="mt-3 text-sm text-coral-deep">Checkout is unavailable right now. Please try again later.</p>}
         {error === "bundle-owned" && <p role="alert" className="mt-3 text-sm text-coral-deep">You already own one of these classes, so the bundle would charge you twice. Enroll in the others one at a time below.</p>}
       </header>
+      <Horizon who="walk" className="-my-6 sm:-my-10" />
 
       <section aria-labelledby="owned-heading" className="flex flex-col gap-4">
         <h2 id="owned-heading" className="text-xl text-ink-deep">Your classes</h2>
@@ -79,7 +82,6 @@ export default async function MyClassesPage({ searchParams }: {
             {ownedClasses.map(({ slug, lessons, journey }) => {
               const course = CLASS_COURSES[slug];
               const { next, complete, total } = journey;
-              const percent = total ? Math.round((complete / total) * 100) : 0;
               const lead = journey.watchedSeconds > 0 ? "Pick up where you left off" : journey.status === "not-started" ? "Start here" : "Up next";
               return (
                 <Card key={slug} className="flex flex-col">
@@ -101,14 +103,8 @@ export default async function MyClassesPage({ searchParams }: {
                     </p>
                   )}
                   {total > 0 && (
-                    <div className="mt-4 flex items-center gap-3">
-                      <div
-                        role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={complete}
-                        aria-label={`${course.shortTitle} progress`}
-                        className="h-1.5 flex-1 overflow-hidden rounded-sm bg-sea-glass"
-                      >
-                        <div className="h-full rounded-sm bg-teal" style={{ width: `${percent}%` }} />
-                      </div>
+                    <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <LessonMarks complete={complete} total={total} label={`${course.shortTitle} progress`} />
                       <p className="shrink-0 text-sm text-ink-muted">{complete} of {total} {rowNoun(lessons)} done</p>
                     </div>
                   )}
@@ -147,7 +143,7 @@ export default async function MyClassesPage({ searchParams }: {
               <div className="flex-1">
                 <h3 className="text-xl text-ink-deep">{CLASS_BUNDLE.title}</h3>
                 <p className="mt-1 text-sm text-ink-soft">
-                  Birth to 12 months, Toddler years, and Preschool years, ready as your child grows.
+                  Birth to 12 months, Toddler years, and Preschool years, ready as your child grows. The family class isn&rsquo;t included.
                   Ask the research is included, with a fair-use limit of {CLASS_AI_FAIR_USE_PER_DAY} questions a day.
                 </p>
                 <p className="mt-4 text-ink">

@@ -70,14 +70,8 @@ body{font-synthesis-weight:none}
 /* The open menu sits on a white page, so it needs an edge and the homepage's shadow. Desktop only; on phones it folds inside the menu. */
 @media(min-width:1001px){:root .site-header .nav__menu{border:1px solid var(--border);border-top:3px solid var(--forest);box-shadow:0 18px 40px #0c2b2824}}
 
-/* Footer: pale sage, as on the homepage. The name still closes the page, now as the signature is set. */
-:root body .site-footer{background:var(--band);border-top:1px solid var(--border);color:var(--ink-soft)}
+/* The signature closes the page. The footer's own colours are in hill.css. */
 :root .site-footer .brand{width:232px;max-width:100%}
-:root .site-footer :is(.site-footer__line,.site-footer__heading){color:var(--ink)}
-:root .site-footer :is(.site-footer__tag,.footer-ig,.footer-list a,.footer-bottom,.footer-bottom a){color:var(--ink-soft)}
-:root .site-footer :is(.footer-ig,.footer-list a,.footer-bottom a):hover,:root .site-footer .footer-list a[aria-current="page"]{color:var(--ink);text-decoration:underline}
-:root .site-footer .footer-bottom{border-color:var(--border)}
-:root .site-footer :focus-visible{outline-color:var(--forest)}
 
 /* Paper is white: pages opened in the dark theme print in the light colours, so the milestone
    report and the articles stay readable. */

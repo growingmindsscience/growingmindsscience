@@ -251,6 +251,193 @@ html[data-theme="dark"] body:has(.class-theme, .tallykin-public) .site-wordmark_
   display: block;
 }
 
+/* The hill in the signature, as a place (the main site's assets/css/hill.css). Morning, or
+   evening in the dark theme, opens a page; the footer is the same hill at night, with one
+   window still lit. The house, or the mailbox where the path starts. Art: public/world. */
+.horizon {
+  --wide: url(/nsc/world/house.webp);
+  --phone: url(/nsc/world/house-phone.webp);
+  position: relative;
+  isolation: isolate;
+  left: 50%;
+  align-self: flex-start;
+  width: 100vw;
+  height: 236px;
+  margin-left: -50vw;
+  pointer-events: none;
+}
+/* 100vw counts the scrollbar, so the page's full-width wrapper trims the difference. */
+#main-content:has(.horizon) {
+  overflow-x: clip;
+}
+.horizon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--wide) 50% 0 / 1920px 236px repeat-x;
+  -webkit-mask: linear-gradient(#000 calc(100% - 46px), transparent);
+  mask: linear-gradient(#000 calc(100% - 46px), transparent);
+}
+.horizon--mailbox {
+  --wide: url(/nsc/world/mailbox.webp);
+  --phone: url(/nsc/world/mailbox-phone.webp);
+}
+html[data-theme="dark"] body:has(.class-theme, .tallykin-public) .horizon {
+  --wide: url(/nsc/world/house-dark.webp);
+  --phone: url(/nsc/world/house-dark-phone.webp);
+}
+html[data-theme="dark"] body:has(.class-theme, .tallykin-public) .horizon--mailbox {
+  --wide: url(/nsc/world/mailbox-dark.webp);
+  --phone: url(/nsc/world/mailbox-dark-phone.webp);
+}
+.horizon__who {
+  position: absolute;
+  bottom: 32px;
+  left: max(120px, calc(50% - 300px));
+  height: var(--tall, 150px);
+  transform: translateX(-50%);
+}
+.horizon__who img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: none;
+}
+.site-footer {
+  --night: #1a3f45;
+  --night-hill: #0d2729;
+  --lamp: #ffd27a;
+  background: var(--night);
+}
+/* Every text and link color in the footer, whatever the theme. */
+html .site-footer {
+  color-scheme: dark;
+  --color-ink-deep: #f3efe2;
+  --color-ink-soft: #c9d8d3;
+  --color-ink-muted: #c9d8d3;
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: 52px;
+  background: var(--night);
+  -webkit-mask: url(/nsc/world/edge-night.webp) 0 0 / 1500px 100% repeat-x;
+  mask: url(/nsc/world/edge-night.webp) 0 0 / 1500px 100% repeat-x;
+}
+.site-footer a:hover {
+  color: #fff;
+}
+.site-footer .site-footer__lamp {
+  color: var(--lamp);
+}
+.site-footer :focus-visible {
+  outline-color: var(--lamp);
+}
+.site-footer .site-wordmark__light,
+html[data-theme="dark"] body:has(.class-theme, .tallykin-public) .site-footer .site-wordmark__light {
+  display: none;
+}
+.site-footer .site-wordmark__dark {
+  display: block;
+}
+.night {
+  position: relative;
+  height: 236px;
+  margin-top: -52px;
+  overflow: hidden;
+  background: var(--night-hill) url(/nsc/world/night.webp) 50% 0 / 1920px 236px repeat-x;
+}
+.site-footer__grass {
+  background: var(--night-hill);
+}
+.night__window {
+  position: absolute;
+  left: calc(50% + 323px);
+  top: 109px;
+  width: 20px;
+  height: 25px;
+  overflow: hidden;
+}
+.night__window::before {
+  content: "";
+  position: absolute;
+  inset: 3px 1px 0;
+  opacity: 0.86;
+  background: url(/nsc/world/window.svg) 50% 100% / auto 100% no-repeat;
+}
+.night__window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.8;
+  background: linear-gradient(#9fb8b3, #9fb8b3) 48% 0 / 1px 100% no-repeat, linear-gradient(#9fb8b3, #9fb8b3) 0 43% / 100% 1px no-repeat;
+}
+@media (max-width: 800px) {
+  .horizon {
+    height: 172px;
+  }
+  .horizon::before {
+    background-image: var(--phone);
+    background-size: 640px 172px;
+  }
+  .horizon__who {
+    bottom: 22px;
+    left: calc(50% - 98px);
+    height: calc(var(--tall, 150px) * 0.7);
+  }
+  .night {
+    height: 250px;
+    margin-top: -8px;
+    background-image: url(/nsc/world/night-phone.webp);
+    background-size: 640px 250px;
+  }
+  .night__window {
+    left: calc(50% + 98px);
+    top: 107px;
+    width: 21px;
+    height: 26px;
+  }
+}
+@media print {
+  .horizon {
+    display: none;
+  }
+}
+
+/* One pencil mark per lesson (components/lesson-marks.tsx), on a ruled line. */
+.lesson-marks {
+  display: flex;
+  flex: 1 1 8rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  max-width: 20rem;
+  height: 22px;
+  padding-inline: 5px;
+  border-bottom: 1.5px solid var(--color-line);
+}
+.lesson-marks i {
+  width: 2px;
+  height: 8px;
+  border-radius: 1px 1px 0 0;
+  background: var(--color-field-line);
+}
+.lesson-marks .lesson-marks__done {
+  width: 3px;
+  height: 18px;
+  background: var(--color-teal);
+}
+@media (forced-colors: active) {
+  .lesson-marks i.lesson-marks__done,
+  .lesson-marks i {
+    background: CanvasText;
+  }
+}
+
 /* Buttons are round, as on the main site. Inputs and cards keep their corners. */
 :is(a, button):is(.bg-teal, .bg-amber, .border-transparent, .border-\[1\.5px\]) {
   border-radius: 999px;

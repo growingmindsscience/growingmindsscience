@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { SITE_ORIGIN, INSTAGRAM_URL, esc, txt } from "./site.mjs";
+import { hill, SITE_ORIGIN, INSTAGRAM_URL, esc, txt } from "./site.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = SITE_ORIGIN;
@@ -72,7 +72,7 @@ const TOOL_NAME = {
   "/tools/beyond-less-is-better": "Beyond \u201cless is better\u201d",
   "/tools/right-now": "It\u2019s hard right now",
   "/tools/reading-prompt-cards": "Reading Prompt Cards",
-  "/articles/serve-and-return": "What \u201cserve and return\u201d actually means",
+  "/articles/serve-and-return": "What \u201cserve and return\u201d means",
 };
 
 // One line for each related page, reused from the tools hub, the articles hub and the header menu
@@ -197,14 +197,22 @@ const nextRow = (href, name, line, meta) => `          <li class="hb-next__row">
 ${line ? `            <p class="hb-next__line">${line}</p>\n` : ""}            <p class="hb-next__meta">${meta}</p>
           </li>`;
 
+// Who stands on the hill under each claim's title.
+const ON_THE_HILL = {
+  "baby-led-weaning": "reach", "baby-walkers": "blocks", "bilingual-confusion": "listen", "pacifiers-speech": "turn", "screen-time-language": "tea",
+  "shared-reading": "story", "talking-to-baby": "wave", "teething-fever": "infant", "tummy-time": "infant",
+};
+
 function shell({ title, description, canonicalPath, body, extraHead = "" }) {
+  const card = canonicalPath === "/claims/" ? "claims-library" : canonicalPath.slice(1).replace("claims/", "claim-"); // build-og-cards.mjs
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
-  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */try{var t=localStorage.getItem('gms-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
+  /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/mailbox'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
   <title>${esc(title)} | From Little Onward</title>
   <meta name="description" content="${esc(description)}" />
   <meta name="theme-color" content="#FFFFFF" />
@@ -219,20 +227,24 @@ function shell({ title, description, canonicalPath, body, extraHead = "" }) {
   <meta property="og:url" content="${ORIGIN}${canonicalPath}" />
   <meta property="og:title" content="${esc(title)} | From Little Onward" />
   <meta property="og:description" content="${esc(description)}" />
-  <meta property="og:image" content="${ORIGIN}/assets/img/og/claims-library.png" />
+  <meta property="og:image" content="${ORIGIN}/assets/img/og/${card}.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${esc(title)}${/[.?!][”"]?$/.test(title) ? '' : '.'} A painted hill with a family on it." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="${ORIGIN}/assets/img/og/claims-library.png" />
+  <meta name="twitter:image" content="${ORIGIN}/assets/img/og/${card}.jpg" />
 ${extraHead}
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=e02e7008b9" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=641072f7fb" />
   <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
   <link rel="stylesheet" href="/assets/css/hubs.css?v=b363ab9b3b" />
   <link rel="stylesheet" href="/assets/css/claims.css?v=0d7ec4d9d3" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=06c7c5a560" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=09f86f6b63" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=896edf522a" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=cc182ea337" />
 </head>
 <body class="fg fg--page hub claims">
   <!-- header:start -->
@@ -255,7 +267,7 @@ ${extraHead}
               <summary class="nav__link nav__summary">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
                 <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a library of studies.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
                   <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
                   <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
                   <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication Snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
@@ -291,6 +303,8 @@ ${body}
         <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
         <p class="site-footer__line">Every grown-up starts little.</p>
         <p class="site-footer__tag">Child development classes and free tools for anyone raising a child from birth to five.</p>
+        <p class="site-footer__note">Up with a baby at 3 a.m.? <a href="/tools/right-now">Start here</a>.</p>
+        <p class="site-footer__note site-footer__cat" hidden>There&rsquo;s a cat hiding on this page. See who spots it first, you or your child.</p>
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
@@ -299,7 +313,7 @@ ${body}
             <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
             <li><a href="/classes/toddlerhood">Toddler years</a></li>
             <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">Family systems</a></li>
+            <li><a href="/classes/family-systems">The whole family</a></li>
             <li><a href="/pricing">Pricing</a></li>
           </ul>
         </div>
@@ -311,7 +325,7 @@ ${body}
             <li><a href="/milestones">Milestone tracker</a></li>
             <li><a href="/claims/">Claims library</a></li>
             <li><a href="/tools/communication-snapshot">Communication Snapshot</a></li>
-            <li><a href="/nsc">Tallykin</a></li>
+            <li><a href="/nsc">Tallykin, for counting</a></li>
             <li><a href="/tools/">All tools and guides</a></li>
           </ul>
         </div>
@@ -329,11 +343,12 @@ ${body}
           <h2 class="site-footer__heading">Elsewhere</h2>
           <ul class="footer-list">
             <li><a href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade</a></li>
+            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
     </div>
+    <div class="night" aria-hidden="true"><i class="night__window"></i></div>
     <div class="container site-footer__close">
       <div class="footer-bottom">
         <p>&copy; <span data-year>2026</span> From Little Onward</p><!-- TODO legal: confirm entity name and structure with attorney -->
@@ -344,10 +359,10 @@ ${body}
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=bbecc68a41"></script>
+  <script src="/assets/js/chrome.js?v=f422f987a7"></script>
 
   <script src="/assets/js/main.js?v=b5c8e48c2d" defer></script>
-  <script src="/assets/js/home.js?v=bd5616970b" defer></script>
+  <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -357,8 +372,8 @@ ${body}
 // The method, said once. The hub sets it open beside the key to both scales; a claim page folds
 // it into a closed question, since the scales in its grade panel already carry the legend.
 const METHOD_P = [
-  `Every claim is graded on two independent axes. <strong>What the research says</strong> (evidence strength) asks: how good is the research behind the claim as parents actually state it, and does it point for or against? Randomized trials and meta-analyses outrank single observational studies, which outrank expert opinion. <strong>How settled it is</strong> (consensus) asks a different question: where does the field actually sit? A claim can rest on limited evidence while researchers still broadly agree, and both facts belong on the label.`,
-  `Every empirical statement in a summary is tied to the sources listed on its page, and an automated check enforces the honesty rules: claims below strong evidence cannot use proof-language, and claims with limited or insufficient evidence must say so in plain words. The check runs on every update to this site; a summary that overclaims cannot ship.`,
+  `Every claim is graded on two independent axes. <strong>What the research says</strong> (evidence strength) asks: how good is the research behind the claim as parents state it, and does it point for or against? Randomized trials and meta-analyses outrank single observational studies, which outrank expert opinion. <strong>How settled it is</strong> (consensus) asks a different question: how much do researchers agree? A claim can rest on limited evidence while researchers still broadly agree, and both facts belong on the label.`,
+  `Every empirical statement in a summary is tied to the sources listed on its page, and an automated check enforces the honesty rules: claims below strong evidence cannot use proof-language, and claims with limited or insufficient evidence must say so in plain words. The check runs on every update to this site, and a summary that overclaims doesn’t get published.`,
   `The grades are educational summaries of published research, not medical advice, and they can change; each page shows when it was last reviewed.`,
 ];
 const METHOD_TITLE = "How claims get graded";
@@ -440,13 +455,13 @@ function claimPage(c) {
   const ask = `/tools/ask-the-research?q=${encodeURIComponent(c.claim_text)}`;
   const n = c.sources.length;
 
-  const body = `    <section class="cl-title">
+  const body = `    <section class="cl-title on-hill">
       <div class="hb-container cl-title__grid">
         <div data-rise>
           <h1 class="hb-display">&ldquo;${txt(c.claim_text)}&rdquo;</h1>
           <p class="cl-meta">From the <a href="/claims/">claims library</a>. Reviewed <time datetime="${esc(c.last_reviewed)}">${esc(longDate(c.last_reviewed))}</time>.</p>
         </div>
-        <aside class="cl-grade" aria-label="The grade" data-rise style="--i:1">
+        <aside class="cl-grade patch" aria-label="The grade" data-rise style="--i:1">
           <p class="cl-verdict-label">The short answer</p>
           <p class="cl-verdict">${txt(c.verdict_label)}</p>
           <div class="cl-scales">
@@ -456,7 +471,7 @@ ${scale(AXIS_CONSENSUS, CONSENSUS_SCALE, a.consensus_labels, c.grade_consensus)}
           <p class="cl-grade__src"><a href="#sources">${n} source${n === 1 ? "" : "s"}</a></p>
         </aside>
       </div>
-    </section>
+${hill(ON_THE_HILL[c.slug], { at: "mailbox" })}    </section>
     <section class="cl-body">
       <div class="hb-container cl-narrow hb-read">
         <nav class="hb-toc cl-toc" data-toc aria-label="On this page">
@@ -553,14 +568,14 @@ ${rows}
   }).join("\n");
   const glance = order.map((s) => `            <li><a href="#${s}"><span class="cl-glance__name">${esc(a.strength_labels[s])}</span> <span class="cl-glance__n">${count(s)}</span></a></li>`).join("\n");
 
-  const body = `    <section class="hub-title">
+  const body = `    <section class="hub-title on-hill">
       <div class="hb-container hub-title__grid">
         <div data-rise>
           <h1 class="hb-display">Parenting claims, graded</h1>
           <p class="hb-lead">The internet states every parenting claim with the same confidence. The research doesn&rsquo;t. Here, each claim is worded the way a parent would say it, then graded on two things: how strong the evidence is, and how much researchers agree.</p>
           <p class="hub-title__fine">${a.claims.length} claims so far, all free to read.</p>
         </div>
-        <nav class="cl-glance" aria-labelledby="glance-h" data-rise style="--i:1">
+        <nav class="cl-glance patch" aria-labelledby="glance-h" data-rise style="--i:1">
           <h2 class="cl-glance__title" id="glance-h">By evidence strength</h2>
           <ol class="cl-glance__list">
 ${glance}
@@ -568,13 +583,13 @@ ${glance}
           <p class="cl-glance__more"><a href="#${METHOD_TITLE.toLowerCase().replace(/\s+/g, "-")}">${METHOD_TITLE}</a></p>
         </nav>
       </div>
-    </section>
+${hill("point", { at: "mailbox" })}    </section>
     <div class="cl-body cl-body--hub">
       <div class="hb-container">
 ${groups}
       </div>
     </div>
-    <section class="hub-sec hub-sec--mist cl-method-sec" id="${METHOD_TITLE.toLowerCase().replace(/\s+/g, "-")}" aria-labelledby="method-h">
+    <section class="hub-sec hub-sec--mist cl-method-sec wash wash--night" id="${METHOD_TITLE.toLowerCase().replace(/\s+/g, "-")}" aria-labelledby="method-h">
       <div class="hb-container hub-split">
         <div class="hub-split__head" data-rise>
           <h2 id="method-h">${METHOD_TITLE}</h2>
@@ -596,7 +611,7 @@ ${METHOD_P.slice(1).map((p) => `          <p>${p}</p>`).join("\n")}
       <div class="hb-container">
         <div data-rise>
           <h2 class="hb-display" id="close-heading">Heard a claim that isn&rsquo;t here yet?</h2>
-          <p>Try Ask the research. It answers parenting questions from a library of studies.</p>
+          <p>Try Ask the research. It answers parenting questions from a research library.</p>
         </div>
         <div class="hub-close__act" data-rise style="--i:1">
           <a class="hb-btn hb-btn--paper" href="/tools/ask-the-research">Ask the research</a>

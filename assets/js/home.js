@@ -380,7 +380,7 @@
       var cls = classes[cid] || { href: "/classes/", name: "the classes", short: "classes", price: "" };
       note.appendChild(el("p", "agepick__name", cls.name));
       note.appendChild(el("p", "agepick__line", cls.benefit));
-      note.appendChild(el("p", "agepick__fit", cls.price + " once, with lifetime access"));
+      note.appendChild(el("p", "agepick__fit", cls.price + " once, with lifetime access and no subscription"));
       var actions = el("div", "agepick__actions");
       actions.appendChild(link(cls.href, "See the " + cls.short, "agepick-class", "hb-btn"));
       if (cls.sampleHref) actions.appendChild(link(cls.sampleHref, cls.sampleLabel, "agepick-sample", "agepick__sample"));

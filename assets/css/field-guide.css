@@ -179,7 +179,6 @@ html:has(> body.fg) { scrollbar-color: var(--sage-deep) var(--paper); }
   --chrome-on-dark-soft: var(--on-ink-soft);
   --chrome-on-dark-muted: var(--on-ink-muted);
 }
-[data-theme="dark"] .fg .site-footer { background: var(--field-ink); }
 .fg .site-footer .site-footer__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
 .fg .site-footer .site-footer__nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .fg .site-footer .brand__mark { border: 0; }

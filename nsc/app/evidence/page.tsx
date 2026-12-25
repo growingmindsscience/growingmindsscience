@@ -49,7 +49,7 @@ const GROUPS: { prefix: string[]; title: string; blurb: string }[] = [
     prefix: ["ev.exclusion."],
     title: "What we deliberately left out",
     blurb:
-      "The claims we examined and chose not to build on, listed with the same care as the ones we did.",
+      "The claims we examined and chose not to build on.",
   },
 ];
 
@@ -66,22 +66,22 @@ export default async function EvidencePage() {
         <Link href="/" className="text-sm text-ink-muted underline">
           ← {brand.productName}
         </Link>
-        <h1 className="text-3xl font-semibold text-ink-deep sm:text-4xl">
+        <h1 className="text-3xl text-ink-deep sm:text-4xl">
           The evidence
         </h1>
         <p className="max-w-xl text-lg text-ink">
           Tallykin makes narrow claims on purpose. This page is the receipt
           for the check-in and the games: the studies they lean on, what each
-          one actually shows, and the one popular idea we examined and left
+          one shows, and the one popular idea we examined and left
           out. Each entry was checked against the publisher&rsquo;s record and
-          abstract before it shipped. Where only the abstract was read, we
+          abstract before it was published here. Where only the abstract was read, we
           quote no more than the abstract reports.
         </p>
       </header>
 
       {/* How to read the chips */}
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-semibold text-ink-deep">
+        <h2 className="text-xl text-ink-deep">
           How we label evidence in the app
         </h2>
         <p className="text-ink">
@@ -97,8 +97,8 @@ export default async function EvidencePage() {
 
       {/* The engine */}
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-semibold text-ink-deep">
-          The question engine, certified
+        <h2 className="text-xl text-ink-deep">
+          How the question engine is tested
         </h2>
         <Card>
           <p className="text-ink">
@@ -125,7 +125,7 @@ export default async function EvidencePage() {
         if (rows.length === 0) return null;
         return (
           <section key={g.title} className="flex flex-col gap-3">
-            <h2 className="text-xl font-semibold text-ink-deep">{g.title}</h2>
+            <h2 className="text-xl text-ink-deep">{g.title}</h2>
             <p className="text-sm text-ink-muted">{g.blurb}</p>
             <div className="flex flex-col gap-3">
               {rows.map((c) => (
@@ -147,7 +147,7 @@ export default async function EvidencePage() {
       })}
 
       <section className="flex flex-col gap-3" id="for-their-age">
-        <h2 className="text-xl font-semibold text-ink-deep">
+        <h2 className="text-xl text-ink-deep">
           Where the for-their-age ranges come from
         </h2>
         <p className="text-sm text-ink-muted">
@@ -174,16 +174,16 @@ export default async function EvidencePage() {
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-semibold text-ink-deep">
+        <h2 className="text-xl text-ink-deep">
           What the effects look like
         </h2>
         <p className="text-ink">
-          Honest answer: real and modest. Nothing here turns a two-year-old
+          They&rsquo;re real and modest. Nothing here turns a two-year-old
           into a prodigy, and anyone promising that is selling something else.
           What the research supports is steady, level-matched number talk and
-          play compounding over months, which is exactly the shape of the
-          product: a few relaxed minutes a day, a ladder that moves every
-          couple of months.
+          play adding up over months, and Tallykin is set up that way: a few
+          relaxed minutes a day, and a ladder that moves every couple of
+          months.
         </p>
       </section>
 

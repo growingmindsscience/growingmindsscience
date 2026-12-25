@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { type ClassCourseSlug, type ClassLesson, lessonPath } from "@/lib/classes";
 import { classJourney, journeyActionLabel, type JourneyProgressRow } from "@/lib/class-journey";
+import { LessonMarks } from "@/components/lesson-marks";
 import { rowNoun } from "@/lib/class-parts";
 import { Card, LinkButton } from "@/components/ui";
 import { sitePath } from "@/lib/site";
@@ -27,14 +28,8 @@ export function ClassResume({ lessons, progress, courseSlug, modules }: {
   const { next, total, complete } = journey;
   if (journey.status === "empty") return null;
   const progressLine = (
-    <div className="mt-5 flex items-center gap-3">
-      <div
-        role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={complete}
-        aria-label="Class progress"
-        className="h-1.5 flex-1 overflow-hidden rounded-sm bg-tint"
-      >
-        <div className="h-full rounded-sm bg-teal" style={{ width: `${Math.round((complete / total) * 100)}%` }} />
-      </div>
+    <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <LessonMarks complete={complete} total={total} label="Class progress" />
       <p className="shrink-0 text-sm text-ink-muted">{complete} of {total} {rowNoun(lessons)} done</p>
     </div>
   );

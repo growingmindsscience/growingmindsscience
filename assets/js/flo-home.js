@@ -52,9 +52,10 @@
       if(moved)window.scrollBy({top:moved,behavior:'instant'});
     }));
     open(buttons.find(b=>panel(b).classList.contains('is-open'))||buttons[0]);
+    return i=>open(buttons[Math.min(i,buttons.length-1)]);
   }
   disclosure('q');
-  disclosure('age');
+  const showAge=disclosure('age');
 
   function roomChange(){
     all('[data-age]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.age===age));
@@ -105,12 +106,24 @@
   // details. The lesson sits above the room, so closing those would also move the room under a tap.
   // Keep this preference only in memory while this page remains open.
   let chosenYear=null, chosenStage=null;
+  // Picking an age pencils today's date on the doorframe, the way a family would.
+  const penciled=document.createElement('i');
+  penciled.className='penciled';
+  penciled.setAttribute('aria-hidden','true');
+  penciled.textContent=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});
   function pick(stage,year){
+    if(year!==chosenYear)years.find(b=>+b.dataset.yearChoice===year).append(penciled);
     chosenYear=year;
     chosenStage=stage;
     lesson(stage,year);
+    get(`[data-lesson="${stage}"] .fits`).textContent=year ? `Free lesson for a ${year}-year-old` : 'Free lesson for a baby under 1';
+    // The rest of the page starts at that age too. Both sections are further down, so nothing moves here.
+    age=stage;
+    roomChange();
+    showAge(year);
   }
   function lesson(stage,year=null){
+    get('.sampler').dataset.stage=stage;
     years.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.yearChoice===year)));
     get('.at-three').hidden=year!==3;
     topics.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.three===stage)));

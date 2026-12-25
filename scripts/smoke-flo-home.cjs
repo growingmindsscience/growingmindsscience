@@ -185,7 +185,8 @@ async function run(browser) {
     assert.ok(total > 1, selector);
     assert.equal(await page.locator(selector + ':visible').count(), total, selector);
   }
-  assert.equal(await page.locator('main button:visible').count(), 0);
+  // The hidden cat belongs to the shared script, so it is the one button that still answers.
+  assert.equal(await page.locator('main button:not(.cat):visible').count(), 0);
   assert.ok(await page.isVisible('#room img'));
   console.log('Passed full reading without the homepage script');
 }

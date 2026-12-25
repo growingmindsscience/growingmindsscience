@@ -1,193 +1,133 @@
 #!/usr/bin/env node
-// Generates a distinct, on-brand 1200x630 social/OG card per article and wires
-// og:image / twitter:image to it. Cards are rendered with headless Chrome (no
-// npm deps); the committed PNGs are what ship, so other machines/CI need nothing.
+// Paints the picture a shared link shows (1200x630): the page's own title over the page's own spot on the
+// hill, with the family standing there. The site card is for pages without one of their own.
 //
-//   node scripts/build-og-cards.mjs
+//   node scripts/build-og-cards.mjs               every card
+//   node scripts/build-og-cards.mjs toddler-no    just these
 //
-// Design intent: the homepage's sharing card without the picture. Cream ground,
-// the sunrise signature, a Lora title, and the sun coming up in the corner.
-// Fonts and marks are the site's own files in assets/flo, so nothing is fetched.
+// Hand-written pages get their og:image and twitter:image pointed at their card; build-claims.mjs and
+// build-explore.mjs name theirs themselves, so run those first. Rendered with headless Chrome from the site's
+// own files, so nothing is fetched; the committed JPEGs are what ship.
 
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdtempSync, rmSync } from "node:fs";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
-import { SITE_ORIGIN } from "./site.mjs";
+import { SITE_ORIGIN, esc } from "./site.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT_DIR = join(ROOT, "assets", "img", "og");
-const AUTHOR = "Matthew McArthur · Child Development Specialist";
+const BY = "Matthew McArthur, child development specialist";
+const run = promisify(execFile);
 
-const CHROME_CANDIDATES = [
+const chrome = [
   process.env.CHROME_BIN,
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   "/Applications/Chromium.app/Contents/MacOS/Chromium",
   "/usr/bin/google-chrome",
   "/usr/bin/chromium",
   "/usr/bin/chromium-browser",
-].filter(Boolean);
-const chrome = CHROME_CANDIDATES.find((p) => existsSync(p));
+].filter(Boolean).find((p) => existsSync(p));
 if (!chrome) {
   console.error("No Chrome/Chromium found. Set CHROME_BIN to a Chrome binary.");
   process.exit(1);
 }
 
-const ENTITIES = {
-  "&quot;": '"', "&#34;": '"', "&apos;": "'", "&#39;": "'", "&amp;": "&",
-  "&mdash;": "—", "&ndash;": "–", "&rsquo;": "’", "&lsquo;": "‘",
-  "&ldquo;": "“", "&rdquo;": "”", "&hellip;": "…", "&nbsp;": " ",
-};
-const decode = (s) => (s || "").replace(/&[a-z#0-9]+;/gi, (m) => ENTITIES[m] ?? m).trim();
-const esc = (s) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const pick = (html, re) => (html.match(re) || [])[1] || null;
+const pages = (dir) => readdirSync(join(ROOT, dir)).filter((f) => f.endsWith(".html") && f !== "index.html").map((f) => `${dir}/${f}`);
 
-const flo = (f) => pathToFileURL(join(ROOT, "assets", "flo", f)).href;
-// Page titles carry straight quotes; on a card they are set as type.
-const curl = (t) => t.replace(/(^|[\s(\[])'/g, "$1\u2018").replace(/'/g, "\u2019").replace(/(^|[\s(\[])"/g, "$1\u201c").replace(/"/g, "\u201d");
-
-function cardHtml({ title, kicker }) {
-  // Size the title down as it gets longer so long headlines still fit 3-4 lines.
-  const len = title.length;
-  const titleSize = len > 78 ? 60 : len > 56 ? 66 : len > 34 ? 76 : 88;
-  return `<!doctype html><html><head><meta charset="utf-8">
-<style>
-  @font-face { font-family:Lora; src:url(${flo("Lora_400Regular.woff2")}) format("woff2"); }
-  @font-face { font-family:DM; src:url(${flo("DMSans_400Regular.woff2")}) format("woff2"); }
-  @font-face { font-family:DM; font-weight:700; src:url(${flo("DMSans_700Bold.woff2")}) format("woff2"); }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html,body { width:1200px; height:630px; }
-  body { position:relative; overflow:hidden; padding:62px 68px 60px; background:#fffbf3; color:#123f3b;
-    display:flex; flex-direction:column; justify-content:space-between; font-family:DM,sans-serif; }
-  .sign { display:block; width:344px; height:auto; }
-  .kicker { margin-top:52px; font-size:25px; font-weight:700; color:#316e59; }
-  .title { margin-top:14px; padding-bottom:.24em; max-width:18.5em; font:400 ${titleSize}px/1.13 Lora,Georgia,serif; letter-spacing:-.018em; text-wrap:balance;
-    display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
-  .author { font-size:24px; color:#405951; }
-  .sun { position:absolute; right:-26px; bottom:-74px; width:410px; height:auto; }
-</style></head>
-<body>
-  <svg class="sun" viewBox="0 0 56 50" aria-hidden="true"><path fill="#e9ac45" d="M11 35a17 17 0 0 1 34 0Z"/><g stroke="#cc8329" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M28 12l.6-9M17 14l-3-6m25 6 4-7M9 22l-6-4m44 5 6-4"/></g><path fill="#427464" d="M1 33Q27 30 48 42C29 52 12 46 1 33"/><path fill="#205851" d="M19 46Q37 28 55 32Q43 51 19 46"/></svg>
-  <div>
-    <img class="sign" src="${flo("signature-color.svg")}" alt="">
-    <div class="kicker">${esc(kicker)}</div>
-    <div class="title">${esc(curl(title))}</div>
-  </div>
-  <div class="author">${esc(AUTHOR)}</div>
-</body></html>`;
-}
-
-function render(html, outPng) {
-  const tmp = join(tmpdir(), `og-${Math.abs(hash(outPng))}.html`);
-  writeFileSync(tmp, html);
-  execFileSync(
-    chrome,
-    [
-      "--headless",
-      "--disable-gpu",
-      "--hide-scrollbars",
-      "--force-device-scale-factor=1",
-      "--window-size=1200,630",
-      "--virtual-time-budget=2500", // let the fonts load before capture
-      `--screenshot=${outPng}`,
-      `file://${tmp}`,
-    ],
-    { stdio: "ignore" },
-  );
-}
-// tiny deterministic hash so temp filenames don't need Math.random
-function hash(s) {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
-  return h;
-}
-
-function wireMeta(html, cardUrl, alt) {
-  let out = html;
-  const abs = `${SITE_ORIGIN}${cardUrl}`;
-  // Drop any dimension/alt tags we previously added so re-runs stay clean.
-  out = out.replace(/\s*<meta\s+property="og:image:(?:width|height|alt)"[^>]*>/gi, "");
-  const dims =
-    `\n  <meta property="og:image:width" content="1200" />` +
-    `\n  <meta property="og:image:height" content="630" />` +
-    `\n  <meta property="og:image:alt" content="${alt.replace(/"/g, "&quot;")}" />`;
-  if (/property="og:image"/.test(out)) {
-    out = out.replace(/(<meta\s+property="og:image"\s+content=")[^"]*(")\s*\/?>/i, `$1${abs}$2 />${dims}`);
-  } else {
-    out = out.replace(/<\/head>/i, `  <meta property="og:image" content="${abs}" />${dims}\n</head>`);
-  }
-  if (/name="twitter:image"/.test(out)) {
-    out = out.replace(/(<meta\s+name="twitter:image"\s+content=")[^"]*(")/i, `$1${abs}$2`);
-  } else if (/name="twitter:card"/.test(out)) {
-    out = out.replace(
-      /(<meta\s+name="twitter:card"[^>]*>)/i,
-      `$1\n  <meta name="twitter:image" content="${abs}" />`,
-    );
-  }
-  return out;
-}
-
-if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true });
-
-// Optional positional slugs limit the run (e.g. `node scripts/build-og-cards.mjs
-// communication-snapshot`) so adding one page doesn't re-render every committed PNG.
-const requested = process.argv.slice(2).filter((a) => !a.startsWith("-"));
-const wants = (slug) => requested.length === 0 || requested.includes(slug);
-
-// A card carries the page's own name, as it is shared; the <title> may be a shorter one for search results.
-const shareTitle = (html) =>
-  decode(pick(html, /<meta\s+property="og:title"\s+content="([^"]*)"/i) || pick(html, /<title>([^<]*)<\/title>/i) || "");
-
-const dir = join(ROOT, "articles");
-const files = readdirSync(dir).filter((f) => f.endsWith(".html") && f !== "index.html");
-let made = 0;
-for (const file of files) {
-  if (!wants(file.replace(/\.html$/, ""))) continue;
-  const path = join(dir, file);
-  const html = readFileSync(path, "utf8");
-  const rawTitle = shareTitle(html);
-  const title = rawTitle.replace(/\s*[-–—|]\s*From Little Onward\s*$/i, "").trim();
-  const kicker = decode(pick(html, /<p class="article-kicker"[^>]*>([^<]*)<\/p>/i) || "Research, explained");
-  const slug = file.replace(/\.html$/, "");
-  const outPng = join(OUT_DIR, `${slug}.png`);
-
-  render(cardHtml({ title, kicker }), outPng);
-  const cardUrl = `/assets/img/og/${slug}.png`;
-  const next = wireMeta(html, cardUrl, `From Little Onward | ${title}`);
-  if (next !== html) writeFileSync(path, next);
-  made++;
-  console.log(`  ✓ ${slug}.png — [${kicker}] ${title}`);
-}
-
-// Tool pages carry their own cards too; they use an explicit list because their
-// markup has no article-kicker (the kicker here is authored per page).
-const TOOL_PAGES = [
-  { rel: "tools/communication-snapshot.html", kicker: "Free parent tool · 6–36 months" },
-  { rel: "tools/milestone-navigator.html", kicker: "Free parent tool · Birth to 5" },
-  { rel: "tools/activity-library.html", kicker: "Free parent tool · Birth to 3" },
-  { rel: "tools/reading-prompt-cards.html", kicker: "Free parent tool · Any book" },
-  // Claims pages are generated by scripts/build-claims.mjs, which already
-  // points them at this card; render only (wireMeta would create drift).
-  { rel: "claims/index.html", slug: "claims-library", kicker: "Free · Evidence-graded", renderOnly: true },
+// A card is its page's title, family and place. `who` and `at` are only for pages whose hill has neither.
+const CARDS = [
+  { slug: "site-brand", title: "Every parent deserves to understand child development.", who: "point", at: "house" },
+  { slug: "articles", page: "articles/index.html", title: "Short articles on child development" },
+  { slug: "tools", page: "tools/index.html", title: "Free tools for the first five years" },
+  { slug: "milestones", page: "milestones.html" },
+  { slug: "lens-leaving-the-playground", page: "lens/leaving-the-playground.html" },
+  { slug: "classes", page: "classes/index.html", title: "Classes for the first five years" },
+  { slug: "class-birth-to-12-months", page: "classes/birth-to-12-months.html", who: "wave", at: "house" },
+  { slug: "class-toddlerhood", page: "classes/toddlerhood.html", who: "point", at: "house" },
+  { slug: "class-preschool", page: "classes/preschool.html", who: "story", at: "house" },
+  { slug: "class-family-systems", page: "classes/family-systems.html", who: "walk", at: "house" },
+  { slug: "explore", page: "explore/index.html" },
+  { slug: "explore-birth-to-1", page: "explore/birth-to-1.html", who: "reach", at: "swing", generated: true },
+  { slug: "explore-1-to-2", page: "explore/1-to-2.html", who: "point", at: "swing", generated: true },
+  { slug: "explore-2-to-3", page: "explore/2-to-3.html", who: "wait", at: "swing", generated: true },
+  { slug: "explore-3-to-4", page: "explore/3-to-4.html", who: "story", at: "swing", generated: true },
+  { slug: "explore-4-to-5", page: "explore/4-to-5.html", generated: true },
+  { slug: "claims-library", page: "claims/index.html", generated: true },
+  { slug: "right-now", page: "tools/right-now.html", who: "comfort", at: "house", night: true },
+  ...pages("claims").map((page) => ({ slug: `claim-${page.slice(7, -5)}`, page, generated: true })),
+  ...pages("articles").map((page) => ({ slug: page.slice(9, -5), page })),
+  ...pages("tools").filter((page) => !/right-now|ask-the-research/.test(page)).map((page) => ({ slug: page.slice(6, -5), page })),
 ];
-for (const t of TOOL_PAGES) {
-  const slug = t.slug || t.rel.split("/").pop().replace(/\.html$/, "");
-  if (!wants(slug)) continue;
-  const path = join(ROOT, t.rel);
-  if (!existsSync(path)) continue;
-  const html = readFileSync(path, "utf8");
-  const rawTitle = shareTitle(html);
-  const title = rawTitle.replace(/\s*[-–—|]\s*From Little Onward\s*$/i, "").trim();
-  const outPng = join(OUT_DIR, `${slug}.png`);
-  render(cardHtml({ title, kicker: t.kicker }), outPng);
-  if (!t.renderOnly) {
-    const cardUrl = `/assets/img/og/${slug}.png`;
-    const next = wireMeta(html, cardUrl, `From Little Onward | ${title}`);
-    if (next !== html) writeFileSync(path, next);
-  }
-  made++;
-  console.log(`  ✓ ${slug}.png — [${t.kicker}] ${title}`);
+
+const decode = (s) => s.replace(/&(amp|quot|#39|rsquo|lsquo|ldquo|rdquo|nbsp);/g, (m, e) => ({ amp: "&", quot: '"', "#39": "'", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", nbsp: " " })[e]);
+// Page titles carry straight quotes; on a card they are set as type.
+const curl = (t) => t.replace(/(^|[\s(\[])'/g, "$1‘").replace(/'/g, "’").replace(/(^|[\s(\[])"/g, "$1“").replace(/"/g, "”");
+const flo = (f) => pathToFileURL(join(ROOT, "assets", "flo", f)).href;
+
+function card({ page, title, who, at, night }) {
+  const html = page ? readFileSync(join(ROOT, page), "utf8") : "";
+  title ??= decode(html.match(/property="og:title" content="([^"]*)"/)[1]).replace(/ \| From Little Onward$/, "");
+  who ??= html.match(/\/flo\/hill\/(\w+)\.webp/)[1];
+  at ??= (html.match(/class="horizon[^"]*horizon--(swing|mailbox)/) || [, "house"])[1];
+  // "The cliff at three: what happens when…" and "Foundations, birth to 1" are a title and a line under it.
+  const [, head, sub] = title.match(/^(.+?)(?:: |, (?=(?:birth|\d) to \d$))(.+)$/) || [, title, ""];
+  // At the mailbox the family stands nearer the middle, so the small house at the end of the path is in the picture.
+  const place = { house: [0, 214], swing: [64, 214], mailbox: [222, 486] }[at];
+  return `<!doctype html><meta charset="utf-8"><style>
+  @font-face{font-family:Lora;src:url(${flo("Lora_400Regular.woff2")})}
+  @font-face{font-family:DM;src:url(${flo("DMSans_400Regular.woff2")})}
+  *{margin:0;box-sizing:border-box}
+  body{position:relative;width:1200px;height:630px;overflow:hidden;padding:46px 60px;font:25px/1.3 DM;${night ? "background:#142522;color:#fffaf0" : "background:#fff;color:#123f3b"}}
+  .hill{position:absolute;inset:auto 0 0;height:379px;background:url(${flo(`world/${at}${night ? "-dark" : ""}.webp`)}) calc(50% - ${place[0]}px) 0/3082px 379px}
+  .who{position:absolute;bottom:42px;left:${place[1]}px;height:${who === "walk" ? 284 : 262}px;transform:translateX(-50%)}
+  .top{position:relative;display:flex;justify-content:space-between;align-items:center}
+  .top img{width:330px}
+  h1{position:relative;margin-top:26px;max-width:1060px;font:400 92px/1.1 Lora;letter-spacing:-.02em;text-wrap:balance}
+  p{position:relative;margin-top:10px;font:32px/1.25 DM}
+  </style><div class="hill"></div><img class="who" src="${flo(`hill/${who}.webp`)}">
+  <div class="top"><img src="${flo(night ? "signature-dark.svg" : "signature-color.svg")}"><span>${BY}</span></div>
+  <h1>${esc(curl(head))}</h1>${sub ? `<p>${esc(curl(sub[0].toUpperCase() + sub.slice(1)))}</p>` : ""}
+  <script>document.fonts.ready.then(() => { // as large as fits on one line, else two smaller lines, clear of the family's heads
+    const h = document.querySelector("h1");
+    for (const [size, lines] of [[92, 1], [84, 1], [76, 1], [74, 2], [64, 2]]) {
+      h.style.fontSize = size + "px";
+      if (h.offsetHeight < size * 1.1 * (lines + .5)) break;
+    }
+  })</script>`;
 }
-console.log(`\nOG cards: ${made} rendered → assets/img/og/, meta wired.`);
+
+function wire(html, slug, alt) {
+  const url = `${SITE_ORIGIN}/assets/img/og/${slug}.jpg`;
+  return html
+    .replace(/\s*<meta property="og:image:(?:width|height|alt)"[^>]*>/g, "")
+    .replace(/<meta property="og:image" content="[^"]*" ?\/>/, `<meta property="og:image" content="${url}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${esc(alt)}" />`)
+    .replace(/(<meta name="twitter:image" content=")[^"]*"/, `$1${url}"`);
+}
+
+const asked = process.argv.slice(2);
+const queue = CARDS.filter((c) => !asked.length || asked.includes(c.slug));
+const dir = mkdtempSync(join(tmpdir(), "og-"));
+async function worker(n) {
+  for (let c; (c = queue.shift()); ) {
+    const html = card(c), source = join(dir, `${n}.html`);
+    writeFileSync(source, html);
+    await run(chrome, [
+      "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", `--user-data-dir=${join(dir, `chrome-${n}`)}`,
+      "--force-device-scale-factor=1", "--window-size=1200,630", "--virtual-time-budget=2500",
+      `--screenshot=${join(ROOT, "assets/img/og", `${c.slug}.jpg`)}`, pathToFileURL(source).href,
+    ]);
+    const title = decode(html.match(/<h1>(.*?)<\/h1>/)[1]);
+    if (c.page && !c.generated) {
+      const file = join(ROOT, c.page), was = readFileSync(file, "utf8"), now = wire(was, c.slug, `${title}. A painted hill with a family on it.`);
+      if (now !== was) writeFileSync(file, now);
+    }
+    console.log(`  ${c.slug}: ${title}`);
+  }
+}
+await Promise.all([1, 2, 3].map(worker));
+rmSync(dir, { recursive: true, force: true });

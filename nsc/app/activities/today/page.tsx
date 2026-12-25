@@ -48,7 +48,7 @@ export default async function TodaysThreePage({
     return (
       <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12 text-center">
         <div>
-          <h1 className="text-2xl font-semibold text-ink-deep">
+          <h1 className="text-2xl text-ink-deep">
             Today&rsquo;s 3
           </h1>
           <p className="mt-2 text-ink">
@@ -129,7 +129,7 @@ export default async function TodaysThreePage({
         <Link href="/activities" className="text-sm text-ink-muted underline">
           ← Activity Library
         </Link>
-        <h1 className="mt-1 text-3xl font-semibold text-ink-deep">
+        <h1 className="mt-1 text-3xl text-ink-deep">
           Today&rsquo;s 3
         </h1>
         <p className="mt-2 text-ink">
@@ -207,7 +207,7 @@ export default async function TodaysThreePage({
                   <Card key={a.id}>
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <h3 className="text-lg font-semibold text-ink-deep">
+                        <h3 className="text-lg text-ink-deep">
                           <Link href={`/activities/${a.slug}`} className="hover:underline">
                             {a.title}
                           </Link>

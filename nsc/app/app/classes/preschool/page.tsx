@@ -34,7 +34,7 @@ export default async function PreschoolClassPage({ searchParams }: {
       </header>
       {!owned ? (
         <Card>
-          <h2 className="text-xl font-semibold text-ink-deep">Get lifetime access</h2>
+          <h2 className="text-xl text-ink-deep">Get lifetime access</h2>
           <p className="mt-2 text-sm text-ink">One payment of {PRESCHOOL_COURSE.priceDisplay} includes {lessons.length ? `all ${lessonCount(lessons)} lessons` : "every lesson"} and lifetime access. {CLASS_REFUND_POLICY}</p>
           {error === "not-open" && <p role="alert" className="mt-3 text-sm text-coral-deep">Enrollment is not open for this account yet.</p>}
           {error === "checkout-unavailable" && <p role="alert" className="mt-3 text-sm text-coral-deep">Checkout is unavailable right now. Please try again later.</p>}

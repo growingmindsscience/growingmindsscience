@@ -82,7 +82,7 @@ ${items.join("\n")}
 `;
   }
   return `
-    <section class="hb-section pq" aria-labelledby="pq-heading">
+    <section class="hb-section pq wash wash--dawn" aria-labelledby="pq-heading">
       <div class="hb-container">
         <h2 class="hb-display hb-display--m" id="pq-heading">${esc(HEADING)}</h2>
         <p class="pq__intro">${esc(INTRO)}</p>

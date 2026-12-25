@@ -196,3 +196,171 @@
     else if (/\/nsc\/classes\/[\w-]+\/preview/.test(href)) window.floTrack("Preview Click", { class: classFrom(href) });
   }, true);
 })();
+
+/* The hill at the foot of the page, and the cat (styles in assets/css/hill.css).
+   The cat hides behind a tuft of grass at the edge of one of the page's painted bands, in a gap
+   with nothing to read in it. The address decides where, so a page always hides it in the same
+   place. Press it and it ducks, then comes back up: peekaboo. Finding it together is joint
+   attention, the first thing the homepage teaches. With no band, or no room, there is no cat and
+   the footer does not mention one. */
+(function () {
+  "use strict";
+  var spot, cat, say, note, seen = false, widthThen = 0, comingBack;
+
+  function lightTheWindow() {
+    var night = document.querySelector(".night");
+    if (!night || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (entries, watcher) {
+      if (!entries[0].isIntersecting) return;
+      night.classList.add("is-seen");
+      watcher.disconnect();
+    }, { threshold: 0.6 }).observe(night);
+  }
+
+  function hush() {
+    window.clearTimeout(comingBack);
+    say.textContent = "";
+  }
+
+  // Beside the cat if there is room, else over its head, else at its feet: always on the screen, and
+  // clear of the page's links if it can be.
+  function place() {
+    var box = say.firstChild.getBoundingClientRect(), at = spot.getBoundingClientRect();
+    var width = document.documentElement.clientWidth, k = width > 800 ? 1.2 : 1;
+    var middle = Math.max(12, Math.min(width - 12 - box.width, at.left - box.width / 2));
+    var links = Array.prototype.slice.call(document.querySelectorAll("main a, main button, main summary"))
+      .filter(function (el) { return !spot.contains(el); }).map(function (el) { return el.getBoundingClientRect(); });
+    var spots = [
+      { x: at.left > width / 2 ? at.left - 32 * k - box.width : at.left + 32 * k, y: at.top - 70 * k },
+      { x: middle, y: at.top - (spot.classList.contains("is-low") ? 50 : 74) * k - box.height },
+      { x: middle, y: at.top + 26 * k }
+    ].filter(function (s) { return s.x >= 8 && s.x + box.width <= width - 8; });
+    var clear = spots.filter(function (s) {
+      return links.every(function (r) { return r.right < s.x || r.left > s.x + box.width || r.bottom < s.y || r.top > s.y + box.height; });
+    });
+    var best = clear[0] || spots[0] || { x: middle, y: at.top + 26 * k };
+    say.style.left = (best.x - at.left) + "px";
+    say.style.top = (best.y - at.top) + "px";
+  }
+
+  function press() {
+    var talking = say.firstChild;
+    spot.classList.remove("is-ducking");
+    void spot.offsetWidth; // start the duck again from the top
+    spot.classList.add("is-ducking");
+    hush();
+    if (talking) return;
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    comingBack = window.setTimeout(function () {
+      say.innerHTML = '<div><b>Mrrp.</b>If you found it together, that\u2019s <a href="/#moment">joint attention</a>.</div>';
+      place();
+      if (!seen) note.textContent = "You found the cat. It hides on other pages too.";
+      seen = true;
+    }, calm ? 0 : 1050);
+  }
+
+  function build() {
+    spot = document.createElement("div");
+    spot.className = "cat-spot";
+    cat = document.createElement("button");
+    cat.type = "button";
+    cat.className = "cat";
+    cat.setAttribute("aria-label", "A cat, hiding in the grass");
+    cat.innerHTML = '<i class="cat__body"></i>';
+    var grass = document.createElement("i");
+    grass.className = "cat__grass";
+    say = document.createElement("div");
+    say.className = "cat-says";
+    say.setAttribute("role", "status");
+    spot.appendChild(cat);
+    spot.appendChild(grass);
+    spot.appendChild(say);
+    cat.addEventListener("click", press);
+    spot.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { hush(); cat.focus(); }
+    });
+    // Pressing anything else puts the bubble away.
+    document.addEventListener("pointerdown", function (e) { if (!spot.contains(e.target)) hush(); });
+  }
+
+  // Everything on the page that can be read or pressed, line by line.
+  function readable(main) {
+    var boxes = [], walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), range = document.createRange();
+    function keep(list) {
+      for (var i = 0; i < list.length; i++) if (list[i].width > 1 && list[i].height > 1) boxes.push(list[i]);
+    }
+    while (walk.nextNode()) {
+      if (!walk.currentNode.nodeValue.trim()) continue;
+      range.selectNodeContents(walk.currentNode);
+      keep(range.getClientRects());
+    }
+    main.querySelectorAll("a,button,summary,input,select,textarea,img,svg,video,audio").forEach(function (el) { keep([el.getBoundingClientRect()]); });
+    return boxes;
+  }
+
+  function hide() {
+    var main = document.querySelector("main");
+    var width = document.documentElement.clientWidth, k = width > 800 ? 1.2 : 1;
+    var held = spot.contains(document.activeElement);
+    hush();
+    if (spot.parentNode) spot.parentNode.removeChild(spot);
+    var bands = Array.prototype.slice.call(main.querySelectorAll(".wash:not(.wash--ground):not([data-no-cat])"))
+      .map(function (el) { return { el: el, box: el.getBoundingClientRect() }; })
+      .filter(function (band) { return band.box.height > 0; });
+    if (!bands.length) return false;
+    var taken = readable(main), path = location.pathname, seed = 7, across = [0.85, 0.16, 0.66, 0.34, 0.5, 0.92, 0.08];
+    for (var i = 0; i < path.length; i++) seed = (seed * 31 + path.charCodeAt(i)) % 9973;
+    // Sitting up if there is room anywhere, otherwise only its head shows.
+    for (var low = 0; low < 2; low++) {
+      var tall = (low ? 45 : 68) * k;
+      for (var n = 0; n < bands.length * across.length; n++) {
+        var band = bands[(seed + Math.floor(n / across.length)) % bands.length], top = band.box.top;
+        var x = Math.max(42, Math.min(width - 42, width * across[(seed + n) % across.length]));
+        var clear = taken.every(function (r) {
+          return r.right < x - 30 * k || r.left > x + 30 * k || r.bottom < top - tall || r.top > top + 14;
+        });
+        if (!clear) continue;
+        spot.style.left = (x - band.box.left) + "px";
+        spot.classList.toggle("is-low", !!low);
+        spot.classList.toggle("faces-right", x < width / 2);
+        band.el.appendChild(spot);
+        if (held) cat.focus({ preventScroll: true });
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function start() {
+    note = document.querySelector(".site-footer__cat");
+    if (!note || !document.querySelector("main")) return;
+    // Where a picture already has a cat in it, the hidden one is a second.
+    if (document.querySelector('.painting, .horizon__cat, main img[src*="/cat-"], main img[src*="/look."], main img[src*="/point."], main img[src*="/strip-1-to-2"]')) note.textContent = note.textContent.replace("a cat", "one more cat");
+    build();
+    note.hidden = !hide();
+    widthThen = window.innerWidth;
+    var timer;
+    window.addEventListener("resize", function () {
+      if (Math.abs(window.innerWidth - widthThen) < 24) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () { widthThen = window.innerWidth; note.hidden = !hide(); }, 250);
+    });
+  }
+
+  // Late at night the line about being up with a baby has the right time in it.
+  function tellTheTime() {
+    var line = document.querySelector(".site-footer__note"), now = new Date(), h = now.getHours();
+    if (!line || (h > 4 && h < 22)) return;
+    line.firstChild.nodeValue = line.firstChild.nodeValue.replace("3 a.m.",
+      (h % 12 || 12) + ":" + ("0" + now.getMinutes()).slice(-2) + (h < 12 ? " a.m." : " p.m."));
+  }
+
+  function later() {
+    lightTheWindow();
+    tellTheTime();
+    // Nobody is waiting for the cat: measure once the page has settled and the thread is free.
+    (window.requestIdleCallback || window.setTimeout)(start, { timeout: 2500 });
+  }
+  if (document.readyState === "complete") later();
+  else window.addEventListener("load", later);
+})();

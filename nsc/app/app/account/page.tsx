@@ -83,7 +83,7 @@ export default async function AccountPage({
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-6 py-10">
       <header className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-ink-deep">Your account</h1>
+          <h1 className="text-2xl text-ink-deep">Your account</h1>
           <p className="mt-1 text-[0.9375rem] font-semibold text-amber-deep">
             {brand.productName}
           </p>
@@ -100,7 +100,7 @@ export default async function AccountPage({
 
       {/* What you have */}
       <Card>
-        <h2 className="text-lg font-semibold text-ink-deep">What you have</h2>
+        <h2 className="text-lg text-ink-deep">What you have</h2>
         {summary.scopes.length > 0 ? (
           <ul className="mt-3 flex flex-col gap-2">
             {summary.scopes.map((scope) => (
@@ -134,7 +134,7 @@ export default async function AccountPage({
       {summary.scopes.some((scope) => scope.startsWith("class:")) && (
         <Card>
           <p className="text-[0.9375rem] font-semibold text-amber-deep">Your learning</p>
-          <h2 className="mt-1 text-lg font-semibold text-ink-deep">My classes</h2>
+          <h2 className="mt-1 text-lg text-ink-deep">My classes</h2>
           <p className="mt-2 text-sm text-ink">Your classes and lesson progress are here.</p>
           <LinkButton href="/app/classes" size="sm" className="mt-4">Open My classes</LinkButton>
         </Card>
@@ -143,7 +143,7 @@ export default async function AccountPage({
       {/* Tallykin */}
       <Card>
         <p className="text-[0.9375rem] font-semibold text-amber-deep">Tallykin</p>
-        <h2 className="mt-1 text-lg font-semibold text-ink-deep">
+        <h2 className="mt-1 text-lg text-ink-deep">
           {summary.numberPath ? "Full access" : "Free check-in"}
         </h2>
         <p className="mt-2 text-sm text-ink">
@@ -161,7 +161,7 @@ export default async function AccountPage({
       {/* Ask the research (the AI tool) */}
       <Card>
         <p className="text-[0.9375rem] font-semibold text-amber-deep">Ask the research</p>
-        <h2 className="mt-1 text-lg font-semibold text-ink-deep">Ask about your child&apos;s development</h2>
+        <h2 className="mt-1 text-lg text-ink-deep">Ask about your child&apos;s development</h2>
         <div className="mt-4 flex flex-wrap gap-3">
           <a
             href={sitePath("/tools/ask-the-research")}

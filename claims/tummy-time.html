@@ -4,7 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
-  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */try{var t=localStorage.getItem('gms-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
+  /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/mailbox'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
   <title>Does tummy time really matter? | From Little Onward</title>
   <meta name="description" content="Moderate evidence, scientific consensus: Yes: awake tummy time is linked to better motor development; the head-shape evidence is mixed." />
   <meta name="theme-color" content="#FFFFFF" />
@@ -19,21 +20,25 @@
   <meta property="og:url" content="https://www.fromlittleonward.com/claims/tummy-time" />
   <meta property="og:title" content="Does tummy time really matter? | From Little Onward" />
   <meta property="og:description" content="Moderate evidence, scientific consensus: Yes: awake tummy time is linked to better motor development; the head-shape evidence is mixed." />
-  <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/claims-library.png" />
+  <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/claim-tummy-time.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Does tummy time really matter? A painted hill with a family on it." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/og/claims-library.png" />
+  <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/og/claim-tummy-time.jpg" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Tummy time actually matters for my baby's development.","description":"Yes: awake tummy time is linked to better motor development; the head-shape evidence is mixed.","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Matthew McArthur","jobTitle":"Child Development Specialist","url":"https://www.fromlittleonward.com/about"},"publisher":{"@type":"Organization","name":"From Little Onward","url":"https://www.fromlittleonward.com"},"mainEntityOfPage":"https://www.fromlittleonward.com/claims/tummy-time"}</script>
 
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=e02e7008b9" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=641072f7fb" />
   <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
   <link rel="stylesheet" href="/assets/css/hubs.css?v=b363ab9b3b" />
   <link rel="stylesheet" href="/assets/css/claims.css?v=0d7ec4d9d3" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=06c7c5a560" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=09f86f6b63" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=896edf522a" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=cc182ea337" />
 </head>
 <body class="fg fg--page hub claims">
   <!-- header:start -->
@@ -56,7 +61,7 @@
               <summary class="nav__link nav__summary">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
                 <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a library of studies.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
                   <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
                   <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
                   <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication Snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
@@ -82,13 +87,13 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="cl-title">
+    <section class="cl-title on-hill">
       <div class="hb-container cl-title__grid">
         <div data-rise>
           <h1 class="hb-display">&ldquo;Tummy time actually matters for my baby’s development.&rdquo;</h1>
           <p class="cl-meta">From the <a href="/claims/">claims library</a>. Reviewed <time datetime="2026-10-15">October 15, 2026</time>.</p>
         </div>
-        <aside class="cl-grade" aria-label="The grade" data-rise style="--i:1">
+        <aside class="cl-grade patch" aria-label="The grade" data-rise style="--i:1">
           <p class="cl-verdict-label">The short answer</p>
           <p class="cl-verdict">Yes: awake tummy time is linked to better motor development; the head-shape evidence is mixed.</p>
           <div class="cl-scales">
@@ -108,6 +113,7 @@
           <p class="cl-grade__src"><a href="#sources">4 sources</a></p>
         </aside>
       </div>
+      <div class="horizon horizon--mailbox" aria-hidden="true"><span class="horizon__who"><img src="/assets/flo/hill/infant.webp" alt="" width="270" height="300" decoding="async"></span></div>
     </section>
     <section class="cl-body">
       <div class="hb-container cl-narrow hb-read">
@@ -146,8 +152,8 @@
         <div class="qa cl-method-q">
           <details id="how-claims-get-graded">
             <summary>How claims get graded</summary>
-            <p>Every claim is graded on two independent axes. <strong>What the research says</strong> (evidence strength) asks: how good is the research behind the claim as parents actually state it, and does it point for or against? Randomized trials and meta-analyses outrank single observational studies, which outrank expert opinion. <strong>How settled it is</strong> (consensus) asks a different question: where does the field actually sit? A claim can rest on limited evidence while researchers still broadly agree, and both facts belong on the label.</p>
-            <p>Every empirical statement in a summary is tied to the sources listed on its page, and an automated check enforces the honesty rules: claims below strong evidence cannot use proof-language, and claims with limited or insufficient evidence must say so in plain words. The check runs on every update to this site; a summary that overclaims cannot ship.</p>
+            <p>Every claim is graded on two independent axes. <strong>What the research says</strong> (evidence strength) asks: how good is the research behind the claim as parents state it, and does it point for or against? Randomized trials and meta-analyses outrank single observational studies, which outrank expert opinion. <strong>How settled it is</strong> (consensus) asks a different question: how much do researchers agree? A claim can rest on limited evidence while researchers still broadly agree, and both facts belong on the label.</p>
+            <p>Every empirical statement in a summary is tied to the sources listed on its page, and an automated check enforces the honesty rules: claims below strong evidence cannot use proof-language, and claims with limited or insufficient evidence must say so in plain words. The check runs on every update to this site, and a summary that overclaims doesn’t get published.</p>
             <p>The grades are educational summaries of published research, not medical advice, and they can change; each page shows when it was last reviewed.</p>
           </details>
         </div>
@@ -204,6 +210,8 @@
         <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
         <p class="site-footer__line">Every grown-up starts little.</p>
         <p class="site-footer__tag">Child development classes and free tools for anyone raising a child from birth to five.</p>
+        <p class="site-footer__note">Up with a baby at 3 a.m.? <a href="/tools/right-now">Start here</a>.</p>
+        <p class="site-footer__note site-footer__cat" hidden>There&rsquo;s a cat hiding on this page. See who spots it first, you or your child.</p>
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
@@ -212,7 +220,7 @@
             <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
             <li><a href="/classes/toddlerhood">Toddler years</a></li>
             <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">Family systems</a></li>
+            <li><a href="/classes/family-systems">The whole family</a></li>
             <li><a href="/pricing">Pricing</a></li>
           </ul>
         </div>
@@ -224,7 +232,7 @@
             <li><a href="/milestones">Milestone tracker</a></li>
             <li><a href="/claims/">Claims library</a></li>
             <li><a href="/tools/communication-snapshot">Communication Snapshot</a></li>
-            <li><a href="/nsc">Tallykin</a></li>
+            <li><a href="/nsc">Tallykin, for counting</a></li>
             <li><a href="/tools/">All tools and guides</a></li>
           </ul>
         </div>
@@ -242,11 +250,12 @@
           <h2 class="site-footer__heading">Elsewhere</h2>
           <ul class="footer-list">
             <li><a href="https://www.instagram.com/fromlittleonward/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade</a></li>
+            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
     </div>
+    <div class="night" aria-hidden="true"><i class="night__window"></i></div>
     <div class="container site-footer__close">
       <div class="footer-bottom">
         <p>&copy; <span data-year>2026</span> From Little Onward</p><!-- TODO legal: confirm entity name and structure with attorney -->
@@ -257,10 +266,10 @@
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=bbecc68a41"></script>
+  <script src="/assets/js/chrome.js?v=f422f987a7"></script>
 
   <script src="/assets/js/main.js?v=b5c8e48c2d" defer></script>
-  <script src="/assets/js/home.js?v=bd5616970b" defer></script>
+  <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

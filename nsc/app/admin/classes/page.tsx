@@ -26,7 +26,7 @@ export default async function ClassAdminPage({ searchParams }: {
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 px-6 py-10">
       <header>
         <Link href="/admin" className="text-sm text-ink-muted underline">← Admin</Link>
-        <h1 className="mt-5 text-2xl font-semibold text-ink-deep">{course.shortTitle} lessons</h1>
+        <h1 className="mt-5 text-2xl text-ink-deep">{course.shortTitle} lessons</h1>
         <p className="mt-2 text-sm text-ink">Create a lesson, upload its MP4, review captions and written text, then publish it.</p>
         <nav aria-label="Choose class" className="mt-4 flex gap-4 text-sm">
           <Link href="/admin/classes?course=infant" className="text-teal underline">Infant course</Link>
@@ -39,7 +39,7 @@ export default async function ClassAdminPage({ searchParams }: {
       {(error || params.error) && <p role="alert" className="rounded-xl bg-rung-glow p-4 text-sm text-danger">{params.error || `Class tables unavailable: ${error?.message}`}</p>}
 
       <Card>
-        <h2 className="text-lg font-semibold text-ink-deep">Add a lesson</h2>
+        <h2 className="text-lg text-ink-deep">Add a lesson</h2>
         <form action={createLesson} className="mt-4 grid gap-4 sm:grid-cols-2">
           <input type="hidden" name="course_slug" value={courseSlug} />
           <div className="sm:col-span-2"><Field label="Lesson title" htmlFor="title"><Input id="title" name="title" required maxLength={160} className="w-full" /></Field></div>
@@ -56,7 +56,7 @@ export default async function ClassAdminPage({ searchParams }: {
 
       {course.modules.map((module, index) => (
         <section key={module}>
-          <h2 className="mb-3 text-lg font-semibold text-ink-deep">{index + 1}. {module}</h2>
+          <h2 className="mb-3 text-lg text-ink-deep">{index + 1}. {module}</h2>
           <ul className="flex flex-col gap-2">
             {lessons.filter((lesson) => lesson.module_number === index + 1).map((lesson) => (
               <li key={lesson.id}>

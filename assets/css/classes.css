@@ -94,9 +94,12 @@
 .cl-free .cl-free__note { font-size: 13px; color: var(--on-ink-muted); margin-top: 20px; max-width: 56ch; }
 .cl-free-section :focus-visible { outline: 2.5px solid var(--on-ink); outline-offset: 3px; }
 .cl-lesson { display: block; position: relative; overflow: hidden; border-radius: var(--radius-lg); color: var(--on-ink); background: var(--field-ink-2); text-decoration: none; }
-.cl-lesson > img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; }
-.cl-lesson__play { position: absolute; top: calc((100% - 84px) / 2); left: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--paper); color: var(--ink); transition: transform 200ms ease; }
+.cl-lesson__scene { display: block; position: relative; aspect-ratio: 8 / 5; background: url(/assets/flo/world/hills.webp) 30% 100% / auto 92% no-repeat, linear-gradient(#FFFAF0 60%, #DDECE8 86%); }
+html[data-theme="dark"] .cl-lesson__scene { background: url(/assets/flo/world/hills-dark.webp) 30% 100% / auto 92% no-repeat, linear-gradient(#142522 60%, #1B302B 86%); }
+.cl-lesson__scene img { position: absolute; left: 7%; bottom: 7%; width: auto; height: 82%; }
+.cl-lesson__play { position: absolute; top: calc((100% - 84px) / 2); left: 80%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--paper); color: var(--ink); transition: transform 200ms ease; }
 .cl-lesson__play svg { margin-left: -3px; }
+html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; }
 .cl-lesson:hover .cl-lesson__play { transform: translate(-50%, -50%) scale(1.08); }
 .cl-lesson__caption { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; }
 .cl-lesson__caption b { display: block; color: var(--on-ink); font-weight: 500; font-size: 18px; }

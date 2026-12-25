@@ -16,7 +16,7 @@ export default async function GiftSuccessPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-8 px-6 py-16 text-center">
       <div>
-        <h1 className="text-3xl font-semibold text-ink-deep">
+        <h1 className="text-3xl text-ink-deep">
           Thank you. The gift is ready.
         </h1>
       </div>

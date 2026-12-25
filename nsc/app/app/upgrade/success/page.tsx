@@ -15,7 +15,7 @@ export default async function UpgradeSuccessPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-6 py-12 text-center">
       <Card>
-        <h1 className="text-2xl font-semibold text-ink-deep">
+        <h1 className="text-2xl text-ink-deep">
           {full ? "You're in!" : "Thank you!"}
         </h1>
         <p className="mt-3 text-ink">

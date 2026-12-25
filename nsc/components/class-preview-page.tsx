@@ -118,7 +118,7 @@ export async function ClassPreviewPage({ config, parts }: { config: ClassPreview
               {parts.length > 1
                 ? `A full lesson from the ${course.shortTitle} class, ${totalSeconds ? `${minutes(totalSeconds)} minutes ` : ""}in two parts.`
                 : `From the ${course.shortTitle} class.`}{" "}
-              Free to watch, no account needed.
+              Free to watch, no account needed. It&rsquo;s from Module {lesson.module_number}: {course.modules[lesson.module_number - 1]}.
             </p>
           </header>
           {/* Video first; the Watch / Practice / Read row sits right above it so the

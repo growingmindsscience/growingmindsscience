@@ -41,7 +41,7 @@ export default async function ClassGiftCodesPage({ searchParams }: {
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 px-6 py-10">
       <header>
         <Link href="/admin/classes" className="text-sm text-ink-muted underline">← Classes</Link>
-        <h1 className="mt-5 text-2xl font-semibold text-ink-deep">Class gift codes</h1>
+        <h1 className="mt-5 text-2xl text-ink-deep">Class gift codes</h1>
         <p className="mt-2 text-sm text-ink">
           Each code gives one person every class, plus Ask the research (the AI tool), for life. A code works once.
           They redeem it at <span className="font-semibold">{redeemUrl}</span> after making a free account.
@@ -56,7 +56,7 @@ export default async function ClassGiftCodesPage({ searchParams }: {
 
       {made.length > 0 && (
         <Card className="bg-rung-glow/50">
-          <h2 className="text-lg font-semibold text-ink-deep">{made.length === 1 ? "Your new code" : `Your ${made.length} new codes`}</h2>
+          <h2 className="text-lg text-ink-deep">{made.length === 1 ? "Your new code" : `Your ${made.length} new codes`}</h2>
           <ul className="mt-3 flex flex-col gap-1 font-mono text-lg text-ink-deep">
             {made.map((code) => <li key={code}>{code}</li>)}
           </ul>
@@ -69,7 +69,7 @@ export default async function ClassGiftCodesPage({ searchParams }: {
       )}
 
       <Card>
-        <h2 className="text-lg font-semibold text-ink-deep">Make codes</h2>
+        <h2 className="text-lg text-ink-deep">Make codes</h2>
         <form action={makeClassGiftCodes} className="mt-4 grid gap-4 sm:grid-cols-[1fr_8rem]">
           <Field label="Who is it for? (only you see this)" htmlFor="note">
             <Input id="note" name="note" maxLength={120} placeholder="For example: Sam, from the library talk" className="w-full" />
@@ -82,7 +82,7 @@ export default async function ClassGiftCodesPage({ searchParams }: {
       </Card>
 
       <section aria-labelledby="recent-heading">
-        <h2 id="recent-heading" className="mb-3 text-lg font-semibold text-ink-deep">Recent codes</h2>
+        <h2 id="recent-heading" className="mb-3 text-lg text-ink-deep">Recent codes</h2>
         {rows.length ? (
           <ul className="flex flex-col gap-2">
             {rows.map((row) => (

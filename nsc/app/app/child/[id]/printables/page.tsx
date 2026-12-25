@@ -23,7 +23,7 @@ export default async function PrintablesIndex({
         <Link href={`/app/child/${id}/plan`} className="text-sm text-ink-muted underline">
           ← This week
         </Link>
-        <h1 className="mt-1 text-2xl font-semibold text-ink-deep">Printable pack</h1>
+        <h1 className="mt-1 text-2xl text-ink-deep">Printable pack</h1>
         <p className="text-sm text-ink-muted">
           Open a sheet, then use Print / Save as PDF.
         </p>
@@ -33,7 +33,7 @@ export default async function PrintablesIndex({
         {SHEETS.map((s) => (
           <Link key={s.slug} href={`/app/child/${id}/printables/${s.slug}`}>
             <Card className="transition-colors hover:bg-sea-glass/30">
-              <h2 className="text-lg font-semibold text-ink-deep">{s.title}</h2>
+              <h2 className="text-lg text-ink-deep">{s.title}</h2>
               <p className="mt-1 text-sm text-ink">{s.blurb}</p>
             </Card>
           </Link>

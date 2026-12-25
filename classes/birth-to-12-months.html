@@ -4,7 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
-  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */try{var t=localStorage.getItem('gms-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
+  /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/house'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
   <title>Birth to 12 months: a parenting class | From Little Onward</title>
   <meta name="description" content="A self-paced first-year parenting class with 4 modules, 16 short lessons, captions, and lifetime access. Enrollment is open: $49 one time." />
   <meta name="theme-color" content="#FFFFFF" />
@@ -15,12 +16,12 @@
   <meta property="og:description" content="A self-paced parent class for the first year of life. Four modules, 16 captioned lessons, and lifetime access for $49 one time. Enrollment is open." />
   <meta property="og:site_name" content="From Little Onward" />
   <meta property="og:url" content="https://www.fromlittleonward.com/classes/birth-to-12-months" />
-  <meta property="og:image" content="https://www.fromlittleonward.com/assets/flo/site-brand.png" />
+  <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/class-birth-to-12-months.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="A parent&rsquo;s hands cradling a baby&rsquo;s foot." />
+  <meta property="og:image:alt" content="Birth to 12 months. A painted hill with a family on it." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/flo/site-brand.png" />
+  <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/og/class-birth-to-12-months.jpg" />
 
   <link rel="icon" href="/assets/flo/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/assets/flo/favicon-32.png" type="image/png" sizes="32x32" />
@@ -102,11 +103,12 @@
   </script>
   <!-- STRUCTURED-DATA:end -->
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=e02e7008b9" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=641072f7fb" />
   <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
-  <link rel="stylesheet" href="/assets/css/classes.css?v=6094d22b20" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=06c7c5a560" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=09f86f6b63" />
+  <link rel="stylesheet" href="/assets/css/classes.css?v=6393472951" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=896edf522a" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=cc182ea337" />
 </head>
 <body class="fg fg--page cp">
   <!-- header:start -->
@@ -129,7 +131,7 @@
               <summary class="nav__link nav__summary">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
                 <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a library of studies.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
                   <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
                   <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
                   <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication Snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
@@ -158,7 +160,7 @@
   <main id="main">
 
     <!-- HERO: life stage, a parent's question, one plain promise, the action -->
-    <section class="class-hero cp-hero" aria-labelledby="hero-title">
+    <section class="class-hero cp-hero on-hill" aria-labelledby="hero-title">
       <div class="container cp-hero__grid">
         <div class="cp-hero__copy">
           <h1 class="cp-hero__title" id="hero-title"><span class="cp-hero__stage">Birth to 12 months</span><span class="u-visually-hidden">: </span>What is my baby trying to tell me?</h1>
@@ -174,9 +176,9 @@
             <a href="#syllabus">What&rsquo;s inside</a><a href="#educator">Who teaches it</a><a href="#questions">Common questions</a>
           </nav>
         </div>
-        <figure class="cp-hero__photo">
-          <img src="/assets/img/site/class-infant-400.jpg" srcset="/assets/img/site/class-infant-400.jpg 400w, /assets/img/site/class-infant.jpg 800w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="800" alt="A baby holds a parent&rsquo;s finger." fetchpriority="high" decoding="async" />
-        </figure>
+      </div>
+      <div class="horizon horizon--big horizon--flip">
+        <span class="horizon__who"><img src="/assets/flo/people/wc-infant.webp" alt="A father holds a baby up close, and the baby smiles back." width="480" height="534" fetchpriority="high" decoding="async"></span>
       </div>
     </section>
 
@@ -204,7 +206,7 @@
     </section>
 
     <!-- WHAT WILL FEEL EASIER -->
-    <section class="section--alt" id="easier">
+    <section class="section--alt wash" id="easier">
       <div class="container container--narrow">
         <h2 data-rise>What this class helps with</h2>
         <ol class="cp-benefits" data-rise>
@@ -255,7 +257,7 @@
     </section>
 
     <!-- WHAT'S INSIDE -->
-    <section id="syllabus" class="section--alt">
+    <section id="syllabus" class="section--alt wash wash--dawn">
       <div class="container">
         <div class="section-head" data-rise>
           <h2 data-rise>What&rsquo;s inside</h2>
@@ -281,7 +283,7 @@
           <li class="syllabus__item" data-rise>
             <div><h3 class="syllabus__title">Module 2: Reading Your Baby&rsquo;s Cues</h3><p class="syllabus__meta">4 lessons, about 40 minutes</p></div>
             <div class="syllabus__body">
-              <p>The signals that mean ready, hungry, tired, or had enough. Your baby&rsquo;s temperament, feeding as a two-way conversation, and what sleep really looks like across the first year.</p>
+              <p>The signals that mean ready, hungry, tired, or had enough. Your baby&rsquo;s temperament, feeding as a two-way conversation, and what sleep looks like across the first year.</p>
               <details class="cp-more cp-more--small">
                 <summary>See the 4 lessons<span class="u-visually-hidden">: Module 2</span></summary>
                 <ol class="syllabus__lessons">
@@ -394,7 +396,7 @@
     </section>
 
     <!-- WHO TEACHES IT -->
-    <section class="section--alt" id="educator">
+    <section class="section--alt wash wash--late" id="educator">
       <div class="container container--narrow">
         <h2 data-rise>Who teaches it</h2>
         <div class="educator" data-rise>
@@ -440,7 +442,7 @@
             <summary>More free reading for the first year</summary>
             <ul class="reading">
               <li><a href="/nsc/classes/infant/preview"><span class="reading__kind">Free lesson</span><span class="reading__title">Serve and Return, from Module 1</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
-              <li><a href="/articles/serve-and-return"><span class="reading__kind">Free article</span><span class="reading__title">What &ldquo;serve and return&rdquo; actually means</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
+              <li><a href="/articles/serve-and-return"><span class="reading__kind">Free article</span><span class="reading__title">What &ldquo;serve and return&rdquo; means</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
               <li><a href="/tools/co-regulation-primer"><span class="reading__kind">Free guide</span><span class="reading__title">A nervous-system primer for parents</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
               <li><a href="/tools/routines-transitions-night-waking"><span class="reading__kind">Free guide</span><span class="reading__title">Routines, transitions, and night-waking</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
             </ul>
@@ -450,7 +452,7 @@
     </section>
 
     <!-- ENROLL -->
-    <section id="enroll" class="signup">
+    <section id="enroll" class="signup wash wash--dusk wash--night">
       <div class="container signup__inner signup__inner--offer">
         <h2 class="signup__head">Start the first&#8209;year class for $49</h2>
         <div class="signup__form" aria-labelledby="enroll-heading">
@@ -483,6 +485,8 @@
         <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
         <p class="site-footer__line">Every grown-up starts little.</p>
         <p class="site-footer__tag">Child development classes and free tools for anyone raising a child from birth to five.</p>
+        <p class="site-footer__note">Up with a baby at 3 a.m.? <a href="/tools/right-now">Start here</a>.</p>
+        <p class="site-footer__note site-footer__cat" hidden>There&rsquo;s a cat hiding on this page. See who spots it first, you or your child.</p>
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
@@ -491,7 +495,7 @@
             <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
             <li><a href="/classes/toddlerhood">Toddler years</a></li>
             <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">Family systems</a></li>
+            <li><a href="/classes/family-systems">The whole family</a></li>
             <li><a href="/pricing">Pricing</a></li>
           </ul>
         </div>
@@ -503,7 +507,7 @@
             <li><a href="/milestones">Milestone tracker</a></li>
             <li><a href="/claims/">Claims library</a></li>
             <li><a href="/tools/communication-snapshot">Communication Snapshot</a></li>
-            <li><a href="/nsc">Tallykin</a></li>
+            <li><a href="/nsc">Tallykin, for counting</a></li>
             <li><a href="/tools/">All tools and guides</a></li>
           </ul>
         </div>
@@ -521,11 +525,12 @@
           <h2 class="site-footer__heading">Elsewhere</h2>
           <ul class="footer-list">
             <li><a href="https://www.instagram.com/fromlittleonward/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade</a></li>
+            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
     </div>
+    <div class="night" aria-hidden="true"><i class="night__window"></i></div>
     <div class="container site-footer__close">
       <div class="footer-bottom">
         <p>&copy; <span data-year>2026</span> From Little Onward</p><!-- TODO legal: confirm entity name and structure with attorney -->
@@ -536,10 +541,10 @@
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=bbecc68a41"></script>
+  <script src="/assets/js/chrome.js?v=f422f987a7"></script>
 
   <script src="../assets/js/main.js?v=b5c8e48c2d" defer></script>
-  <script src="/assets/js/home.js?v=bd5616970b" defer></script>
+  <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

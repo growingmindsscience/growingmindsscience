@@ -60,6 +60,12 @@
   gap: var(--space-6, 1.5rem);
   height: var(--header-h);
 }
+/* If someone enlarges only the text, the menu takes a second row and stays on screen. */
+@media (min-width: 1001px) {
+  .site-header .site-header__inner { height: auto; min-height: var(--header-h); flex-wrap: wrap; }
+  .site-header .nav { min-width: 0; max-width: 100%; }
+  .site-header .nav .nav__list { flex-wrap: wrap; justify-content: flex-end; }
+}
 .site-header :focus-visible,
 .site-footer :focus-visible {
   outline: 2.5px solid var(--chrome-focus);

@@ -3,7 +3,7 @@
 // Rebuild after changing curated cards or adding files to knowledge/sources/:
 //   node scripts/build-knowledge.mjs
 //
-// Generated: 2026-11-30T16:05:30.174Z
+// Generated: 2026-12-25T13:37:09.650Z
 
 export const KNOWLEDGE = [
   {
@@ -174,7 +174,7 @@ export const KNOWLEDGE = [
       "label": "Pathways.org, ZERO TO THREE",
       "url": "https://pathways.org/all-ages/milestones/"
     },
-    "text": "At this age, babies examine objects by looking, mouthing, grasping, shaking, and repeating actions. This play is problem-solving practice, not random fiddling. Signs you may notice: Reaches for toys; Explores toys with hands and mouth; Looks for interesting sounds or movement; Repeats actions that get a response. Things to try: Offer safe objects with different textures; Play gentle turn-taking games with rattles; Let your baby safely mouth clean teething toys."
+    "text": "At this age, babies examine objects by looking, mouthing, grasping, shaking, and repeating actions. This play is how they practice solving problems. Signs you may notice: Reaches for toys; Explores toys with hands and mouth; Looks for interesting sounds or movement; Repeats actions that get a response. Things to try: Offer safe objects with different textures; Play gentle turn-taking games with rattles; Let your baby safely mouth clean teething toys."
   },
   {
     "id": "milestone-4-6-social",
