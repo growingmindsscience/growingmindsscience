@@ -32,7 +32,7 @@ async function run(browser) {
   assert.equal(page.url(), base);
   await page.click('.start');
   assert.ok(await page.isVisible('.painting.first'));
-  assert.match(await page.innerText('#moment .category'), /parents and caregivers.*Birth to five/);
+  assert.equal(await page.locator('#moment .category').count(), 0, 'no label line above the headline');
   assert.deepEqual(await page.locator('.welcome-actions a').evaluateAll(links => links.map(a => a.getAttribute('href'))), ['#questions', '/classes/', '/tools/right-now']);
 
   // The classes and their price come straight after the opening.
