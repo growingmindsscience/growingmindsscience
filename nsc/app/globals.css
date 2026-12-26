@@ -509,6 +509,10 @@ html .site-footer .site-wordmark__dark {
     min-height: 0 !important;
     padding-block: 0 !important;
   }
+  /* A phone can close the folds again before it draws the sheet, so their words print either way. */
+  main details::details-content {
+    content-visibility: visible;
+  }
   /* A heading stays with what it heads. */
   main :is(h1, h2, h3, summary) {
     break-after: avoid;

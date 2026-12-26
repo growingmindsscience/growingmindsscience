@@ -294,7 +294,7 @@
   /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/swing'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
   <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=78022909fa" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=a4ae62f760" />
 </head>
 <body class="fg fg--page hub ms">
   <!-- header:start -->
@@ -684,8 +684,7 @@ function buildReport(){var box=el('milestoneReport');var byId={};DATA.milestones
   box.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
   var rt=box.querySelector('.rh-title');if(rt)rt.focus({preventScroll:true});
 }
-function printReport(){printOnly('printing-report')}
-function printOnly(what){document.body.classList.add(what);var cleanup=function(){document.body.classList.remove(what);window.removeEventListener('afterprint',cleanup)};window.addEventListener('afterprint',cleanup);window.print()}
+function printReport(){GMS.printOnly('printing-report')}
 
 /* Phones: search and areas start folded, and the seven ages of small things to try open one at a time (the age picked above opens its own). */
 var openTip=null;
@@ -719,7 +718,7 @@ function init(){
   el('ageTabs').addEventListener('keydown',function(e){var tabs=Array.prototype.slice.call(el('ageTabs').querySelectorAll('button[data-age]'));var idx=tabs.indexOf(document.activeElement);if(idx===-1)return;var k=e.key,n=null;if(k==='ArrowRight'||k==='ArrowDown')n=(idx+1)%tabs.length;else if(k==='ArrowLeft'||k==='ArrowUp')n=(idx-1+tabs.length)%tabs.length;else if(k==='Home')n=0;else if(k==='End')n=tabs.length-1;if(n!==null){e.preventDefault();tabs[n].focus()}});
   el('showAllAges').addEventListener('click',function(){setAge('All');var t=el('ageTabs').querySelector('[data-age="All"]');if(t)t.focus()});
   el('resetBtn').addEventListener('click',function(){state={q:'',age:'',domain:'All'};el('search').value='';el('ageFilter').selectedIndex=-1;el('domainFilter').value='All';address('');render();firstAge()});
-  el('printCards').addEventListener('click',function(){printOnly('printing-cards')});
+  el('printCards').addEventListener('click',function(){GMS.printOnly('printing-cards')});
   el('cards').addEventListener('click',function(e){var mb=e.target.closest('[data-more]');if(mb){var mid=mb.getAttribute('data-more');var open=!openMore[mid];if(open){openMore[mid]=1}else{delete openMore[mid]}mb.setAttribute('aria-expanded',String(open));mb.closest('.card').classList.toggle('is-open',open);return}var b=e.target.closest('[data-check]');if(!b)return;var id=b.getAttribute('data-check');toggleDone(id);var on=isDone(id);b.setAttribute('aria-pressed',String(on));var lab=b.querySelector('.mark-label');if(lab)lab.textContent=on?'Noticed':'Mark as noticed';updateProgress()});
   var rst=document.querySelector('[data-progress-reset]');if(rst){rst.addEventListener('click',function(){if(!window.confirm('Clear every card you have marked as noticed, at every age? This only affects this device.'))return;done={};saveDone();render();var rb=el('reportBtn');if(rb&&rb.offsetParent)rb.focus();else firstAge()})}
   var rb=el('reportBtn');if(rb)rb.addEventListener('click',buildReport);
@@ -730,7 +729,7 @@ function init(){
 }
 init();
 </script>
-<script src="/assets/js/gms-tools.js?v=a80f770942" defer></script>
+<script src="/assets/js/gms-tools.js?v=141e1bb581" defer></script>
 <script>
 /* Open the tracker to the active child's stage (from a #band= / ?band= link, or the
    local profile), reusing the #ageFilter change wiring. Never overrides a manual

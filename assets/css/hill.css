@@ -384,6 +384,7 @@ html.far .night{background-image:none}
   main :is(.cp-benefits,.syllabus,.pq__list,.topic .rows,.ah-rows,.rows--price,.hub-split--stack .pl-list){border-top:0!important}
   main :is(.cp-benefits,.syllabus,.pq__list,.topic .rows,.ah-rows,.rows--price,.hub-split--stack .pl-list) > :first-child{border-top:2px solid var(--ink)!important}
   main :has(> h2 + :is(p,.pl-terms):last-child) > :last-child{break-inside:avoid}
+  main details:not(.hb-toc,.hb-toc *,.al-row,.al-row *)::details-content{content-visibility:visible}   /* a phone can close the folds again before it draws the sheet */
   main :is(figure,blockquote,tr,li,.cs-item,.btn,.hb-btn,.pl-row,.row,.principles > div,.ex-row,.ex-topics,.hard-door,:has(> a[href^="tel:"])){break-inside:avoid}
   .on-hill > .ex-strip{margin-bottom:0}   /* the drawing only hangs down where there is a hill under it */
   :root body main .topic{padding-top:20pt}

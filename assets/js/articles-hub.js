@@ -56,13 +56,16 @@
       var act = btn.closest(".checklist__act");
       if (act) act.hidden = false;
       btn.addEventListener("click", function () {
-        var body = document.body;
-        var done = function () { body.classList.remove("art-print-checklist"); window.removeEventListener("afterprint", done); };
-        body.classList.add("art-print-checklist");
-        window.addEventListener("afterprint", done);
+        // As GMS.printOnly does: a phone draws the sheet late, so there the flag stays until the page is touched again.
+        var back = ["pointerdown", "keydown"];
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) back.push("afterprint");
+        var done = function () {
+          document.body.classList.remove("art-print-checklist");
+          back.forEach(function (type) { window.removeEventListener(type, done, true); });
+        };
+        document.body.classList.add("art-print-checklist");
+        back.forEach(function (type) { window.addEventListener(type, done, true); });
         window.print();
-        // Some browsers return from print() before afterprint; clear on the next turn too.
-        setTimeout(done, 1000);
       });
     });
   }

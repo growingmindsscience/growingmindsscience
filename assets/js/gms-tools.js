@@ -374,23 +374,31 @@
   // Stop narration when the page is hidden or navigated away.
   window.addEventListener("pagehide", stopListening);
 
+  /* ---------- Print one part of the page ---------- */
+  // A flag on <body> picks the part out in the print styles; on screen it does nothing.
+  // A phone draws the sheet late, and can say it's done while the print window is still
+  // open, so there the flag stays until the reader touches the page again.
+  function printOnly(flag) {
+    var back = ["pointerdown", "keydown"];
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) back.push("afterprint");
+    function done() {
+      document.body.classList.remove(flag);
+      back.forEach(function (type) { window.removeEventListener(type, done, true); });
+    }
+    document.body.classList.add(flag);
+    back.forEach(function (type) { window.addEventListener(type, done, true); });
+    window.print();
+  }
+
   /* ---------- Print a pocket card ---------- */
-  // Adds a body flag so the scoped @media print rule shows only .pocket-card,
-  // then restores normal printing afterward. Normal Ctrl+P is left untouched.
+  // The scoped @media print rule shows only .pocket-card. Normal Ctrl+P is left untouched.
   // Print mode hides every direct child of <body> except the card (display:none,
   // so the page behind it cannot add blank pages), which means the card has to
   // live at the top level; move it there if a page nests it in a section.
   function printCard() {
     var card = document.querySelector(".pocket-card");
     if (card && card.parentNode !== document.body) document.body.appendChild(card);
-    document.body.classList.add("printing-pocket");
-    var after = function () {
-      document.body.classList.remove("printing-pocket");
-      window.removeEventListener("afterprint", after);
-    };
-    window.addEventListener("afterprint", after);
-    setTimeout(after, 1500); // fallback if afterprint never fires
-    window.print();
+    printOnly("printing-pocket");
   }
 
   /* ---------- Ask-AI link builder ---------- */
@@ -659,6 +667,7 @@
     listenHash: listenHash,
     _listenSeen: listenSeen,
     printCard: printCard,
+    printOnly: printOnly,
     askUrl: askUrl,
     persistent: persistent,
     savedLabel: savedLabel,
