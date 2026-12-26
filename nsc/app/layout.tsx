@@ -35,8 +35,7 @@ export const metadata: Metadata = {
     "A parent-run early-math check-in that places your child on the counting ladder, then gives you household games and daily number talk to match.",
 };
 
-// The browser's own bar matches the page; the theme switch updates it.
-export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light dark" };
+export const viewport: Viewport = { colorScheme: "light dark" };
 
 export default function RootLayout({
   children,
@@ -44,6 +43,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${lora.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
+        {/* The browser's own bar matches the page; the theme switch keeps it right. It stands here and not in
+            `viewport` because Next writes that one again, in white, on every move between pages. */}
+        <meta name="theme-color" content="#ffffff" suppressHydrationWarning />
         {/* Apply the saved or system theme before paint using the main site's key. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

@@ -140,7 +140,7 @@ ${extraHead}
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=368252dfdf" />
   <link rel="stylesheet" href="/assets/css/fg-base.css?v=49f829303c" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=0fc1b9f71d" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=ee795e3105" />
   <link rel="stylesheet" href="/assets/css/article.css?v=cd9a70c408" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />

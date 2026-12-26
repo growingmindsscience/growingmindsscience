@@ -294,7 +294,7 @@ html[data-theme="dark"] .horizon--bare{--wide:url(/assets/flo/world/hills-dark.w
 .on-hill + .pg-ages{padding-top:8px}
 .pg-ages.wash .ex-line{background:none}
 /* On an age's page its own row of pictures stands on the hill. */
-.on-hill > .ex-strip{margin-bottom:-206px}
+.on-hill > .ex-strip{margin-bottom:-206px;padding-bottom:32px}   /* they sit on the grass, and their words are clear of the hill's edge */
 @media(max-width:800px){.on-hill > .ex-strip{margin-bottom:-150px}}
 .on-hill + .ex-lens-sec{padding-top:clamp(20px,3.4vw,48px)}
 /* The class list: whoever you'll meet on the class's own page. */

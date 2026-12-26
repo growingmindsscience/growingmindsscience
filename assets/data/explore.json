@@ -9,7 +9,7 @@
   ],
   "moments": [
     { "id": "meltdown", "label": "A meltdown or tantrum", "hint": "Screaming, crying, hitting, going limp." },
-    { "id": "limit", "label": "A limit set off big feelings", "hint": "Pushing a “no”, refusing, melting down over a boundary." },
+    { "id": "limit", "label": "A limit set off big feelings", "hint": "Pushing a “no,” refusing, melting down over a boundary." },
     { "id": "sleep", "label": "Bedtime or night waking", "hint": "Fighting sleep, waking in the night, stalling." },
     { "id": "patience", "label": "I’m losing my patience", "hint": "You’re the one running hot." },
     { "id": "repair", "label": "Something went sideways between us", "hint": "You want to reconnect." },

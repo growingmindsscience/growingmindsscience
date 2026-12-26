@@ -98,7 +98,11 @@
   function go(key) {
     if(key==='stories') key=story;
     if(location.hash!=='#'+key) {
-      try{history.pushState(null,'','#'+key)}catch(e){location.hash=key}
+      try{
+        // A story opens partway down the page. Remember the place, so the browser's Back returns to it.
+        if(pages.every(p=>p.hidden))history.replaceState({at:scrollY},'');
+        history.pushState(null,'','#'+key);
+      }catch(e){location.hash=key}
     }
     route(key);
   }
@@ -150,6 +154,14 @@
   lesson(age);
 
   const navigate=(focus=true)=>{
+    if(history.state?.at>=0 && pages.some(p=>!p.hidden)){
+      pages.forEach(p=>p.hidden=true);
+      const stories=all('[data-story]');
+      stories.forEach(b=>cur(b,false));
+      stories.find(b=>story.startsWith(b.dataset.story)).focus({preventScroll:true});
+      window.scrollTo({top:history.state.at,behavior:'instant'});
+      return;
+    }
     const fragment=location.hash.slice(1);
     const id=fragment==='class-picker'?'lessons':fragment;
     route(id,focus);

@@ -2,6 +2,7 @@ import { createChild } from "@/app/app/assess/actions";
 import { Card, Field, Input } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
 import { BirthMonthField } from "@/components/birth-month-field";
+import { FormError } from "@/components/form-error";
 import { localDateISO } from "@/lib/tz";
 import { getTimeZone } from "@/lib/tz.server";
 
@@ -10,9 +11,9 @@ export const metadata = { title: "Add a child | Tallykin" };
 export default async function NewChildPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; at?: string }>;
 }) {
-  const { error } = await searchParams;
+  const { error, at } = await searchParams;
   const todayISO = localDateISO(new Date(), await getTimeZone());
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-6 py-12">
@@ -24,6 +25,9 @@ export default async function NewChildPage({
       </div>
       <Card>
         <form action={createChild} className="flex flex-col gap-4">
+          {/* First, so it is on the screen when the page comes back. */}
+          <FormError message={error} field={at === "month" ? "birth_month-m" : "nickname"}
+            keep="nickname birth_month_m birth_month_y home_languages" />
           <Field label="Nickname" htmlFor="nickname" hint="Whatever you call them. Max 30 characters.">
             <Input id="nickname" name="nickname" maxLength={30} required />
           </Field>
@@ -35,11 +39,6 @@ export default async function NewChildPage({
           >
             <Input id="home_languages" name="home_languages" placeholder="English, Spanish" />
           </Field>
-          {error && (
-            <p className="text-sm text-danger" role="alert">
-              {error}
-            </p>
-          )}
           <SubmitButton className="mt-2">Save and continue</SubmitButton>
         </form>
       </Card>

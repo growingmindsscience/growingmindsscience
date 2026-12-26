@@ -11,6 +11,7 @@ import { getTimeZone } from "@/lib/tz.server";
 import { Card, Field, Input, LinkButton } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
 import { BirthMonthField } from "@/components/birth-month-field";
+import { FormError } from "@/components/form-error";
 import { curly } from "@/lib/curly";
 import { markDone, createLibraryChild } from "./actions";
 
@@ -40,7 +41,7 @@ interface ChildRow {
 export default async function TodaysThreePage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; at?: string }>;
 }) {
   const user = await getUser();
   if (!user) {
@@ -70,7 +71,7 @@ export default async function TodaysThreePage({
       </main>
     );
   }
-  const { error } = await searchParams;
+  const { error, at } = await searchParams;
   const supabase = await createClient();
   const now = new Date();
   // The parent's calendar day: "today" and "done today" follow their clock.
@@ -144,9 +145,9 @@ export default async function TodaysThreePage({
         </p>
       </header>
 
-      {error && (
+      {error && !at && (
         <Card className="bg-rung-glow">
-          <p className="text-ink-deep">{error}</p>
+          <p className="text-ink-deep" role="alert">{curly(error)}</p>
         </Card>
       )}
 
@@ -157,6 +158,7 @@ export default async function TodaysThreePage({
             Just a nickname and a birth month. We keep nothing else.
           </p>
           <form action={createLibraryChild} className="mt-4 flex flex-col gap-4">
+            <FormError message={at && error} field={at === "month" ? "bm1-m" : "nickname"} keep="nickname birth_month_m birth_month_y" />
             <Field label="Nickname" htmlFor="nickname">
               <Input id="nickname" name="nickname" maxLength={30} required />
             </Field>
@@ -248,11 +250,12 @@ export default async function TodaysThreePage({
       })}
 
       {children.length > 0 && (
-        <details className="rounded-2xl border border-line bg-surface px-5 py-4">
+        <details open={Boolean(at)} className="rounded-2xl border border-line bg-surface px-5 py-4">
           <summary className="flex min-h-11 cursor-pointer items-center text-sm text-ink-deep">
             Add another child
           </summary>
           <form action={createLibraryChild} className="mt-4 flex flex-col gap-4">
+            <FormError message={at && error} field={at === "month" ? "bm2-m" : "nickname2"} keep="nickname birth_month_m birth_month_y" />
             <Field label="Nickname" htmlFor="nickname2">
               <Input id="nickname2" name="nickname" maxLength={30} required />
             </Field>

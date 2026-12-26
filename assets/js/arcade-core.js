@@ -823,8 +823,13 @@
       observer: null, keeper: null, entry: false, left: false
     };
     // An open game is a history entry of its own, so the phone's Back closes the
-    // game instead of leaving the arcade.
-    try { history.pushState({ arcadeGame: true }, ""); s.entry = true; } catch (e) {}
+    // game instead of leaving the arcade. closeGame() puts the page back where it
+    // was; the browser must not then jump to a place it remembers for that entry.
+    try {
+      history.scrollRestoration = "manual";
+      history.pushState({ arcadeGame: true }, "");
+      s.entry = true;
+    } catch (e) {}
     liveRegion();
     s.saved = tearPageAway(function () {
       if (session !== s) return;
@@ -864,12 +869,24 @@
     // Closed with a button or Escape: take the game's history entry away again.
     if (s.entry) { s.entry = false; try { history.back(); } catch (e) {} }
   }
-  if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("popstate", function (e) {
-    var s = session;
-    if (!s || !s.entry || (e.state && e.state.arcadeGame)) return;
-    s.entry = false;
-    if (s.open) closeGame(); else s.left = true;
-  });
+  if (typeof window !== "undefined" && window.addEventListener) {
+    // Reloaded with a game open: this entry is an ordinary page again.
+    try {
+      if (history.state && history.state.arcadeGame) {
+        history.replaceState(null, "");
+        history.scrollRestoration = "auto";
+      }
+    } catch (e) {}
+    window.addEventListener("popstate", function (e) {
+      if (e.state && e.state.arcadeGame) return;
+      // After this step has settled, the browser may remember the reader's place again.
+      window.setTimeout(function () { if (!session) try { history.scrollRestoration = "auto"; } catch (err) {} }, 100);
+      var s = session;
+      if (!s || !s.entry) return;
+      s.entry = false;
+      if (s.open) closeGame(); else s.left = true;
+    });
+  }
 
   // Scroll lock for touch browsers. overflow:hidden on body does not stop
   // iOS Safari from panning the document under a fixed overlay, and every pan

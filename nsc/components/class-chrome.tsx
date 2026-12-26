@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { type ReactNode } from "react";
 import { signoutClasses } from "@/app/auth/actions";
+import { ClassBarLink } from "@/components/class-bar-link";
 import { classNoun } from "@/lib/classes";
 import { sitePath } from "@/lib/site";
 import { CLASS_REFUND_POLICY } from "@/lib/refund-policy";
@@ -20,9 +21,9 @@ export function ClassHeader({ showNumberPath }: { showNumberPath: boolean }) {
   return (
     <div className="class-bar border-b border-line bg-ground print:hidden">
       <nav aria-label="Classes" className="site-edges flex flex-wrap items-center justify-between gap-x-4 py-1">
-        <Link href="/app/classes" className={`${NAV_BASE} font-semibold text-ink-deep`}>My classes</Link>
+        <ClassBarLink href="/app/classes" className={NAV_BASE}>My classes</ClassBarLink>
         <div className="-mr-3 flex flex-wrap items-center">
-          <Link href="/app/classes/account" className={NAV_LINK}>Account</Link>
+          <ClassBarLink href="/app/classes/account" className={`${NAV_BASE} px-3`}>Account</ClassBarLink>
           {showNumberPath && <Link href="/app" className={NAV_LINK}>Tallykin</Link>}
           <form action={signoutClasses}>
             <button type="submit" className={NAV_LINK}>Sign out</button>

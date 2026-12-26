@@ -5,6 +5,7 @@ import { signout } from "@/app/auth/actions";
 import { ownedClassSlugs } from "@/lib/classes.server";
 import { Card, LinkButton } from "@/components/ui";
 import { brand } from "@/lib/config/brand";
+import { curly } from "@/lib/curly";
 import { rungLabelFor } from "@/lib/labels";
 import { nextCheckin, shortDate } from "@/lib/checkin";
 import { ageInMonths, RESUME_WINDOW_MS } from "@/lib/age";
@@ -91,7 +92,7 @@ export default async function AppHome({
       )}
       {error && (
         <p role="alert" className="rounded-xl bg-rung-glow px-4 py-3 text-sm text-ink-deep">
-          {error}
+          {curly(error)}
         </p>
       )}
 

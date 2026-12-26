@@ -9,7 +9,7 @@ import { SAVE_FAILED } from "@/lib/friendly-error";
 import { localDateISO } from "@/lib/tz";
 import { getTimeZone } from "@/lib/tz.server";
 
-/** Child creation for the library (same spine table as Tallykin). */
+/** Child creation for the library (same spine table as Tallykin). Its errors carry `at`, the field to correct. */
 export async function createLibraryChild(formData: FormData) {
   const user = await requireAuth();
   const supabase = await createClient();
@@ -17,10 +17,10 @@ export async function createLibraryChild(formData: FormData) {
   const nickname = String(formData.get("nickname") ?? "").trim().slice(0, 30);
   const birth = birthMonthFromForm(formData, localDateISO(new Date(), await getTimeZone()));
   if (!nickname || (!birth.ok && birth.reason === "missing")) {
-    redirect("/activities/today?error=Please+add+a+name+and+birth+month.");
+    redirect("/activities/today?at=name&error=Please+add+a+name+and+birth+month.");
   }
   if (!birth.ok) {
-    redirect("/activities/today?error=That+birth+month+is+in+the+future.");
+    redirect("/activities/today?at=month&error=That+birth+month+is+in+the+future.");
   }
 
   const { error } = await supabase.from("nsc_children").insert({
@@ -30,7 +30,7 @@ export async function createLibraryChild(formData: FormData) {
   });
   if (error) {
     console.error(`[library] child insert failed: ${error.message}`);
-    redirect(`/activities/today?error=${encodeURIComponent(SAVE_FAILED)}`);
+    redirect(`/activities/today?at=name&error=${encodeURIComponent(SAVE_FAILED)}`);
   }
   revalidatePath("/activities/today");
   redirect("/activities/today");

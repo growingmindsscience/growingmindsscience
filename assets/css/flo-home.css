@@ -32,7 +32,7 @@
   --paper:#142522;--fl-sage:#1b302b;--title:#fffbf3;--text:#d4e0d7;--leaf:#b1d7bb;--line:#496458;
   --button:#a6d5bc;--label:#123f3b;--gold:#f3b855;--note:#fbd394;--focus:#fbc762;
 }}
-@media print{html[data-theme="dark"]{color-scheme:light}
+@media print{html[data-theme="dark"]:root{color-scheme:light;--research:#426b91}
   .js .flo .qa{display:block!important}
   .js .flo .answer{display:block!important;visibility:visible!important}}   /* paper gets every answer, under its question */
 /* The shared shell reads these names. */

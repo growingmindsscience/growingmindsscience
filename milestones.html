@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=368252dfdf" />
   <link rel="stylesheet" href="/assets/css/fg-base.css?v=49f829303c" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=0fc1b9f71d" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=ee795e3105" />
   <style>
     /* Milestone tracker. Field-guide tokens only, so both themes follow the system:
        flat at rest, 6px controls, 10px panels, forest only for actions, sage mist
@@ -146,10 +146,11 @@
     .sg-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 40px; margin-top: 20px; }
     .fg .sg-label { font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
     .sg-links { display: grid; margin-top: 4px; }
-    .fg .sg-link { display: flex; align-items: center; min-height: 44px; padding-block: 8px; border-top: 1px solid var(--border-soft); color: var(--ink); text-decoration: none; line-height: 1.35; }
+    .fg .sg-link { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; position: relative; min-height: 44px; padding: 8px 36px 8px 0; border-top: 1px solid var(--border-soft); color: var(--ink); text-decoration: none; line-height: 1.35; }
+    .sg-link::after { content: ""; position: absolute; right: 2px; top: 50%; width: 20px; height: 20px; margin-top: -10px; background: var(--leaf); -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; }
     .sg-link:first-child { border-top: 0; }
     .fg .sg-link:hover { color: var(--forest); text-decoration: underline; }
-    .fg .sg-tag { margin-left: 8px; font-size: 0.875rem; color: var(--ink-muted); }
+    .fg .sg-tag { font-size: 0.875rem; color: var(--ink-muted); }
 
     /* Reflection */
     .report { margin-top: 32px; scroll-margin-top: calc(var(--header-h) + 16px); }
@@ -293,7 +294,7 @@
   /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/swing'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
   <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=84cf3fd047" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=3fe20a0cde" />
 </head>
 <body class="fg fg--page hub ms">
   <!-- header:start -->

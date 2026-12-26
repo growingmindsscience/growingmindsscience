@@ -6,6 +6,7 @@ import { ageInMonths, MAX_ASSESSMENT_MONTHS, MIN_ASSESSMENT_MONTHS } from "@/lib
 import { CHECKUP_LINKS } from "@/lib/norms";
 import { sitePath } from "@/lib/site";
 import { brand } from "@/lib/config/brand";
+import { curly } from "@/lib/curly";
 import { Card, EnrichmentFooter, LinkButton } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
 
@@ -138,7 +139,7 @@ export default async function PrescreenPage({
       </div>
       {error && (
         <p role="alert" className="rounded-xl bg-rung-glow px-4 py-3 text-sm text-ink-deep">
-          {error}
+          {curly(error)}
         </p>
       )}
       <form action={beginAssessment.bind(null, id)} className="flex flex-col gap-5">

@@ -37,7 +37,8 @@ export default async function ActivityPage({
   const materials = a.materials as unknown as ActivityMaterial[];
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 px-6 py-10">
+    // A little closer together on paper, so one activity is one sheet.
+    <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 px-6 py-10 print:gap-4">
       <header className="print:hidden">
         <Link href="/activities" className="inline-flex min-h-11 items-center text-sm underline">
           ← All activities
@@ -54,7 +55,7 @@ export default async function ActivityPage({
 
       {unlocked ? (
         <>
-          <Card>
+          <Card className="print:p-4">
             <h2 className="text-xl text-ink-deep">
               You need
             </h2>
@@ -75,7 +76,7 @@ export default async function ActivityPage({
             </ul>
           </Card>
 
-          <Card>
+          <Card className="print:p-4">
             <h2 className="text-xl text-ink-deep">
               How it goes
             </h2>
@@ -87,11 +88,11 @@ export default async function ActivityPage({
           </Card>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <Card className="bg-sea-glass/30">
+            <Card className="bg-sea-glass/30 print:p-4">
               <h2 className="text-lg text-ink-deep">Make it easier</h2>
               <p className="mt-1 text-sm text-ink">{curly(a.adapt_down)}</p>
             </Card>
-            <Card className="bg-sea-glass/30">
+            <Card className="bg-sea-glass/30 print:p-4">
               <h2 className="text-lg text-ink-deep">Make it harder</h2>
               <p className="mt-1 text-sm text-ink">{curly(a.adapt_up)}</p>
             </Card>

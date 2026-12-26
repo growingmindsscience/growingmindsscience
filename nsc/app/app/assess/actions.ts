@@ -47,7 +47,7 @@ export async function createChild(formData: FormData) {
     redirect("/app/child/new?error=Please+add+a+name+and+birth+month.");
   }
   if (!birth.ok) {
-    redirect("/app/child/new?error=That+birth+month+is+in+the+future.");
+    redirect("/app/child/new?at=month&error=That+birth+month+is+in+the+future.");
   }
 
   const { data, error } = await supabase

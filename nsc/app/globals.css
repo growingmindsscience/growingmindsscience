@@ -122,6 +122,8 @@ body:has(.light-only) :is([data-theme-toggle], .site-menu__theme) {
 html {
   color-scheme: light;
 }
+/* On screen only: paper is white, so a page opened in the dark theme prints in the light colors. */
+@media screen {
 html[data-theme="dark"]:not(:has(.light-only)) {
   color-scheme: dark;
 }
@@ -153,6 +155,7 @@ html[data-theme="dark"] body:not(:has(.light-only)) {
   --color-danger: #f0907e;
   --color-rung-glow: #36584e;
   background: var(--color-ground);
+}
 }
 
 @layer base {
@@ -489,9 +492,22 @@ html .site-footer .site-wordmark__dark {
     height: 26px;
   }
 }
+/* On paper the sheet has its own margin, so the page's own is left off and a short page stays on one sheet. */
 @media print {
-  .horizon {
+  .horizon,
+  .skip-link {
     display: none;
+  }
+  /* A browser leaves fills off the paper, so a filled button is drawn in ink. */
+  .text-on-teal {
+    border-color: currentcolor;
+    background: none;
+    box-shadow: none;
+    color: var(--color-ink-deep);
+  }
+  main {
+    min-height: 0 !important;
+    padding-block: 0 !important;
   }
 }
 

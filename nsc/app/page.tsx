@@ -113,9 +113,9 @@ export default async function Home() {
           thirty years using a simple game called Give-N:
           &ldquo;can you give me three?&rdquo;
         </p>
-        <div className="my-2 grid w-full items-start gap-6 sm:my-4 sm:grid-cols-2">
-          <Ladder className="w-full" meaningsOnPhones />
-          <LadderGloss className="max-sm:sr-only" />
+        <div className="relative my-2 w-full sm:my-4">
+          <Ladder className="w-full" meanings />
+          <LadderGloss className="sr-only" />
         </div>
         <p className="text-ink">
           The Feed-the-Bear check-in is that same game, scripted for your
@@ -222,7 +222,7 @@ export default async function Home() {
           </LinkButton>
           <p className="mt-4 text-sm text-ink-muted">
             Or{" "}
-            <Link href="/gift" className="inline-flex min-h-11 items-center underline">
+            <Link href="/gift" className="py-3 underline">
               give it as a gift
             </Link>
             . It&rsquo;s one payment, with nothing to cancel.

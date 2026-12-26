@@ -520,6 +520,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
    overflow:hidden would otherwise shrink to nothing as a flex child. */
 .gms-arcade-board > * { flex-shrink: 0; }
 .gms-arcade-board:focus-visible { box-shadow: inset 0 0 0 2px var(--forest); border-radius: var(--radius-lg, 10px); }
+.fg .gms-arcade-board:focus-visible { outline: none; }   /* one ring, inside, where nothing cuts it off */
 .daily__meta { margin: 0; font-size: 14px; color: var(--ink-muted); text-align: center; }
 .daily__meta[hidden] { display: none; }
 .daily__share {

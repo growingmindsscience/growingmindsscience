@@ -32,12 +32,12 @@
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=368252dfdf" />
   <link rel="stylesheet" href="/assets/css/fg-base.css?v=49f829303c" />
   <link rel="stylesheet" href="/assets/css/tools.css?v=adf8890ad3" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=0fc1b9f71d" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=ee795e3105" />
   <link rel="stylesheet" href="/assets/css/guide.css?v=ac0d902419" />
-  <link rel="stylesheet" href="/assets/css/toolapp.css?v=9776b17d55" />
+  <link rel="stylesheet" href="/assets/css/toolapp.css?v=37555fe8e8" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=84cf3fd047" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=3fe20a0cde" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
   /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/swing'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
@@ -318,6 +318,25 @@
       return row;
     }
 
+    /* Each step has one message. It shows inside the question it is about, and the page goes there:
+       beside the button it could be a screen away from what needs an answer. */
+    function complaint() {
+      const err = el("p", { class: "cs-error", id: "cs-error", role: "alert", hidden: "hidden" });
+      return {
+        clear() { err.hidden = true; err.textContent = ""; },
+        show(msg, question) {
+          question.appendChild(err);
+          err.hidden = false;
+          err.textContent = msg;
+          const control = question.querySelector("input, .cs-chip");
+          if (control.matches("input")) control.setAttribute("aria-invalid", "true");
+          const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          question.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+          control.focus({ preventScroll: true });
+        },
+      };
+    }
+
     function effective() {
       return correctedAge(state.ageMonths, state.weeksEarly, interpretation.corrected_age);
     }
@@ -364,11 +383,12 @@
         el("h2", { class: "cs-step-title", text: pre && pre.name ? `About ${pre.name}` : "About your child" }),
         el("p", { class: "cs-step-lede", text: "Age drives everything here. The lines this snapshot draws move month by month, so we start with where your child is." }),
       ]);
+      const problem = complaint();
 
       const prefilled = state.ageMonths == null && pre && pre.months != null;
       const ageField = el("div", { class: "cs-field" }, [
         el("label", { for: "cs-age", text: "Age in months" }),
-        el("input", { id: "cs-age", type: "number", min: "0", max: "72", inputmode: "numeric", "aria-describedby": "cs-age-hint", value: state.ageMonths != null ? String(state.ageMonths) : (prefilled ? String(pre.months) : "") }),
+        el("input", { id: "cs-age", type: "number", min: "0", inputmode: "numeric", "aria-describedby": "cs-age-hint cs-error", value: state.ageMonths != null ? String(state.ageMonths) : (prefilled ? String(pre.months) : "") }),
         el("p", { class: "cs-hint", id: "cs-age-hint", text: prefilled
           ? "This snapshot covers 6 to 36 months. Filled in from your saved profile; change it if it’s not right."
           : "This snapshot covers 6 to 36 months." }),
@@ -381,8 +401,8 @@
       ]);
       const weeksField = el("div", { class: "cs-field", style: state.bornEarly ? "" : "display:none" }, [
         el("label", { for: "cs-weeks", text: "About how many weeks early?" }),
-        el("input", { id: "cs-weeks", type: "number", min: "4", max: "18", inputmode: "numeric", value: state.weeksEarly ? String(state.weeksEarly) : "" }),
-        el("p", { class: "cs-hint", text: "Under 24 months we use corrected age, counted from the due date. That’s the standard approach, and your pediatrician does the same." }),
+        el("input", { id: "cs-weeks", type: "number", min: "4", max: "18", inputmode: "numeric", "aria-describedby": "cs-weeks-hint cs-error", value: state.weeksEarly ? String(state.weeksEarly) : "" }),
+        el("p", { class: "cs-hint", id: "cs-weeks-hint", text: "Under 24 months we use corrected age, counted from the due date. That’s the standard approach, and your pediatrician does the same." }),
       ]);
       earlyField.appendChild(chipRow(
         [{ value: false, label: "No, full term or close" }, { value: true, label: "Yes, more than 3 weeks early" }],
@@ -391,28 +411,25 @@
           state.bornEarly = o.value;
           if (!o.value) state.weeksEarly = 0;
           weeksField.style.display = o.value ? "" : "none";
-          err.hidden = true;
+          problem.clear();
         },
         earlyQuestion
       ));
       wrap.appendChild(earlyField);
       wrap.appendChild(weeksField);
 
-      const err = el("p", { class: "cs-error", role: "alert", hidden: "hidden" });
-      wrap.appendChild(err);
-      wrap.addEventListener("input", (e) => { err.hidden = true; e.target.removeAttribute("aria-invalid"); });
-      const fail = (msg, field) => { err.hidden = false; err.textContent = msg; if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); } };
+      wrap.addEventListener("input", (e) => { problem.clear(); e.target.removeAttribute("aria-invalid"); });
       wrap.appendChild(el("div", { class: "cs-nav" }, [
         el("button", {
           type: "button", class: "btn btn--primary", text: "Continue",
           onclick: () => {
             const ageIn = document.getElementById("cs-age"), weeksIn = document.getElementById("cs-weeks");
             const age = ageIn.valueAsNumber;
-            if (!Number.isInteger(age) || age < 0 || age > 72) { fail("Enter your child’s age in whole months, from 0 to 72.", ageIn); return; }
-            if (state.bornEarly == null) { fail("Let us know whether your child was born more than 3 weeks early."); return; }
+            if (!Number.isInteger(age) || age < 0) { problem.show("Enter your child’s age in whole months, like 18.", ageField); return; }
+            if (state.bornEarly == null) { problem.show("Let us know whether your child was born more than 3 weeks early.", earlyField); return; }
             if (state.bornEarly) {
               const w = weeksIn.valueAsNumber;
-              if (!Number.isInteger(w) || w < 4 || w > 18) { fail("Enter about how many weeks early, as a whole number from 4 to 18.", weeksIn); return; }
+              if (!Number.isInteger(w) || w < 4 || w > 18) { problem.show("Enter about how many weeks early, as a whole number from 4 to 18.", weeksField); return; }
               state.weeksEarly = w;
             }
             state.ageMonths = age;
@@ -460,13 +477,14 @@
         el("h2", { class: "cs-step-title", text: "Words, in any language" }),
         el("p", { class: "cs-step-lede", text: "A rough count is all we need. Count across every language your family speaks; that’s how clinicians count for children learning more than one language." }),
       ]);
+      const problem = complaint();
 
       const says = instrument.vocab.vocab_says;
       const saysItem = el("div", { class: "cs-item" }, [
         el("p", { class: "cs-item__prompt", text: says.prompt }),
         el("p", { class: "cs-item__help", text: says.help }),
       ]);
-      saysItem.appendChild(chipRow(says.buckets, state.says, (o) => { state.says = o.value; state.saysLabel = o.label; err.hidden = true; }, says.prompt));
+      saysItem.appendChild(chipRow(says.buckets, state.says, (o) => { state.says = o.value; state.saysLabel = o.label; problem.clear(); }, says.prompt));
       wrap.appendChild(saysItem);
 
       const und = instrument.vocab.vocab_understands;
@@ -474,16 +492,14 @@
         el("p", { class: "cs-item__prompt", text: und.prompt }),
         el("p", { class: "cs-item__help", text: und.help }),
       ]);
-      undItem.appendChild(chipRow(und.buckets, state.understands, (o) => { state.understands = o.value; state.understandsLabel = o.label; err.hidden = true; }, und.prompt));
+      undItem.appendChild(chipRow(und.buckets, state.understands, (o) => { state.understands = o.value; state.understandsLabel = o.label; problem.clear(); }, und.prompt));
       wrap.appendChild(undItem);
 
-      const err = el("p", { class: "cs-error", role: "alert", hidden: "hidden" });
-      wrap.appendChild(err);
       wrap.appendChild(el("div", { class: "cs-nav" }, [
         el("button", {
           type: "button", class: "btn btn--primary", text: "Continue",
           onclick: () => {
-            if (state.says == null || state.understands == null) { err.hidden = false; err.textContent = "Pick an answer for each question. A rough guess is fine."; return; }
+            if (state.says == null || state.understands == null) { problem.show("Pick an answer for each question. A rough guess is fine.", state.says == null ? saysItem : undItem); return; }
             renderBehaviors();
           },
         }),
@@ -512,6 +528,7 @@
         el("h2", { class: "cs-step-title", text: "How your child communicates" }),
         el("p", { class: "cs-step-lede", text: "Answer from ordinary days, not best days or worst days. Every honest answer helps, including ‘sometimes’ and ‘not yet’; this list is not a test to pass." }),
       ]);
+      const problem = complaint();
 
       asked.behaviors.forEach((b) => {
         const item = el("div", { class: "cs-item", "data-behavior": b.id }, [
@@ -524,15 +541,13 @@
           (o) => {
             state.behaviors[b.id] = o.value;
             item.classList.remove("is-missing");
-            if (!wrap.querySelector(".is-missing")) err.hidden = true;
+            if (item.querySelector(".cs-error") || !wrap.querySelector(".is-missing")) problem.clear();
           },
           b.prompt
         ));
         wrap.appendChild(item);
       });
 
-      const err = el("p", { class: "cs-error", role: "alert", hidden: "hidden" });
-      wrap.appendChild(err);
       wrap.appendChild(el("div", { class: "cs-nav" }, [
         el("button", {
           type: "button", class: "btn btn--primary", text: "See the snapshot",
@@ -541,14 +556,7 @@
             wrap.querySelectorAll(".cs-item").forEach((n) => n.classList.remove("is-missing"));
             if (missing.length) {
               missing.forEach((b) => { const n = wrap.querySelector(`[data-behavior="${b.id}"]`); if (n) n.classList.add("is-missing"); });
-              err.hidden = false; err.textContent = "A few questions still need an answer. ‘Not yet’ is a fine answer to give.";
-              const first = wrap.querySelector(".cs-item.is-missing");
-              if (first) {
-                const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-                first.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-                const chip = first.querySelector(".cs-chip");
-                if (chip) chip.focus({ preventScroll: true });
-              }
+              problem.show("A few questions still need an answer. ‘Not yet’ is a fine answer to give.", wrap.querySelector(".cs-item.is-missing"));
               return;
             }
             renderReport(asked);

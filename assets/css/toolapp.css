@@ -73,6 +73,7 @@
 .tool-app :is(.cs-nav, .nv-nav) { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
 .tool-app :is(.cs-nav, .nv-nav) .gms-link { display: inline-flex; align-items: center; min-height: 44px; }
 .tool-app :is(.cs-error, .nv-error) { margin-top: 12px; font-size: 0.9375rem; color: var(--danger); }
+.tool-app .cs-field .cs-error { margin-top: 0; }   /* the field has its own gap */
 
 /* Section heads inside a result, and the closing note under its actions. */
 .tool-app :is(.nv-result, .cs-report) > h3 { margin-top: 28px; font-family: var(--font-display); font-weight: 400; font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.01em; }

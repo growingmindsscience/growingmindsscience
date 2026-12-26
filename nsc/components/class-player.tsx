@@ -266,7 +266,7 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
     // screens a later part waits as a short strip under the first, and opens
     // to full size when it is played.
     media = (
-      <div className={`relative aspect-video w-full overflow-hidden rounded-card bg-ink-800${laterPart && !started ? " sm:aspect-auto sm:h-64" : ""}`}>
+      <div className={`relative aspect-video w-full overflow-hidden rounded-card bg-ink-800 print:hidden${laterPart && !started ? " sm:aspect-auto sm:h-64" : ""}`}>
         {playback && (
           <div ref={playerRegion} role="group" aria-label={`Video: ${title}`} tabIndex={-1} inert={!started} className="size-full focus-visible:-outline-offset-4 focus-visible:outline-on-dark">
             <MuxPlayer
@@ -365,7 +365,7 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
               <p className="mt-2 text-sm text-ink">
                 Your sign-in has ended, so this isn’t marked complete yet.{" "}
                 <button type="button" onClick={() => window.location.reload()} className="underline">Sign in again</button>, then
-                press it once more.
+                mark it complete once more.
               </p>
             ) : (
               <p className="mt-2 text-sm text-ink">

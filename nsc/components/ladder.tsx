@@ -30,9 +30,8 @@ const GLOSSES: { code: Placement; label: string; meaning: string }[] = [
 ];
 
 /**
- * A short reading guide to sit beside the ladder; read it from the top rung down, as the ladder is drawn.
- * Where the rungs carry their own meanings on a phone, keep this for screen readers there (`max-sm:sr-only`):
- * the ladder is one picture to them.
+ * The rungs and their meanings as a list, from the top rung down, for screen readers (`sr-only`):
+ * the ladder itself is one picture to them.
  */
 export function LadderGloss({ className }: { className?: string }) {
   return (
@@ -51,14 +50,14 @@ export function Ladder({
   current,
   nearCP = false,
   animate = false,
-  meaningsOnPhones = false,
+  meanings = false,
   className,
 }: {
   current?: Placement | "CPX";
   nearCP?: boolean;
   animate?: boolean;
-  /** On a phone, print what each rung means inside it, so a parent reads one ladder and not two lists. */
-  meaningsOnPhones?: boolean;
+  /** Say what each rung means: inside it on a phone, beside it on anything wider. */
+  meanings?: boolean;
   className?: string;
 }) {
   // Bottom rung at the bottom: render high-to-low.
@@ -73,10 +72,10 @@ export function Ladder({
           : "Counting ladder"
       }
     >
-      <div className={`relative mx-auto flex w-full max-w-xs flex-col gap-2 ${meaningsOnPhones ? "max-sm:max-w-none" : ""}`}>
-        {/* rails */}
+      <div className={`relative mx-auto flex w-full flex-col gap-2 ${meanings ? "" : "max-w-xs"}`}>
+        {/* rails: with the meanings beside it, the ladder is the first 20rem */}
         <div className="pointer-events-none absolute inset-y-2 left-6 w-1 rounded bg-teal" />
-        <div className="pointer-events-none absolute inset-y-2 right-6 w-1 rounded bg-teal" />
+        <div className={`pointer-events-none absolute inset-y-2 right-6 w-1 rounded bg-teal ${meanings ? "sm:left-[18.25rem] sm:right-auto" : ""}`} />
         {ordered.map((rung) => {
           const isCurrent = current === rung.code;
           const isNear = nearCP && rung.code === "CP" && current === "L4";
@@ -84,8 +83,8 @@ export function Ladder({
             current &&
             RUNGS.findIndex((r) => r.code === rung.code) <
               RUNGS.findIndex((r) => r.code === current);
-          const meaning = meaningsOnPhones && GLOSSES.find((g) => g.code === rung.code)?.meaning;
-          return (
+          const meaning = meanings && GLOSSES.find((g) => g.code === rung.code)?.meaning;
+          const box = (
             <div
               key={rung.code}
               className={[
@@ -100,10 +99,16 @@ export function Ladder({
                 isCurrent && animate ? "motion-safe:animate-rung-arrive" : "",
               ].join(" ")}
             >
-              {meaningsOnPhones ? <span className="max-sm:text-base max-sm:text-ink-deep">{rung.label}</span> : rung.label}
+              {meanings ? <span className="text-ink-deep max-sm:text-base">{rung.label}</span> : rung.label}
               {meaning && <span className="mt-0.5 font-normal text-ink-soft sm:hidden">{meaning}</span>}
             </div>
           );
+          return meanings ? (
+            <div key={rung.code} className="sm:grid sm:grid-cols-[20rem_minmax(0,1fr)] sm:items-center sm:gap-6">
+              {box}
+              {meaning && <span className="text-sm text-ink-soft max-sm:hidden">{meaning}</span>}
+            </div>
+          ) : box;
         })}
       </div>
     </div>

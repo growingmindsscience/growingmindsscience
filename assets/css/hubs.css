@@ -419,8 +419,8 @@
   /* Adding a child is optional, so it reads as a note between two rules and not as a card. */
   .hub-sec .gms-profile { padding: 16px 0 14px; border-width: 1px 0; border-radius: 0; background: none; box-shadow: none; }
   .hub-sec .gms-profile__lede { margin-bottom: 6px; font-size: 1rem; }
-  /* On an opening the second choice is a plain link under the button. */
-  :root body.fg:not(.arcade-page) .hub-title__actions > .hb-btn--quiet { min-height: 44px; padding: 0; background: none; box-shadow: none; font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  /* On an opening the second choice is a plain link under the button. Two equal choices both stay buttons. */
+  :root body.fg:not(.arcade-page) .hub-title__actions > .hb-btn:not(.hb-btn--quiet) ~ .hb-btn--quiet { min-height: 44px; padding: 0; background: none; box-shadow: none; font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
   /* About: Matthew's photo has the first screen, so the hill under it is only a hill. */
   .hub-title__grid:has(.hub-photo) ~ .horizon { margin-top: 20px; }
   .hub-title__grid:has(.hub-photo) ~ .horizon .horizon__who { display: none; }

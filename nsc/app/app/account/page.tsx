@@ -159,8 +159,8 @@ export default async function AccountPage({
         {!summary.unlimitedAi && (
           <div className="mt-5 border-t border-line pt-5">
             <p className="text-sm text-ink">
-              Have an older access code for Ask the research? Enter it to link it
-              to this account. A class you buy is linked on its own.
+              Have an older access code for Ask the research? Enter it here to
+              link it to this account. Classes you buy are linked automatically.
             </p>
             <form action={redeemAccessCode} className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
               <Field label="Access code" htmlFor="code">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 
 // Same key and values as the main site's toggle (assets/js/chrome.js), so
 // one choice covers the sales pages and the classroom.
@@ -21,6 +22,7 @@ const isDark = () => document.documentElement.getAttribute("data-theme") === "da
  */
 export function ThemeToggle() {
   const dark = useSyncExternalStore(subscribe, isDark, () => false);
+  const pathname = usePathname();
   // Next draws a missing lesson or child in the browser, without the line in the head that sets the theme.
   useLayoutEffect(() => {
     let saved: string | null = null;
@@ -29,10 +31,13 @@ export function ThemeToggle() {
       document.documentElement.setAttribute("data-theme", "dark");
     }
   }, []);
-  // The browser's own bar takes the page's color, as on the main site.
+  // The browser's own bar takes the page's color, as on the main site. A page that stays white in the dark
+  // theme (.light-only) has its own, so this looks again on each page. It reads the named color, because the
+  // painted one is still the old theme's for a moment when motion is reduced.
   useEffect(() => {
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(document.body).backgroundColor);
-  }, [dark]);
+    const ground = getComputedStyle(document.body).getPropertyValue("--color-ground").trim();
+    if (ground) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", ground);
+  }, [dark, pathname]);
   function toggle() {
     if (dark) document.documentElement.removeAttribute("data-theme");
     else document.documentElement.setAttribute("data-theme", "dark");
