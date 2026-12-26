@@ -360,6 +360,10 @@
       const k = bandForMonths(profileMonths());
       if (k) state.band = k;
     }
+    // Another link to this page, opened over it, changes only what stands after the #: start again with its filters.
+    window.addEventListener("hashchange", () => {
+      if (FILTERS.some((k) => new URLSearchParams(location.hash.slice(1)).has(k))) location.reload();
+    });
 
     function el(tag, attrs, kids) {
       const n = document.createElement(tag);

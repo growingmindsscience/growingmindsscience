@@ -321,6 +321,9 @@ try {
   await page.goto('about:blank');
   await page.goto(`${BASE}/tools/activity-library.html?age=12-18`, { waitUntil: 'networkidle' });
   ok(/activity-library\.html#age=12-18$/.test(page.url()), 'activities: an older link keeps its age, moved after the #');
+  await page.goto(`${BASE}/tools/activity-library.html#age=24-36`, { waitUntil: 'networkidle' });
+  await page.locator('.al-chip[aria-pressed="true"]', { hasText: '2–3 yr' }).waitFor({ timeout: 5000 }).catch(() => {});
+  ok(await page.locator('.al-chip[aria-pressed="true"]', { hasText: '2–3 yr' }).count() === 1, 'activities: a link opened over the page brings its own filters');
 
   // --- Reading prompt cards: filters compose ---
   await page.goto(`${BASE}/tools/reading-prompt-cards.html`, { waitUntil: 'networkidle' });
