@@ -11,14 +11,14 @@ vi.mock("@/components/game-card", () => ({ GameCard: () => null }));
 const { default: PlanPage } = await import("@/app/app/child/[id]/plan/page");
 
 /** What the "Unlock the full plan" box says to the parent of a child this old. */
-async function offer(months: number, instrument: "give_n" | "point_and_seek"): Promise<string | undefined> {
+async function offer(months: number, instrument: "give_n" | "point_and_seek", confidence = "high"): Promise<string | undefined> {
   const now = new Date();
   const born = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - months, 1));
   state.ctx = {
     child: { id: "mia", nickname: "Mia", birth_month: born.toISOString().slice(0, 10) },
     placement: "L2",
     nearCP: false,
-    confidence: "high",
+    confidence,
     instrument,
     assessedAt: now.toISOString(),
     plan: { games: [], prompts: ["Count the stairs."] },
@@ -39,5 +39,9 @@ describe("the full plan's offer on a free plan page", () => {
   it("leaves it out for a Point and Seek read, and past the ages the published ranges cover", async () => {
     expect(await offer(26, "point_and_seek")).toBe(start + end);
     expect(await offer(65, "give_n")).toBe(start + end);
+  });
+
+  it("leaves it out after a check-in too unclear to compare with age", async () => {
+    expect(await offer(40, "give_n", "low")).toBe(start + end);
   });
 });

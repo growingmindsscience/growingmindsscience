@@ -26,7 +26,7 @@ export default async function GiftCardPage({
           <p className="mt-1">A gift for you</p>
           <p className="mx-auto mt-3 max-w-sm text-[15px] leading-relaxed">
             All you need is ten minutes, a bowl, ten blocks and any stuffed
-            animal. It&rsquo;s a screen-free way to share numbers with your
+            animal. It&rsquo;s a <span className="whitespace-nowrap">hands-on</span> way to share numbers with your
             little one, and it&rsquo;s yours for good, with no subscription.
           </p>
           <div className="mx-auto my-7 h-px w-24 bg-line" />

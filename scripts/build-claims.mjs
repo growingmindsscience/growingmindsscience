@@ -260,7 +260,7 @@ ${extraHead}
   <link rel="stylesheet" href="/assets/css/claims.css?v=da050685d3" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=3d1bb9d030" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=2f6e26ec28" />
 </head>
 <body class="fg fg--page hub claims">
   <!-- header:start -->

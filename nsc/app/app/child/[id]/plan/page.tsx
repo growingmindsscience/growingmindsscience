@@ -54,10 +54,11 @@ export default async function PlanPage({
   // Point and Seek is a soft signal: it routes the games but never names a
   // rung (amendment A5).
   const pointAndSeek = ctx.instrument === "point_and_seek";
-  // What the progress page can compare with age: a bear-game read inside the
-  // ages the published ranges cover. The offer below promises it only then.
+  // What the progress page can compare with age: a clear bear-game read inside
+  // the ages the published ranges cover. The offer below promises it only then.
   const agePlace =
     !pointAndSeek &&
+    ctx.confidence !== "low" &&
     hasNormsForAge(ageInMonths(String(ctx.child.birth_month).slice(0, 7), new Date(ctx.assessedAt ?? now)));
   const rung = RUNG_LABEL(ctx.placement, ctx.nearCP);
   const checkin = nextCheckin(ctx.assessedAt, now, ctx.confidence);

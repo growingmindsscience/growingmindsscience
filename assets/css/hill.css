@@ -395,6 +395,10 @@ html.far .night{background-image:none}
   main :is(figure,blockquote,tr,li,.cs-item,.btn,.hb-btn,.pl-row,.row,.principles > div,.ex-row,.ex-topics,.hard-door,:has(> a[href^="tel:"])){break-inside:avoid}
   .on-hill > .ex-strip{margin-bottom:0}   /* the drawing only hangs down where there is a hill under it */
   :root body main .topic{padding-top:20pt}
+  /* The legal pages: screen-sized gaps, and the padding of a box that isn't drawn, pushed one last line onto a sheet of its own. */
+  :root body .pg-legal h2:not(:first-child){margin-top:20pt}
+  :root body .pg-legal h3{margin-top:16pt}
+  :root body .pg-legal-short{margin:0;padding:0}
   main :is(.cl-scale,.hub-claim__scale){-webkit-print-color-adjust:exact;print-color-adjust:exact}   /* the marked step has to show */
   :root body.fg :is(.decoder-btn,.pattern-btn,.scenario-btn,.stage-btn){border-radius:0}
   :root body .hard-door{gap:2pt;margin:12pt 0 0;padding:9pt 12pt;border:1px solid var(--ink);background:none;color:var(--ink)}   /* the night door, in ink */
