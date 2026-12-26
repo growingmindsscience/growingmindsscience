@@ -22,7 +22,8 @@
   --t-meta:.875rem;
 
   /* Space: 4 8 12 16 24 32 48 64 96 */
-  --gutter:clamp(20px,5vw,64px);
+  --gutter:clamp(16px,4vw,56px);   /* the same edges as every other page (--hb-gutter, .hb-container) */
+  --measure:1320px;
   --band:clamp(38px,5vw,68px);
   --radius:14px;
 }
@@ -31,7 +32,8 @@
   --paper:#142522;--fl-sage:#1b302b;--title:#fffbf3;--text:#d4e0d7;--leaf:#b1d7bb;--line:#496458;
   --button:#a6d5bc;--label:#123f3b;--gold:#f3b855;--note:#fbd394;--focus:#fbc762;
 }}
-@media print{html[data-theme="dark"]{color-scheme:light}
+@media print{html[data-theme="dark"]:root{color-scheme:light;--research:#426b91}
+  .flo .opening .scene{display:block}   /* a grid here would end the sentence at the section's edge */
   .js .flo .qa{display:block!important}
   .js .flo .answer{display:block!important;visibility:visible!important}}   /* paper gets every answer, under its question */
 /* The shared shell reads these names. */
@@ -49,15 +51,16 @@
 .flo{font-synthesis-weight:none}
 .flo main{font:400 var(--t-body)/1.58 var(--font-body);color:var(--text);overflow-x:clip}
 .flo [hidden]{display:none!important}
-.flo .wrap{width:min(100% - 2*var(--gutter),1192px);margin-inline:auto}
+.flo .wrap{width:min(100% - 2*var(--gutter),var(--measure));margin-inline:auto}
 .flo .band{padding-block:var(--band)}
 .flo main :is(h1,h2,h3){font-family:var(--font-display);font-weight:400;color:var(--title);text-wrap:balance}
-.flo main h1{font-size:var(--t-display);line-height:1.1;letter-spacing:-.028em}
+.flo main h1{font-size:min(var(--t-display),13.5vw);line-height:1.1;letter-spacing:-.028em}
 .flo main h2{font-size:var(--t-section);line-height:1.16;letter-spacing:-.022em}
 .flo main h3{font-size:var(--t-sub);line-height:1.25;letter-spacing:-.014em}
 /* Six sections teach and take the large heading. The short passages between them take the small one. */
 .flo main :is(.help,.today,#stories,.check,.families,.community) h2{font-size:var(--t-sub);line-height:1.25;letter-spacing:-.014em}
-.flo main p{max-width:62ch;text-wrap:pretty}
+.flo main{text-wrap:pretty}
+.flo main p{max-width:62ch}
 .flo main p + p{margin-top:12px}
 .flo main strong{color:var(--title)}
 .flo main :is(a,button,summary){color:var(--title);cursor:pointer;touch-action:manipulation}
@@ -66,6 +69,7 @@
 .flo main [tabindex="-1"]:focus{outline:none}
 .flo main section{scroll-margin-top:var(--header-h)}
 .flo main :is(#today,#stories){scroll-margin-top:calc(var(--header-h) + 24px)}
+.flo #stories article{scroll-margin-top:calc(var(--header-h) + 8px)}
 .flo main img{border-radius:0}
 .flo .lede{font-size:var(--t-lede);line-height:1.5;max-width:46ch}
 html[data-theme="dark"] .flo main img{filter:brightness(.9) saturate(1.04)}
@@ -82,15 +86,19 @@ html[data-theme="dark"] .flo main img{filter:brightness(.9) saturate(1.04)}
   border:1.5px solid var(--leaf);border-radius:60px;color:var(--title);font-weight:700;font-size:1rem;line-height:1.25;text-align:center;text-decoration:none}
 .flo main .act:hover{border-color:var(--title);background:var(--fl-sage)}
 .flo :is(.wash,.patch) .act:hover{background:var(--paper)}
-.flo main .go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--leaf);text-decoration:underline;text-decoration-thickness:1.5px}
-.flo main .go:hover{color:var(--title);text-decoration-thickness:2.5px}
+/* A plain link: ink, the weight of the text around it, a fine underline. Weight is kept for the filled button. */
+.flo main .go{display:inline-flex;align-items:center;min-height:44px}
+.flo main :is(.go,.back,.chooser button,.made-by a,.who a,.full-course > a){color:var(--title);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent);text-underline-offset:.22em}
+.flo main :is(.go,.back,.chooser button,.made-by a,.who a,.full-course > a):hover{text-decoration-thickness:2px;text-decoration-color:currentColor}
 .flo main .source{font-size:var(--t-small)}
-.flo main .source a{color:var(--research);display:inline-block;padding-block:5px}
+/* Links inside a sentence keep the sentence's own line spacing, with room around them to tap. */
+.flo main .source a{color:var(--research)}
+.flo .class-foot p a:not(.act),.flo .about .who a,.flo main .source a{padding-block:10px}
 
 /* ---------- Header and footer ----------
    The same menu and footer as every other page. brand-sunrise.css dresses them there, and the
-   values here match it. The two sizes line them up with this page's own edges. */
-.flo{--fg-chrome-gutter:var(--gutter);--fg-chrome-max:calc(1192px + 2*var(--gutter))}
+   values here match it. */
+.flo{--fg-chrome-gutter:var(--gutter);--fg-chrome-max:calc(var(--measure) + 2*var(--gutter))}
 .flo .site-header,.flo .site-header.is-scrolled{background:var(--paper);border-bottom:1px solid var(--line)}
 .flo .site-header{--radius:6px}
 .flo .site-header .brand{width:clamp(196px,18vw,236px);flex:none}
@@ -116,12 +124,12 @@ html[data-theme="dark"] .flo .brand .sunrise-inverse{display:block}
 .flo .opening{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(24px,3vw,44px) clamp(40px,4.4vw,60px)}
 .flo .opening h1{margin:0 0 20px;outline:none}
 @media(min-width:801px){.flo .keep{white-space:nowrap}}
+@media(min-width:801px) and (max-width:1200px){.flo .opening h1{font-size:4.5vw}}   /* keeps the words above the painted ridge */
 .flo h1{overflow-wrap:break-word}
 .flo .welcome-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:28px}
 /* The two links stay together, so neither ends up alone on a second row. */
 .flo .made-by{display:flex;align-items:center;gap:14px;margin-top:clamp(22px,2.4vw,34px);max-width:34ch;font-size:1rem;line-height:1.45}
 .flo .made-by img{flex:none;width:48px;height:48px;border-radius:50%}
-.flo .made-by a{font-weight:700}
 .flo .welcome-links{display:flex;flex-wrap:wrap;gap:4px 28px}
 .flo .scene{display:grid;justify-items:center}
 .flo .scene figure{position:relative;width:min(100%,clamp(300px,33vw,460px),54svh);aspect-ratio:1}
@@ -130,7 +138,7 @@ html[data-theme="dark"] .flo .brand .sunrise-inverse{display:block}
 .flo .ink text{font:400 23px Caveat,cursive;fill:var(--note)}
 .flo .dots{stroke:var(--note);stroke-width:1.6;fill:none;stroke-dasharray:1.2 5.6;stroke-linecap:round}
 /* Both explanations hold the same space, so the answer never moves the page. */
-.flo .question{display:grid;justify-items:start;gap:16px;max-width:54ch}
+.flo .question{display:grid;justify-items:start;gap:16px;max-width:30rem}
 .flo .explain{display:grid}
 .flo .explain > p{grid-area:1/1;margin:0}
 .flo .explain > p[hidden]{display:block!important;visibility:hidden}
@@ -165,20 +173,22 @@ html:not(.js) .flo .start{display:none}
 .flo .at-three > div{display:flex;flex-wrap:wrap;gap:8px}
 .flo main .at-three button{min-height:48px;padding:8px 18px;white-space:nowrap;border:1.5px solid var(--leaf);border-radius:60px;font-weight:700}
 .flo main .at-three button:hover{background:var(--fl-sage)}
-.flo main .at-three button[aria-pressed="true"]{background:var(--button);border-color:var(--button);color:var(--label)}
+.flo main .at-three button[aria-pressed="true"]{background:var(--paper);border-color:transparent;box-shadow:inset 0 0 0 2px var(--button)}   /* green is kept for the next step */
 .flo .sample-result{display:grid}
 .js .flo .sample-result article{grid-area:1/1}
 .js .flo .sample-result article[hidden],.js:not(.ready) .flo .sample-result article:not([data-lesson="1"]){display:block!important;visibility:hidden}
-.flo main .fits{margin:0 0 6px;font-size:1rem;font-weight:700;color:var(--title)}
-.flo .sample-text h3{font-size:var(--t-section);letter-spacing:-.022em;margin:0 0 8px}
+/* Nothing sits above a heading. The label is first in the page for whoever listens to it, and under the heading to look at. */
+.flo .sample-text,.flo .today .words{display:flex;flex-direction:column;align-items:flex-start}
+.flo .sample-text > *{align-self:stretch}
+.flo :is(.sample-text h3,.today .words h2){order:-2}
+.flo main :is(.sample-text .fits,.today .words .jot){order:-1;margin:0 0 10px;font:400 1rem/1.4 var(--font-body);color:var(--ink)}
+.flo .sample-text h3{font-size:var(--t-section);letter-spacing:-.022em;margin:0 0 4px}
 .flo .sample-text > p{font-size:var(--t-lede);line-height:1.45}
 .flo .sample-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:18px 0 8px}
 .flo .sample-actions span{font-size:var(--t-small)}
 .flo .watch svg{flex:none}
 .flo .full-course{max-width:48ch}
-.flo .full-course > a{font-weight:700}
 .flo .class-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-.flo .class-foot a:not(.act){display:inline-block;padding-block:4px}
 html:not(.js) .flo .choose-years{display:none}
 html:not(.js) .flo .sample-result{gap:28px}
 
@@ -249,6 +259,14 @@ html:not(.js) .flo .sample-result{gap:28px}
   .flo .year-row [data-year-choice="0"]{--len:24px!important}
   .flo .penciled{left:9px}
   .flo .door__who{left:148px;width:min(182px,100% - 154px)}
+}
+@media(min-width:801px) and (max-width:1000px){
+  /* A tablet has room for the lesson beside the door. */
+  .js .flo .sampler{grid-template-columns:calc(480px - var(--gutter)) minmax(0,1fr);column-gap:32px;align-items:start}
+  .js .flo .sampler > :not(.choose-years,.sample-side){grid-column:1/-1}
+  .js .flo .choose-years{grid-column:1}
+  .js .flo .sample-side{grid-column:2;padding-top:66px}
+  .js .flo .door{margin-right:0}
 }
 @media(min-width:1001px){
   .flo .sampler{display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:8px clamp(28px,4vw,56px);align-items:start}
@@ -329,15 +347,22 @@ html:not(.js) .flo .sample-result{gap:28px}
 .flo .support-lead{display:grid;gap:14px 32px;justify-items:start}
 .flo .support-lead p{margin-top:4px}
 .flo .needs{margin:0;display:grid}
-.flo main .needs a{display:block;height:100%;min-height:58px;padding:10px 0;border-top:1px solid var(--line);text-decoration:none}
-.flo .needs b{display:block;font-weight:700;line-height:1.3;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-color:var(--line)}
-.flo .needs small{display:block;font-size:var(--t-meta);line-height:1.4;color:var(--text);margin-top:3px}
-.flo main .needs a:hover b{text-decoration-color:currentColor}
+/* Lists of places to go look the same on every page and at every size: a name in Lora, one quiet line, an
+   arrow. The whole row opens the page. */
+.flo .needs li,.flo .subjects li{position:relative}
+.flo :is(.needs,.subjects) li::after{content:"";position:absolute;right:2px;top:50%;width:20px;height:20px;margin-top:-10px;pointer-events:none;background:var(--leaf);
+  -webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;transition:transform .2s}
+.flo :is(.needs,.subjects) li:hover::after{transform:translateX(3px)}
+.flo main .needs a{display:block;height:100%;min-height:64px;padding:13px 36px 13px 0;border-top:1px solid var(--line);text-decoration:none}
+.flo .needs b{display:block;font:400 1.1875rem/1.25 var(--font-display);letter-spacing:-.01em;text-wrap:balance}
+.flo .needs small{display:block;font-size:var(--t-small);line-height:1.4;color:var(--text);margin-top:3px}
+.flo main .needs a:hover b,.flo .subjects li:hover h3{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em}
 @media(min-width:700px){
   .flo .support-lead{grid-template-columns:minmax(0,1fr) auto;align-items:center}
-  .flo .needs{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
-  .flo main .needs a{padding:14px 0 16px}
+  .flo .needs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  .flo main .needs a{padding-block:14px 16px}
 }
+@media(min-width:1001px){.flo .needs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* ---------- 05 The room ---------- */
 .flo .room{padding-top:var(--band)}
@@ -345,7 +370,7 @@ html:not(.js) .flo .sample-result{gap:28px}
 .flo .room .lede{max-width:58ch}
 .flo .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.25rem),1fr));border-bottom:1px solid var(--line)}
 .flo main .stages button{position:relative;min-height:52px;padding:10px 4px 12px;text-align:left;color:var(--text)}
-.flo .stages b{display:block;font:400 1.1875rem/1.3 var(--font-display)}
+.flo .stages b{display:block;font:400 1.1875rem/1.3 var(--font-display);overflow-wrap:anywhere;hyphens:auto}
 .flo .stages small{display:none;font-size:var(--t-meta);line-height:1.35}
 .flo main .stages button::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;border-radius:3px;background:transparent}
 .flo main .stages button[aria-pressed="true"]{color:var(--title)}
@@ -369,7 +394,7 @@ html:not(.js) .flo .sample-result{gap:28px}
 .js .flo .observations article[hidden]{display:block!important;visibility:hidden}
 .flo .observations h3{margin:0 0 10px}
 .flo .aside{margin-top:20px;max-width:62ch}
-.flo main summary{display:list-item;min-height:44px;padding-block:9px;color:var(--leaf);font-weight:700}
+.flo main summary{display:list-item;min-height:44px;padding-block:9px;color:var(--leaf)}
 .flo main summary:hover{color:var(--title)}
 .flo main details p + a,.flo main details a{display:inline-block;margin-top:8px;padding-block:6px;color:var(--leaf)}
 html:not(.js) .flo .room :is(.lede,.stages,.pins,.objectlist,[data-case],.lesson,.aside){display:none!important}
@@ -396,6 +421,7 @@ html:not(.js) .flo .world{display:block!important}
 .flo .stage img{width:96px;height:84px;object-fit:contain}
 .flo .stage-panel p{max-width:48ch}
 .flo .stage-panel .part{display:block;color:var(--title);margin-bottom:2px}
+.flo .stage-panel p:not(.try-this) .part{font-weight:400}
 .flo .overlap{font-size:var(--t-small)}
 .js .flo .path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:clamp(8px,1.2vw,16px)}
 .js .flo .stage{grid-row:1;display:grid}
@@ -427,14 +453,16 @@ html.far body.flo .path::before{background:none;-webkit-mask:none;mask:none}
   .js .flo .path{--up:32px}
   .js .flo .path::before{height:150px;margin:-150px -30% 10px;-webkit-mask-image:url(/assets/flo/world/climb-phone.webp);mask-image:url(/assets/flo/world/climb-phone.webp)}
   .js .flo .stage b{font-size:1rem;line-height:1.25;min-height:2.5em}
+  .flo #age-birth b{max-width:3em}   /* two lines, clear of the next stop */
   .js .flo .stage small{display:none}
   .flo .overlap{margin-top:8px}
 }
 @media(min-width:801px){
   .js .flo .stage small{min-height:2.7em}
-  .js .flo .stage-panel{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* The link to the guide always sits at the foot of the panel, level with the note about ages. */
+  .js .flo .stage-panel{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr auto;align-content:stretch}
   .js .flo .stage-panel .go{grid-column:1/-1}
-  .js .flo .overlap{max-width:62ch;margin:-50px 0 0 calc(33.333% + clamp(24px,3.4vw,48px)/3);position:relative}
+  .js .flo .overlap{max-width:62ch;margin:-34px 0 0 calc(33.333% + clamp(24px,3.4vw,48px)/3);position:relative}
 }
 
 /* ---------- 07 Today and the stories, in one short band ---------- */
@@ -444,7 +472,6 @@ html.far body.flo .path::before{background:none;-webkit-mask:none;mask:none}
 .flo .sketch img{width:100%}
 .flo .spread h2{margin:0 0 6px;outline:none}
 .flo .words > p{max-width:62ch}
-.flo main .jot{margin:0 0 2px;font:400 1.625rem/1.1 Caveat,cursive;color:var(--leaf)}
 .flo .today .spread{grid-template-columns:minmax(0,.4fr) minmax(0,1fr);gap:8px 16px;align-items:start}
 .flo .today .sketch img{height:100%;max-height:170px;object-fit:contain;object-position:0 50%}
 .flo .notes{display:grid}
@@ -456,14 +483,13 @@ html.far body.flo .path::before{background:none;-webkit-mask:none;mask:none}
 .flo #stories .spread{padding-top:28px}
 .flo main #stories .spread h2{font-size:var(--t-section);line-height:1.16;letter-spacing:-.022em;margin-bottom:12px}
 .flo .turn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:18px}
-.flo main .back{min-height:44px;padding-inline:4px;font-weight:700;color:var(--leaf);text-decoration:underline;text-underline-offset:.22em}
+.flo main .back{min-height:44px;padding-inline:4px}
 .flo .turn span{font-size:var(--t-small)}
 .flo .words details{margin-top:14px;max-width:62ch}
 .flo .shelf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 32px;padding-top:16px}
 .flo .chooser{display:flex;flex-wrap:wrap;gap:4px 28px}
-.flo main .chooser button{min-height:44px;font-weight:700;text-align:left;color:var(--leaf);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em}
-.flo main .chooser button:hover{color:var(--title);text-decoration-thickness:2.5px}
-.flo main .chooser button[aria-current]{color:var(--title);text-decoration-color:var(--button);text-decoration-thickness:3px;text-underline-offset:.4em}
+.flo main .chooser button{min-height:44px;text-align:left}
+.flo main .chooser button[aria-current]{text-decoration-color:var(--button);text-decoration-thickness:3px;text-underline-offset:.4em}
 .flo #stories .ink text{font-size:26px}
 html:not(.js) .flo :is(#stories,#another){display:none}
 html:not(.js) .flo .today article[hidden]{display:none!important}
@@ -487,41 +513,38 @@ html:not(.js) .flo .today article[hidden]{display:none!important}
 .flo .library{outline:none;display:grid;grid-template-columns:minmax(0,1fr);gap:36px clamp(36px,5vw,72px)}
 .flo .library .lede{margin-top:10px}
 .flo .subjects{margin:20px 0 0}
-.flo .subjects li{padding:14px 0 6px;border-top:1px solid var(--line)}
+.flo .subjects li{padding:16px 36px 16px 0;border-top:1px solid var(--line)}
+.flo .subjects li::after{top:17px;margin-top:0}   /* beside the name */
 .flo .subjects h3{font-size:1.1875rem;margin-bottom:2px}
 .flo .subjects p{font-size:1rem;line-height:1.5}
-.flo .subjects .go,.flo .browse .go{font-size:1rem}
-.flo .browse{border-top:1px solid var(--line);padding-top:8px}
+.flo main .subjects .go{display:block;min-height:0;margin-top:4px;font-size:1rem;color:var(--leaf);text-decoration:none}
+.flo .subjects .go::after{content:"";position:absolute;inset:0}
+.flo .browse .go{font-size:1rem}
+.flo main .browse{max-width:none;border-top:1px solid var(--line);padding-top:8px}
 .flo .check{outline:none;padding:clamp(20px,2.2vw,30px);align-self:start}
 .flo main .check p,.flo .check dd{font-size:1rem;line-height:1.5}
 .flo .check h2 + p{margin-top:8px}
 .flo .reading{margin:14px 0 0}
-.flo .reading > div{padding:8px 0 10px;border-top:1px solid var(--line)}
-.flo .reading dt{font-size:var(--t-small);font-weight:700;color:var(--leaf)}
+.flo .reading > div{padding:12px 0 14px;border-top:1px solid var(--line)}
+/* A label is ink over softer text, so a skimming eye finds where each part starts. Only "What to try" is bold,
+   and the grade in the claim we read aloud. */
+.flo .reading dt{font-size:var(--t-small);color:var(--title)}
 .flo .reading dd{margin:2px 0 0}
 .flo .reading dd a{color:var(--leaf)}
 .flo main .check .claim{font:400 1.1875rem/1.35 var(--font-display);color:var(--title);text-wrap:balance}
 .flo .verdict{display:block;margin-block:4px;color:var(--title)}
 .flo .check b{color:var(--title)}
-.flo main .check .sources{border-top:1px solid var(--line);padding-top:12px;font-size:var(--t-meta);line-height:1.75}
+.flo main .check .sources{max-width:none;border-top:1px solid var(--line);padding-top:12px;font-size:var(--t-meta);line-height:1.75}
 .flo .sources a{color:var(--research)}
 .flo main .check .more{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px}
 @media(max-width:800px){
-  /* On a phone each subject ends with its link, in the same line of reading. */
-  .flo .subjects li{padding:12px 0}
-  .flo .subjects p{display:inline}
-  .flo :is(.subjects,.browse) .go{display:inline;padding-block:6px}
+  .flo .browse .go{display:inline;padding-block:6px}
 }
 @media(min-width:801px){
-  .flo .subjects li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:2px 28px;padding:16px 0}
-  .flo .subjects :is(h3,p){grid-column:1}
-  .flo .subjects p{max-width:52ch}
-  .flo .subjects .go{grid-column:2;grid-row:1/span 2;align-self:center}
   .flo .reading > div{display:grid;grid-template-columns:minmax(0,.34fr) minmax(0,1fr);gap:24px}
 }
 @media(min-width:1081px){
   .flo .library{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);column-gap:clamp(36px,4vw,56px)}
-  .flo .subjects li{grid-template-columns:minmax(0,1fr) minmax(0,11em)}
   .flo .reading > div{display:block}
 }
 
@@ -530,7 +553,6 @@ html:not(.js) .flo .today article[hidden]{display:none!important}
 .flo .about h2{margin-bottom:14px}
 .flo .about .who{font-size:var(--t-small);margin-top:20px}
 .flo .about .who b{display:block;color:var(--title)}
-.flo .who a{display:inline-block;padding-block:5px;font-weight:700;color:var(--leaf)}
 .flo .about > *{min-width:0}
 .flo .about img{width:100%;height:auto;aspect-ratio:1448/1086}
 @media(max-width:800px){.flo .about__pic{width:min(84%,340px);justify-self:start;margin-inline:5% 0}}
@@ -539,19 +561,18 @@ html:not(.js) .flo .today article[hidden]{display:none!important}
 /* The quotes come from the shared, generated block. */
 .flo .families{outline:none;padding-bottom:var(--band)}
 .flo .families .wrap:first-child{padding-top:clamp(24px,2.6vw,32px);border-top:1px solid var(--line)}
-.flo .families .pq{margin:0 auto;padding:0;width:min(100% - 2*var(--gutter),1192px);max-width:none}
+.flo .families .pq{margin:0 auto;padding:0;width:min(100% - 2*var(--gutter),var(--measure));max-width:none}
 /* The section heading and the permission line already say this. It stays for screen readers. */
 .flo .pq__heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.flo .pq__intro{font-size:var(--t-small);margin-top:0}
+.flo .pq__intro{font-size:var(--t-small);margin-top:4px}
 .flo .families .pq__list{margin-top:20px;border:0;gap:24px clamp(36px,5vw,72px)}
 .flo .families .pq__li{padding:0;border:0;background:none}
 .flo .pq__text{margin-top:0;font:400 var(--t-body)/1.58 var(--font-body)}
-.flo .pq__li:first-child .pq__text{font-size:var(--t-lede);line-height:1.55}
 .flo .pq__who{font-size:var(--t-small);margin-top:12px}
-.flo .pq__role{font-weight:700}
+.flo .pq__role{font-weight:400;color:var(--text)}
 .flo .pq__ctx{color:var(--text)}
-.flo .families .context{margin-top:20px;font-size:var(--t-small);max-width:min(100% - 2*var(--gutter),1192px)}
-@media(min-width:860px){.flo .families .pq__list{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;align-items:start}}
+.flo .families .context{margin-top:20px;font-size:var(--t-small);max-width:min(100% - 2*var(--gutter),var(--measure))}
+@media(min-width:860px){.flo .families .pq__list{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start}}
 
 /* ---------- 10 Community: a closing line above the footer ---------- */
 .flo .community{outline:none;padding-block:clamp(28px,3vw,40px)}
@@ -599,9 +620,6 @@ html:not(.js) .flo .today article[hidden]{display:none!important}
   .flo .about{padding-block:52px 40px}
 
   .flo main .primary{width:100%;max-width:420px}
-  .flo main :is(.go,summary,.back,.chooser button,.who a,.full-course > a,.made-by a){font-weight:400}
-  .flo main :is(.go,.back,.chooser button,.who a,.full-course > a){color:var(--title);text-decoration-color:color-mix(in srgb,currentColor 38%,transparent);text-decoration-thickness:1px}
-  .flo main .at-three button[aria-pressed="true"]{border-color:transparent;background:var(--paper);color:var(--title);box-shadow:inset 0 0 0 2px var(--button)}
   .flo .map:not(.no-art) + .objectlist{display:none}   /* the marks on the picture say the same thing */
 
   /* The second thing to tap on the first screen is help for a hard moment. It looks like the choices
@@ -613,16 +631,9 @@ html:not(.js) .flo .today article[hidden]{display:none!important}
     -webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
   .flo .welcome-links a[href="/classes/"]{align-self:flex-start}
 
-  /* A section's heading is the largest thing in it, and nothing sits above a heading. */
+  /* A section's heading is the largest thing in it. */
   .flo main#main .help h2{font-size:var(--t-section);line-height:1.14;letter-spacing:-.022em;margin-bottom:6px}
-  .flo .sample-text,.flo .today .words{display:flex;flex-direction:column;align-items:flex-start}
-  .flo :is(.sample-text h3,.today .words h2){order:-2}
-  .flo main :is(.sample-text .fits,.today .words .jot){order:-1;margin:0 0 10px;font:400 1rem/1.4 var(--font-body);color:var(--ink)}
-  .flo .sample-text h3{margin-bottom:4px;font-size:1.5rem;line-height:1.2;letter-spacing:-.018em}
-  .flo .sample-text > *{align-self:stretch}
-
-  /* Links inside a sentence keep the sentence's own line spacing, with room around them to tap. */
-  .flo .class-foot p a:not(.act),.flo .about .who a,.flo main .source a{display:inline;padding-block:10px}
+  .flo .sample-text h3{font-size:1.5rem;line-height:1.2;letter-spacing:-.018em}
 
   .flo .pitch{display:contents}
   .flo .scene{order:1}
@@ -630,27 +641,7 @@ html:not(.js) .flo .today article[hidden]{display:none!important}
   .flo .opening{row-gap:0}
   .flo .scene{margin-top:14px}
 
-  /* Lists of places to go look the same as on every other page: a name in Lora, one quiet line, an arrow.
-     The whole row opens the page. */
-  .flo .needs li,.flo .subjects li{position:relative}
-  .flo main .needs a{min-height:64px;padding:13px 36px 13px 0}
-  .flo .needs b{font:400 1.1875rem/1.25 var(--font-display);letter-spacing:-.01em;text-decoration:none}
-  .flo .needs small{font-size:var(--t-small)}
-  .flo .subjects li{padding:16px 36px 16px 0}
-  .flo main .subjects .go{position:static;display:block;min-height:0;margin-top:4px;padding:0;color:var(--leaf);text-decoration:none}
-  .flo .subjects .go::after{content:"";position:absolute;inset:0}
-  .flo :is(.needs,.subjects) li::after{content:"";position:absolute;right:2px;top:50%;width:20px;height:20px;margin-top:-10px;pointer-events:none;background:var(--leaf);
-    -webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
-
-  .flo .subjects li::after{top:17px;margin-top:0}   /* beside the name */
-
-  /* A label is ink over softer text, so a skimming eye finds where each part starts. Only "What to try",
-     and the grade in the claim we read aloud, are bold. */
-  .flo .reading dt{font-weight:400;color:var(--title)}
-  .flo .reading > div{padding:12px 0 14px}
-  .flo .stage-panel p:not(.try-this) .part{font-weight:400}
   .flo .stage-panel p + p{margin-top:18px}
-  .flo .pq__role{font-weight:400;color:var(--text)}
 }
 @media(max-width:380px){
   /* The three ages stay on one row. */

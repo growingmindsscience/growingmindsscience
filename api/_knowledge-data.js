@@ -3,7 +3,7 @@
 // Rebuild after changing curated cards or adding files to knowledge/sources/:
 //   node scripts/build-knowledge.mjs
 //
-// Generated: 2026-12-25T13:37:09.650Z
+// Generated: 2026-12-26T01:08:26.453Z
 
 export const KNOWLEDGE = [
   {
@@ -100,7 +100,7 @@ export const KNOWLEDGE = [
       "label": "ZERO TO THREE",
       "url": "https://www.zerotothree.org/issue-areas/early-development/"
     },
-    "text": "Language begins before words. Babies cry, coo, grunt, gaze, and move their bodies to communicate needs and interest, while back-and-forth caregiver talk lays the foundation for later speech. Signs you may notice: Cries more or less intensely; you learn what a cry means from the moment, like time since a feed; Coos or makes soft sounds; Reacts to voice and sound. Things to try: Copy your baby’s sounds as a conversation; Sing the same short song during diaper changes; Describe feelings: You sound hungry. I hear you.."
+    "text": "Language begins before words. Babies cry, coo, grunt, gaze, and move their bodies to communicate needs and interest, while back-and-forth caregiver talk lays the foundation for later speech. Signs you may notice: Cries more or less intensely; you learn what a cry means from the moment, like time since a feed; Coos or makes soft sounds; Reacts to voice and sound. Things to try: Copy your baby’s sounds as a conversation; Sing the same short song during diaper changes; Describe feelings: “You sound hungry. I hear you.”."
   },
   {
     "id": "milestone-0-3-sensory-regulation",
@@ -197,7 +197,7 @@ export const KNOWLEDGE = [
       "label": "NAEYC, ZERO TO THREE",
       "url": "https://www.naeyc.org/resources/topics/dap/infants-and-toddlers"
     },
-    "text": "Babies often become more expressive, enjoying cuddles, smiles, predictable games, and familiar voices. Responsive social play strengthens attachment and attention. Signs you may notice: Smiles on their own to get your attention; Enjoys being cuddled; Responds to playful voices and faces. Things to try: Play peekaboo slowly and warmly; Name emotions you see: You look excited; Let your baby set the pace when they look away."
+    "text": "Babies often become more expressive, enjoying cuddles, smiles, predictable games, and familiar voices. Responsive social play strengthens attachment and attention. Signs you may notice: Smiles on their own to get your attention; Enjoys being cuddled; Responds to playful voices and faces. Things to try: Play peekaboo slowly and warmly; Name emotions you see: “You look excited.”; Let your baby set the pace when they look away."
   },
   {
     "id": "milestone-4-6-motor",
@@ -221,7 +221,7 @@ export const KNOWLEDGE = [
       "label": "Pathways.org",
       "url": "https://pathways.org/all-ages/milestones/"
     },
-    "text": "Control grows from head and trunk into arms and hands. Many babies roll, push up on arms, grasp purposefully, and accept weight through legs when held in standing. Signs you may notice: Rolls tummy to back or back to tummy; Pushes up on arms during tummy time; Transfers a toy between hands; Reaches while lying on back or tummy. Things to try: Put toys just out of reach to invite rolling; Give floor time on a firm surface; Offer one toy at midline so both hands can meet."
+    "text": "Control grows from head and trunk into arms and hands. Many babies roll, push up on arms, grasp purposefully, and accept weight through legs when held in standing. Signs you may notice: Rolls tummy to back or back to tummy; Pushes up on arms during tummy time; Transfers a toy between hands; Reaches while lying on back or tummy. Things to try: Put toys just out of reach to invite rolling; Give floor time on a firm surface; Hold one toy in front of their chest so both hands can meet."
   },
   {
     "id": "milestone-4-6-language",
@@ -487,7 +487,7 @@ export const KNOWLEDGE = [
       "label": "NAEYC, ZERO TO THREE",
       "url": "https://www.naeyc.org/resources/topics/dap/infants-and-toddlers"
     },
-    "text": "Babies this age may show affection, fear of strangers, curiosity, frustration, and clear likes or dislikes. These feelings are part of healthy social-emotional growth. Signs you may notice: Shows affection to familiar people; Explores with curiosity; May show fear of strangers; Looks to caregiver for reassurance. Things to try: Offer comfort before encouraging another try; Let your baby choose between two safe toys; Use words for feelings: You wanted that cup."
+    "text": "Babies this age may show affection, fear of strangers, curiosity, frustration, and clear likes or dislikes. These feelings are part of healthy social-emotional growth. Signs you may notice: Shows affection to familiar people; Explores with curiosity; May show fear of strangers; Looks to caregiver for reassurance. Things to try: Offer comfort before encouraging another try; Let your baby choose between two safe toys; Use words for feelings: “You wanted that cup.”."
   },
   {
     "id": "milestone-10-12-motor",
@@ -628,7 +628,7 @@ export const KNOWLEDGE = [
       "label": "NAEYC",
       "url": "https://www.naeyc.org/resources/topics/dap/infants-and-toddlers"
     },
-    "text": "Between 8 and 18 months, many children are eager to explore. They may also become upset during separation, showing that independence and dependence often grow together. Signs you may notice: Moves away to explore, then returns; Shows distress during separation; Wants to try simple tasks independently. Things to try: Use short, predictable separation routines; Offer two acceptable choices; Praise effort: You worked hard to try that."
+    "text": "Between 8 and 18 months, many children are eager to explore. They may also become upset during separation, showing that independence and dependence often grow together. Signs you may notice: Moves away to explore, then returns; Shows distress during separation; Wants to try simple tasks independently. Things to try: Use short, predictable separation routines; Offer two acceptable choices; Praise effort: “You worked hard to try that.”."
   },
   {
     "id": "milestone-13-18-motor",
@@ -676,7 +676,7 @@ export const KNOWLEDGE = [
       "label": "ZERO TO THREE, Pathways.org, CDC milestone checklists",
       "url": "https://www.zerotothree.org/issue-areas/early-development/"
     },
-    "text": "Toddlers communicate with a mix of words, gestures, pointing, facial expression, and shared attention. They learn language fastest inside warm daily interactions. Signs you may notice: Uses several words or consistent word-like sounds; Points, reaches, or gestures to communicate; Understands familiar names and routines. Things to try: Expand one word into a short phrase: Ball. Big ball.; Name what your toddler points to; Sing action songs with gestures."
+    "text": "Toddlers communicate with a mix of words, gestures, pointing, facial expression, and shared attention. They learn language fastest inside warm daily interactions. Signs you may notice: Uses several words or consistent word-like sounds; Points, reaches, or gestures to communicate; Understands familiar names and routines. Things to try: Expand one word into a short phrase: “Ball. Big ball.”; Name what your toddler points to; Sing action songs with gestures."
   },
   {
     "id": "milestone-13-18-sensory-regulation",
@@ -820,7 +820,7 @@ export const KNOWLEDGE = [
       "label": "ZERO TO THREE",
       "url": "https://www.zerotothree.org/issue-areas/early-development/"
     },
-    "text": "Vocabulary can grow quickly near age two. Children may use many words, understand more than they say, and begin combining words or ideas to control and explore the world. Signs you may notice: Uses many words; Follows simple one-step directions; Begins short phrases; Names familiar people, objects, or actions. Things to try: Use self-talk: I am cutting the apple; Read books with repeated lines; Avoid quizzing; comment on what your toddler notices."
+    "text": "Vocabulary can grow quickly near age two. Children may use many words, understand more than they say, and begin combining words or ideas to control and explore the world. Signs you may notice: Uses many words; Follows simple one-step directions; Begins short phrases; Names familiar people, objects, or actions. Things to try: Talk about what you’re doing: “I’m cutting the apple.”; Read books with repeated lines; Avoid quizzing; comment on what your toddler notices."
   },
   {
     "id": "milestone-19-24-sensory-regulation",
@@ -894,7 +894,7 @@ export const KNOWLEDGE = [
       "label": "Pathways.org, ZERO TO THREE",
       "url": "https://pathways.org/all-ages/milestones/"
     },
-    "text": "Older toddlers show more flexible thinking. They pretend with sequences, remember familiar routines, sort by simple features, and start understanding ideas like one more, big, little, same, and different. Signs you may notice: Sorts shapes and colors; Knows at least one color; Builds taller block towers; Pretend play includes simple sequences. Things to try: Ask open prompts: What should happen next?; Cook together with safe pouring and stirring; Compare objects during cleanup: big truck, small truck."
+    "text": "Older toddlers show more flexible thinking. They pretend with sequences, remember familiar routines, sort by simple features, and start understanding ideas like one more, big, little, same, and different. Signs you may notice: Sorts shapes and colors; Knows at least one color; Builds taller block towers; Pretend play includes simple sequences. Things to try: Ask open questions: “What should happen next?”; Cook together with safe pouring and stirring; Compare objects during cleanup: big truck, small truck."
   },
   {
     "id": "milestone-25-36-social",
@@ -917,7 +917,7 @@ export const KNOWLEDGE = [
       "label": "NAEYC, CDC milestone checklists",
       "url": "https://www.naeyc.org/resources/topics/dap/infants-and-toddlers"
     },
-    "text": "Toddlers this age are building identity and may test limits while also showing humor, affection, awareness of others' feelings, and the ability to play near or with other children. Signs you may notice: Insists on doing some tasks alone; Differentiates facial expressions such as anger, sorrow, and joy; Uses humor or playful tricks; Needs help recovering from big feelings; Calms down within about 10 minutes after you leave, by about 3. Things to try: Give language for repair: I was mad. I can try again.; Invite simple helping jobs; Read books about feelings and point to faces."
+    "text": "Toddlers this age are building identity and may test limits while also showing humor, affection, awareness of others' feelings, and the ability to play near or with other children. Signs you may notice: Insists on doing some tasks alone; Differentiates facial expressions such as anger, sorrow, and joy; Uses humor or playful tricks; Needs help recovering from big feelings; Calms down within about 10 minutes after you leave, by about 3. Things to try: Give them words for repair: “I was mad. I can try again.”; Invite simple helping jobs; Read books about feelings and point to faces."
   },
   {
     "id": "milestone-25-36-motor",

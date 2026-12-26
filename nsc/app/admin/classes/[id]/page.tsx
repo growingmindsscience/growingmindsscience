@@ -31,7 +31,7 @@ export default async function EditClassLesson({ params, searchParams }: {
         <h1 className="mt-5 text-2xl text-ink-deep">{lesson.title}</h1>
         <p className="mt-1 text-sm text-ink-muted">{course.shortTitle} · {lesson.status} · /{lesson.slug}</p>
       </header>
-      {error && <p role="alert" className="rounded-xl bg-rung-glow p-4 text-sm text-danger">{error}</p>}
+      {error && <p role="alert" className="rounded-xl bg-tint p-4 text-sm text-danger">{error}</p>}
       {saved && <p role="status" className="rounded-xl bg-sea-glass/40 p-4 text-sm text-ink">Lesson saved.</p>}
 
       <Card>

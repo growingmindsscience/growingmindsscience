@@ -142,7 +142,7 @@ const CLASSES = {
     },
   },
   "family-systems.html": {
-    name: "Family Systems & Stress: How the Whole Family Shapes the Developing Child",
+    name: "The whole family: how family life shapes your child",
     audience: "Parents and caregivers of children aged 0–5",
     offer: {
       price: "49.00",

@@ -1,4 +1,4 @@
-/** Activity Library shared types (plan 2.1). Used by the grader, the admin
+/** Activity library shared types (plan 2.1). Used by the grader, the admin
  * review queue, and the public browse/detail UI. */
 
 export const ACTIVITY_DOMAINS = [

@@ -45,7 +45,7 @@ describe("the free lesson page", () => {
   it("shows the whole lesson: both videos, under the lesson's own name", async () => {
     const html = await render(parts);
     expect(html).toMatch(/<h1[^>]*>Inside a Tantrum<\/h1>/);
-    expect(text(html)).toContain("A full lesson from the Toddler years class, 13 minutes in two parts. Free to watch, no account needed.");
+    expect(text(html)).toContain("A full lesson from the toddler class, 13 minutes in two parts. Free to watch, no account needed.");
     expect(state.players.map((p) => [p.lessonId, p.title, p.previewPart, p.posterMinutes, p.preview])).toEqual([
       ["p1", "Inside a Tantrum, Part 1", 1, 7, true],
       ["p2", "Inside a Tantrum, Part 2", 2, 6, true],
@@ -112,7 +112,7 @@ describe("the free lesson page", () => {
 
   it("does not promise a full lesson while only one part is published", async () => {
     const t = text(await render(parts.slice(0, 1)));
-    expect(t).toContain("Inside a Tantrum, Part 1 From the Toddler years class. Free to watch");
+    expect(t).toContain("Inside a Tantrum, Part 1 From the toddler class. Free to watch");
     expect(t).not.toMatch(/full lesson|two parts/);
     expect(t).not.toContain("Read this lesson Part 1");
     expect(classPreviewMetadata(CLASS_PREVIEW_CONFIGS.toddlerhood, parts.slice(0, 1)).description).toContain("part of a lesson");
@@ -121,7 +121,7 @@ describe("the free lesson page", () => {
   it("is titled for the lesson, and says it is coming soon when there is none", async () => {
     const meta = classPreviewMetadata(CLASS_PREVIEW_CONFIGS.toddlerhood, parts);
     expect(meta.title).toBe("Free lesson: Inside a Tantrum | From Little Onward");
-    expect(meta.description).toContain("Watch Inside a Tantrum, a full lesson from the Toddler years class, free.");
+    expect(meta.description).toContain("Watch Inside a Tantrum, a full lesson from the toddler class, free.");
     expect(classPreviewMetadata(CLASS_PREVIEW_CONFIGS.toddlerhood, []).robots).toEqual({ index: false });
     expect(text(await render([]))).toContain("The free lesson is coming soon");
   });

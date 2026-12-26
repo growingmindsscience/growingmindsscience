@@ -52,8 +52,6 @@
 
   /* Form errors. */
   --color-danger: #a6371f;
-  /* Legacy name for the error text color. */
-  --color-coral-deep: #a6371f;
 
   /* Tallykin only: the Counting Ladder's current-rung field (child-facing
      game UI), in sage mist. Class pages do not use it. */
@@ -75,8 +73,8 @@
   --font-display: var(--font-lora), Georgia, "Times New Roman", serif;
   --font-body: var(--font-dm-sans), "Helvetica Neue", Arial, sans-serif;
 
-  /* The site's type scale: 17px body, 15px captions, 13px fine print. */
-  --text-xs: 0.8125rem;
+  /* The site's type scale: 17px body, 15px captions, 14px fine print. Nothing is smaller. */
+  --text-xs: 0.875rem;
   --text-xs--line-height: 1.5;
   --text-sm: 0.9375rem;
   --text-sm--line-height: 1.55;
@@ -111,17 +109,25 @@ body {
   line-height: 1.6;
 }
 
-/* Classes and the public Tallykin pages share the main site's dark tokens,
-   including in the header and footer. */
+/* Every page shares the main site's dark tokens, header and footer included. A page made to be
+   printed or played with (the gift card, the printables, the check-in's dots) stays white: its
+   <main> is `light-only`, and the switch leaves the header there. */
 .class-theme {
   background: var(--color-ground);
   color: var(--color-ink);
 }
-body:not(:has(.class-theme, .tallykin-public)) [data-theme-toggle] {
+body:has(.light-only) :is([data-theme-toggle], .site-menu__theme) {
   display: none;
 }
-html[data-theme="dark"] body:has(.class-theme, .tallykin-public) {
+html {
+  color-scheme: light;
+}
+/* On screen only: paper is white, so a page opened in the dark theme prints in the light colors. */
+@media screen {
+html[data-theme="dark"]:not(:has(.light-only)) {
   color-scheme: dark;
+}
+html[data-theme="dark"] body:not(:has(.light-only)) {
   --color-ground: #142522;
   --color-surface: #1b302b;
   --color-tint: #223b35;
@@ -147,9 +153,9 @@ html[data-theme="dark"] body:has(.class-theme, .tallykin-public) {
   --color-line-soft: #31493f;
   --color-field-line: #7d9c90;
   --color-danger: #f0907e;
-  --color-coral-deep: #f0907e;
-  --color-rung-glow: #223b35;
+  --color-rung-glow: #36584e;
   background: var(--color-ground);
+}
 }
 
 @layer base {
@@ -165,6 +171,31 @@ html[data-theme="dark"] body:has(.class-theme, .tallykin-public) {
     line-height: 1.1;
     letter-spacing: -0.015em;
     text-wrap: balance;
+  }
+
+  /* No word left alone on a last line, as on the site. */
+  main {
+    text-wrap: pretty;
+  }
+
+  /* A word too long for its line (bigger text on a phone) breaks there
+     instead of pushing the page sideways, as on the site. */
+  body {
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 18rem) {
+    h1,
+    h2,
+    h3,
+    h4 {
+      hyphens: auto;
+    }
   }
 
   /* One focus ring everywhere: forest on light grounds (amber-deep now holds
@@ -248,10 +279,10 @@ html[data-theme="dark"] body:has(.class-theme, .tallykin-public) {
 
 /* The signature: the dark copy shows only where a page has a dark design. */
 .site-wordmark__dark,
-html[data-theme="dark"] body:has(.class-theme, .tallykin-public) .site-wordmark__light {
+html[data-theme="dark"] body:not(:has(.light-only)) .site-wordmark__light {
   display: none;
 }
-html[data-theme="dark"] body:has(.class-theme, .tallykin-public) .site-wordmark__dark {
+html[data-theme="dark"] body:not(:has(.light-only)) .site-wordmark__dark {
   display: block;
 }
 
@@ -287,11 +318,11 @@ html[data-theme="dark"] body:has(.class-theme, .tallykin-public) .site-wordmark_
   --wide: url(/nsc/world/mailbox.webp);
   --phone: url(/nsc/world/mailbox-phone.webp);
 }
-html[data-theme="dark"] body:has(.class-theme, .tallykin-public) .horizon {
+html[data-theme="dark"] body:not(:has(.light-only)) .horizon {
   --wide: url(/nsc/world/house-dark.webp);
   --phone: url(/nsc/world/house-dark-phone.webp);
 }
-html[data-theme="dark"] body:has(.class-theme, .tallykin-public) .horizon--mailbox {
+html[data-theme="dark"] body:not(:has(.light-only)) .horizon--mailbox {
   --wide: url(/nsc/world/mailbox-dark.webp);
   --phone: url(/nsc/world/mailbox-dark-phone.webp);
 }
@@ -342,12 +373,78 @@ html .site-footer {
 .site-footer :focus-visible {
   outline-color: var(--lamp);
 }
-.site-footer .site-wordmark__light,
-html[data-theme="dark"] body:has(.class-theme, .tallykin-public) .site-footer .site-wordmark__light {
+html .site-footer .site-wordmark__light {
   display: none;
 }
-.site-footer .site-wordmark__dark {
+html .site-footer .site-wordmark__dark {
   display: block;
+}
+/* Its layout, as on the main site (assets/css/field-guide.css, chrome.css and hill.css). */
+.site-footer__inner {
+  display: grid;
+  gap: 2rem;
+}
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem 1.5rem;
+}
+.site-footer__nav a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  line-height: 1.35;
+}
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+.site-footer__nav a:hover {
+  text-decoration: underline;
+}
+.site-footer__legal a {
+  display: inline-block;
+  padding-block: 0.8rem;
+  margin-block: -0.8rem;
+  text-decoration: underline;
+  text-decoration-color: rgba(238, 244, 243, 0.3);
+  text-underline-offset: 3px;
+}
+@media (min-width: 1181px) {
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: start;
+  }
+}
+@media (max-width: 720px), (pointer: coarse) {
+  .site-footer__nav a {
+    min-height: 44px;
+  }
+}
+@media (max-width: 720px) {
+  .site-footer__nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-content: normal;
+  }
+}
+/* Two even columns: About sits under Classes. */
+@media (max-width: 640px) {
+  .site-footer__nav {
+    grid-template-columns: repeat(auto-fit, minmax(max(7.6rem, 50% - 12px), 1fr));
+    grid-template-rows: auto auto 1fr;
+    gap: 20px 24px;
+  }
+  .site-footer__nav > :is(:nth-child(2), :nth-child(3)) {
+    grid-row: span 2;
+  }
+  .site-footer__nav a {
+    padding-block: 6px;
+    line-height: 1.25;
+  }
 }
 .night {
   position: relative;
@@ -407,9 +504,38 @@ html[data-theme="dark"] body:has(.class-theme, .tallykin-public) .site-footer .s
     height: 26px;
   }
 }
+/* On paper the sheet has its own margin, so the page's own is left off and a short page stays on one sheet. */
 @media print {
-  .horizon {
+  .horizon,
+  .skip-link {
     display: none;
+  }
+  /* A browser leaves fills off the paper, so a filled button is drawn in ink. */
+  .text-on-teal,
+  a.bg-amber {
+    border-color: currentcolor;
+    background: none;
+    box-shadow: none;
+    color: var(--color-ink-deep);
+  }
+  .ink-band {
+    border: 1px solid var(--color-ink-deep);
+    background: none;
+  }
+  .ink-band :is(h2, p) {
+    color: var(--color-ink-deep);
+  }
+  main {
+    min-height: 0 !important;
+    padding-block: 0 !important;
+  }
+  /* A phone can close the folds again before it draws the sheet, so their words print either way. */
+  main details::details-content {
+    content-visibility: visible;
+  }
+  /* A heading stays with what it heads. */
+  main :is(h1, h2, h3, summary) {
+    break-after: avoid;
   }
 }
 
@@ -446,8 +572,149 @@ html[data-theme="dark"] body:has(.class-theme, .tallykin-public) .site-footer .s
 :is(a, button):is(.bg-teal, .bg-amber, .border-transparent, .border-\[1\.5px\]) {
   border-radius: 999px;
 }
-.site-menu[open] > summary {
-  color: var(--color-teal);
+
+/* The main site's page edges (assets/css/field-guide.css): 4% of the screen, 56px at most, up to
+   1320px of page. The header, the classes' bar and the footer share them. */
+.site-edges {
+  width: min(82.5rem, 100% - 2 * clamp(16px, 4vw, 56px));
+  margin-inline: auto;
+}
+/* A page's own column starts on the same edge until it is narrower than the screen. */
+main.px-6 {
+  padding-inline: clamp(16px, 4vw, 1.5rem);
+}
+@media (max-width: 1000px) {
+  main.px-6.max-w-4xl {
+    padding-inline: clamp(16px, 4vw, 56px);
+  }
+}
+
+/* The light and dark switch (components/theme-toggle.tsx). */
+.theme-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-teal-soft);
+  border-radius: 50%;
+  color: var(--color-ink-deep);
+  cursor: pointer;
+  transition: background-color 200ms, color 200ms;
+}
+.theme-toggle:hover {
+  background: var(--color-ink-deep);
+  color: var(--color-ground);
+}
+.theme-toggle__sun,
+html[data-theme="dark"] .theme-toggle__moon {
+  display: none;
+}
+html[data-theme="dark"] .theme-toggle__sun {
+  display: block;
+}
+/* The classes' own bar already says "My classes" (components/class-chrome.tsx). */
+body:has(.class-bar) .site-header__mine {
+  display: none;
+}
+
+/* The menu below 1001px: the main site's full sheet of paper, not a small box over the page. */
+.site-menu > summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  list-style: none;
+  color: var(--color-ink-deep);
+  cursor: pointer;
+}
+.site-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.site-menu__close,
+.site-menu[open] .site-menu__bars {
+  display: none;
+}
+.site-menu[open] .site-menu__close {
+  display: block;
+}
+.site-header {
+  position: relative;
+  z-index: 30;
+}
+.site-menu__sheet {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: flex;
+  flex-direction: column;
+  /* A screen tall, so it covers the page even when the header is half scrolled away. The part below
+     the screen is only padding, and the sheet scrolls by itself on a short screen. */
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem clamp(16px, 4vw, 56px) calc(72px + 1.5rem + env(safe-area-inset-bottom));
+  background: var(--color-ground);
+}
+.site-menu__sheet > a,
+.site-menu__theme {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 0.75rem 0.25rem;
+  color: var(--color-ink-soft);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.site-menu__sheet > a:hover {
+  color: var(--color-ink-deep);
+}
+.site-menu__sheet > .site-menu__now {
+  margin-bottom: 0.25rem;
+  padding-inline: 0.85rem;
+  border-radius: 6px;
+  background: var(--color-tint);
+  color: var(--color-ink-deep);
+  font-weight: 600;
+}
+.site-menu__theme {
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  color: var(--color-ink);
+  font-weight: 400;
+}
+.site-menu__theme .theme-toggle {
+  border: 1.5px solid var(--color-ink-deep);
+}
+@media (min-width: 1001px) {
+  .site-menu {
+    display: none;
+  }
+}
+
+/* The plus at the end of a row that opens; it closes to a minus. Drawn as on the main site
+   (assets/css/fg-base.css, "fold mark"). */
+.fold-mark {
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: var(--color-ink-muted);
+  clip-path: polygon(43% 0, 57% 0, 57% 43%, 100% 43%, 100% 57%, 57% 57%, 57% 100%, 43% 100%, 43% 57%, 0 57%, 0 43%, 43% 43%);
+  transition: clip-path 220ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+details[open] > summary .fold-mark {
+  clip-path: polygon(43% 43%, 57% 43%, 57% 43%, 100% 43%, 100% 57%, 57% 57%, 57% 57%, 43% 57%, 43% 57%, 0 57%, 0 43%, 43% 43%);
+}
+summary:hover .fold-mark {
+  background: var(--color-teal);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold-mark {
+    transition: none;
+  }
 }
 
 /* The main site's two marks (assets/css/hill.css): the little sun beside something to try or say with a
@@ -501,40 +768,67 @@ main > #practice + #read {
   padding-top: 0;
 }
 
-/* On phones one thing leads each screen (DESIGN.md, "On a phone"). The next step is the filled button,
-   so links inside a page are regular weight, and the way into a class's details is a link, not a second pill. */
+/* One thing leads each screen (DESIGN.md, "What each signal means"). The next step is the filled
+   button, so every other way on is a plain underlined link in the text's own color and weight. */
+main :is(a, button).underline {
+  color: var(--color-ink);
+  font-weight: 400;
+  text-decoration-color: var(--color-field-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+main :is(a, button).underline:hover {
+  color: var(--color-teal);
+  text-decoration-color: currentColor;
+}
+main a.text-research.underline {
+  color: var(--color-research);
+}
+/* The way on, at the end of a page that is otherwise links. */
+main a.closing-button {
+  justify-content: center;
+  min-height: 48px;
+  margin-left: auto;
+  padding-inline: 1.4rem;
+  border-radius: 999px;
+  background: var(--color-teal);
+  color: var(--color-on-teal);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+main a.closing-button:hover {
+  background: var(--color-teal-hover);
+  color: var(--color-on-teal);
+}
+@media print {
+  main a.closing-button {
+    border: 1px solid;
+    background: none;
+    color: var(--color-ink-deep);
+  }
+}
+
+/* One scale for headings on every page: the page's title, then the headings under it. */
+main h1.text-2xl {
+  font-size: 2.125rem;
+  line-height: 1.12;
+}
+main h2.text-2xl {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
 @media not all and (min-width: 40rem) {
   /* A page's title is the size of the main site's. */
   main h1.text-3xl {
     font-size: 2.125rem;
     line-height: 1.12;
   }
-  main :is(a, button).underline {
-    font-weight: 400;
-  }
-  main a.plain-on-phones {
-    width: 100%;
-    min-height: 44px;
-    padding-block: 0;
-    border: 0;
-    font-weight: 400;
-    text-decoration: underline;
-    text-decoration-color: var(--color-field-line);
-    text-underline-offset: 4px;
-  }
-  /* The way on, at the end of a page that is otherwise links. */
-  main a.button-on-phones {
+  main a.closing-button {
     order: -1;
     flex: 1 0 100%;
-    justify-content: center;
-    min-height: 48px;
-    margin-bottom: 8px;
-    border-radius: 999px;
-    background: var(--color-teal);
-    color: var(--color-on-teal);
-    font-size: 1rem;
-    font-weight: 600;
-    text-decoration: none;
+    margin: 0 0 8px;
   }
   /* A list of parallel things is rows with a line between them, not a stack of boxes. */
   .row-on-phones {

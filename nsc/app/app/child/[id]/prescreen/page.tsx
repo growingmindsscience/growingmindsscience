@@ -7,7 +7,10 @@ import { CHECKUP_LINKS } from "@/lib/norms";
 import { sitePath } from "@/lib/site";
 import { brand } from "@/lib/config/brand";
 import { Card, EnrichmentFooter, LinkButton } from "@/components/ui";
+import { FormError } from "@/components/form-error";
 import { SubmitButton } from "@/components/submit-button";
+
+export const metadata = { title: "Check-in | Tallykin" };
 
 interface Q {
   name: string;
@@ -41,7 +44,7 @@ export default async function PrescreenPage({
     return (
       <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
         <div className="text-center">
-          <h1 className="text-2xl text-ink-deep">
+          <h1 className="text-3xl text-ink-deep sm:text-4xl">
             No check-in needed yet
           </h1>
         </div>
@@ -58,7 +61,7 @@ export default async function PrescreenPage({
             exactly what the ladder is built on.
           </p>
         </Card>
-        <LinkButton href="/app">Back to your children</LinkButton>
+        <LinkButton href="/app" className="w-full self-center sm:w-auto">Back to your children</LinkButton>
         <EnrichmentFooter text={brand.enrichmentFooter} />
       </main>
     );
@@ -70,7 +73,7 @@ export default async function PrescreenPage({
     return (
       <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
         <div className="text-center">
-          <h1 className="text-2xl text-ink-deep">
+          <h1 className="text-3xl text-ink-deep sm:text-4xl">
             Built for ages two to five
           </h1>
         </div>
@@ -89,20 +92,21 @@ export default async function PrescreenPage({
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
             <a
               href={sitePath(CHECKUP_LINKS.prepPath)}
-              className="inline-flex min-h-11 items-center text-sm font-semibold text-teal underline underline-offset-2"
+              className="inline-flex min-h-11 items-center text-sm underline"
             >
               Get ready for a checkup conversation
             </a>
             <a
               href={CHECKUP_LINKS.cdcConcerned}
-              className="inline-flex min-h-11 items-center text-xs text-research underline underline-offset-2"
+              className="inline-flex min-h-11 items-center text-xs text-research underline"
+              target="_blank"
               rel="noopener"
             >
               Source: CDC, Learn the Signs. Act Early.
             </a>
           </p>
         </Card>
-        <LinkButton href="/app">Back to your children</LinkButton>
+        <LinkButton href="/app" className="w-full self-center sm:w-auto">Back to your children</LinkButton>
         <EnrichmentFooter text={brand.enrichmentFooter} />
       </main>
     );
@@ -128,17 +132,13 @@ export default async function PrescreenPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
       <div className="text-center">
-        <h1 className="text-2xl text-ink-deep">One quick question</h1>
+        <h1 className="text-3xl text-ink-deep sm:text-4xl">One quick question</h1>
         <p className="mt-2 text-sm text-ink-muted">
           So the game uses the number words {child.nickname} knows best.
         </p>
       </div>
-      {error && (
-        <p role="alert" className="rounded-xl bg-rung-glow px-4 py-3 text-sm text-ink-deep">
-          {error}
-        </p>
-      )}
       <form action={beginAssessment.bind(null, id)} className="flex flex-col gap-5">
+        <FormError message={error} field="number_language" />
         {questions.map((q) => (
           <Card key={q.name}>
             <fieldset>

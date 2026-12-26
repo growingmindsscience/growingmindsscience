@@ -6,6 +6,7 @@ import { CLASS_AI_FAIR_USE_PER_DAY, CLASS_BUNDLE, CLASS_BUNDLE_FOUR, CLASS_COURS
 import { getEntitlementSummary } from "@/lib/entitlements.server";
 import { sitePath } from "@/lib/site";
 import { Card, LinkButton, buttonClasses } from "@/components/ui";
+import { curly } from "@/lib/curly";
 import { Horizon } from "@/components/horizon";
 import { LessonMarks } from "@/components/lesson-marks";
 import { SubmitButton } from "@/components/submit-button";
@@ -82,26 +83,26 @@ export default async function MyClassesPage({ searchParams }: {
     <main className="mx-auto flex max-w-4xl flex-col gap-10 px-6 py-8 sm:gap-12 sm:py-10">
       <header>
         <h1 className="text-3xl text-ink-deep sm:text-4xl">My classes</h1>
-        <p className="mt-2 text-ink-soft">Everything you own, and where you left off.</p>
+        {ownedCourses.length > 0 && <p className="mt-2 text-ink-soft">Everything you own, and where you left off.</p>}
         {gift === "ok" ? (
           <p role="status" className="mt-4 rounded-card bg-tint px-5 py-4 text-ink">
             Gift code accepted. Your unlocked classes are ready below, with Ask the research included.
           </p>
         ) : !ownedCourses.length && (
-          <Link href="/app/classes/redeem" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-teal underline underline-offset-4">
+          <Link href="/app/classes/redeem" className="mt-1 inline-flex min-h-11 items-center text-sm underline">
             Have a gift code?
           </Link>
         )}
-        {error === "not-open" && <p role="alert" className="mt-3 text-sm text-coral-deep">Enrollment is not open for this account yet.</p>}
-        {error === "checkout-unavailable" && <p role="alert" className="mt-3 text-sm text-coral-deep">Checkout is unavailable right now. Please try again later.</p>}
-        {error === "bundle-owned" && <p role="alert" className="mt-3 text-sm text-coral-deep">You already own one of these classes, so the bundle would charge you twice. Enroll in the others one at a time below.</p>}
+        {error === "not-open" && <p role="alert" className="mt-4 rounded-card bg-tint px-5 py-4 text-danger">Enrollment is not open for this account yet.</p>}
+        {error === "checkout-unavailable" && <p role="alert" className="mt-4 rounded-card bg-tint px-5 py-4 text-danger">Checkout is unavailable right now. Please try again later.</p>}
+        {error === "bundle-owned" && <p role="alert" className="mt-4 rounded-card bg-tint px-5 py-4 text-danger">You already own a class in this bundle, so it would charge you twice. Enroll in the others one at a time below.</p>}
       </header>
       {/* On a phone the hill waits under your classes, so the lesson you left is on the first screen.
           With none yet, it waits under the ones you could start. */}
       <Horizon who="walk" className="-my-6 max-sm:order-1 sm:-my-10" />
 
       <section aria-labelledby="owned-heading" className="flex flex-col gap-4">
-        <h2 id="owned-heading" className="text-xl text-ink-deep max-sm:text-[1.75rem]">Your classes</h2>
+        <h2 id="owned-heading" className="text-[1.75rem] text-ink-deep">Your classes</h2>
         {ownedCourses.length ? (
           <div className={`grid gap-4 ${ownedCourses.length > 1 ? "sm:grid-cols-2" : ""}`}>
             {ownedClasses.map(({ slug, lessons, journey }, index) => {
@@ -111,11 +112,11 @@ export default async function MyClassesPage({ searchParams }: {
               return (
                 <Card key={slug} className="flex flex-col">
                   <h3 className="text-xl text-ink-deep">{course.shortTitle}</h3>
-                  <p className="mt-1 text-sm text-ink-muted">{course.ages}. Lifetime access.</p>
+                  <p className="mt-1 text-sm text-ink-muted">{course.ages !== course.shortTitle && `${course.ages}. `}Lifetime access.</p>
                   {next ? (
                     <p className="mt-3 text-ink">
                       <span className="block text-sm text-ink-muted">{lead}</span>
-                      <span className="block font-semibold leading-snug">{next.title}</span>
+                      <span className="block font-semibold leading-snug">{curly(next.title)}</span>
                       {journey.minutesLeft && (
                         <span className="block text-sm text-ink-muted">
                           {journey.watchedSeconds > 0 ? `About ${journey.minutesLeft} min left` : `${journey.minutesLeft} min`}
@@ -130,7 +131,7 @@ export default async function MyClassesPage({ searchParams }: {
                   {total > 0 && (
                     <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
                       <LessonMarks complete={complete} total={total} label={`${course.shortTitle} progress`} />
-                      <p className="shrink-0 text-sm text-ink-muted">{complete} of {total} {rowNoun(lessons)} done</p>
+                      <p className="text-sm text-ink-muted">{complete} of {total} {rowNoun(lessons)} done</p>
                     </div>
                   )}
                   <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5">
@@ -138,7 +139,7 @@ export default async function MyClassesPage({ searchParams }: {
                       {journeyActionLabel(journey)}<span className="sr-only">, {course.shortTitle}</span>
                     </LinkButton>
                     {next && (
-                      <Link href={`/app/classes/${slug}`} className="inline-flex min-h-11 items-center text-sm font-semibold text-teal underline underline-offset-4">
+                      <Link href={`/app/classes/${slug}`} className="inline-flex min-h-11 items-center text-sm underline">
                         All lessons<span className="sr-only"> in {course.shortTitle}</span>
                       </Link>
                     )}
@@ -151,8 +152,10 @@ export default async function MyClassesPage({ searchParams }: {
           <Card>
             <h3 className="text-lg text-ink-deep">No classes yet</h3>
             <p className="mt-2 text-sm text-ink-soft">
-              A class appears here as soon as you enroll. If you bought a class before and do not
-              see it, it will be added once that purchase has been verified and moved over.
+              A class appears here as soon as you enroll. If you bought one earlier and don&rsquo;t see it
+              here, make sure you&rsquo;re signed in with the account you used at checkout, or{" "}
+              <a href={sitePath("/contact/")} className="underline">write to us</a> and we&rsquo;ll match that
+              purchase to your account.
             </p>
           </Card>
         )}
@@ -160,7 +163,7 @@ export default async function MyClassesPage({ searchParams }: {
 
       {otherCourses.length > 0 && (
         <section aria-labelledby="more-heading" className={`flex flex-col gap-4 ${ownedCourses.length ? "max-sm:order-2" : ""}`}>
-          <h2 id="more-heading" className="text-xl text-ink-deep max-sm:text-[1.75rem]">
+          <h2 id="more-heading" className="text-[1.75rem] text-ink-deep">
             {ownedCourses.length ? "More classes" : "Available classes"}
           </h2>
           {otherCourses.some((slug) => salesOpen[slug]) && (
@@ -174,9 +177,9 @@ export default async function MyClassesPage({ searchParams }: {
               return (
                 <Card key={slug} className="row-on-phones flex flex-col">
                   <h3 className="text-xl text-ink-deep">{course.shortTitle}</h3>
-                  <p className="mt-1 text-sm text-ink-soft">{course.ages}. {course.blurb}</p>
+                  <p className="mt-1 text-sm text-ink-soft">{course.ages !== course.shortTitle && `${course.ages}. `}{course.blurb}</p>
                   <p className="mt-3 text-sm text-ink-muted"><span className="font-display text-2xl text-ink-deep">{course.priceDisplay}</span> once</p>
-                  <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
+                  <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5">
                     {salesOpen[slug] ? (
                       <form action={CHECKOUT[slug]} className="max-sm:w-full">
                         <SubmitButton variant="peer" pendingLabel="Opening checkout…" className="max-sm:w-full">Enroll, {course.priceDisplay}<span className="sr-only"> for {course.shortTitle}</span></SubmitButton>
@@ -184,7 +187,7 @@ export default async function MyClassesPage({ searchParams }: {
                     ) : (
                       <p className="w-full text-sm text-ink-muted">Enrollment is not open yet.</p>
                     )}
-                    <LinkButton href={`/app/classes/${slug}`} variant="ghost" className="plain-on-phones">See what is inside<span className="sr-only"> {course.shortTitle}</span></LinkButton>
+                    <Link href={`/app/classes/${slug}`} className="inline-flex min-h-11 items-center text-sm underline">See what&rsquo;s inside<span className="sr-only"> {course.shortTitle}</span></Link>
                   </div>
                 </Card>
               );
@@ -192,7 +195,7 @@ export default async function MyClassesPage({ searchParams }: {
           </div>
           {(bundleOpen || allFourOpen) && (
             <>
-              <h3 id="together-heading" className="mt-2 text-lg text-ink-deep max-sm:mt-4 max-sm:text-2xl">Classes together</h3>
+              <h3 id="together-heading" className="mt-4 text-2xl text-ink-deep">Classes together</h3>
               <p className="-mt-2 max-w-[60ch] text-[0.9375rem] text-ink-soft">
                 One payment for all of them, with lifetime access. {CLASS_REFUND_POLICY}
               </p>
@@ -204,7 +207,7 @@ export default async function MyClassesPage({ searchParams }: {
                 )}
                 {allFourOpen && (
                   <BundleCard bundle={CLASS_BUNDLE_FOUR} checkout={startAllFourCheckout}>
-                    The three age classes plus Family systems and stress, ready as your child grows.
+                    The three age classes plus the family class, ready as your child grows.
                   </BundleCard>
                 )}
               </div>
@@ -214,17 +217,17 @@ export default async function MyClassesPage({ searchParams }: {
       )}
 
       <section aria-labelledby="also-heading" className="flex flex-col gap-4 max-sm:order-2">
-        <h2 id="also-heading" className="text-xl text-ink-deep max-sm:text-[1.75rem]">Also in your account</h2>
+        <h2 id="also-heading" className="text-[1.75rem] text-ink-deep">Also in your account</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <Card className="flex flex-col">
             <h3 className="text-lg text-ink-deep">Ask the research</h3>
             <p className="mt-1 text-sm text-ink-soft">
               {summary.unlimitedAi
                 ? `Ask the research, the AI tool, is included with your class, with a fair-use limit of ${CLASS_AI_FAIR_USE_PER_DAY} questions a day. Stay signed in to use it.`
-                : `You get ${FREE_AI_QUESTIONS_PER_DAY} free questions a day. Ask about your child's development any time. The free allowance resets each day.`}
+                : `You get ${FREE_AI_QUESTIONS_PER_DAY} free questions a day. Ask about your child’s development any time. The free allowance resets each day.`}
             </p>
             <div className="mt-auto pt-5">
-              <a href={sitePath("/tools/ask-the-research")} className={buttonClasses("ghost", "sm", "border border-line")}>
+              <a href={sitePath("/tools/ask-the-research")} className={buttonClasses("peer", "sm")}>
                 Open Ask the research
               </a>
             </div>
@@ -234,7 +237,7 @@ export default async function MyClassesPage({ searchParams }: {
               <h3 className="text-lg text-ink-deep">Membership</h3>
               <p className="mt-1 text-sm text-ink-soft">Your membership is active. It includes unlimited Ask the research and Tallykin.</p>
               <div className="mt-auto pt-5">
-                <LinkButton href="/app/classes/account" variant="ghost" size="sm" className="border border-line">Manage in Account</LinkButton>
+                <LinkButton href="/app/classes/account" variant="peer" size="sm">Manage in Account</LinkButton>
               </div>
             </Card>
           )}
@@ -243,7 +246,7 @@ export default async function MyClassesPage({ searchParams }: {
               <h3 className="text-lg text-ink-deep">Tallykin</h3>
               <p className="mt-1 text-sm text-ink-soft">You have full access to the early-math check-in, games, and weekly plans.</p>
               <div className="mt-auto pt-5">
-                <LinkButton href="/app" variant="ghost" size="sm" className="border border-line">Open Tallykin</LinkButton>
+                <LinkButton href="/app" variant="peer" size="sm">Open Tallykin</LinkButton>
               </div>
             </Card>
           )}

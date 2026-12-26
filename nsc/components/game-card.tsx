@@ -5,6 +5,7 @@ import { Card } from "@/components/ui";
 import { AudioButton } from "@/components/audio-button";
 import { EvidenceChips } from "@/components/evidence-chip";
 import { interpolate } from "@/lib/assessment";
+import { curly } from "@/lib/curly";
 import { gameClipPath } from "@/lib/audio";
 import type { Game } from "@/lib/content-types";
 import { logPlay } from "@/app/app/child/[id]/plan/actions";
@@ -51,22 +52,22 @@ export function GameCard({
   const panelId = `how-${game.id}`;
 
   return (
-    <Card>
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h3 className="text-lg text-ink-deep">{game.title}</h3>
+    <Card className="print:break-inside-avoid">
+      <div className="flex items-start justify-between gap-3 max-[18rem]:flex-wrap">
+        <div className="min-w-0">
+          <h3 className="text-lg text-ink-deep">{curly(game.title)}</h3>
           <p className="mt-1 text-sm text-ink-muted">
             {game.duration_min} min, {game.frequency_rx}
           </p>
         </div>
         {reaction && (
-          <span className="rounded-sm bg-rung-glow px-3 py-1 text-xs font-medium text-ink-deep">
+          <span className="shrink-0 rounded-sm bg-rung-glow px-3 py-1 text-xs text-ink-deep">
             {reaction === "loved" ? "Loved it" : reaction === "fine" ? "Played" : "Not today"}
           </span>
         )}
       </div>
 
-      <p className="mt-2 text-ink">{game.goal}</p>
+      <p className="mt-2 text-ink">{curly(game.goal)}</p>
 
       {locked ? (
         <p className="mt-4 rounded-xl bg-sea-glass/30 px-4 py-3 text-sm text-ink-muted">
@@ -79,49 +80,48 @@ export function GameCard({
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls={panelId}
-            className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-teal underline"
+            className="mt-2 inline-flex min-h-11 items-center text-sm underline print:hidden"
           >
             {open ? "Hide how to play" : "How to play"}
           </button>
 
-          {open && (
-            <div id={panelId} className="mt-2 flex flex-col gap-4">
-              {game.materials.length > 0 && (
-                <p className="text-sm text-ink">
-                  <span className="font-semibold">You need:</span>{" "}
-                  {game.materials.join(", ")}
-                </p>
-              )}
-              <ol className="flex list-decimal flex-col gap-2 pl-5 text-ink">
-                {game.script.map((line, i) => (
-                  <li key={i}>
-                    <span className="inline-flex items-center gap-1">
-                      <span>{interpolate(line, vars)}</span>
-                      <AudioButton key={line} line={line} available={audioSet} clipPath={gameClipPath} />
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <div className="grid gap-2 text-sm text-ink sm:grid-cols-2">
-                <p className="rounded-xl bg-sea-glass/30 px-3 py-2">
-                  <span className="font-semibold">Too easy?</span>{" "}
-                  {interpolate(game.level_up, vars)}
-                </p>
-                <p className="rounded-xl bg-sea-glass/30 px-3 py-2">
-                  <span className="font-semibold">Too hard?</span>{" "}
-                  {interpolate(game.level_down, vars)}
-                </p>
-              </div>
-              <p className="text-sm text-ink-muted">{game.bilingual_note}</p>
-              <EvidenceChips
-                strength={game.evidence.strength}
-                consensus={game.evidence.consensus}
-              />
+          {/* Always on the page, so a printed plan says how to play. */}
+          <div id={panelId} className={`mt-2 flex-col gap-4 print:flex ${open ? "flex" : "hidden"}`}>
+            {game.materials.length > 0 && (
+              <p className="text-sm text-ink">
+                <span className="font-semibold">You need:</span>{" "}
+                {curly(game.materials.join(", "))}
+              </p>
+            )}
+            <ol className="flex list-decimal flex-col gap-2 pl-5 text-ink">
+              {game.script.map((line, i) => (
+                <li key={i}>
+                  <span className="inline-flex items-center gap-1">
+                    <span>{curly(interpolate(line, vars))}</span>
+                    {open && <AudioButton key={line} line={line} available={audioSet} clipPath={gameClipPath} className="print:hidden" />}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <div className="grid gap-2 text-sm text-ink sm:grid-cols-2">
+              <p className="rounded-xl bg-sea-glass/30 px-3 py-2">
+                <span className="font-semibold">Too easy?</span>{" "}
+                {curly(interpolate(game.level_up, vars))}
+              </p>
+              <p className="rounded-xl bg-sea-glass/30 px-3 py-2">
+                <span className="font-semibold">Too hard?</span>{" "}
+                {curly(interpolate(game.level_down, vars))}
+              </p>
             </div>
-          )}
+            <p className="text-sm text-ink-muted">{curly(game.bilingual_note)}</p>
+            <EvidenceChips
+              strength={game.evidence.strength}
+              consensus={game.evidence.consensus}
+            />
+          </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="How did it go?">
-            <span className="text-sm text-ink-muted">We played it:</span>
+          <div className="mt-4 flex flex-wrap items-center gap-2 print:hidden" role="group" aria-label="How did it go?">
+            <span className="w-full text-sm text-ink-muted sm:w-auto">We played it:</span>
             {(["loved", "fine", "flopped"] as const).map((r) => (
               <button
                 type="button"
@@ -130,9 +130,9 @@ export function GameCard({
                 aria-pressed={reaction === r}
                 onClick={() => react(r)}
                 className={[
-                  "inline-flex min-h-11 items-center rounded-control border px-4 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal disabled:opacity-50",
+                  "inline-flex min-h-11 flex-1 items-center justify-center rounded-control border px-4 py-2 text-sm sm:flex-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal disabled:opacity-50",
                   reaction === r
-                    ? "border-teal bg-rung-glow font-semibold text-ink-deep"
+                    ? "border-teal bg-tint font-semibold text-ink-deep"
                     : "border-line text-ink hover:bg-sea-glass/30",
                 ].join(" ")}
               >

@@ -45,7 +45,7 @@ export function AwaitClassAccess() {
       <noscript>
         <p className="text-sm text-ink-muted">With JavaScript off, use Check again to reload this page.</p>
       </noscript>
-      <a href="" className={buttonClasses(expired ? "primary" : "ghost", "md", "w-full sm:w-auto")}>Check again</a>
+      <a href="" className={buttonClasses(expired ? "primary" : "peer", "md", "w-full sm:w-auto")}>Check again</a>
     </div>
   );
 }

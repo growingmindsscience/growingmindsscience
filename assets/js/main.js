@@ -110,7 +110,7 @@
     function readJson(response) {
       return response.json().catch(function () { return {}; });
     }
-    var NETWORK_MESSAGE = "We couldn't reach the server. Check your connection and try again.";
+    var NETWORK_MESSAGE = "We couldn’t reach the server. Check your connection and try again.";
 
     // ---------- Waitlist / email forms ----------
     // One handler for every [data-newsletter] form on pages that load main.js
@@ -122,7 +122,7 @@
       var status = form.querySelector("[data-form-status]") || form.querySelector(".form-status, .inline-signup__status");
       var submit = form.querySelector('button[type="submit"]');
       var successText = form.getAttribute("data-success") ||
-        "You're on the list. We'll send a note when the class opens, and an occasional research note in between.";
+        "You’re on the list. We’ll send a short email when there’s a new article or tool.";
       var busy = false;
 
       // JS owns validation from here; without JS the native required /
@@ -167,13 +167,19 @@
         })
           .then(function (response) {
             return readJson(response).then(function (data) {
-              if (!response.ok) throw new Error(data.error || "We couldn't add you just now. Please try again.");
+              if (!response.ok) throw new Error(data.error || "We couldn’t add your email just now. Please try again in a few minutes.");
               return data;
             });
           })
           .then(function () {
             form.reset();
             setStatus(status, successText, "success");
+            // Done: the message takes the place of the field and its button (hubs.css, .is-done).
+            if (status && form.classList.contains("inline-signup")) {
+              form.classList.add("is-done");
+              status.tabIndex = -1;
+              status.focus({ preventScroll: true });
+            }
           })
           .catch(function (error) {
             if (error && error.name === "TypeError") {
@@ -262,6 +268,19 @@
       }
     }
 
+    // Something is missing: the field to fix comes into view with its name and its message, clear of the header.
+    function showField(field) {
+      field.focus({ preventScroll: true });
+      var label = (field.labels && field.labels[0]) || field;
+      var head = document.querySelector(".site-header");
+      var under = Math.max(0, head ? head.getBoundingClientRect().bottom : 0);
+      var top = label.getBoundingClientRect().top;
+      if (top < under + 16 || field.getBoundingClientRect().bottom + 40 > window.innerHeight) {
+        var smooth = document.documentElement.classList.contains("anim");
+        window.scrollTo({ top: window.pageYOffset + top - under - 24, behavior: smooth ? "smooth" : "auto" });
+      }
+    }
+
     var contactForm = document.querySelector("form[data-contact]");
     if (contactForm && window.fetch) {
       var contactStatus = contactForm.querySelector(".form-status");
@@ -282,7 +301,10 @@
       contactForm.noValidate = true;
 
       if (contactEmail) {
-        contactEmail.addEventListener("blur", function () {
+        // Only when focus moves on to another field. Leaving for Send must not push the button away
+        // from under the finger; Send does its own check.
+        contactEmail.addEventListener("blur", function (event) {
+          if (!event.relatedTarget || event.relatedTarget === contactBtn) return;
           var v = contactEmail.value.trim();
           if (v && !isEmail(v)) showFieldError(contactEmail, "Enter a valid email address.");
         });
@@ -304,7 +326,7 @@
         if (!message) { showFieldError(contactMessage, "Add a short message."); firstInvalid = firstInvalid || contactMessage; }
         if (firstInvalid) {
           contactSay("");
-          firstInvalid.focus();
+          showField(firstInvalid);
           return;
         }
 
@@ -331,7 +353,7 @@
           .then(function (response) {
             return readJson(response).then(function (data) {
               if (!response.ok || !data.ok) {
-                throw new Error(data.error || "Your message couldn't be sent. Please try again.");
+                throw new Error(data.error || "Your message didn’t go through. Please try again in a few minutes.");
               }
             });
           })
@@ -343,7 +365,7 @@
           .catch(function (error) {
             var text = error && error.name === "TypeError"
               ? NETWORK_MESSAGE
-              : (error && error.message) || "Your message couldn't be sent. Please try again.";
+              : (error && error.message) || "Your message didn’t go through. Please try again in a few minutes.";
             contactSay(text, "error");
           })
           .finally(function () {

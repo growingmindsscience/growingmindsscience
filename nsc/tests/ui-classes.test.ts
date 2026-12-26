@@ -45,7 +45,7 @@ describe("button variants (N10)", () => {
   });
 
   it("every button is a 10px-radius rectangle, never a pill", () => {
-    for (const variant of ["primary", "peer", "ghost", "amber"] as const) {
+    for (const variant of ["primary", "peer", "amber"] as const) {
       for (const size of ["md", "sm"] as const) {
         const c = buttonClasses(variant, size).split(" ");
         expect(c).toContain("rounded-control");
@@ -54,14 +54,15 @@ describe("button variants (N10)", () => {
     }
   });
 
-  it("one of several equals is the primary button, outlined on phones only", () => {
+  it("one of several equals is outlined at every size, so the filled button is the next step", () => {
     const c = buttonClasses("peer").split(" ");
-    expect(c.filter((k) => !k.startsWith("max-sm:"))).toEqual(buttonClasses("primary").split(" "));
-    expect(c.filter((k) => k.startsWith("max-sm:"))).toEqual(["max-sm:border-teal", "max-sm:bg-transparent", "max-sm:text-ink-deep", "max-sm:hover:bg-tint"]);
+    expect(c).toEqual(expect.arrayContaining(["border-teal", "bg-transparent", "text-ink-deep"]));
+    expect(c).not.toContain("bg-teal");
+    expect(c.filter((k) => /^(max-)?(sm|md|lg):/.test(k))).toEqual([]);
   });
 
   it("each border color comes from exactly one utility", () => {
-    for (const variant of ["primary", "peer", "ghost", "amber"] as const) {
+    for (const variant of ["primary", "peer", "amber"] as const) {
       const colors = buttonClasses(variant).split(" ").filter((k) => /^border-(?!\[)/.test(k));
       expect(colors).toHaveLength(1);
     }

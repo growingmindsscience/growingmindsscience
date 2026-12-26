@@ -122,9 +122,9 @@
         puzzleNo = A.dayNumber();
         var saved = A.daily.load(GAME_KEY);
         if (saved && saved.seed === seed) { values = saved.values || values; notes = saved.notes || notes; done = !!saved.done; elapsed = saved.elapsed || 0; hints = saved.hints || 0; }
-        meta.textContent = "Puzzle #" + puzzleNo + " · " + made.givens + " givens";
+        meta.textContent = made.givens + " numbers to start from";
       } else {
-        meta.textContent = "Practice · " + made.givens + " givens";
+        meta.textContent = made.givens + " numbers to start from";
       }
       shell.hud.set("mode", mode === "daily" ? "#" + puzzleNo : "Practice");
       startAt = Date.now() - elapsed * 1000;
@@ -177,7 +177,7 @@
     function enter(d) {
       if (done || !sel) { if (!sel) shell.toast("Pick a cell first", 900); return; }
       var r = sel[0], c = sel[1];
-      if (fixed[r][c]) { shell.toast("That one's a given", 900); return; }
+      if (fixed[r][c]) { shell.toast("That one’s a given", 900); return; }
       cellEls[r][c].removeAttribute("data-wrong");
       synth.ensure();
       if (pencil) {
@@ -235,15 +235,15 @@
     hintBtn.addEventListener("click", function (e) { e.preventDefault(); hint(); board.focus({ preventScroll: true }); });
 
     function shareText() {
-      return (mode === "daily" ? "Six Sudoku #" + puzzleNo : "Six Sudoku (practice)") + " · " + fmt(elapsed) + (hints ? " · " + hints + (hints === 1 ? " hint" : " hints") : " · no hints") + "\nfromlittleonward.com/arcade";
+      return (mode === "daily" ? "Six Sudoku #" + puzzleNo : "Six Sudoku (practice)") + " in " + fmt(elapsed) + (hints ? ", " + hints + (hints === 1 ? " hint" : " hints") : ", no hints") + "\nfromlittleonward.com/arcade";
     }
     function finish(restored) {
       if (timer) { window.clearInterval(timer); timer = null; }
       syncHud();
       var s = A.streak.get(GAME_KEY);
       shell.prompt.show({
-        kicker: mode === "daily" ? "Puzzle #" + puzzleNo : "Practice",
-        title: hints ? "Solved." : "Solved, no hints.",
+        note: mode === "daily" ? "Puzzle #" + puzzleNo : "Practice",
+        title: hints ? "Solved" : "Solved, no hints",
         text: "Finished in " + fmt(elapsed) + (hints ? " with " + hints + (hints === 1 ? " hint." : " hints.") : "."),
         board: function (m) {
           var dl = el("dl", "gms-arcade-summary");
@@ -263,11 +263,10 @@
       var s = A.streak.get(GAME_KEY);
       var todayDone = A.streak.result(GAME_KEY) !== null;
       shell.prompt.show({
-        kicker: "Six Sudoku",
-        title: todayDone ? "Today's grid is done" : "Six digits, six rows, six boxes",
-        text: "Every row, column and 2 by 3 box holds 1 to 6 once. Tap a cell, then a digit. Pencil marks for maybes; Check marks what's off." + (s.current ? " Current streak: " + s.current + "." : ""),
+        title: todayDone ? "Today’s grid is done" : "Six digits, six rows, six boxes",
+        text: "Every row, column and 2 by 3 box holds 1 to 6 once. Tap a cell, then a digit. Use Pencil for a maybe. Check marks what’s off." + (s.current ? " Current streak: " + s.current + "." : ""),
         actions: [
-          { label: todayDone ? "See today's grid" : "Play today's grid", primary: true, onClick: function () { shell.prompt.hide(); setup("daily"); board.focus({ preventScroll: true }); } },
+          { label: todayDone ? "See the grid" : "Today’s grid", primary: true, onClick: function () { shell.prompt.hide(); setup("daily"); board.focus({ preventScroll: true }); } },
           { label: "Practice", onClick: function () { shell.prompt.hide(); setup("practice"); board.focus({ preventScroll: true }); } }
         ]
       });
@@ -311,7 +310,7 @@
         label: "Six Sudoku puzzle",
         canvas: false,
         hud: [{ id: "mode", label: "Puzzle", value: "…" }, { id: "time", label: "Time", value: "0:00" }, { id: "streak", label: "Streak", value: 0 }],
-        help: "Arrows move · 1–6 enter · N pencil · C check · H hint · Backspace clears · M mutes · Esc closes"
+        help: "Arrows move. 1 to 6 fill a square. N is pencil, C is check, H is a hint. Backspace clears. M mutes. Esc closes."
       });
       var game = createGame(shell);
       return shell.mount(game);

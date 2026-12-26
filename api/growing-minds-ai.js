@@ -264,16 +264,16 @@ const getClassAllowance = () => (classAllowance ||= dailyAllowance(LIMITS.CLASS_
 
 const MESSAGES = {
   rateLimited: "Too many requests. Please wait a moment before asking another question.",
-  notConfigured: "Ask the research is not configured yet. Check back soon.",
+  notConfigured: "Ask the research isn’t working right now. Please try again later.",
   questionRequired: "Please enter a question.",
   questionTooLong: "Please keep questions under 1,200 characters.",
   codeRequired: "Please enter your access code.",
-  invalidCode: "That access code isn't right. Check your class confirmation email.",
-  tooManyCodes: "Too many access codes were tried from here. Please wait an hour, then try the code from your class confirmation email.",
-  freeLimit: "You've reached today's free question limit. Use your class access code or sign in to keep going, or come back tomorrow.",
-  classLimit: `You've asked ${LIMITS.CLASS_DAILY_LIMIT} questions today, the fair-use limit that comes with your class. Your questions reset tomorrow.`,
-  unreachable: "Could not reach the AI service. Please try again in a moment.",
-  unavailable: "Ask the research couldn't answer right now. Please try again.",
+  invalidCode: "That code didn’t work. If you have the toddler class or a bundle, you can sign in instead, no code needed.",
+  tooManyCodes: "Too many codes were tried from here. Please wait an hour and try again, or sign in to your class account.",
+  freeLimit: "You’ve used today’s free questions. If you have the toddler class or a bundle, sign in to keep going, or come back tomorrow.",
+  classLimit: `You’ve asked ${LIMITS.CLASS_DAILY_LIMIT} questions today, the fair-use limit that comes with your class. Your questions reset tomorrow.`,
+  unreachable: "We couldn’t reach the AI service. Please try again in a moment.",
+  unavailable: "Ask the research couldn’t answer right now. Please try again.",
 };
 
 function sseResponse(body, status = 200, extraHeaders = {}) {

@@ -17,7 +17,7 @@ export async function startCheckout() {
 
   const priceId = process.env.NSC_PRICE_ID;
   if (!priceId) {
-    redirect("/app/upgrade?error=Checkout+is+not+configured+yet.");
+    redirect("/app/upgrade?error=Checkout+isn%E2%80%99t+working+right+now.+Please+try+again+later.");
   }
 
   const hdrs = await headers();
@@ -40,6 +40,6 @@ export async function startCheckout() {
     console.error(`[checkout] session create failed: ${(err as Error).message}`);
   }
 
-  if (!url) redirect("/app/upgrade?error=We+couldn%27t+start+checkout.+Please+try+again.");
+  if (!url) redirect("/app/upgrade?error=We+couldn%E2%80%99t+start+checkout.+Please+try+again.");
   redirect(url);
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { login } from "@/app/auth/actions";
 import { Card, Field, Input } from "@/components/ui";
+import { FormError } from "@/components/form-error";
 import { PasswordInput } from "@/components/password-input";
 import { SubmitButton } from "@/components/submit-button";
 import { ClassAuthFrame, EnrollContext, enrollBack } from "@/components/class-chrome";
@@ -36,7 +37,7 @@ export default async function ClassLoginPage({ searchParams }: {
           : "Classes you enrolled in on this site, and your lesson progress, live in your From Little Onward account."}
       footer={
         <p>New here?{" "}
-          <Link href={`/class-signup?next=${encodeURIComponent(destination)}`} className="inline-flex min-h-11 items-center font-semibold text-teal underline underline-offset-4">Create an account</Link>
+          <Link href={`/class-signup?next=${encodeURIComponent(destination)}`} className="inline-flex min-h-11 items-center underline">Create an account</Link>
         </p>
       }
     >
@@ -44,30 +45,28 @@ export default async function ClassLoginPage({ searchParams }: {
         <div role="status" className="flex flex-col gap-3 rounded-card bg-tint px-5 py-4 text-center text-sm text-ink">
           <p>
             Already have an account with this email, or already confirmed?{" "}
-            <Link href={`/class-login?next=${encodeURIComponent(destination)}`} className="font-semibold text-teal underline underline-offset-4">Sign in</Link>{" "}
+            <Link href={`/class-login?next=${encodeURIComponent(destination)}`} className="underline">Sign in</Link>{" "}
             or{" "}
-            <Link href={`/reset?class=1&next=${encodeURIComponent(destination)}`} className="font-semibold text-teal underline underline-offset-4">reset your password</Link>.
+            <Link href={`/reset?class=1&next=${encodeURIComponent(destination)}`} className="underline">reset your password</Link>.
             You will come back to {enrolling ? "checkout" : "your classes"}.
           </p>
           <p>
             Nothing in your inbox after a minute or two? Check spam, then{" "}
-            <a href={sitePath("/contact/")} className="font-semibold text-teal underline underline-offset-4">contact us</a> and we will help.
+            <a href={sitePath("/contact/")} className="underline">contact us</a> and we will help.
           </p>
         </div>
       ) : (
-      <>
       <Card>
         <form action={login} className="flex flex-col gap-4">
           <input type="hidden" name="flow" value="class" />
           <input type="hidden" name="next" value={destination} />
           <Field label="Email" htmlFor="email"><Input id="email" name="email" type="email" autoComplete="email" required /></Field>
           <Field label="Password" htmlFor="password"><PasswordInput id="password" name="password" autoComplete="current-password" required /></Field>
-          {error && <p className="text-sm text-danger" role="alert">{error}</p>}
+          <FormError message={error} field="password" keep="email" />
           <SubmitButton className="mt-2" pendingLabel="Signing in…">Sign in</SubmitButton>
-          <Link href={`/reset?class=1&next=${encodeURIComponent(destination)}`} className="mx-auto inline-flex min-h-11 items-center text-sm text-ink-soft underline">Forgot your password?</Link>
+          <Link href={`/reset?class=1&next=${encodeURIComponent(destination)}`} className="mx-auto inline-flex min-h-11 items-center text-sm underline">Forgot your password?</Link>
         </form>
       </Card>
-      </>
       )}
     </ClassAuthFrame>
   );

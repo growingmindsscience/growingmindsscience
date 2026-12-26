@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ComponentRef, type M
 import MuxPlayer from "@mux/mux-player-react";
 import type { ClassCourseSlug } from "@/lib/classes";
 import { lessonPart } from "@/lib/class-parts";
+import { curly } from "@/lib/curly";
 import { sitePath } from "@/lib/site";
 import { Button, LinkButton, buttonClasses } from "@/components/ui";
 
@@ -43,7 +44,7 @@ function LessonPoster({ label, title, unit, note, minutes, resume, loading, onPl
       {/* On a phone the page's own title is right above, so the still is only the Play button. */}
       <div className="min-w-0 max-sm:hidden">
         <p className="line-clamp-3 max-w-[26ch] font-display text-[clamp(1.375rem,0.9rem+2.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.005em] text-on-dark [text-wrap:balance]">
-          {title}
+          {curly(title)}
         </p>
         {label && <p className="mt-1.5 text-[0.9375rem] font-semibold leading-snug text-amber sm:mt-3">{label}</p>}
       </div>
@@ -116,6 +117,8 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
 }) {
   const player = useRef<ComponentRef<typeof MuxPlayer>>(null);
   const playerRegion = useRef<HTMLDivElement>(null);
+  const completeCard = useRef<HTMLDivElement>(null);
+  const focusCompleteCard = useRef(false);
   const moveFocusOnStart = useRef(false);
   const [started, setStarted] = useState(false);
   const [playback, setPlayback] = useState<PlaybackInfo | null>(null);
@@ -148,6 +151,13 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
     moveFocusOnStart.current = false;
     playerRegion.current?.focus({ preventScroll: true });
   }, [started]);
+
+  // The "complete" button gives way to the card that says so; focus goes with it.
+  useEffect(() => {
+    if (!done || !focusCompleteCard.current) return;
+    focusCompleteCard.current = false;
+    completeCard.current?.focus();
+  }, [done]);
 
   useEffect(() => {
     let live = true;
@@ -218,10 +228,13 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
     void Promise.resolve(player.current?.play()).catch(() => { /* the player's own Play control is still there */ });
   }
 
-  async function markComplete() {
+  async function markComplete(pressed = false) {
+    if (saving) return;
     setSaving(true);
     setSaveFailed(false);
+    focusCompleteCard.current = pressed;
     const saved = await save(position.current, true);
+    if (!saved) focusCompleteCard.current = false;
     setSaving(false);
     setSaveFailed(!saved);
   }
@@ -241,7 +254,7 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
         <p className="font-semibold text-ink-deep">We could not load this video.</p>
         <p className="mt-1 text-sm">
           The written lesson is below. If the video still will not load,{" "}
-          <a href={sitePath("/contact/")} className="font-semibold text-teal underline underline-offset-4">contact us</a> and we will sort it out.
+          <a href={sitePath("/contact/")} className="underline">contact us</a> and we will sort it out.
         </p>
         <Button size="sm" className="mt-4" onClick={() => { setLoadError(null); setAttempt((count) => count + 1); }}>Try again</Button>
       </div>
@@ -253,7 +266,7 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
     // screens a later part waits as a short strip under the first, and opens
     // to full size when it is played.
     media = (
-      <div className={`relative aspect-video w-full overflow-hidden rounded-card bg-ink-800${laterPart && !started ? " sm:aspect-auto sm:h-64" : ""}`}>
+      <div className={`relative aspect-video w-full overflow-hidden rounded-card bg-ink-800 print:hidden${laterPart && !started ? " sm:aspect-auto sm:h-64" : ""}`}>
         {playback && (
           <div ref={playerRegion} role="group" aria-label={`Video: ${title}`} tabIndex={-1} inert={!started} className="size-full focus-visible:-outline-offset-4 focus-visible:outline-on-dark">
             <MuxPlayer
@@ -327,12 +340,12 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
     <div>
       {media}
       {done ? (
-        <div role="status" className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-card border border-line bg-surface p-5">
+        <div ref={completeCard} tabIndex={-1} role="status" className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-card border border-line bg-surface p-5 focus:outline-none">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-teal"><span aria-hidden="true" className="mr-1.5">✓</span>{part ? `Part ${part}` : "Lesson"} complete</p>
+            <p className="text-sm text-ink-soft"><span aria-hidden="true" className="mr-1.5">✓</span>{part ? `Part ${part}` : "Lesson"} complete</p>
             {next ? (
               <p className="mt-1 text-ink-deep">
-                Next: <strong className="font-semibold">{next.title}</strong>
+                Next: <strong className="font-semibold">{curly(next.title)}</strong>
                 {next.minutes ? <span className="text-ink-soft"> ({next.minutes} min)</span> : null}
               </p>
             ) : (
@@ -348,24 +361,30 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
           {playback && !loadError && !saveProblem && <p className="mt-2 text-sm text-ink-muted">Your place is saved as you watch.</p>}
           {/* Always mounted so a screen reader hears each change once, not each failed save. */}
           <div role="status" aria-live="polite">
-            {saveProblem === "signed-out" && (
+            {saveProblem === "signed-out" && (saveFailed ? (
+              <p className="mt-2 text-sm text-ink">
+                Your sign-in has ended, so this isn’t marked complete yet.{" "}
+                <button type="button" onClick={() => window.location.reload()} className="underline">Sign in again</button>, then
+                mark it complete once more.
+              </p>
+            ) : (
               <p className="mt-2 text-sm text-ink">
                 Your sign-in has ended, so your place may not be saved. Keep watching, then{" "}
-                <button type="button" onClick={() => window.location.reload()} className="font-semibold text-teal underline underline-offset-4">sign in again</button>{" "}
+                <button type="button" onClick={() => window.location.reload()} className="underline">sign in again</button>{" "}
                 to resume saving your progress.
               </p>
-            )}
+            ))}
             {saveProblem === "no-access" && (
-              <p className="mt-2 text-sm text-ink">Your place could not be saved. <a href="/nsc/app/classes" className="font-semibold text-teal underline underline-offset-4">Check your class access</a>.</p>
+              <p className="mt-2 text-sm text-ink">Your place could not be saved. <a href="/nsc/app/classes" className="underline">Check your class access</a>.</p>
             )}
-            {saveProblem === "retrying" && (
+            {saveProblem === "retrying" && !saveFailed && (
               <p className="mt-2 text-sm text-ink-muted">Having trouble saving your place. We will keep trying as you watch.</p>
             )}
           </div>
-          <Button variant="ghost" size="sm" className="mt-3" disabled={saving} onClick={() => void markComplete()}>
+          <Button variant="peer" size="sm" className="mt-3 aria-disabled:opacity-50" aria-disabled={saving} onClick={() => void markComplete(true)}>
             {saving ? "Saving…" : `Mark ${part ? `Part ${part}` : "lesson"} complete`}
           </Button>
-          {saveFailed && (
+          {saveFailed && saveProblem === "retrying" && (
             <p role="alert" className="mt-2 text-sm text-danger">
               We could not save that. Check your connection and try again.
             </p>

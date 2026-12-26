@@ -56,6 +56,14 @@
     else if (compact.addListener) compact.addListener(placeTheme);
     var menus = Array.prototype.slice.call(header.querySelectorAll(".nav__details"));
 
+    // The phone browser's own bar takes the page's color, so it isn't a white strip over a dark page.
+    var barColor = document.querySelector('meta[name="theme-color"]');
+    function syncBar() {
+      var page = getComputedStyle(document.body).backgroundColor;
+      if (barColor && page && page !== "transparent" && page !== "rgba(0, 0, 0, 0)") barColor.setAttribute("content", page);
+    }
+    syncBar();
+
     // Theme. A toggle button with a stable name and a pressed state, so screen
     // readers hear "Dark theme, toggle button, pressed / not pressed".
     if (themeBtn) {
@@ -72,6 +80,7 @@
         else root.removeAttribute("data-theme");
         try { window.localStorage.setItem(THEME_KEY, next); } catch (_) {}
         syncThemeBtn();
+        syncBar();
       });
     }
 
@@ -391,4 +400,18 @@
   }
   if (document.readyState === "complete") later();
   else window.addEventListener("load", later);
+
+  // Nothing is folded on paper: open what's closed for the printer, then close it again.
+  // The activity list stays a list, because each activity has its own card to print.
+  var unfolded = [];
+  window.addEventListener("beforeprint", function () {
+    unfolded = Array.prototype.filter.call(document.querySelectorAll("main details:not([open])"), function (fold) {
+      return !fold.closest(".hb-toc, .al-row");
+    });
+    unfolded.forEach(function (fold) { fold.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    unfolded.forEach(function (fold) { fold.open = false; });
+    unfolded = [];
+  });
 })();

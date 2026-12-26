@@ -196,9 +196,8 @@
     function showStart() {
       var p = A.progress.get(GAME_KEY);
       shell.prompt.show({
-        kicker: "Synapse Snake",
-        title: p.plays ? "Link the sparks again" : "Link the sparks. Grow the pathway.",
-        text: "Steer with the arrow keys or a swipe. Every spark makes you longer; every field is a little faster. Don't cross your own line.",
+        title: p.plays ? "Link the sparks again" : "Link the sparks, grow the pathway",
+        text: "Steer with the arrow keys or a swipe. Every spark makes you longer, and every field is a little faster. Don’t cross your own line.",
         actions: [{ label: "Start", primary: true, onClick: start }],
         board: p.plays ? function (m) { A.renderLeaderboard(m, GAME_KEY, {}); } : null
       });
@@ -217,14 +216,14 @@
       state = "running";
       shell.prompt.hide();
       wake.acquire();
-      shell.setHelp("Arrows or WASD steer · swipe on the field · Space pauses · M mutes · Esc closes");
+      shell.setHelp("Arrows or WASD steer, or swipe on the field. Space pauses. M mutes. Esc closes.");
       A.announce("Go. Field one, Crib.");
     }
     function pause() {
       if (state !== "running") return;
       state = "paused";
       wake.release();
-      shell.prompt.show({ kicker: "Paused", title: CHAPTERS[story.index()].name, text: "Score " + score + " · " + snake.length + " segments long.",
+      shell.prompt.show({ title: "Paused", note: CHAPTERS[story.index()].name, text: "Score " + score + ", " + snake.length + " segments long.",
         actions: [{ label: "Resume", primary: true, onClick: resume }, { label: "Quit", onClick: function () { A.closeGame(); } }], compact: true });
     }
     function resume() {
@@ -251,7 +250,7 @@
       syncHud();
       var ch = CHAPTERS[story.index()];
       shell.prompt.show({
-        kicker: "The pathway tangled",
+        note: "The pathway tangled",
         title: placed ? "A new best: " + score : "Score " + score,
         text: "You reached " + ch.name + " with " + sparksEaten + " sparks and a pathway " + snake.length + " segments long.",
         board: function (m) {
@@ -560,7 +559,7 @@
         ctx.save(); ctx.globalAlpha = a;
         var ty = 26 + (reduce ? 0 : (1 - Math.min(1, (1 - bn.frac) * 4)) * -10);
         draw.label(ctx, bn.name, W / 2, ty, { font: "display", size: 26, color: pal.ink, weight: 500 });
-        draw.label(ctx, bn.text, W / 2, ty + 22, { size: 11, color: pal.inkMuted, weight: 500 });
+        draw.label(ctx, bn.text, W / 2, ty + 22, { size: 13, fit: true, color: pal.inkSoft, weight: 500, maxWidth: W - 32 });
         ctx.restore();
       }
 
@@ -625,11 +624,11 @@
       var shell = A.makeShell({
         key: GAME_KEY,
         title: "Synapse Snake",
-        tagline: "Link the sparks. Grow the pathway.",
+        tagline: "Link the sparks, grow the pathway",
         label: "Synapse Snake game",
         canvas: { w: W, h: H, label: "Synapse Snake play field" },
         hud: [{ id: "score", label: "Score", value: 0 }, { id: "best", label: "Best", value: A.leaderboard.best(GAME_KEY) }, { id: "sparks", label: "Sparks", value: 0 }, { id: "field", label: "Field", value: "Crib" }],
-        help: "Arrows or WASD steer · swipe on the field · Space starts and pauses · M mutes · Esc closes",
+        help: "Arrows or WASD steer, or swipe on the field. Space starts and pauses. M mutes. Esc closes.",
         touch: [
           { id: "left", label: "◀", aria: "Turn left", tap: true },
           { id: "up", label: "▲", aria: "Turn up", tap: true },

@@ -107,7 +107,10 @@ def paint(name, world, hill, people):
     elif name == 'cat':
         import figures
         figures.cat(ROOT).save(world / 'cat.webp', quality=80, method=6)
-        figures.cat_watching(ROOT).save(hill / 'cat-watching.webp', quality=78, method=6, alpha_quality=80)
+        im = figures.cat_watching(ROOT)
+        im.save(hill / 'cat-watching.webp', quality=78, method=6, alpha_quality=80)
+        # The same three at the size of a row on the class list.
+        figures.scaled(im, 330, round(im.height * 330 / im.width)).save(hill / 'family.webp', quality=80, method=6, alpha_quality=80)
     elif name == 'park':
         from park import park
         im = park(ROOT)

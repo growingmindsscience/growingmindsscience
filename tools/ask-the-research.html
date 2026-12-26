@@ -7,15 +7,19 @@
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
   /* Art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)})})(document,document.documentElement)</script>
   <title>Ask the research about child development | From Little Onward</title>
-  <meta name="description" content="Ask a question about your child's development and get an answer written by AI from published research. 5 free questions a day, no account needed." />
+  <meta name="description" content="Ask a question about your child’s development and get an answer written by AI from published research. 5 free questions a day, no account needed." />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />
 
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="From Little Onward" />
   <meta property="og:url" content="https://www.fromlittleonward.com/tools/ask-the-research" />
   <meta property="og:title" content="Ask the research" />
-  <meta property="og:description" content="Ask a question about your child's development and get an answer written by AI from published research. 5 free questions a day, no account needed." />
+  <meta property="og:description" content="Ask a question about your child’s development and get an answer written by AI from published research. 5 free questions a day, no account needed." />
   <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/site-brand.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Every parent deserves to understand child development. A toddler points at a cat while a parent looks on." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/og/site-brand.jpg" />
 
@@ -27,9 +31,9 @@
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
-  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=469ee02ae6" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
+  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=2937c4316e" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=49f829303c" />
 
   <style>
     /* ── Tokens: the page's own names, the field guide's values (tokens-field-guide.css) ── */
@@ -204,10 +208,10 @@
       display: inline-flex; align-items: center; min-height: 44px;
       padding: .5rem .95rem; border-radius: var(--radius);
       background: var(--surface); border: 1px solid var(--line);
-      font-size: .9375rem; font-weight: 600; line-height: 1.25; color: var(--ink-soft);
+      font-size: .9375rem; line-height: 1.25; color: var(--ink);
       transition: background-color .15s, border-color .15s, color .15s;
     }
-    .topic-tab:hover { border-color: var(--teal); color: var(--teal); }
+    .topic-tab:hover { border-color: var(--teal); }
     /* Ages: three equal choices. Topics: fold behind one button. */
     .chat-welcome .topic-tabs--ages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 560px; margin-bottom: .25rem; }
     .chat-welcome .topic-tabs--ages .topic-tab { justify-content: center; text-align: center; }
@@ -220,11 +224,9 @@
     }
     .topic-toggle:hover { text-decoration-thickness: 2px; }
 
-    .topic-tab__sub { display: block; font-size: .8125rem; font-weight: 500; opacity: .8; }
+    .topic-tab__sub { display: block; font-size: .875rem; font-weight: 400; }
     .topic-tabs--ages .topic-tab { flex-direction: column; line-height: 1.2; }
-    .topic-tab[aria-selected="true"] {
-      background: var(--teal); border-color: var(--teal); color: var(--btn-primary-ink);
-    }
+    .topic-sheet .topic-tab { gap: .375rem; }
 
     .topic-cards {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem;
@@ -397,7 +399,7 @@
       display: flex; align-items: flex-end; gap: .75rem;
       background: var(--surface); border: 1px solid var(--line);
       border-radius: var(--radius-lg); padding: .5rem .5rem .5rem .875rem;
-      transition: border-color .2s, box-shadow .2s;
+      transition: border-color .2s, box-shadow .2s; cursor: text;
     }
     /* The textarea keeps a transparent outline (it shows in forced-colors
        mode); the visible ring is the frame turning a 2px teal edge, 7:1
@@ -475,7 +477,8 @@
       transition: border-color .2s, background-color .2s;
     }
     .access-input::placeholder { color: var(--ink-muted); opacity: 1; }
-    .access-input:focus-visible { border-color: var(--teal); outline-color: var(--teal); background: var(--surface); }
+    .access-input:focus-visible { border-color: var(--teal); outline-color: var(--teal); border-radius: var(--radius); background: var(--surface); }
+    .access-panel h3:focus { outline: none; }
     .access-btn {
       min-height: 44px;
       background: var(--teal); color: var(--btn-primary-ink); border: none;
@@ -491,7 +494,7 @@
 
     /* ── Plans strip (gentle pointer to /pricing) ──── */
     .plans-strip {
-      border-top: 1px solid var(--line); background: var(--ground);
+      background: var(--ground);
       padding: 2.5rem 0 3.5rem;
     }
     .plans-strip__card {
@@ -509,32 +512,26 @@
     .plans-strip__cta { display: flex; gap: .625rem; flex-shrink: 0; flex-wrap: wrap; }
 
     /* ── Responsive ────────────────────────────────── */
-    @media (max-width: 350px) {
-      .chat-welcome .topic-tabs--ages { grid-template-columns: repeat(3, auto); }
-    }
     @media (max-width: 640px) {
       .topic-cards { grid-template-columns: 1fr; }
       .topic-sheet { max-height: 88vh; padding: 1rem 1.125rem 1.75rem; }
       .topic-sheet__bar { top: -1rem; }
-      .plans-strip { padding: 2rem 0 2.5rem; }
+      .plans-strip { padding: 1rem 0 2.5rem; }
       .plans-strip__card { flex-direction: column; align-items: flex-start; text-align: left; padding: 1.5rem 1.25rem; gap: 1.25rem; }
       .plans-strip__text { flex: none; }
       .topic-browser__hint { font-size: 1.25rem; }
-      .chat-welcome .topic-tabs--ages { gap: .375rem; }
-      .chat-welcome .topic-tabs--ages .topic-tab { padding: .5rem .375rem; }
+      .chat-welcome .topic-tabs--ages { display: flex; flex-wrap: wrap; gap: .375rem; }
+      .chat-welcome .topic-tabs--ages .topic-tab { flex: 1 1 0; min-width: min-content; padding: .5rem .375rem; }
       /* The question box is the one strong thing on the screen; everything under it is quieter. */
       .chat-input-box { border: 2px solid var(--teal); padding: .625rem .625rem .625rem 1rem; }
       .chat-textarea { font-size: 1.0625rem; }
       .chat-send:disabled { background: var(--teal-wash); color: var(--teal); }
-      .topic-tab[aria-selected="true"] { background: var(--teal-wash); border-color: var(--teal); color: var(--ink); }
-      .topic-tab:not([aria-selected="true"]) { font-weight: 400; }
-      .topic-tab__sub { font-size: .875rem; font-weight: 400; opacity: 1; }
       .chat-about summary, .access-code-toggle { color: var(--ink); }
       .topic-toggle, .topic-more { font-weight: 400; font-size: 1rem; }
       .topic-cards { gap: 0; border-top: 1px solid var(--line); }
       :root body.fg .topic-cards .topic-card { min-height: 52px; padding: .875rem 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; font-size: 1rem; }
       .topic-card__arrow { opacity: 1; }
-      .plans-strip__card { padding: 0; border: 0; background: none; }
+      .plans-strip__card { padding: 2rem 0 0; border-width: 1px 0 0; border-radius: 0; background: none; }
       .plans-strip__cta, .plans-strip__cta .btn { width: 100%; }
       .plans-strip__cta .btn--teal { background: none; border-color: var(--teal); color: var(--ink); }
     }
@@ -577,9 +574,9 @@
       .topic-card:active, .topic-card:hover .topic-card__arrow { transform: none; }
     }
   </style>
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=db2663fb02" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=2756efd5a0" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=177cd4f417" />
 </head>
 <body class="fg fg--page gm-ai">
 
@@ -600,13 +597,13 @@
           <li><a class="nav__link" href="/classes/">Classes</a></li>
           <li class="nav__item">
             <details class="nav__details">
-              <summary class="nav__link nav__summary">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+              <summary class="nav__link nav__summary is-current">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
                 <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/ask-the-research" aria-current="page"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
                   <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
                   <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication Snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
                   <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A free ten-minute counting check-in.</span></a></li>
                   <li><a class="nav__submenu-link" href="/explore/"><span class="nav__submenu-title">Explore by age</span><span class="nav__submenu-desc">Guides, tools and articles for each age, birth to five.</span></a></li>
                   <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Developmental science in plain language.</span></a></li>
@@ -700,9 +697,9 @@
               <p>Answers are written by Claude, an AI model from Anthropic, using a curated library of developmental research and From Little Onward class material. To write each answer, your question and the recent part of this conversation are sent to our server and on to Anthropic. We don&rsquo;t save your conversation: it stays in this browser tab and clears when you start over or leave the page. Please leave out names and other details that could identify your child. It can&rsquo;t assess a specific child: if you&rsquo;re worried about your child&rsquo;s development, talk to your pediatrician or contact your state&rsquo;s early intervention program.</p>
             </details>
           <div class="chat-meta__unlock" id="unlockLinks">
-            <button class="access-code-toggle" type="button" id="accessCodeToggle" aria-expanded="false" aria-controls="accessPanel subscriberPanel">Have a class code?</button>
-            <!-- One entry opens both the class code and the subscriber email forms.
-                 AI Pro is no longer sold and never had subscribers; its own toggle stays wired but hidden. -->
+            <button class="access-code-toggle" type="button" id="accessCodeToggle" aria-expanded="false" aria-controls="accessPanel">Already have the class?</button>
+            <!-- AI Pro is no longer sold and never had subscribers. Its toggle stays wired but hidden, and its
+                 form opens only on the way back from a checkout (?subscribed=1). -->
             <button class="access-code-toggle" type="button" id="subscriberLoginToggle" aria-expanded="false" aria-controls="subscriberPanel" hidden>Existing AI&nbsp;Pro subscriber?</button>
           </div>
         </div>
@@ -710,10 +707,10 @@
 
       <!-- Access code panel -->
       <div class="access-panel" id="accessPanel" role="region" aria-labelledby="accessPanelTitle" hidden>
-        <h3 id="accessPanelTitle">Enter your class access code</h3>
-        <p>Ask the research, the AI tool, is included with your class, with a fair-use limit of 50 questions a day. Your access code is in your class confirmation email.</p>
+        <h3 id="accessPanelTitle" tabindex="-1">Already have the class?</h3>
+        <p>Ask the research comes with the toddler class and with either bundle, with a fair-use limit of 50 questions a day. If you have one of those, <a href="/nsc/class-login">sign in</a> and it&rsquo;s on. You don&rsquo;t need a code. If you were sent one, enter it here.</p>
         <div class="access-panel__row">
-          <input class="access-input" type="password" id="accessCodeInput" placeholder="Your access code" autocomplete="off" aria-label="Access code" />
+          <input class="access-input" type="text" id="accessCodeInput" placeholder="Your access code" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Access code" />
           <button class="access-btn" type="button" id="accessCodeSubmit">Use code</button>
         </div>
         <p class="access-status" id="accessStatus" aria-live="polite"></p>
@@ -803,7 +800,7 @@
             <li><a href="/tools/ask-the-research">Ask the research</a></li>
             <li><a href="/milestones">Milestone tracker</a></li>
             <li><a href="/claims/">Claims library</a></li>
-            <li><a href="/tools/communication-snapshot">Communication Snapshot</a></li>
+            <li><a href="/tools/communication-snapshot">Communication snapshot</a></li>
             <li><a href="/nsc">Tallykin, for counting</a></li>
             <li><a href="/tools/">All tools and guides</a></li>
           </ul>
@@ -830,7 +827,7 @@
     <div class="night" aria-hidden="true"><i class="night__window"></i></div>
     <div class="container site-footer__close">
       <div class="footer-bottom">
-        <p>&copy; <span data-year>2026</span> From Little Onward</p><!-- TODO legal: confirm entity name and structure with attorney -->
+        <p>&copy; <span data-year>2026</span> From Little Onward</p>
         <p class="footer-legal"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of use</a> <a href="/terms-of-sale/">Terms of sale</a></p>
         <p>Educational content only. Not medical or psychological advice.</p>
       </div>
@@ -838,7 +835,7 @@
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=353be381d1"></script>
+  <script src="/assets/js/chrome.js?v=dadfb5a63b"></script>
 
   <script>
   (function () {
@@ -854,9 +851,9 @@
         questions: [
           "Why does my baby cry so much in the evening?",
           "What is serve-and-return, and why does it matter for babies?",
-          "Can I 'spoil' a newborn by holding them too much?",
+          "Can I “spoil” a newborn by holding them too much?",
           "How does my baby build a sense of safety and trust?",
-          "What's typical for newborn and infant sleep?",
+          "What’s typical for newborn and infant sleep?",
           "When do babies start to remember people and routines?",
           "Why does my baby get upset when I leave the room?",
           "How does tummy time and movement help brain development?",
@@ -866,24 +863,24 @@
         id: 'toddlers', group: 'age', label: 'Toddlers', sub: '1–3 yr',
         questions: [
           "Why does my toddler have meltdowns at transitions?",
-          "What's happening in my toddler's brain when they say 'no' to everything?",
-          "Why does my toddler hit or bite, and what actually helps?",
+          "What’s happening in my toddler’s brain when they say “no” to everything?",
+          "Why does my toddler hit or bite, and what helps?",
           "How do I handle tantrums without giving in or yelling?",
-          "Why won't my toddler share, and is that normal?",
-          "Should I worry that my 2-year-old isn't talking much yet?",
-          "Why does my toddler want to do everything 'by myself'?",
+          "Why won’t my toddler share, and is that normal?",
+          "Should I worry that my 2-year-old isn’t talking much yet?",
+          "Why does my toddler want to do everything “by myself”?",
           "How do I handle the witching hour before dinner?",
         ],
       },
       {
         id: 'preschool', group: 'age', label: 'Preschoolers', sub: '3–5 yr',
         questions: [
-          "Why does my preschooler tell elaborate stories that aren't true?",
+          "Why does my preschooler tell elaborate stories that aren’t true?",
           "How do I support big emotions in a 4-year-old?",
           "What is executive function, and how does it develop?",
           "Why are mornings such a battle with my preschooler?",
           "My child is anxious about starting school. How can I help?",
-          "Why does my preschooler ask 'why?' about everything?",
+          "Why does my preschooler ask “why?” about everything?",
           "How do I handle defiance and back-talk at this age?",
           "Is imaginary play important, or just cute?",
         ],
@@ -891,12 +888,12 @@
       {
         id: 'feelings', label: 'Big feelings & behavior',
         questions: [
-          "What does co-regulation actually look like in practice?",
-          "What's the difference between a tantrum and a meltdown?",
+          "What does co-regulation look like in practice?",
+          "What’s the difference between a tantrum and a meltdown?",
           "How do I set a limit without the whole thing escalating?",
           "Why does my child fall apart the moment I pick them up?",
           "Why does my child have such big reactions to small things?",
-          "How do I help a child who hits when they're angry?",
+          "How do I help a child who hits when they’re angry?",
           "How do I stay calm when my child pushes my buttons?",
           "Is it okay to let my child see me upset?",
         ],
@@ -904,20 +901,20 @@
       {
         id: 'sleep', label: 'Sleep & routines',
         questions: [
-          "What's typical for a 2-year-old's sleep?",
+          "What’s typical for a 2-year-old’s sleep?",
           "Why does my child fight bedtime so hard?",
-          "My child keeps waking at night. What's going on developmentally?",
+          "My child keeps waking at night. What’s going on developmentally?",
           "How do daily routines help my child feel safe?",
           "How do I make transitions, like leaving the park, easier?",
           "Why did my good sleeper suddenly start waking again?",
-          "How much sleep does my child actually need by age?",
+          "How much sleep does my child need by age?",
         ],
       },
       {
         id: 'language', label: 'Talking & learning',
         questions: [
           "How does serve-and-return support language development?",
-          "How does play help my child's brain grow?",
+          "How does play help my child’s brain grow?",
           "What helps a young child learn to focus and pay attention?",
           "Does being bilingual confuse a young child?",
           "How can I support my late talker without pressure?",
@@ -931,7 +928,7 @@
           "How do I repair after a hard moment with my child?",
           "How do I help my child after I lose my temper?",
           "What is attachment, and how do I build a secure one?",
-          "Does my child need me to be a 'perfect' parent?",
+          "Does my child need me to be a “perfect” parent?",
           "How do I reconnect after a long day apart?",
           "Why does my child save their biggest feelings for me?",
         ],
@@ -939,8 +936,8 @@
       {
         id: 'typical', label: 'Is this typical?',
         questions: [
-          "What's typical, and when should I check with a professional?",
-          "Is my child's behavior normal for their age?",
+          "What’s typical, and when should I check with a professional?",
+          "Is my child’s behavior normal for their age?",
           "When does separation anxiety usually peak?",
           "How do I tell the difference between a phase and a real concern?",
           "What developmental red flags are worth paying attention to?",
@@ -1282,16 +1279,32 @@
       }
       return messagesEl.getBoundingClientRect().bottom <= visibleBottom() + 48;
     }
+    function headerBottom() {
+      const bar = document.querySelector('.site-header');
+      return Math.max(0, bar ? bar.getBoundingClientRect().bottom : 0);
+    }
     function followToBottom() {
       if (messagesScrollInside()) {
         messagesEl.scrollTop = messagesEl.scrollHeight;
         return;
       }
+      // Follow a long answer only until its question reaches the header. From there the parent reads at
+      // their own pace instead of having to scroll back up to the first line.
+      const asked = [...messagesEl.querySelectorAll('.msg--user')].pop();
+      const room = asked ? asked.getBoundingClientRect().top - headerBottom() - 12 : Infinity;
       const overflow = messagesEl.getBoundingClientRect().bottom - visibleBottom();
-      if (overflow > 0) window.scrollBy(0, overflow + 16);
+      if (overflow > 0 && room > 0) window.scrollBy(0, Math.min(overflow + 16, room));
     }
     function reveal(el) {
       el.scrollIntoView({ block: 'nearest', behavior: scrollBehavior() });
+    }
+    // The new question goes to the top of the window with its answer under it: always from the second one on,
+    // and for the first one when it was tapped from a starter lower on the page.
+    // 'nearest' would leave both behind the question box, which is pinned over the bottom of the screen.
+    function showQuestion(questionEl) {
+      if (messagesScrollInside()) { reveal(questionEl); return; }
+      const room = questionEl.getBoundingClientRect().top - headerBottom() - 12;
+      if (room < 0 || messagesEl.querySelectorAll('.msg--user').length > 1) window.scrollBy({ top: room, behavior: scrollBehavior() });
     }
 
     /* Announcements. The log is never marked aria-busy: NVDA and Chromium
@@ -1364,9 +1377,8 @@
 
       hideWelcome();
       const userMessage = addMessage('user', renderMarkdown(question));
-      reveal(userMessage.wrap);
       const thinkingEl = addThinkingIndicator();
-      reveal(thinkingEl);
+      showQuestion(userMessage.wrap);
       statusEl.textContent = 'Writing an answer';
 
       let answer = null;       // { wrap, bubble } once text arrives
@@ -1424,7 +1436,7 @@
                 thinkingEl.remove();
                 answer = addMessage('assistant', '');
                 answer.wrap.setAttribute('aria-hidden', 'true');   // read once, when finished
-                reveal(answer.wrap);   // bring the start of the new answer into view once
+                if (messagesScrollInside()) reveal(answer.wrap);   // the page itself is already in place
               }
               const follow = isAtBottom();
               fullText += chunk;
@@ -1491,11 +1503,14 @@
       setStreaming(false);
       autoResize();
       updateTierBadge();
-      if (!inputArea.hidden) inputEl.focus({ preventScroll: true });
+      // On a touch screen this would bring the keyboard up over the answer.
+      if (!inputArea.hidden && !matchMedia('(pointer: coarse)').matches) inputEl.focus({ preventScroll: true });
     }
 
     /* ── Input behavior ──────────────────────────────── */
     inputEl.addEventListener('input', autoResize);
+    // The whole frame is the question box: a tap beside the thin text line starts typing too.
+    inputEl.parentElement.addEventListener('click', (e) => { if (e.target === e.currentTarget) inputEl.focus(); });
 
     inputEl.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
@@ -1696,8 +1711,8 @@
       setStreaming(false);
       autoResize();
       updateTierBadge();
-      if (!inputArea.hidden) inputEl.focus({ preventScroll: true });
-      mainEl.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+      if (!inputArea.hidden && !matchMedia('(pointer: coarse)').matches) inputEl.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: scrollBehavior() });
     }
 
     document.getElementById('newChatBtn').addEventListener('click', resetConversation);
@@ -1711,8 +1726,9 @@
     accessToggle.addEventListener('click', () => {
       const open = accessPanel.hidden;
       setPanelOpen(accessPanel, accessToggle, open);
-      setPanelOpen(subPanel, subToggle, open);
-      if (open) codeInput.focus();
+      if (!open) setPanelOpen(subPanel, subToggle, false);
+      if (open) accessPanel.querySelector('h3').focus({ preventScroll: true });
+      if (open) accessPanel.scrollIntoView({ block: 'nearest', behavior: scrollBehavior() });
     });
 
     subToggle.addEventListener('click', () => {
@@ -1770,7 +1786,7 @@
       accessCode = code;
       session.set(ACCESS_CODE_KEY, code);
       codeInput.value = '';
-      setStatus(codeStatus, 'Access unlocked. Ask the research, the AI tool, is included with your class, with a fair-use limit of 50 questions a day.', 'success');
+      setStatus(codeStatus, 'That worked. You can ask up to 50 questions a day.', 'success');
       updateTierBadge();
       closePanelSoon();
     }

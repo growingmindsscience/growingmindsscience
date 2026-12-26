@@ -253,8 +253,7 @@
     function showStart() {
       var p = A.progress.get(GAME_KEY);
       shell.prompt.show({
-        kicker: "Serve and Return",
-        title: p.plays ? "Ready for another conversation?" : "The baby serves. You return.",
+        title: p.plays ? "Ready for another conversation?" : "The baby serves, you return",
         text: "Watch the pads light up, then press them in the same order. Each good return adds one more step. A missed cue is fine: the baby serves it again.",
         actions: [{ label: "Start", primary: true, onClick: start }],
         board: function (m) { modeBoard(m); if (p.plays) A.renderLeaderboard(m, GAME_KEY, {}); }
@@ -265,7 +264,7 @@
       resetWorld();
       shell.prompt.hide();
       wake.acquire();
-      shell.setHelp("Arrows, WASD or 1–4 press the pads · tap the pads · 5 Slow Down · 6 Second Look · Space pauses · M mutes · Esc closes");
+      shell.setHelp("Press the pads, or use the arrows, WASD or 1 to 4. 5 is Slow Down, 6 is Second Look. Space pauses. M mutes. Esc closes.");
       story.set(0);
       A.announce("Go. " + MODES[mode].label + ". Chapter one, First Coos.");
       if (mode === "duet") beginLead(LEAD_CHAPTER);
@@ -281,7 +280,7 @@
       serveIdx = -1; serveOn = false; serveTimer = lead; serveLead = lead; serveReplay = !!replay;
       inputIdx = 0;
       if (slowArmed) { slowArmed = false; slowNow = true; }
-      if (!replay) A.announce(mode === "duet" ? "The baby echoes and adds one." : "Baby's turn.");
+      if (!replay) A.announce(mode === "duet" ? "The baby echoes and adds one." : "Baby’s turn.");
       else A.announce("Second look. Listen again.");
     }
     function beginReturn() {
@@ -293,7 +292,7 @@
       if (!isActive(state)) return;
       pausedFrom = state; state = "paused";
       wake.release();
-      shell.prompt.show({ kicker: "Paused", title: CHAPTERS[story.index()].name, text: "The baby is happy to wait. Score " + score + " · round " + round + ".",
+      shell.prompt.show({ title: "Paused", note: CHAPTERS[story.index()].name, text: "The baby is happy to wait. Score " + score + ", round " + round + ".",
         actions: [{ label: "Resume", primary: true, onClick: resume }, { label: "Quit", onClick: function () { A.closeGame(); } }], compact: true });
       A.announce("Paused.");
     }
@@ -424,7 +423,7 @@
       syncHud();
       var ch = CHAPTERS[story.index()];
       shell.prompt.show({
-        kicker: "The conversation took a nap",
+        note: "The conversation took a nap",
         title: placed ? "A new best: " + score : "Score " + score,
         text: "You reached " + ch.name + " in " + MODES[mode].label + ", with a longest pattern of " + runStats.longest + (runStats.longest === 1 ? " step." : " steps."),
         board: function (m) {
@@ -808,7 +807,7 @@
 
     function tagFor(v) {
       if (v === "lead") return { text: "your serve", color: pal.ochre };
-      if (v === "serving") return { text: serveReplay ? "second look" : "baby's turn", color: pal.research };
+      if (v === "serving") return { text: serveReplay ? "second look" : "baby’s turn", color: pal.research };
       if (v === "returning") return { text: "your turn", color: pal.forest };
       if (v === "cheer") return { text: cheerText, color: pal.sageDeep };
       if (v === "oops") return { text: "try again", color: pal.clay };
@@ -823,7 +822,7 @@
       var x = W - 14 - tw, y = 415;
       draw.pill(ctx, x, y, tw, 22, { fill: pal.surface, stroke: pal.ink, lineWidth: 1.2, shadow: 2, shadowColor: pal.shadow });
       draw.circle(ctx, x + 12, y + 11, 4, { fill: tag.color, stroke: pal.ink, lineWidth: 1 });
-      draw.label(ctx, tag.text, x + 21, y + 11.5, { size: 12, color: pal.ink, align: "left", weight: 600 });
+      draw.label(ctx, tag.text, x + 21, y + 11.5, { size: 13, color: pal.ink, align: "left", weight: 600 });
       if (slowArmed || slowNow) {
         var sw = 84, sx = x - sw - 8;
         draw.pill(ctx, sx, y, sw, 22, { fill: pal.alpha(pal.research, 0.16), stroke: pal.research, lineWidth: 1.2 });
@@ -868,7 +867,7 @@
         ctx.save(); ctx.globalAlpha = a;
         var ty = 26 + (reduce ? 0 : (1 - Math.min(1, (1 - bn.frac) * 4)) * -10);
         draw.label(ctx, bn.name, W / 2, ty, { font: "display", size: 26, color: pal.ink, weight: 500 });
-        draw.label(ctx, bn.text, W / 2, ty + 22, { size: 11, color: pal.inkMuted, weight: 500 });
+        draw.label(ctx, bn.text, W / 2, ty + 22, { size: 13, fit: true, color: pal.inkSoft, weight: 500, maxWidth: W - 32 });
         ctx.restore();
       }
 
@@ -954,7 +953,7 @@
         label: "Serve and Return game",
         canvas: { w: W, h: H, label: "Serve and Return play field. Arrow keys, W A S D, or 1 to 4 press the pads, 5 Slow Down, 6 Second Look, Space pauses." },
         hud: [{ id: "score", label: "Score", value: 0 }, { id: "best", label: "Best", value: A.leaderboard.best(GAME_KEY) }, { id: "round", label: "Round", value: 1 }, { id: "mode", label: "Mode", value: "Classic" }],
-        help: "Arrows, WASD or 1–4 press the pads · tap the pads · 5 Slow Down · 6 Second Look · Space starts and pauses · M mutes · Esc closes",
+        help: "Press the pads, or use the arrows, WASD or 1 to 4. 5 is Slow Down, 6 is Second Look. Space starts and pauses. M mutes. Esc closes.",
         touch: [
           { id: "p0", label: PADS[0].glyph, aria: "Note pad", tap: true },
           { id: "p1", label: PADS[1].glyph, aria: "Heart pad", tap: true },

@@ -117,7 +117,7 @@ describe("email copy (N13: Point and Seek is never named as a rung)", () => {
   it("check-in reminder names no rung for a Point and Seek child", () => {
     const mail = checkinEmail({ nickname: "Mia" }, { completedAt: "2026-08-01T10:00:00Z", rung: null }, links);
     expect(mail.text).not.toMatch(KNOWER_WORDS);
-    expect(mail.subject).toBe("Mia's next check-in is ready");
+    expect(mail.subject).toBe("Mia’s next check-in is ready");
   });
 
   it("escapes parent-typed nicknames in HTML and uses no em dashes", () => {
@@ -132,6 +132,20 @@ describe("email copy (N13: Point and Seek is never named as a rung)", () => {
     expect(mail.html).toContain(escapeHtml("<b>Mia</b>"));
     for (const m of [mail, checkinEmail({ nickname: "Leo" }, { completedAt: "2026-08-01T10:00:00Z", rung: "one-knower" }, links)]) {
       expect(m.text).not.toContain("—");
+    }
+  });
+
+  it("says who is writing, what Tallykin is not, and how to stop", () => {
+    const kid = { nickname: "Mia" };
+    for (const m of [
+      weeklyEmail([{ ...kid, rung: null }], links),
+      checkinEmail(kid, { completedAt: "2026-08-01T10:00:00Z", rung: "one-knower" }, links),
+    ]) {
+      expect(m.html).toContain("This is an enrichment tool, not a medical or developmental screening.");
+      expect(m.html).toContain(">From Little Onward</a>");
+      expect(m.html).toContain(`href="${links.unsubUrl}"`);
+      // "check-in" never splits at the end of a line on a phone.
+      expect(m.html.replace(/<span style="white-space:nowrap">[^<]*<\/span>/g, "")).not.toContain("check-in");
     }
   });
 

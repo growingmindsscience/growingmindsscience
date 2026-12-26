@@ -5,8 +5,11 @@ import { getPromptsDeck } from "@/lib/content.server";
 import { ageBand } from "@/lib/age";
 import { personalizePrompts } from "@/lib/routing";
 import { PrintButton } from "@/components/print-button";
+import { curly } from "@/lib/curly";
 
 /** Number-talk cards for the child's current band, personalized and cut-ready. */
+export const metadata = { title: "Number-talk cards | Tallykin" };
+
 export default async function PromptsSheet({
   params,
 }: {
@@ -28,9 +31,9 @@ export default async function PromptsSheet({
   const prompts = personalizePrompts((deck.bands[band] ?? []).slice(0, 24), child.nickname);
 
   return (
-    <main className="min-h-screen bg-white p-8 text-ink-deep">
+    <main className="light-only min-h-screen bg-white px-4 py-8 text-ink-deep sm:px-8">
       <div className="mx-auto max-w-3xl">
-        <div className="mb-6 flex items-center justify-between print:hidden">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
           <h1 className="text-2xl">Number-talk cards</h1>
           <PrintButton />
         </div>
@@ -38,13 +41,13 @@ export default async function PromptsSheet({
           Cut these out and drop them by the table, the tub, the door. One a day
           is plenty.
         </p>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 max-[18rem]:grid-cols-1 sm:grid-cols-3 print:gap-2">
           {prompts.map((p, i) => (
             <div
               key={i}
-              className="flex min-h-24 items-center rounded-xl border border-dashed border-[#1E5F62] p-3 text-sm"
+              className="flex min-h-24 items-center rounded-xl border border-dashed border-teal p-3 text-sm print:min-h-0 print:break-inside-avoid print:py-1.5"
             >
-              {p}
+              {curly(p)}
             </div>
           ))}
         </div>

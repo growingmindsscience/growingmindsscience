@@ -5,6 +5,10 @@
 (function () {
   'use strict';
 
+  // The phone browser's own bar takes the page's color (chrome.js does this on every other page).
+  var bar = document.querySelector('meta[name="theme-color"]');
+  if (bar) bar.setAttribute('content', getComputedStyle(document.body).backgroundColor);
+
   var DATA = JSON.parse(document.getElementById('router-data').textContent);
   var NOTES = {};
   try { NOTES = JSON.parse(document.getElementById('router-notes').textContent) || {}; } catch (_) {}
@@ -36,7 +40,7 @@
   }
 
   // Where the full guide is. A baby under 12 months gets the first-year guide
-  // instead of the toddler one (sleep); crying points to the first-year class.
+  // instead of the toddler one (sleep); crying points to the baby class.
   function onward(s) {
     var n = note(s);
     if (n.full) return { href: n.full.href, text: smart(n.full.text) };

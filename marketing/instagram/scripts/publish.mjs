@@ -249,7 +249,7 @@ const landingText = (s) => String(s || "")
 // The first real source: spec.sources, else the sources slide's first line, else spec.source.
 const sourceOf = (spec) => (spec.sources || (spec.slides?.find((s) => s.type === "sources") || {}).sources || [])[0] || spec.source || "";
 // Each row leads with the hook the visitor saw on Instagram (a Newsreader row name, linked over
-// the whole row), then the page it points to, then kind, ages and date, then the source in
+// the whole row), then the page it points to, then kind and date, then the source in
 // research blue. Styles: .pg-from-instagram in assets/css/pages.css (rows: hubs.css .row--link).
 function rewriteLanding(calendar) {
   if (!existsSync(LANDING)) { console.warn("publish: from-instagram.html missing; skipped the landing page"); return; }
@@ -258,8 +258,7 @@ function rewriteLanding(calendar) {
     const spec = readJson(join(IG, "posts", p.id, "spec.json"));
     const when = new Date(p.published_at).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "America/New_York" });
     const kind = (spec.link.label || "").replace(/,?\s*link in bio\s*$/i, "").trim();
-    const age = spec.age || p.age;
-    const about = [kind, age && `ages ${age}`].filter(Boolean).join(", ");
+    const about = kind; // no ages here: a post's age range can be wider than its page's, and the page gives its own
     const meta = landingText(`${about ? `${about.charAt(0).toUpperCase()}${about.slice(1)}. ` : ""}Posted ${when}.`);
     const src = sourceOf(spec);
     return `        <li class="row row--link fi-item">

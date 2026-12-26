@@ -27,7 +27,7 @@ export function AgeCard({
   return (
     <Card className={className ?? "bg-rung-glow/40"}>
       {title && (
-        <h2 className="mb-2 text-[0.9375rem] font-semibold text-amber-deep">
+        <h2 className="mb-2 text-xl text-ink-deep">
           {title}
         </h2>
       )}
@@ -42,13 +42,14 @@ export function AgeCard({
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
             <a
               href={sitePath(CHECKUP_LINKS.prepPath)}
-              className="inline-flex min-h-11 items-center text-sm font-semibold text-teal underline underline-offset-2"
+              className="inline-flex min-h-11 items-center text-sm underline"
             >
               Get ready for that conversation
             </a>
             <a
               href={CHECKUP_LINKS.cdcConcerned}
-              className="inline-flex min-h-11 items-center text-xs text-research underline underline-offset-2"
+              className="inline-flex min-h-11 items-center text-xs text-research underline"
+              target="_blank"
               rel="noopener"
             >
               Source: CDC, Learn the Signs. Act Early.

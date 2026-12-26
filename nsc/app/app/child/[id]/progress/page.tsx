@@ -28,6 +28,8 @@ const GIVES: Record<string, string> = {
   CP: "any",
 };
 
+export const metadata = { title: "Progress | Tallykin" };
+
 export default async function ProgressPage({
   params,
 }: {
@@ -132,14 +134,14 @@ export default async function ProgressPage({
       <header>
         <Link
           href={`/app/child/${id}/plan`}
-          className="inline-flex min-h-11 items-center text-sm text-ink-muted underline"
+          className="inline-flex min-h-11 items-center text-sm underline"
         >
           ← This week
         </Link>
-        <h1 className="mt-1 text-2xl text-ink-deep">
+        <h1 className="mt-1 text-3xl text-ink-deep sm:text-4xl">
           {child.nickname}&rsquo;s climb
         </h1>
-        <p className="text-sm text-ink-muted">{formatAge(months)}</p>
+        <p className="mt-1 text-ink-soft">{formatAge(months)}</p>
       </header>
 
       {latestGiveN?.placement && (
@@ -168,14 +170,14 @@ export default async function ProgressPage({
               <p className="mt-3 text-xs leading-relaxed text-ink-muted">
                 {NORMS_NOTE}{" "}
                 <Link href="/evidence#for-their-age" className="text-research underline">
-                  The evidence →
+                  The evidence
                 </Link>
               </p>
             }
           />
         ) : (
-          <Card className="bg-rung-glow/40">
-            <h2 className="font-semibold text-ink-deep">
+          <Card className="bg-tint">
+            <h2 className="text-xl text-ink-deep">
               Where does this sit for {child.nickname}&rsquo;s age?
             </h2>
             <p className="mt-1 text-sm text-ink">
@@ -185,24 +187,24 @@ export default async function ProgressPage({
             </p>
             <Link
               href="/app/upgrade"
-              className="mt-2 inline-flex min-h-11 items-center font-semibold text-teal underline"
+              className="mt-2 inline-flex min-h-11 items-center underline"
             >
-              Unlock the full plan →
+              Unlock the full plan
             </Link>
           </Card>
         ))}
 
-      <section className="grid grid-cols-2 gap-4">
+      <section className="grid grid-cols-2 gap-4 max-[18rem]:grid-cols-1">
         <Card className="text-center">
-          <p className="text-3xl font-bold text-teal">{history?.length ?? 0}</p>
+          <p className="font-display text-3xl text-ink-deep">{history?.length ?? 0}</p>
           <p className="text-sm text-ink-muted">check-ins</p>
         </Card>
         <Card className="text-center">
-          <p className="text-3xl font-bold text-teal">{plays?.length ?? 0}</p>
+          <p className="font-display text-3xl text-ink-deep">{plays?.length ?? 0}</p>
           <p className="text-sm text-ink-muted">games played</p>
         </Card>
         <Card className="text-center">
-          <p className="text-3xl font-bold text-teal">
+          <p className="font-display text-3xl text-ink-deep">
             {latestGiveN?.placement ? GIVES[latestGiveN.placement] ?? "—" : "—"}
           </p>
           <p className="text-sm text-ink-muted">
@@ -212,7 +214,7 @@ export default async function ProgressPage({
         <Card className="text-center">
           {/* "0 of 6" would read as a failing score to a brand-new family —
               the rhythm stat only appears once there's a rhythm to show. */}
-          <p className="text-3xl font-bold text-teal">
+          <p className="font-display text-3xl text-ink-deep">
             {(plays?.length ?? 0) > 0 ? `${weeksPlayed} of 6` : "—"}
           </p>
           <p className="text-sm text-ink-muted">recent weeks with play</p>
@@ -220,15 +222,12 @@ export default async function ProgressPage({
       </section>
 
       {favorite && (
-        <Card className="bg-rung-glow/30">
-          <h2 className="text-[0.9375rem] font-semibold text-amber-deep">
-            Most loved game
-          </h2>
-          <p className="mt-1 text-lg font-semibold text-ink-deep">
+        <Card className="bg-tint">
+          <h2 className="text-xl text-ink-deep">
             {favorite.title}
-          </p>
-          <p className="text-sm text-ink-muted">
-            Marked &ldquo;loved it&rdquo; {favorite.count}{" "}
+          </h2>
+          <p className="mt-1 text-sm text-ink-muted">
+            Your most loved game, marked &ldquo;loved it&rdquo; {favorite.count}{" "}
             {favorite.count === 1 ? "time" : "times"}. A game they love is
             worth three they tolerate.
           </p>
@@ -236,7 +235,7 @@ export default async function ProgressPage({
       )}
 
       <section className="flex flex-col gap-2">
-        <h2 className="text-[0.9375rem] font-semibold text-amber-deep">
+        <h2 className="text-2xl text-ink-deep">
           Check-in history
         </h2>
         {giveNHistory.length > 1 && first?.completed_at && (
@@ -255,28 +254,28 @@ export default async function ProgressPage({
               : null;
           return (
             <Card key={i}>
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-medium text-ink">
+              <div className="flex items-center justify-between gap-3 max-[18rem]:flex-wrap">
+                <span className="min-w-0 font-medium text-ink">
                   {rungRead
                     ? RUNG_LABEL(h.placement as string, h.near_cp ?? false)
                     : "Point and Seek played"}
                   {delta != null && delta > 0 && (
-                    <span className="ml-2 rounded-sm bg-rung-glow px-2 py-0.5 text-xs font-semibold text-teal">
+                    <span className="ml-2 inline-block rounded-sm bg-rung-glow px-2 py-0.5 text-xs text-ink-deep">
                       ↑ climbed
                     </span>
                   )}
                   {delta === 0 && (
-                    <span className="ml-2 rounded-sm bg-sea-glass/60 px-2 py-0.5 text-xs font-semibold text-ink-muted">
+                    <span className="ml-2 inline-block rounded-sm bg-tint px-2 py-0.5 text-xs text-ink-soft">
                       steady: rungs take months
                     </span>
                   )}
                   {delta != null && delta < 0 && (
-                    <span className="ml-2 rounded-sm bg-sea-glass/60 px-2 py-0.5 text-xs font-semibold text-ink-muted">
+                    <span className="ml-2 inline-block rounded-sm bg-tint px-2 py-0.5 text-xs text-ink-soft">
                       a wiggly read (it happens)
                     </span>
                   )}
                 </span>
-                <span className="text-sm text-ink-muted">
+                <span className="shrink-0 text-sm text-ink-muted">
                   {h.completed_at
                     ? shortDate(new Date(h.completed_at))
                     : ""}
@@ -291,7 +290,7 @@ export default async function ProgressPage({
       </section>
 
       {latest?.completed_at && (
-        <Card className="bg-sea-glass/30">
+        <Card className="bg-tint">
           {(() => {
             const checkin = nextCheckin(
               latest.completed_at,
@@ -309,9 +308,9 @@ export default async function ProgressPage({
                 </p>
                 <Link
                   href={`/app/child/${id}/prescreen`}
-                  className="inline-flex min-h-11 items-center font-semibold text-teal underline"
+                  className="inline-flex min-h-11 items-center underline"
                 >
-                  Re-run the check-in →
+                  Re-run the check-in
                 </Link>
               </div>
             ) : (
@@ -328,7 +327,7 @@ export default async function ProgressPage({
                 <a
                   // A plain <a> gets no basePath from Next, so it's explicit.
                   href={`/nsc/app/child/${id}/checkin.ics`}
-                  className="inline-flex min-h-11 items-center text-sm font-semibold text-teal underline"
+                  className="inline-flex min-h-11 items-center text-sm underline"
                 >
                   Add to calendar
                 </a>

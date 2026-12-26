@@ -103,7 +103,7 @@
     { "id": "d2", "crowd_type": "distancing", "book_type": "animal", "age_band": "36-60",
       "prompt_text": "That dog is muddy, like when we saw the dog at the park.", "follow_up": "A statement works as well as a question. Pause after it; children answer statements too." },
     { "id": "d3", "crowd_type": "distancing", "book_type": "bedtime", "age_band": "24-36",
-      "prompt_text": "The bear brushes his teeth, just like you do at your house.", "follow_up": "Then ask what comes next in THEIR bedtime. Comparing routines is sequencing practice in disguise." },
+      "prompt_text": "The bear brushes his teeth, just like you do at your house.", "follow_up": "Then ask what comes next in their own bedtime. Comparing routines is sequencing practice in disguise." },
     { "id": "d4", "crowd_type": "distancing", "book_type": "any", "age_band": "36-60",
       "prompt_text": "Have you ever felt as mad as she looks right there?", "follow_up": "Feeling bridges invite a real story. Share one of your own mad moments back; reciprocity keeps it safe." },
     { "id": "d5", "crowd_type": "distancing", "book_type": "vehicle", "age_band": "36-60",

@@ -40,7 +40,7 @@ const title = (it) => (it.type !== "claim" ? txt(it.title) : `“${txt(claimOf(i
 const gradeClass = (s) => (s === "contradicted" ? "ex-grade--contra" : s === "strong" || s === "moderate" ? "ex-grade--solid" : "ex-grade--thin");
 const ORDER = ["lens", "tool", "guide", "article", "claim", "class"];
 const sorted = (items) => [...items].sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type));
-// A noindex page is not launched (today the Milestone Navigator, held for attorney review,
+// A noindex page is not launched (today the milestone navigator, held for attorney review,
 // keel/DECISIONS.md D3), so Explore leaves it off; it returns by itself when its noindex is removed.
 function launched(href) {
   if (!href.startsWith("/") || href.includes("#")) return true;
@@ -55,12 +55,13 @@ const I = (n) => " ".repeat(n);
 const href = (s) => `/explore/${s.slug}`;
 const RIGHT_NOW = "/tools/right-now";
 
-// A graded claim carries its grade and verdict under the claim, both verbatim from the claims
-// artifact, so the row teaches before it is opened.
+// A graded claim carries its grade and verdict under the claim, both in the claims artifact's own
+// words, so the row teaches before it is opened. The label sits with the grade, as in the topic index.
 function verdict(it) {
   if (it.type !== "claim") return "";
   const c = claimOf(it);
-  return `<p class="ex-verdict"><span class="ex-grade ${gradeClass(c.grade_strength)}">${txt(claimsArtifact.strength_labels[c.grade_strength])}.</span> ${txt(c.verdict_label)}</p>`;
+  const label = claimsArtifact.strength_labels[c.grade_strength];
+  return `<p class="ex-verdict">${txt(d.types[it.type])}: <span class="ex-grade ${gradeClass(c.grade_strength)}">${txt(label.charAt(0).toLowerCase() + label.slice(1))}.</span> ${txt(c.verdict_label)}</p>`;
 }
 // The compact form, for the topic index: the grade stays beside the type, the verdict sentence
 // waits on the claim's own page.
@@ -77,7 +78,7 @@ function links(items, pad) {
 }
 function list(items, pad) {
   return `${I(pad)}<ul class="ex-list">\n` + sorted(items).map((it) =>
-    `${I(pad + 2)}<li><a href="${esc(it.href)}">${title(it)}</a><span class="ex-type">${txt(d.types[it.type])}</span>${verdict(it)}</li>`
+    `${I(pad + 2)}<li><a href="${esc(it.href)}">${title(it)}</a>${verdict(it) || `<span class="ex-type">${txt(d.types[it.type])}</span>`}</li>`
   ).join("\n") + `\n${I(pad)}</ul>`;
 }
 
@@ -183,7 +184,8 @@ ${rows}
 // their questions, and one of its Observe labels on the plate. Keep them in step with that page.
 const LENS = {
   meta: "For 18 months to 4 years",
-  lead: "Go through one hard moment step by step: what you see, what may be developing, what you could do, and what to notice next time.",
+  // The part in the span shows only where the four steps under it don't (phones).
+  lead: `Go through one hard moment step by step<span class="ex-lens__also">: what you see, what may be developing, what you could do, and what to notice next time</span>.`,
   steps: [
     ["Observe", "What are we actually seeing?"],
     ["Understand", "What might be developing beneath the surface?"],
@@ -210,7 +212,7 @@ function lensDoor(lens) {
             <ol class="ex-lens__steps">
 ${steps}
             </ol>
-            <div class="hb-actions"><a class="hb-btn" href="${esc(lens.href)}">Open the Lens</a></div>
+            <div class="hb-actions"><a class="hb-btn" href="${esc(lens.href)}">Walk through this moment</a></div>
           </div>
         </div>
       </div>

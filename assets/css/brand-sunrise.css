@@ -52,7 +52,7 @@ body{font-synthesis-weight:none}
 
 /* Buttons and one-line choices are round, like the homepage. Taller choices get soft corners. */
 :root body :is(.btn,.hb-btn),:root body .site-header .nav .btn,:root body .site-header .btn.btn--primary{font-weight:700}
-:root body :is(.btn,.hb-btn,.act:not(.act--say),.chip,.cs-chip,.nv-chip,.al-chip,.rp-chip,.gms-action,.gms-chip,.gms-arcade-choice,.tab-btn,.lens__tab,.chat-tool-btn,.chat-send,.access-btn,.topic-sheet__close,.hb-crisis__line),:root body .site-header .nav .btn{border-radius:999px}
+:root body :is(.btn,.hb-btn,.act:not(.act--say),.chip,.cs-chip,.nv-chip,.al-chip,.rp-chip,.gms-action,.gms-chip,.gms-arcade-choice,.tab-btn,.lens__tab,.chat-tool-btn,.chat-send,.access-btn,.topic-sheet__close,.hb-crisis__line,.age-tabs button),:root body .site-header .nav .btn{border-radius:999px}
 :root body.fg :is(.act--say,.topic-tab,.topic-card,.scenario-btn,.decoder-btn,.pattern-btn,.stage-btn,.nv-domain,.nv-answer,.gms-topic){border-radius:14px}
 
 /* Header */

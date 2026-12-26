@@ -5,14 +5,14 @@ function cx(...parts: (string | false | null | undefined)[]) {
   return parts.filter(Boolean).join(" ");
 }
 
-export type ButtonVariant = "primary" | "peer" | "ghost" | "amber";
+export type ButtonVariant = "primary" | "peer" | "amber";
 export type ButtonSize = "md" | "sm";
 
-// Seminar buttons (DESIGN.md): 10px-radius rectangles, never pills, at least
-// 48px tall, Atkinson 600, with a 1.5px border so every variant is the same
-// size. The focus ring is the global amber-deep outline (globals.css). The
-// border color lives in each variant: two border-color utilities on one element
-// resolve by stylesheet order, not attribute order.
+// Buttons (DESIGN.md): at least 48px tall, DM Sans 600, with a 1.5px border so
+// every variant is the same size; globals.css rounds their ends. The focus ring
+// is the global outline there. The border color lives in each variant: two
+// border-color utilities on one element resolve by stylesheet order, not
+// attribute order.
 const BUTTON_BASE =
   "inline-flex items-center justify-center rounded-control border-[1.5px] font-body font-semibold leading-tight no-underline transition-[background-color,color,border-color,transform] duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50";
 
@@ -24,11 +24,9 @@ const BUTTON_SIZE: Record<ButtonSize, string> = {
 const BUTTON_VARIANT: Record<ButtonVariant, string> = {
   // The action on light grounds: teal fill, deepening to ink on hover.
   primary: "border-transparent bg-teal text-on-teal shadow-primary hover:-translate-y-0.5 hover:bg-teal-hover",
-  // One of several equals, like Enroll in a list of classes. On a phone it is outlined, so the
-  // filled button on the page stays the next step; from the sm breakpoint up it is the primary.
-  peer: "border-transparent bg-teal text-on-teal shadow-primary hover:-translate-y-0.5 hover:bg-teal-hover max-sm:border-teal max-sm:bg-transparent max-sm:text-ink-deep max-sm:hover:bg-tint",
-  // Quiet: a hairline border and ink text, for the second action.
-  ghost: "border-line bg-transparent text-ink-deep hover:border-teal hover:text-teal",
+  // One of several equals, like Enroll in a list of classes: outlined, so the filled button on the
+  // page stays the next step.
+  peer: "border-teal bg-transparent text-ink-deep hover:bg-tint",
   // Amber is a highlighter: a button fill only on an ink band (add `ink-band` to the band).
   amber: "border-transparent bg-amber text-ink-900 shadow-amber hover:-translate-y-0.5 hover:bg-amber-bright",
 };
@@ -84,7 +82,7 @@ export function Card({
   return (
     <div
       className={cx(
-        "rounded-card border border-line p-6 shadow-sm",
+        "rounded-card border border-line p-6 shadow-sm max-[18rem]:px-4",
         !hasBgOverride && "bg-surface",
         className,
       )}

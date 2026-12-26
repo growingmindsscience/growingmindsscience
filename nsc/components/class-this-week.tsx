@@ -1,8 +1,10 @@
 import { Fragment } from "react";
 import type { ClassCourseSlug } from "@/lib/classes";
+import { curly } from "@/lib/curly";
+import { helpLineParts } from "@/lib/help-lines";
 import { lessonJumpPoints, lessonParagraphId, thisWeekPlan } from "@/lib/class-this-week";
 
-const focusLink = "inline-flex min-h-11 items-center rounded-sm text-teal underline underline-offset-4 hover:text-teal-hover";
+const focusLink = "inline-flex min-h-11 items-center rounded-sm underline";
 
 /**
  * A small Watch / Read / Practice row that jumps within the page. Plain hash
@@ -14,7 +16,7 @@ export function ClassLessonNav({ courseSlug, lessonSlug, always = false }: { cou
   // `always` is for free previews, which have a video and a written lesson even without a Practice section.
   if (!hasPractice && !always) return null;
   return (
-    <nav aria-label="On this page" className="-mt-1 flex flex-wrap gap-x-5 text-sm font-semibold">
+    <nav aria-label="On this page" className="-mt-1 flex flex-wrap gap-x-5 text-sm">
       <a href="#watch" className={focusLink}>Watch</a>
       {hasPractice && <a href="#practice" className={focusLink}>Practice</a>}
       <a href="#read" className={focusLink}>Read</a>
@@ -27,7 +29,7 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
   return (
     <div className="grid gap-x-8 gap-y-3 border-t border-line-soft py-6 first:border-t-0 first:pt-0 sm:grid-cols-[8.5rem_minmax(0,1fr)]">
       <h3 id={id} className="text-xl leading-snug text-ink-deep">{title}</h3>
-      <div className="max-w-[60ch] text-ink">{children}</div>
+      <div className="max-w-[38rem] text-ink">{children}</div>
     </div>
   );
 }
@@ -56,18 +58,18 @@ export function ClassThisWeek({
       <h2 id="practice-heading" className="mb-6 text-2xl text-ink-deep">Practice</h2>
 
       <Part id="scenario-heading" title="Check your instinct">
-        <p className="text-ink-soft">{plan.scenario.setup}</p>
-        <p className="mt-3 font-semibold text-ink-deep">{plan.scenario.question}</p>
+        <p className="text-ink-soft">{curly(plan.scenario.setup)}</p>
+        <p className="mt-3 font-semibold text-ink-deep">{curly(plan.scenario.question)}</p>
         <div role="group" aria-labelledby="scenario-heading" className="mt-3 flex flex-col gap-2">
           {plan.scenario.choices.map((choice) => (
             <details name="lesson-scenario" key={choice.text} className="group rounded-card border border-line bg-surface">
               <summary className="flex min-h-11 cursor-pointer list-none items-start gap-3 rounded-card px-4 py-3 [&::-webkit-details-marker]:hidden">
-                <span aria-hidden="true" className="mt-[0.1em] shrink-0 text-teal group-open:rotate-90">▸</span>
-                <span>{choice.text}</span>
+                <span className="min-w-0 flex-1">{curly(choice.text)}</span>
+                <span aria-hidden="true" className="fold-mark mt-[0.35em]" />
               </summary>
               <p className="border-t border-line-soft px-4 py-3 text-ink">
-                <span className="font-semibold text-ink-deep">{choice.verdict} </span>
-                {choice.feedback}
+                <span className="font-semibold text-ink-deep">{curly(choice.verdict)} </span>
+                {curly(choice.feedback)}
               </p>
             </details>
           ))}
@@ -76,18 +78,18 @@ export function ClassThisWeek({
 
       <Part id="try-heading" title="Try this week">
         <p className="text-lg leading-snug text-ink-deep">
-          <span className="font-semibold">If</span> {plan.when}, <span className="font-semibold">then</span> {plan.then}
+          <span className="font-semibold">If</span> {curly(plan.when)}, <span className="font-semibold">then</span> {curly(plan.then)}
         </p>
         {plan.steps && (
           <ul className="mt-2 flex list-disc flex-col gap-1 pl-5">
-            {plan.steps.map((step) => <li key={step}>{step}</li>)}
+            {plan.steps.map((step) => <li key={step}>{curly(step)}</li>)}
           </ul>
         )}
         <p className="try-this mt-4 font-display text-lg italic text-ink-deep">
           <span className="font-body text-base not-italic text-ink-muted">Say </span>
-          &ldquo;{plan.say}&rdquo;
+          &ldquo;{curly(plan.say)}&rdquo;
         </p>
-        <p className="mt-3 text-ink-soft">{plan.reflection}</p>
+        <p className="mt-3 text-ink-soft">{curly(plan.reflection)}</p>
       </Part>
 
       {jumps.length >= 2 && (
@@ -95,7 +97,7 @@ export function ClassThisWeek({
           <ul aria-labelledby="jump-heading" className="flex flex-col">
             {jumps.map((jump) => (
               <li key={jump.index}>
-                <a href={`#${lessonParagraphId(jump.index)}`} className={focusLink}>{jump.label}</a>
+                <a href={`#${lessonParagraphId(jump.index)}`} className={focusLink}>{curly(jump.label)}</a>
               </li>
             ))}
           </ul>
@@ -126,16 +128,20 @@ export function ClassLessonText({
   return (
     <section id="read" aria-labelledby="read-heading" className="scroll-mt-6 border-t border-line pt-8">
       <h2 id="read-heading" className="text-2xl text-ink-deep">Read this lesson</h2>
-      <div className="mt-5 flex max-w-[62ch] flex-col gap-4 text-base leading-relaxed text-ink [text-wrap:pretty]">
+      <div className="mt-5 flex max-w-[40rem] flex-col gap-4 text-base leading-relaxed text-ink [text-wrap:pretty]">
         {paragraphs.map((paragraph, i) => (
           <Fragment key={i}>
             {partStarts.includes(i) && (
               <h3 className="text-xl text-ink-deep [&:not(:first-child)]:mt-4">Part {partStarts.indexOf(i) + 1}</h3>
             )}
             {names.has(i) && (
-              <Name id={lessonParagraphId(i)} tabIndex={-1} className="-mb-2 mt-5 scroll-mt-6 font-display text-lg leading-snug text-ink-deep focus:outline-none">{names.get(i)}</Name>
+              <Name id={lessonParagraphId(i)} tabIndex={-1} className="-mb-2 mt-5 scroll-mt-6 font-display text-lg leading-snug text-ink-deep focus:outline-none">{curly(names.get(i) ?? "")}</Name>
             )}
-            <p>{paragraph}</p>
+            <p>
+              {helpLineParts(curly(paragraph)).map((part, n) => (
+                typeof part === "string" ? part : <a key={n} href={part.href} className="whitespace-nowrap py-2.5 underline">{part.shown}</a>
+              ))}
+            </p>
           </Fragment>
         ))}
       </div>

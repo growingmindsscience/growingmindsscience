@@ -64,12 +64,12 @@
         set = setForToday(); puzzleNo = A.dayNumber();
         var saved = A.daily.load(GAME_KEY);
         if (saved && saved.letters === set.letters) { foundWords = saved.found || []; }
-        meta.textContent = "Nest #" + puzzleNo + " · " + set.words.length + " words to find";
+        meta.textContent = set.words.length + " words to find";
       } else {
         var today = setForToday();
         var pool = data.sets.filter(function (s) { return s !== today; });
         set = pool[Math.floor(Math.random() * pool.length)];
-        meta.textContent = "Practice · " + set.words.length + " words to find";
+        meta.textContent = set.words.length + " words to find";
       }
       outer = set.letters.split("").filter(function (ch) { return ch !== set.center; });
       maxScore = 0; set.words.forEach(function (w) { maxScore += wordScore(w, set.letters); });
@@ -96,7 +96,7 @@
       rankFill.style.width = Math.min(100, Math.round(100 * score / Math.max(1, Math.round(RANKS[RANKS.length - 1][1] * maxScore)))) + "%";
       rankPts.textContent = score + (score === 1 ? " pt" : " pts");
       found.textContent = "";
-      if (!foundWords.length) { found.appendChild(el("span", null, "Your words will appear here.")); }
+      if (!foundWords.length) { found.appendChild(document.createTextNode("Your words will appear here.")); }
       foundWords.slice().sort().forEach(function (w) { found.appendChild(el("span", set.pangrams.indexOf(w) !== -1 ? "is-pangram" : null, w)); });
       shell.hud.set("score", score);
     }
@@ -144,14 +144,14 @@
 
     function shareText() {
       var r = rankFor(score)[0];
-      return (mode === "daily" ? "Letter Nest #" + puzzleNo : "Letter Nest (practice)") + " · " + r + "\n" + foundWords.length + " words · " + score + " points" + (foundWords.some(function (w) { return set.pangrams.indexOf(w) !== -1; }) ? " · pangram ✦" : "") + "\nfromlittleonward.com/arcade";
+      return (mode === "daily" ? "Letter Nest #" + puzzleNo : "Letter Nest (practice)") + ": " + r + "\n" + foundWords.length + " words, " + score + " points" + (foundWords.some(function (w) { return set.pangrams.indexOf(w) !== -1; }) ? ", pangram ✦" : "") + "\nfromlittleonward.com/arcade";
     }
     function finish(all) {
       A.progress.record(GAME_KEY, { score: score });
       var s = A.streak.get(GAME_KEY);
       shell.prompt.show({
-        kicker: mode === "daily" ? "Nest #" + puzzleNo : "Practice",
-        title: all ? "Every word found." : "Genius.",
+        note: mode === "daily" ? "Nest #" + puzzleNo : "Practice",
+        title: all ? "Every word found" : "Genius",
         text: all ? "All " + set.words.length + " words, " + score + " points." : score + " points so far. There are " + (set.words.length - foundWords.length) + " more words if you want them.",
         board: function (m) {
           var dl = el("dl", "gms-arcade-summary");
@@ -168,7 +168,7 @@
     function showEnd() { // the player asked to see the summary mid-game
       var s = A.streak.get(GAME_KEY);
       shell.prompt.show({
-        kicker: mode === "daily" ? "Nest #" + puzzleNo : "Practice", title: rankFor(score)[0] + ".", text: foundWords.length + " words, " + score + " points. Genius is " + Math.round(RANKS[RANKS.length - 1][1] * maxScore) + ".",
+        note: mode === "daily" ? "Nest #" + puzzleNo : "Practice", title: rankFor(score)[0], text: foundWords.length + " words, " + score + " points. Genius is " + Math.round(RANKS[RANKS.length - 1][1] * maxScore) + ".",
         board: function (m) { var dl = el("dl", "gms-arcade-summary"); [["Streak", s.current], ["Best", s.best]].forEach(function (row) { dl.appendChild(el("dt", null, row[0])); dl.appendChild(el("dd", null, String(row[1]))); }); m.appendChild(dl); },
         actions: [{ label: "Keep going", primary: true, onClick: function () { shell.prompt.hide(); board.focus({ preventScroll: true }); } }, { label: "Share so far", onClick: function () { A.share(shareText(), { sheet: true }); shell.toast("Copied", 1200); } }, { label: "Back to arcade", onClick: function () { A.closeGame(); } }]
       });
@@ -177,11 +177,10 @@
     function showStart() {
       var s = A.streak.get(GAME_KEY);
       shell.prompt.show({
-        kicker: "Letter Nest",
         title: "How many words can you make?",
         text: "Words need four letters or more and must use the center letter. Letters can repeat. A word that uses all seven is a pangram and scores extra." + (s.current ? " Current streak: " + s.current + "." : ""),
         actions: [
-          { label: "Today's nest", primary: true, onClick: function () { shell.prompt.hide(); setup("daily"); board.focus({ preventScroll: true }); } },
+          { label: "Today’s nest", primary: true, onClick: function () { shell.prompt.hide(); setup("daily"); board.focus({ preventScroll: true }); } },
           { label: "Practice", onClick: function () { shell.prompt.hide(); setup("practice"); board.focus({ preventScroll: true }); } }
         ]
       });
@@ -208,9 +207,9 @@
       activate: function () {
         if (set) syncHud(); shell.hud.set("mode", "…");
         if (data) { showStart(); return; }
-        shell.prompt.show({ kicker: "Letter Nest", title: "Fetching today's nest…", text: "" });
+        shell.prompt.show({ title: "Fetching today’s nest…", text: "" });
         A.loadJSON(DATA_URL, function (d) { data = d; showStart(); }, function () {
-          shell.prompt.show({ kicker: "Letter Nest", title: "The nest did not load", text: "Check your connection and try again.", actions: [{ label: "Back to arcade", primary: true, onClick: function () { A.closeGame(); } }] });
+          shell.prompt.show({ title: "The nest did not load", text: "Check your connection and try again.", actions: [{ label: "Back to arcade", primary: true, onClick: function () { A.closeGame(); } }] });
         });
       },
       deactivate: function () { synth.close(); },
@@ -224,11 +223,12 @@
       var shell = A.makeShell({
         key: GAME_KEY,
         title: "Letter Nest",
+        typing: true,
         tagline: "Seven letters. One in the middle. Make words.",
         label: "Letter Nest puzzle",
         canvas: false,
         hud: [{ id: "mode", label: "Nest", value: "…" }, { id: "score", label: "Points", value: 0 }, { id: "found", label: "Found", value: "0/0" }, { id: "streak", label: "Streak", value: 0 }],
-        help: "Type letters and press Enter · Backspace deletes · Space shuffles · M mutes · Esc closes",
+        help: "Type letters and press Enter. Backspace deletes. Space shuffles. Esc closes.",
         touch: [{ id: "summary", label: "Summary", aria: "Show the summary", tap: true }]
       });
       var game = createGame(shell);

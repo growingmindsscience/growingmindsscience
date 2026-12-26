@@ -60,7 +60,7 @@ function htmlErrorResponse(status, message) {
     '"': "&quot;",
     "'": "&#39;",
   }[char]));
-  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Waitlist error | From Little Onward</title></head><body><main><h1>Waitlist signup could not be sent.</h1><p>${safeMessage}</p><p><a href="/#signup">Back to the waitlist</a></p></main></body></html>`, {
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Email sign-up | From Little Onward</title></head><body><main><h1>We couldn’t add your email</h1><p>${safeMessage}</p><p><a href="/tools/">Back to the tools</a></p></main></body></html>`, {
     status,
     headers: {
       "content-type": "text/html; charset=utf-8",
@@ -84,7 +84,7 @@ export default async function handler(request) {
 
   const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
   if (!accessKey) {
-    return errorResponse(request, 503, "The waitlist form is not configured yet.");
+    return errorResponse(request, 503, "We couldn’t add your email just now. Please try again in a few minutes.");
   }
 
   let payload;
@@ -121,11 +121,11 @@ export default async function handler(request) {
       body: JSON.stringify(submission),
     });
   } catch (_) {
-    return errorResponse(request, 502, "The waitlist service could not be reached. Please try again.");
+    return errorResponse(request, 502, "We couldn’t add your email just now. Please try again in a few minutes.");
   }
 
   if (!upstreamResponse.ok) {
-    return errorResponse(request, 502, "The waitlist service could not accept the signup. Please try again.");
+    return errorResponse(request, 502, "We couldn’t add your email just now. Please try again in a few minutes.");
   }
 
   const firstName = submission.name ? submission.name.split(" ")[0] : "";

@@ -374,23 +374,35 @@
   // Stop narration when the page is hidden or navigated away.
   window.addEventListener("pagehide", stopListening);
 
+  /* ---------- Print one part of the page ---------- */
+  // A flag on <body> picks the part out in the print styles; on screen it does nothing.
+  // A phone draws the sheet late, and can say it's done while the print window is still
+  // open, so there the flag stays until the reader touches the page again or leaves it.
+  var printed = null;
+  function printOnly(flag) {
+    var back = ["pointerdown", "keydown", "click", "pagehide"];
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) back.push("afterprint");
+    function done() {
+      document.body.classList.remove(flag);
+      back.forEach(function (type) { window.removeEventListener(type, done, true); });
+      printed = null;
+    }
+    if (printed) printed();   // one part at a time
+    printed = done;
+    document.body.classList.add(flag);
+    back.forEach(function (type) { window.addEventListener(type, done, true); });
+    window.print();
+  }
+
   /* ---------- Print a pocket card ---------- */
-  // Adds a body flag so the scoped @media print rule shows only .pocket-card,
-  // then restores normal printing afterward. Normal Ctrl+P is left untouched.
+  // The scoped @media print rule shows only .pocket-card. Normal Ctrl+P is left untouched.
   // Print mode hides every direct child of <body> except the card (display:none,
   // so the page behind it cannot add blank pages), which means the card has to
   // live at the top level; move it there if a page nests it in a section.
   function printCard() {
     var card = document.querySelector(".pocket-card");
     if (card && card.parentNode !== document.body) document.body.appendChild(card);
-    document.body.classList.add("printing-pocket");
-    var after = function () {
-      document.body.classList.remove("printing-pocket");
-      window.removeEventListener("afterprint", after);
-    };
-    window.addEventListener("afterprint", after);
-    setTimeout(after, 1500); // fallback if afterprint never fires
-    window.print();
+    printOnly("printing-pocket");
   }
 
   /* ---------- Ask-AI link builder ---------- */
@@ -659,6 +671,7 @@
     listenHash: listenHash,
     _listenSeen: listenSeen,
     printCard: printCard,
+    printOnly: printOnly,
     askUrl: askUrl,
     persistent: persistent,
     savedLabel: savedLabel,
@@ -833,7 +846,8 @@
             x.classList.toggle("is-active", on);
             x.setAttribute("aria-pressed", on ? "true" : "false");
           });
-          if (chosenBand) { dateInput.value = ""; clearDateError(); } // band and date are mutually exclusive
+          clearDateError();
+          if (chosenBand) dateInput.value = ""; // band and date are mutually exclusive
         });
         bandWrap.appendChild(btn);
       });
@@ -861,11 +875,13 @@
           showDateError("That birthday is more than 8 years ago. Check the year, or pick a stage below.");
           return;
         }
-        if (!birthdate && !chosenBand && !name.trim()) { closeEditor(); return; }
+        if (!birthdate && !chosenBand && !name.trim()) { showDateError("Add a birthday or pick a stage."); return; }
         var id;
         if (child) { profile.update(child.id, { name: name, birthdate: birthdate, band: chosenBand }); id = child.id; }
         else { id = profile.add({ name: name, birthdate: birthdate, band: chosenBand }).id; }
         focusOn("chip:" + id);
+        // A page whose content follows from the child can bring it into view (the activity library's daily picks).
+        host.dispatchEvent(new CustomEvent("gms:child-saved", { bubbles: true }));
       });
       card.appendChild(form);
       var first = form.querySelector("input");
@@ -1019,7 +1035,7 @@
   // the class list. The HTML default is the class list, so nothing is lost
   // without script or storage.
   var NEXT_CLASSES = [
-    { max: 11, href: "/classes/birth-to-12-months", name: "Birth to 12 months", short: "first-year class" },
+    { max: 11, href: "/classes/birth-to-12-months", name: "Birth to 12 months", short: "baby class" },
     { max: 35, href: "/classes/toddlerhood", name: "Toddler years, 1 to 3", short: "toddler class" },
     { max: 71, href: "/classes/preschool", name: "Preschool years, 3 to 5", short: "preschool class" }
   ];

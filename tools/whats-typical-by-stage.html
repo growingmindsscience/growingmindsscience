@@ -7,7 +7,7 @@
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
   /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/house'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
   <title>Sleep in the first year: what’s typical | From Little Onward</title>
-  <meta name="description" content="Baby sleep in the first year: what changes by stage, how much it varies, and what the research can and can't tell you." />
+  <meta name="description" content="Baby sleep in the first year: what changes by stage, how much it varies, and what the research can and can’t tell you." />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />
 
@@ -17,9 +17,10 @@
   <link rel="canonical" href="https://www.fromlittleonward.com/tools/whats-typical-by-stage" />
 
   <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="From Little Onward" />
   <meta property="og:url" content="https://www.fromlittleonward.com/tools/whats-typical-by-stage" />
   <meta property="og:title" content="Sleep in the first year: what’s typical | From Little Onward" />
-  <meta property="og:description" content="Baby sleep in the first year: what changes by stage, how much it varies, and what the research can and can't tell you." />
+  <meta property="og:description" content="Baby sleep in the first year: what changes by stage, how much it varies, and what the research can and can’t tell you." />
   <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/whats-typical-by-stage.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -30,15 +31,15 @@
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
-  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=469ee02ae6" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
-  <link rel="stylesheet" href="/assets/css/tools.css?v=4c6ab1c94c" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=64458bbc39" />
-  <link rel="stylesheet" href="/assets/css/guide.css?v=14a709eca8" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=db2663fb02" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=2756efd5a0" />
+  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=2937c4316e" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=49f829303c" />
+  <link rel="stylesheet" href="/assets/css/tools.css?v=adf8890ad3" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
+  <link rel="stylesheet" href="/assets/css/guide.css?v=ac0d902419" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=177cd4f417" />
 
 </head>
 <body class="fg fg--page hub gpage">
@@ -59,13 +60,13 @@
           <li><a class="nav__link" href="/classes/">Classes</a></li>
           <li class="nav__item">
             <details class="nav__details">
-              <summary class="nav__link nav__summary">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+              <summary class="nav__link nav__summary is-current">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
                 <ul class="nav__submenu">
                   <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
                   <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
                   <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication Snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
                   <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A free ten-minute counting check-in.</span></a></li>
                   <li><a class="nav__submenu-link" href="/explore/"><span class="nav__submenu-title">Explore by age</span><span class="nav__submenu-desc">Guides, tools and articles for each age, birth to five.</span></a></li>
                   <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Developmental science in plain language.</span></a></li>
@@ -141,7 +142,7 @@
           </article>
           <article class="principle-card">
             <h3>Think in ranges</h3>
-            <p>For 4-12 months, the major sleep-duration benchmark is 12-16 total hours per 24 hours, including naps. Newborn sleep is even more variable.</p>
+            <p>For 4 to 12 months, the major sleep-duration benchmark is 12 to 16 total hours per 24 hours, including naps. Newborn sleep is even more variable.</p>
           </article>
           <article class="principle-card">
             <h3>Night waking has many causes</h3>
@@ -189,7 +190,7 @@
           <div>
             <article class="stage-output" data-output="newborn" data-ai-question="Is it normal for my newborn's sleep to be so fragmented?">
               <h3>Fragmented sleep is expected</h3>
-              <p class="tag tag--sub">0-2 months</p>
+              <p class="tag tag--sub">0–2 months</p>
               <p>Newborns do not yet have mature circadian rhythms. Sleep is spread across day and night, and feeding needs usually drive the pattern.</p>
               <div class="stage-facts">
                 <div class="stage-fact"><strong>Typical pattern</strong><span>Many short sleep periods across 24 hours, with frequent waking for feeding, comfort, and regulation.</span></div>
@@ -200,7 +201,7 @@
 
             <article class="stage-output" data-output="early" data-ai-question="My baby is 2 to 4 months old and sleep is still uneven. What's typical at this age?">
               <h3>A rhythm starts to show, but it&rsquo;s fragile</h3>
-              <p class="tag tag--sub">2-4 months</p>
+              <p class="tag tag--sub">2–4 months</p>
               <p>Some babies begin giving longer stretches, especially at night, while others remain highly variable. Growth, feeding, reflux, temperament, and family routines can all matter.</p>
               <div class="stage-facts">
                 <div class="stage-fact"><strong>Typical pattern</strong><span>Sleep may still happen in several blocks, but day-night differences often become clearer.</span></div>
@@ -211,18 +212,18 @@
 
             <article class="stage-output" data-output="middle" data-ai-question="What's typical for baby sleep at 4 to 6 months?">
               <h3>The total sleep range becomes more useful</h3>
-              <p class="tag tag--sub">4-6 months</p>
-              <p>From 4 months onward, the AASM-supported benchmark is 12-16 total hours per 24 hours, including naps. Some babies begin more predictable nap and bedtime patterns here.</p>
+              <p class="tag tag--sub">4–6 months</p>
+              <p>From 4 months onward, the AASM-supported benchmark is 12 to 16 total hours per 24 hours, including naps. Some babies begin more predictable nap and bedtime patterns here.</p>
               <div class="stage-facts">
                 <div class="stage-fact"><strong>Typical pattern</strong><span>Many babies still wake at night, while some begin longer stretches. Naps may be inconsistent before they consolidate.</span></div>
                 <div class="stage-fact"><strong>What helps</strong><span>Look at the whole 24-hour rhythm: wake time, naps, bedtime, feeding, and how the baby gets help returning to sleep.</span></div>
-                <div class="stage-fact"><strong>What not to overread</strong><span>The 12-16 hour range is a total sleep-duration guide, not a promise that nights will be uninterrupted.</span></div>
+                <div class="stage-fact"><strong>What not to overread</strong><span>The 12 to 16 hour range is a total sleep-duration guide, not a promise that nights will be uninterrupted.</span></div>
               </div>
             </article>
 
             <article class="stage-output" data-output="older" data-ai-question="Can crawling practice or separation awareness affect my baby's sleep at 6 to 9 months?">
               <h3>Development can show up at night</h3>
-              <p class="tag tag--sub">6-9 months</p>
+              <p class="tag tag--sub">6–9 months</p>
               <p>Rolling, sitting, crawling practice, new foods, illness, teething discomfort, and separation awareness can all disturb sleep. More skills can mean more night activity for a while.</p>
               <div class="stage-facts">
                 <div class="stage-fact"><strong>Typical pattern</strong><span>Some babies move toward two or three naps and longer night stretches. Others still need help overnight.</span></div>
@@ -233,10 +234,10 @@
 
             <article class="stage-output" data-output="late" data-ai-question="Is night waking still normal at 9 to 12 months?">
               <h3>A steadier pattern can still include waking</h3>
-              <p class="tag tag--sub">9-12 months</p>
+              <p class="tag tag--sub">9–12 months</p>
               <p>By the end of the first year, many babies have more predictable sleep, but normal variation remains wide. Travel, illness, separation, feeding changes, and nap transitions can still disrupt nights.</p>
               <div class="stage-facts">
-                <div class="stage-fact"><strong>Typical pattern</strong><span>Many babies are moving toward two naps and a steadier bedtime rhythm, with total sleep still commonly understood within the 12-16 hour range.</span></div>
+                <div class="stage-fact"><strong>Typical pattern</strong><span>Many babies are moving toward two naps and a steadier bedtime rhythm, with total sleep still commonly understood within the 12 to 16 hour range.</span></div>
                 <div class="stage-fact"><strong>What helps</strong><span>A repeatable wind-down, enough daytime sleep, and a response plan caregivers can use consistently.</span></div>
                 <div class="stage-fact"><strong>What not to overread</strong><span>One rough week is not a diagnosis. Look for persistent patterns, daytime functioning, growth, feeding, breathing, and family strain.</span></div>
               </div>
@@ -274,7 +275,7 @@
           <li><strong>Call your pediatrician right away</strong><p>For a fever of 100.4&deg;F (38&deg;C) or higher in a baby under 3 months, even if your baby seems otherwise well.</p></li>
           <li><strong>Call your pediatrician promptly</strong><p>For breathing that worries you, poor weight gain, feeding difficulty, unusual lethargy, or persistent vomiting.</p></li>
           <li><strong>If you are running on empty</strong><p>If you are so tired you might fall asleep holding your baby, put them on their back in their own sleep space first. If you feel you might hurt your child, put them somewhere safe, like a crib, and step away for a few minutes. In the US, call or text 988 any time.</p>
-            <p class="hb-crisis"><a class="hb-crisis__line" href="tel:988"><b>988</b> Call the crisis line</a> <a class="hb-crisis__line" href="sms:988"><b>Text</b> 988</a></p></li>
+            <p class="hb-crisis"><a class="hb-crisis__line" href="tel:988"><b>988</b> Call the crisis line</a> <a class="hb-crisis__line" href="sms:988">Text <b>988</b></a></p></li>
         </ul>
       </div>
     </section>
@@ -289,7 +290,7 @@
               <li>Safe sleep practices reduce risk and should anchor every plan.</li>
               <li>Infant sleep changes rapidly across the first year.</li>
               <li>There is wide normal variation in sleep duration, waking, and nap patterns.</li>
-              <li>For 4-12 months, 12-16 total hours per 24 hours is the main health-oriented duration range.</li>
+              <li>For 4 to 12 months, 12 to 16 total hours per 24 hours is the main health-oriented duration range.</li>
               <li>Persistent sleep difficulty can affect the whole family and may deserve support.</li>
             </ul>
           </article>
@@ -315,7 +316,7 @@
           <ul>
             <li>Infant sleep changes quickly in the first year.</li>
             <li>Newborn sleep is fragmented; day-night rhythm takes time.</li>
-            <li>From 4-12 months, 12-16 total hours per 24 hours is the main sleep-duration benchmark.</li>
+            <li>From 4 to 12 months, 12 to 16 total hours per 24 hours is the main sleep-duration benchmark.</li>
             <li>Night waking can be normal, especially during feeding needs, illness, and developmental change.</li>
             <li>Safe sleep rules matter more than any schedule: on the back, on a firm, flat surface of their own, never on a sofa.</li>
             <li>Call 911 for trouble breathing or a baby who is very hard to wake, and your pediatrician right away for any fever of 100.4&deg;F (38&deg;C) or higher in a baby under 3 months.</li>
@@ -326,10 +327,9 @@
 
     <section class="g-sec">
       <div class="hb-container g-narrow">
-        <div class="panel">
-          <h2>Research anchors</h2>
-          <p class="tag tag--sub">Sources used</p>
-          <ul class="source-list">
+        <div class="sources-panel">
+          <h2>Sources</h2>
+          <ul>
             <li><a href="https://publications.aap.org/pediatrics/article-abstract/150/1/e2022057990/188304/Sleep-Related-Infant-Deaths-Updated-2022/" target="_blank" rel="noopener noreferrer">AAP 2022 safe sleep policy statement</a></li>
             <li><a href="https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx" target="_blank" rel="noopener noreferrer">HealthyChildren.org: How to keep your sleeping baby safe, the AAP policy explained</a></li>
             <li><a href="https://www.cdc.gov/reproductive-health/features/babies-sleep.html" target="_blank" rel="noopener noreferrer">CDC safe sleep guidance for babies</a></li>
@@ -347,7 +347,7 @@
           <h2 class="hb-next__title" id="next-h">Keep going</h2>
           <ul class="hb-next__list">
             <li class="hb-next__row">
-              <a class="hb-next__name" href="/tools/routines-transitions-night-waking">Routines, transitions, and night-waking</a>
+              <a class="hb-next__name" href="/tools/routines-transitions-night-waking">Routines, transitions, and night waking</a>
               <p class="hb-next__line">What changes after the first year: bedtime stalling, separation, nap changes, and night waking from 1 to 3.</p>
               <p class="hb-next__meta">Guide, ages 1 to 3</p>
             </li>
@@ -376,7 +376,7 @@
           <p>&ldquo;Birth to 12 months&rdquo; covers what changes across the first year and why, with a full lesson on sleep across the year. It&rsquo;s $49 once, with lifetime access.</p>
         </div>
         <div class="hub-close__act" data-rise style="--i:1">
-          <a class="hb-btn hb-btn--paper" href="/classes/birth-to-12-months">See the Birth to 12 months class</a>
+          <a class="hb-btn hb-btn--paper" href="/classes/birth-to-12-months">See the baby class</a>
           <a class="hb-btn hb-btn--quiet" href="/tools/">Back to tools</a>
         </div>
       </div>
@@ -411,7 +411,7 @@
             <li><a href="/tools/ask-the-research">Ask the research</a></li>
             <li><a href="/milestones">Milestone tracker</a></li>
             <li><a href="/claims/">Claims library</a></li>
-            <li><a href="/tools/communication-snapshot">Communication Snapshot</a></li>
+            <li><a href="/tools/communication-snapshot">Communication snapshot</a></li>
             <li><a href="/nsc">Tallykin, for counting</a></li>
             <li><a href="/tools/">All tools and guides</a></li>
           </ul>
@@ -438,7 +438,7 @@
     <div class="night" aria-hidden="true"><i class="night__window"></i></div>
     <div class="container site-footer__close">
       <div class="footer-bottom">
-        <p>&copy; <span data-year>2026</span> From Little Onward</p><!-- TODO legal: confirm entity name and structure with attorney -->
+        <p>&copy; <span data-year>2026</span> From Little Onward</p>
         <p class="footer-legal"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of use</a> <a href="/terms-of-sale/">Terms of sale</a></p>
         <p>Educational content only. Not medical or psychological advice.</p>
       </div>
@@ -447,10 +447,10 @@
 <!-- footer:end -->
 
 
-  <script src="/assets/js/chrome.js?v=353be381d1"></script>
+  <script src="/assets/js/chrome.js?v=dadfb5a63b"></script>
 
-  <script src="../assets/js/main.js?v=55fa6b08b6" defer></script>
-  <script src="../assets/js/gms-tools.js?v=9257d31b26" defer></script>
+  <script src="../assets/js/main.js?v=eb1605be76" defer></script>
+  <script src="../assets/js/gms-tools.js?v=549a3b10e2" defer></script>
   <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>

@@ -11,12 +11,14 @@ import { getTimeZone } from "@/lib/tz.server";
 import { Card, Field, Input, LinkButton } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
 import { BirthMonthField } from "@/components/birth-month-field";
+import { FormError } from "@/components/form-error";
+import { curly } from "@/lib/curly";
 import { markDone, createLibraryChild } from "./actions";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Today's 3 | From Little Onward",
+  title: "Today’s three | From Little Onward",
   description:
     "Three developmental activities picked for your child today, balanced across areas of development.",
 };
@@ -39,7 +41,7 @@ interface ChildRow {
 export default async function TodaysThreePage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; at?: string }>;
 }) {
   const user = await getUser();
   if (!user) {
@@ -49,7 +51,7 @@ export default async function TodaysThreePage({
       <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12 text-center">
         <div>
           <h1 className="text-2xl text-ink-deep">
-            Today&rsquo;s 3
+            Today&rsquo;s three
           </h1>
           <p className="mt-2 text-ink">
             Three activity picks a day, matched to your child&rsquo;s age and
@@ -61,7 +63,7 @@ export default async function TodaysThreePage({
           <LinkButton href="/login?next=/activities/today">Sign in</LinkButton>
           <Link
             href="/signup?next=/activities/today"
-            className="inline-flex min-h-11 items-center text-sm text-ink-muted underline"
+            className="inline-flex min-h-11 items-center text-sm underline"
           >
             New here? Create a free account
           </Link>
@@ -69,7 +71,7 @@ export default async function TodaysThreePage({
       </main>
     );
   }
-  const { error } = await searchParams;
+  const { error, at } = await searchParams;
   const supabase = await createClient();
   const now = new Date();
   // The parent's calendar day: "today" and "done today" follow their clock.
@@ -126,39 +128,37 @@ export default async function TodaysThreePage({
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-6 py-10">
       <header>
-        <Link href="/activities" className="text-sm text-ink-muted underline">
-          ← Activity Library
+        <Link href="/activities" className="inline-flex min-h-11 items-center text-sm underline">
+          ← Activity library
         </Link>
-        <h1 className="mt-1 text-3xl text-ink-deep">
-          Today&rsquo;s 3
+        <h1 className="mt-1 text-3xl text-ink-deep sm:text-4xl">
+          Today&rsquo;s three
         </h1>
         <p className="mt-2 text-ink">
           Three picks for today, balanced across areas of development. Even one
           is a real day. No need to do them all.
         </p>
         <p className="mt-2">
-          <Link
-            href="/activities/week"
-            className="text-sm font-semibold text-teal underline"
-          >
-            Plan the whole week instead →
+          <Link href="/activities/week" className="inline-flex min-h-11 items-center text-sm underline">
+            Plan the whole week instead
           </Link>
         </p>
       </header>
 
-      {error && (
+      {error && !at && (
         <Card className="bg-rung-glow">
-          <p className="text-ink-deep">{error}</p>
+          <p className="text-ink-deep" role="alert">{curly(error)}</p>
         </Card>
       )}
 
       {children.length === 0 && (
         <Card>
-          <h2 className="font-semibold text-ink-deep">Add a child</h2>
+          <h2 className="text-xl text-ink-deep">Add a child</h2>
           <p className="mt-1 text-sm text-ink-muted">
             Just a nickname and a birth month. We keep nothing else.
           </p>
           <form action={createLibraryChild} className="mt-4 flex flex-col gap-4">
+            <FormError message={at && error} field={at === "month" ? "bm1-m" : "nickname"} keep="nickname birth_month_m birth_month_y" />
             <Field label="Nickname" htmlFor="nickname">
               <Input id="nickname" name="nickname" maxLength={30} required />
             </Field>
@@ -180,8 +180,8 @@ export default async function TodaysThreePage({
         return (
           <section key={child.id} className="flex flex-col gap-4">
             <div>
-              <h2 className="text-[0.9375rem] font-semibold text-amber-deep">
-                For {child.nickname} · {months} months
+              <h2 className="text-xl text-ink-deep">
+                For {child.nickname}, {months} months
               </h2>
             </div>
             {picks.length === 0 ? (
@@ -190,12 +190,12 @@ export default async function TodaysThreePage({
                   {activities.length === 0
                     ? "The library is still filling. Picks appear as soon as activities are published."
                     : months >= 36
-                      ? `The Activity Library covers 0–36 months for now. For ${child.nickname}'s age, Tallykin has a full week of counting games.`
+                      ? `The activity library covers 0 to 36 months for now. For ${child.nickname}’s age, Tallykin has a full week of counting games.`
                       : "No age-matched activities yet. New batches are on the way."}
                 </p>
                 {months >= 36 && activities.length > 0 && (
-                  <Link href="/" className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-teal underline">
-                    Meet Tallykin →
+                  <Link href="/" className="mt-1 inline-flex min-h-11 items-center text-sm underline">
+                    Meet Tallykin
                   </Link>
                 )}
               </Card>
@@ -205,18 +205,17 @@ export default async function TodaysThreePage({
                 const unlocked = a.is_free || member;
                 return (
                   <Card key={a.id}>
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
+                    <div className="flex items-start justify-between gap-3 max-[18rem]:flex-wrap">
+                      <div className="min-w-0">
                         <h3 className="text-lg text-ink-deep">
                           <Link href={`/activities/${a.slug}`} className="hover:underline">
-                            {a.title}
+                            {curly(a.title)}
                           </Link>
                         </h3>
-                        <p className="mt-1 text-sm text-ink">{a.intention}</p>
+                        <p className="mt-1 text-sm text-ink">{curly(a.intention)}</p>
                         <p className="mt-2 text-xs text-ink-muted">
-                          {a.domains.map((d) => DOMAIN_LABEL[d] ?? d).join(", ")} ·{" "}
-                          {a.duration_min} min · mess {a.mess_level}/3
-                          {!unlocked && " · full steps with membership"}
+                          {a.domains.map((d) => DOMAIN_LABEL[d] ?? d).join(", ")}, {a.duration_min} min. Mess: {a.mess_level} of 3.
+                          {!unlocked && " Full steps with membership."}
                         </p>
                       </div>
                       {a.is_free && (
@@ -228,15 +227,15 @@ export default async function TodaysThreePage({
                     <div className="mt-4 flex items-center gap-3">
                       <Link
                         href={`/activities/${a.slug}`}
-                        className="inline-flex min-h-11 items-center text-sm font-semibold text-teal underline"
+                        className="inline-flex min-h-11 items-center text-sm underline"
                       >
-                        How it goes →
+                        How it goes
                       </Link>
                       {done ? (
                         <span className="text-sm text-ink-muted">Done today ✓</span>
                       ) : (
                         <form action={markDone.bind(null, child.id, a.id)}>
-                          <SubmitButton variant="ghost" size="sm" className="border border-line">
+                          <SubmitButton variant="peer" size="sm">
                             We did this
                           </SubmitButton>
                         </form>
@@ -251,11 +250,12 @@ export default async function TodaysThreePage({
       })}
 
       {children.length > 0 && (
-        <details className="rounded-2xl border border-line bg-surface px-5 py-4">
-          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-teal">
+        <details open={Boolean(at)} className="rounded-2xl border border-line bg-surface px-5 py-4 print:hidden">
+          <summary className="flex min-h-11 cursor-pointer items-center text-sm text-ink-deep">
             Add another child
           </summary>
           <form action={createLibraryChild} className="mt-4 flex flex-col gap-4">
+            <FormError message={at && error} field={at === "month" ? "bm2-m" : "nickname2"} keep="nickname birth_month_m birth_month_y" />
             <Field label="Nickname" htmlFor="nickname2">
               <Input id="nickname2" name="nickname" maxLength={30} required />
             </Field>

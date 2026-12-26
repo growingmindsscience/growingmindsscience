@@ -1,14 +1,16 @@
 import { Fragment } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getUser } from "@/lib/auth";
 import { classSalesOpen, hasClassAccess } from "@/lib/classes.server";
 import { CLASS_COURSES, PARTS_PER_LESSON, lessonPath, transcriptParagraphs, type ClassCourseSlug } from "@/lib/classes";
 import { lessonPart } from "@/lib/class-parts";
 import { CLASS_PREVIEW_PATHS, classLessonNumber, type FreePreviewLesson } from "@/lib/class-preview";
+import { curly } from "@/lib/curly";
 import { CLASS_REFUND_POLICY } from "@/lib/refund-policy";
 import { thisWeekPlan } from "@/lib/class-this-week";
-import { sitePath } from "@/lib/site";
+import { shareCard, sitePath } from "@/lib/site";
 import { ClassHeader, ClassShell } from "@/components/class-chrome";
 import { ClassPlayer } from "@/components/class-player";
 import { ClassLessonNav, ClassLessonText, ClassThisWeek } from "@/components/class-this-week";
@@ -53,15 +55,19 @@ export function classPreviewMetadata(config: ClassPreviewConfig, parts: readonly
   if (!parts.length) {
     return {
       title: "Free lesson coming soon | From Little Onward",
-      description: `A free lesson from the ${course.shortTitle} class is coming soon.`,
+      description: `A free lesson from the ${course.noun} is coming soon.`,
       robots: { index: false },
     };
   }
-  const { title, whole } = previewLesson(parts);
+  const { title: stored, whole } = previewLesson(parts);
+  const title = curly(stored);
+  const description = `Watch ${title}, ${whole ? "a full lesson" : "part of a lesson"} from the ${course.noun}, free. No account needed.`;
+  const url = sitePath(`/nsc${CLASS_PREVIEW_PATHS[config.courseSlug]}`);
   return {
     title: `Free lesson: ${title} | From Little Onward`,
-    description: `Watch ${title}, ${whole ? "a full lesson" : "part of a lesson"} from the ${course.shortTitle} class, free. No account needed.`,
-    alternates: { canonical: sitePath(`/nsc${CLASS_PREVIEW_PATHS[config.courseSlug]}`) },
+    description,
+    alternates: { canonical: url },
+    ...shareCard({ title: `Free lesson: ${title}`, description, url, image: course.shareImage, alt: `${course.shortTitle}. A painted hill with a family on it.` }),
   };
 }
 
@@ -93,32 +99,40 @@ export async function ClassPreviewPage({ config, parts }: { config: ClassPreview
     ? `/class-signup?next=${encodeURIComponent(config.enrollPath)}`
     : sitePath(course.detailsPath);
   const nextLabel = salesOpen ? `Enroll, ${course.priceDisplay}` : "See class details";
-  const detailsLink = (
-    <a href={sitePath(course.detailsPath)} className="inline-flex min-h-11 items-center text-sm text-ink-muted underline underline-offset-4">← Class details</a>
+  const topLinks = (
+    <div className="flex flex-wrap items-center justify-between gap-x-6 text-sm">
+      <a href={sitePath(course.detailsPath)} className="inline-flex min-h-11 items-center underline">← Class details</a>
+      {!user && (
+        <p className="text-ink-soft">
+          Already enrolled?{" "}
+          <Link href="/class-login" className="inline-flex min-h-11 items-center underline">Sign in</Link>
+        </p>
+      )}
+    </div>
   );
   const hasPractice = lesson ? Boolean(thisWeekPlan(course.slug, lesson.slug)) : false;
 
   return (
-    <ClassShell header={<ClassHeader email={user?.email} showNumberPath={false} />}>
+    <ClassShell header={user && <ClassHeader showNumberPath={false} />}>
       {!lesson ? (
         <main className="mx-auto flex max-w-4xl flex-col gap-7 px-6 py-10">
           <header>
-            {detailsLink}
+            {topLinks}
             <h1 className="mt-2 text-3xl text-ink-deep sm:text-4xl">The free lesson is coming soon</h1>
-            <p className="mt-3 max-w-[60ch] text-ink-soft">We are getting the free lesson from the {course.shortTitle} class ready to share. The class page has the full outline in the meantime.</p>
+            <p className="mt-3 max-w-[60ch] text-ink-soft">We are getting the free lesson from the {course.noun} ready to share. The class page has the full outline in the meantime.</p>
           </header>
           <a href={sitePath(course.detailsPath)} className={buttonClasses("primary", "md", "self-start")}>See the class details</a>
         </main>
       ) : (
         <main className="mx-auto flex max-w-4xl flex-col gap-8 px-6 pb-14 pt-6 sm:gap-10 sm:pt-8">
           <header className="flex flex-col gap-2">
-            <div>{detailsLink}</div>
-            <h1 className="text-3xl text-ink-deep sm:text-5xl">{previewLesson(parts).title}</h1>
-            {lesson.summary && <p className="max-w-[60ch] text-ink-soft [text-wrap:pretty] sm:text-lg">{lesson.summary}</p>}
+            {topLinks}
+            <h1 className="text-3xl text-ink-deep sm:text-5xl">{curly(previewLesson(parts).title)}</h1>
+            {lesson.summary && <p className="max-w-[60ch] text-ink-soft [text-wrap:pretty] sm:text-lg">{curly(lesson.summary)}</p>}
             <p className="text-sm text-ink-muted [text-wrap:pretty]">
               {parts.length > 1
-                ? `A full lesson from the ${course.shortTitle} class, ${totalSeconds ? `${minutes(totalSeconds)} minutes ` : ""}in two parts.`
-                : `From the ${course.shortTitle} class.`}{" "}
+                ? `A full lesson from the ${course.noun}, ${totalSeconds ? `${minutes(totalSeconds)} minutes ` : ""}in two parts.`
+                : `From the ${course.noun}.`}{" "}
               <strong className="font-semibold text-ink-deep">Free to watch, no account needed.</strong> It&rsquo;s from Module {lesson.module_number}: {course.modules[lesson.module_number - 1]}.
             </p>
           </header>
@@ -152,19 +166,21 @@ export async function ClassPreviewPage({ config, parts }: { config: ClassPreview
           />
           {/* After the video, so the player arrives on the first screen; the lesson itself still stands on its own. */}
           {leadIn && (
-            <p className="-mt-3 max-w-[60ch] rounded-card bg-tint px-5 py-4 text-[0.9375rem] text-ink [text-wrap:pretty]">
-              <span className="font-semibold text-ink-deep">Where this fits. </span>
-              {leadIn}
-            </p>
+            <div className="-mt-3 rounded-card bg-tint px-5 py-4 sm:px-6">
+              <p className="max-w-[40rem] text-[0.9375rem] text-ink [text-wrap:pretty]">
+                <span className="font-semibold text-ink-deep">Where this fits. </span>
+                {curly(leadIn)}
+              </p>
+            </div>
           )}
           <ClassThisWeek courseSlug={course.slug} lessonSlug={lesson.slug} paragraphs={paragraphs} />
           <ClassLessonText courseSlug={course.slug} lessonSlug={lesson.slug} paragraphs={paragraphs} partStarts={partStarts} />
-          {/* The written lesson runs long: a short way back up, not a second sales block. On a phone the way on
-              to the class is the one button at the end. */}
-          <nav aria-label="After this lesson" className="-mt-2 flex flex-wrap gap-x-5 border-t border-line pt-4 text-sm font-semibold">
+          {/* The written lesson runs long: a short way back up, not a second sales block. The way on to the
+              class is the one button at the end. */}
+          <nav aria-label="After this lesson" className="-mt-2 flex flex-wrap items-center gap-x-5 border-t border-line pt-4 text-sm">
             <a href="#watch" className={JUMP_LINK}>Back to the video</a>
             {hasPractice && <a href="#practice" className={JUMP_LINK}>Practice</a>}
-            <a href="#class-offer" className={`${JUMP_LINK} button-on-phones`}>
+            <a href="#class-offer" className={`${JUMP_LINK} closing-button`}>
               {salesOpen ? `Get the full class, ${course.priceDisplay}` : "About the full class"}
             </a>
           </nav>
@@ -174,7 +190,7 @@ export async function ClassPreviewPage({ config, parts }: { config: ClassPreview
   );
 }
 
-const JUMP_LINK = "inline-flex min-h-11 items-center rounded-sm text-teal underline underline-offset-4 hover:text-teal-hover";
+const JUMP_LINK = "inline-flex min-h-11 items-center rounded-sm underline";
 
 /** The top of the offer, which the last video brings on screen when it ends. */
 const OFFER_ACTION_ID = "class-offer-action";
@@ -209,10 +225,10 @@ function PreviewOffer({ config, salesOpen, lessonNumber, lessonCount, nextHref, 
         </div>
         <LinkButton href={nextHref} className="w-full shrink-0 sm:w-auto">{nextLabel}</LinkButton>
       </div>
-      <div className="mt-5 flex max-w-[68ch] flex-col gap-2 border-t border-line-soft pt-4 text-sm text-ink-soft [text-wrap:pretty]">
+      <div className="mt-5 flex flex-col gap-2 border-t border-line-soft pt-4 text-sm text-ink-soft [text-wrap:pretty] *:max-w-[40rem]">
         {salesOpen && <p className="text-[0.9375rem] text-ink">{CLASS_REFUND_POLICY}</p>}
         <p>It walks through {config.span} in four modules: {config.modulesSentence} Every lesson has captions and a written version.</p>
-        <p><a href={sitePath(`${course.detailsPath}#syllabus`)} className={`${JUMP_LINK} font-semibold`}>See the syllabus</a></p>
+        <p><a href={sitePath(`${course.detailsPath}#syllabus`)} className={JUMP_LINK}>See the syllabus</a></p>
       </div>
     </section>
   );

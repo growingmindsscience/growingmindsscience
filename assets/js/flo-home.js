@@ -93,12 +93,17 @@
   function route(hash,focus=true) {
     if(['room','stories','today','top'].includes(hash)||pages.some(p=>p.id===hash)) {
       display(hash==='stories'?story:hash,focus);
-    }else if(!hash) display('top',focus);
+    }else if(!hash) display(pages.some(p=>!p.hidden)?'today':'top',focus);
   }
   function go(key) {
     if(key==='stories') key=story;
     if(location.hash!=='#'+key) {
-      try{history.pushState(null,'','#'+key)}catch(e){location.hash=key}
+      try{
+        // A story opens partway down the page. Remember how far down the screen the story buttons were, so
+        // the browser's Back returns there, even after a reload has closed something above them.
+        if(pages.every(p=>p.hidden))history.replaceState({at:get('[data-story]').getBoundingClientRect().top},'');
+        history.pushState(null,'','#'+key);
+      }catch(e){location.hash=key}
     }
     route(key);
   }
@@ -150,6 +155,15 @@
   lesson(age);
 
   const navigate=(focus=true)=>{
+    const at=history.state?.at;
+    if(typeof at==='number' && pages.some(p=>!p.hidden)){
+      pages.forEach(p=>p.hidden=true);
+      const stories=all('[data-story]');
+      stories.forEach(b=>cur(b,false));
+      stories.find(b=>story.startsWith(b.dataset.story)).focus({preventScroll:true});
+      window.scrollBy({top:stories[0].getBoundingClientRect().top-at,behavior:'instant'});
+      return;
+    }
     const fragment=location.hash.slice(1);
     const id=fragment==='class-picker'?'lessons':fragment;
     route(id,focus);

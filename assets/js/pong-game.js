@@ -67,7 +67,7 @@
     wide: { label: "Wide", color: "sage", duration: 480, text: "your paddle is half again as long" },
     slow: { label: "Slow", color: "research", duration: 360, text: "the ball slows down" },
     split: { label: "Split", color: "ochre", duration: 600, text: "a second ball joins the rally" },
-    cpuWide: { label: "CPU Wide", color: "sageDeep", duration: 480, text: "the CPU's paddle is longer" }
+    cpuWide: { label: "CPU Wide", color: "sageDeep", duration: 480, text: "the CPU’s paddle is longer" }
   };
   var CAPSULE_KINDS = ["wide", "slow", "split"];
 
@@ -207,10 +207,10 @@
     function helpText() {
       var mine = rot ? "← →" : "↑ ↓";
       if (mode === "duo") {
-        return rot ? "P1 (bottom): ← → · P2 (top): A D · drag on your half · Space pauses · M mutes · Esc closes"
-          : "P1 (right): ↑ ↓ · P2 (left): W S · drag on your half · Space pauses · M mutes · Esc closes";
+        return rot ? "P1 (bottom) uses ← →. P2 (top) uses A D. Or drag on your half. Space pauses. M mutes. Esc closes."
+          : "P1 (right) uses ↑ ↓. P2 (left) uses W S. Or drag on your half. Space pauses. M mutes. Esc closes.";
       }
-      return "Mouse, drag or " + mine + (rot ? " / A D" : " / W S") + " move · Space pauses · M mutes · Esc closes";
+      return "Move with the mouse, a drag, " + mine + (rot ? " or A D" : " or W S") + ". Space pauses. M mutes. Esc closes.";
     }
 
     // ---------- Flow ----------
@@ -246,8 +246,7 @@
     function showStart() {
       var p = A.progress.get(GAME_KEY);
       shell.prompt.show({
-        kicker: "Pong",
-        title: p.plays ? "Back on the court" : "Keep the rally going.",
+        title: p.plays ? "Back on the court" : "Keep the rally going",
         text: startText(),
         actions: [{ label: "Start", primary: true, onClick: start }],
         board: function (m) {
@@ -281,8 +280,8 @@
       state = "paused";
       wake.release();
       input.release();
-      var who = mode === "duo" ? "P1 " + scoreYou + " · P2 " + scoreCpu : "You " + scoreYou + " · CPU " + scoreCpu;
-      shell.prompt.show({ kicker: "Paused", title: CHAPTERS[story.index()].name, text: who + " · Score " + score + ".",
+      var who = mode === "duo" ? "P1 " + scoreYou + ", P2 " + scoreCpu : "You " + scoreYou + ", CPU " + scoreCpu;
+      shell.prompt.show({ title: "Paused", note: CHAPTERS[story.index()].name, text: who + ". Score " + score + ".",
         actions: [{ label: "Resume", primary: true, onClick: resume }, { label: "Quit", onClick: function () { A.closeGame(); } }], compact: true });
     }
     function resume() {
@@ -312,10 +311,10 @@
       if (mode === "duo") {
         A.progress.record(GAME_KEY, { score: 0, chapter: runStats.chapter, badges: [] });
         shell.prompt.show({
-          kicker: "Match over",
+          note: "Match over",
           title: (won ? "P1" : "P2") + " wins " + (won ? scoreYou + "–" + scoreCpu : scoreCpu + "–" + scoreYou),
           text: "Longest rally " + hits(longest) + ". Two-player matches stay off the leaderboard.",
-          board: function (m) { A.runSummary(m, { lines: [["Match", "P1 " + scoreYou + " · P2 " + scoreCpu], ["Longest rally", longest], ["Power-ups", runStats.powers]] }); },
+          board: function (m) { A.runSummary(m, { lines: [["Match", "P1 " + scoreYou + ", P2 " + scoreCpu], ["Longest rally", longest], ["Power-ups", runStats.powers]] }); },
           actions: [{ label: "Rematch", primary: true, onClick: start }, { label: "Change players", onClick: function () { state = "idle"; resetWorld(); showStart(); } }, { label: "Back to arcade", onClick: function () { A.closeGame(); } }]
         });
         A.announce("Match over. " + (won ? "P1" : "P2") + " wins.");
@@ -326,7 +325,7 @@
       A.progress.record(GAME_KEY, { score: score, chapter: runStats.chapter, badges: won ? ["first-to-seven"] : [] });
       syncHud();
       shell.prompt.show({
-        kicker: won ? "You won the match" : "The CPU took the match",
+        note: won ? "You won the match" : "The CPU took the match",
         title: placed ? "A new best: " + score : "Score " + score,
         text: (won ? "You won " : "You lost ") + line + ". Your longest rally was " + hits(longest) + ", and you reached " + ch.name + ".",
         board: function (m) {
@@ -538,7 +537,7 @@
       particles.burst(cxp, cyp, { n: 16, color: [pal[gdef.color], pal.surface], speed: 2.2, life: 26, size: 2.6, kind: ["ring", "dot"] });
       floaters.spawn(cxp, cyp - 12, gdef.label, pal[gdef.color] === pal.sage ? pal.sageDeep : pal[gdef.color], { size: 14, font: "display" });
       var whoName = who === "you" ? (mode === "duo" ? "P1" : "You") : (mode === "duo" ? "P2" : "The CPU");
-      var msg = grant === "cpuWide" ? whoName + " got Wide: " + gdef.text.replace("the CPU's", mode === "duo" ? "P2's" : "the CPU's")
+      var msg = grant === "cpuWide" ? whoName + " got Wide: " + gdef.text.replace("the CPU’s", mode === "duo" ? "P2’s" : "the CPU’s")
         : gdef.label + ": " + gdef.text;
       shell.toast(msg, 1700);
       A.announce(msg + ".");
@@ -691,7 +690,7 @@
         ctx.fillStyle = pal.alpha(pal.paper, 0.9);
         ctx.fillRect(16, ty - 18, SW - 32, bn.text ? 52 : 34);
         draw.label(ctx, bn.name, SW / 2, ty, { font: "display", size: 26, color: pal.ink, weight: 500 });
-        if (bn.text) draw.label(ctx, bn.text, SW / 2, ty + 22, { size: 11, color: pal.inkMuted, weight: 500, maxWidth: SW - 40 });
+        if (bn.text) draw.label(ctx, bn.text, SW / 2, ty + 22, { size: 13, fit: true, color: pal.inkSoft, weight: 500, maxWidth: SW - 40 });
         ctx.restore();
       }
 
@@ -761,11 +760,11 @@
       var shell = A.makeShell({
         key: GAME_KEY,
         title: "Pong",
-        tagline: "Keep the rally going.",
+        tagline: "Keep the rally going",
         label: "Pong game",
         canvas: { w: W, h: H, label: "Pong court" },
         hud: [{ id: "score", label: "Score", value: 0 }, { id: "rally", label: "Rally", value: 0 }, { id: "you", label: "You", value: 0 }, { id: "cpu", label: "CPU", value: 0 }],
-        help: "Mouse, drag or ↑ ↓ / W S move · Space starts and pauses · M mutes · Esc closes",
+        help: "Move with the mouse, a drag, ↑ ↓ or W S. Space starts and pauses. M mutes. Esc closes.",
         touch: [
           { id: "a", label: "▲", aria: "Move up" },
           { id: "b", label: "▼", aria: "Move down" },

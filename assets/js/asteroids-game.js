@@ -239,13 +239,12 @@
     }
 
     // ---------- Flow ----------
-    var HELP_DESK = "Arrows or A D turn · Up or W thrusts · Space or click fires · mouse aims · Shift or H blinks · B bombs · P pauses · M mutes · Esc closes";
-    var HELP_TOUCH = "Drag anywhere on the field to steer and thrust; it fires while you hold · Blink and Bomb below";
+    var HELP_DESK = "Arrows or A D turn, or aim with the mouse. Up or W thrusts. Space or a click fires. Shift or H blinks. B bombs. P pauses. M mutes. Esc closes.";
+    var HELP_TOUCH = "Drag anywhere on the field to steer and thrust. It fires while you hold.";
     function showStart() {
       var p = A.progress.get(GAME_KEY);
       shell.prompt.show({
-        kicker: "Synapse Drift",
-        title: p.plays ? "Back into the drift" : "Clear the noise. Keep the calm.",
+        title: p.plays ? "Back into the drift" : "Clear the noise, keep the calm",
         text: coarse
           ? "Drag on the field to steer; the plane thrusts and fires while you hold. Break the loud thoughts into small ones, gather seeds, and five seeds open a Bloom."
           : "Turn with the arrows, thrust with Up, fire with Space, or aim with the mouse and click. Break the loud thoughts into small ones, gather seeds, and five seeds open a Bloom.",
@@ -278,8 +277,8 @@
       wake.release();
       input.release(); mouseFiring = false;
       shell.prompt.show({
-        kicker: "Paused", title: CHAPTERS[story.index()].name,
-        text: "Wave " + wave + " · score " + Math.floor(score) + " · " + lives + (lives === 1 ? " life" : " lives") + " left.",
+        title: "Paused", note: CHAPTERS[story.index()].name,
+        text: "Wave " + wave + ", score " + Math.floor(score) + ", " + lives + (lives === 1 ? " life" : " lives") + " left.",
         actions: [{ label: "Resume", primary: true, onClick: resume }, { label: "Quit", onClick: function () { A.closeGame(); } }],
         compact: true
       });
@@ -302,7 +301,7 @@
       shell.renderPips([], pal);
       var ch = CHAPTERS[story.index()];
       shell.prompt.show({
-        kicker: "The drift is over",
+        note: "The drift is over",
         title: placed ? "A new best: " + final : "Score " + final,
         text: "You reached wave " + wave + ", " + ch.name + ", and broke " + runStats.rocks + " rocks along the way.",
         board: function (m) {
@@ -852,7 +851,7 @@
       ctx.save(); ctx.globalAlpha = a;
       var ty = y + (reduce ? 0 : (1 - Math.min(1, (1 - frac) * 4)) * -10);
       draw.label(ctx, name, W / 2, ty, { font: "display", size: big ? 26 : 18, color: big ? pal.ink : pal.forest, weight: 500 });
-      draw.label(ctx, text, W / 2, ty + (big ? 22 : 17), { size: 11, color: pal.inkMuted, weight: 500, maxWidth: W - 32 });
+      draw.label(ctx, text, W / 2, ty + (big ? 23 : 18), { size: 13, fit: true, color: pal.inkSoft, weight: 500, maxWidth: W - 32 });
       ctx.restore();
     }
 
@@ -862,18 +861,18 @@
       if (bloomOn) {
         var bf = powers.frac("bloom");
         var warn = bf * BLOOM_FRAMES <= 60;
-        draw.label(ctx, warn ? "Bloom is fading" : "Bloom", bx, by - 10, { size: 10, color: warn ? pal.clayText : pal.forest, align: "left" });
+        draw.label(ctx, warn ? "Bloom is fading" : "Bloom", bx, by - 11, { size: 12, color: warn ? pal.clayText : pal.forest, align: "left" });
         draw.pill(ctx, bx, by - 2, 70, 5, { fill: pal.alpha(pal.ink, 0.12) });
         draw.pill(ctx, bx, by - 2, Math.max(5, 70 * bf), 5, { fill: pal.ochre });
       } else {
-        draw.label(ctx, "Seeds", bx, by - 10, { size: 10, color: pal.inkMuted, align: "left" });
+        draw.label(ctx, "Seeds", bx, by - 11, { size: 12, color: pal.inkSoft, align: "left" });
         for (var i = 0; i < 5; i++) {
           var sx = bx + 4 + i * 13;
           if (i < seedMeter) draw.circle(ctx, sx, by + 1, 4, { fill: pal.ochre, stroke: pal.ink, lineWidth: 1 });
           else draw.circle(ctx, sx, by + 1, 4, { stroke: pal.rule, lineWidth: 1.2 });
         }
       }
-      draw.label(ctx, blinkCooldown > 0 ? "Blink" : "Blink ready", W - 12, by - 10, { size: 10, color: blinkCooldown > 0 ? pal.inkMuted : pal.forest, align: "right" });
+      draw.label(ctx, blinkCooldown > 0 ? "Blink" : "Blink ready", W - 12, by - 11, { size: 12, color: blinkCooldown > 0 ? pal.inkSoft : pal.forest, align: "right" });
       draw.pill(ctx, W - 82, by - 2, 70, 5, { fill: pal.alpha(pal.ink, 0.12) });
       draw.pill(ctx, W - 82, by - 2, Math.max(5, 70 * (1 - blinkCooldown / BLINK_COOLDOWN)), 5, { fill: pal.forest });
     }
@@ -1015,11 +1014,11 @@
       var shell = A.makeShell({
         key: GAME_KEY,
         title: "Synapse Drift",
-        tagline: "Clear the noise. Keep the calm.",
+        tagline: "Clear the noise, keep the calm",
         label: "Synapse Drift game",
         canvas: { w: W, h: H, label: "Synapse Drift play field" },
         hud: [{ id: "score", label: "Score", value: 0 }, { id: "best", label: "Best", value: A.leaderboard.best(GAME_KEY) }, { id: "wave", label: "Wave", value: 1 }, { id: "lives", label: "Lives", value: 3 }],
-        help: "Arrows or A D turn · Up or W thrusts · Space or click fires · Shift or H blinks · B bombs · M mutes · Esc closes",
+        help: "Arrows or A D turn. Up or W thrusts. Space or a click fires. Shift or H blinks. B bombs. M mutes. Esc closes.",
         touch: [
           { id: "blink", label: "Blink", aria: "Blink to a safe spot", tap: true, wide: true },
           { id: "bomb", label: "Bomb", aria: "Use a bomb", tap: true, wide: true },

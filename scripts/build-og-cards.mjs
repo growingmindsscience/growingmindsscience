@@ -123,7 +123,7 @@ async function worker(n) {
     ]);
     const title = decode(html.match(/<h1>(.*?)<\/h1>/)[1]);
     if (c.page && !c.generated) {
-      const file = join(ROOT, c.page), was = readFileSync(file, "utf8"), now = wire(was, c.slug, `${title}. A painted hill with a family on it.`);
+      const file = join(ROOT, c.page), was = readFileSync(file, "utf8"), now = wire(was, c.slug, `${title.replace(/([”"]?)$/, ".$1")} A painted hill with a family on it.`);
       if (now !== was) writeFileSync(file, now);
     }
     console.log(`  ${c.slug}: ${title}`);

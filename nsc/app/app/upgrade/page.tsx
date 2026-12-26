@@ -9,10 +9,12 @@ import { TALLYKIN_REFUND_POLICY } from "@/lib/refund-policy";
 import { PRICE_DISPLAY } from "@/lib/stripe";
 import { brand } from "@/lib/config/brand";
 
+export const metadata = { title: "Unlock Tallykin | From Little Onward" };
+
 /** What the purchase unlocks (the check-in, re-check-ins, one weekly game
  * and today's prompt are free for everyone). */
 const INCLUDED = [
-  "Every game matched to your child's exact rung, fresh each week",
+  "Every game matched to your child’s exact rung, fresh each week",
   "The whole week of number-talk prompts, to read ahead",
   "Where they sit in the typical range for their age, and how it moves",
   "The printable pack: board game, dot cards, ladder poster, prompt cards",
@@ -28,9 +30,9 @@ export default async function UpgradePage({
   if (await hasFullAccess()) {
     return (
       <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-4 px-6 text-center">
-        <h1 className="text-2xl text-ink-deep">You&rsquo;re all set</h1>
+        <h1 className="text-3xl text-ink-deep sm:text-4xl">You&rsquo;re all set</h1>
         <p className="text-ink">You have full access to {brand.productName}.</p>
-        <LinkButton href="/app">Back to your children</LinkButton>
+        <LinkButton href="/app" className="w-full self-center sm:w-auto">Back to your children</LinkButton>
       </main>
     );
   }
@@ -38,13 +40,10 @@ export default async function UpgradePage({
   return (
     <main className="mx-auto flex max-w-md flex-col gap-6 px-6 py-8 sm:min-h-screen sm:justify-center sm:py-12">
       <div className="sm:text-center">
-        <h1 className="text-3xl text-ink-deep">
-          Unlock the whole thing
+        <h1 className="text-3xl text-ink-deep sm:text-4xl">
+          Unlock the full plan
         </h1>
-        <p className="mt-1 text-[0.9375rem] font-semibold text-amber-deep">
-          {brand.productName}
-        </p>
-        <p className="mt-2 text-sm text-ink-muted">One payment. Yours for good.</p>
+        <p className="mt-2 text-ink-soft">{brand.productName}. One payment, yours for good.</p>
       </div>
 
       <Card>
@@ -76,12 +75,12 @@ export default async function UpgradePage({
         <PurchaseTerms className="mt-1 sm:text-center" />
       </Card>
 
-      <Link href="/app" className="inline-flex min-h-11 items-center self-start text-sm text-ink-muted underline sm:mx-auto">
+      <Link href="/app" className="inline-flex min-h-11 items-center self-start text-sm underline sm:mx-auto">
         Maybe later
       </Link>
       <p className="text-sm text-ink-muted sm:text-center">
         Buying it for someone else?{" "}
-        <Link href="/gift" className="font-semibold text-teal underline">
+        <Link href="/gift" className="inline-flex min-h-11 items-center underline">
           Give it as a gift
         </Link>
       </p>

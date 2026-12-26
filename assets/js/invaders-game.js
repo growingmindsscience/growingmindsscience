@@ -217,7 +217,6 @@
     function showStart() {
       var p = A.progress.get(GAME_KEY);
       shell.prompt.show({
-        kicker: "Little Invaders",
         title: p.plays ? "The questions are back" : "Answer the questions before they land",
         text: "Little questions are marching down the page. Answer them with your lens before they reach the floor. Six waves, ending with The Headline. " + controlsLine(),
         actions: [{ label: "Start", primary: true, onClick: start }],
@@ -239,8 +238,8 @@
       state = "paused";
       wake.release();
       input.release(); pointerFire = false;
-      shell.prompt.show({ kicker: "Paused", title: WAVES[wave - 1].name,
-        text: "Score " + Math.floor(score) + " · wave " + wave + " of 6 · " + lives + (lives === 1 ? " lens" : " lenses") + " left. The questions hold their fire.",
+      shell.prompt.show({ title: "Paused", note: WAVES[wave - 1].name,
+        text: "Score " + Math.floor(score) + ", wave " + wave + " of 6, " + lives + (lives === 1 ? " lens" : " lenses") + " left. The questions hold their fire.",
         actions: [{ label: "Resume", primary: true, onClick: resume }, { label: "Quit", onClick: function () { A.closeGame(); } }], compact: true });
     }
     function resume() {
@@ -289,12 +288,12 @@
       syncHud();
       var name = WAVES[reached - 1].name;
       shell.prompt.show({
-        kicker: won ? "Every question answered" : (cause === "floor" ? "A question reached the floor" : "Out of lenses"),
+        note: won ? "Every question answered" : (cause === "floor" ? "A question reached the floor" : "Out of lenses"),
         title: placed ? "A new best: " + final : "Score " + final,
         text: won ? "You opened The Headline all the way and kept " + lives + (lives === 1 ? " lens." : " lenses.") : "You reached wave " + reached + ", " + name + ", and answered " + runStats.answered + " questions.",
         board: function (m) {
           A.runSummary(m, { gameKey: GAME_KEY, score: final,
-            lines: [["Wave", reached + " · " + name], ["Answered", runStats.answered], ["Best streak", combo.best() + (combo.best() === 1 ? " answer" : " answers")], ["Power-ups", runStats.powers], ["Shelf bonus", runStats.shelfBonus]],
+            lines: [["Wave", reached + ", " + name], ["Answered", runStats.answered], ["Best streak", combo.best() + (combo.best() === 1 ? " answer" : " answers")], ["Power-ups", runStats.powers], ["Shelf bonus", runStats.shelfBonus]],
             onSaved: function () { best = A.leaderboard.best(GAME_KEY); syncHud(); } });
         },
         actions: [{ label: "Play again", primary: true, onClick: start }, { label: "Back to arcade", onClick: function () { A.closeGame(); } }]
@@ -859,7 +858,7 @@
       // streak readout, top right
       var cm = combo.mult();
       if (cm > 1 && state === "running") {
-        draw.label(ctx, "×" + cm + " streak", W - 12, 14, { size: 11, weight: 600, color: cm >= 4 ? pal.forest : pal.inkSoft, align: "right" });
+        draw.label(ctx, "×" + cm + " streak", W - 12, 14, { size: 12, weight: 600, color: cm >= 4 ? pal.forest : pal.inkSoft, align: "right" });
         draw.pill(ctx, W - 62, 22, 50, 3, { fill: pal.alpha(pal.ink, 0.12) });
         draw.pill(ctx, W - 62, 22, 50 * combo.frac(), 3, { fill: pal.forest });
       }
@@ -875,7 +874,7 @@
         ctx.save(); ctx.globalAlpha = a;
         var ty = 26 + (reduce ? 0 : (1 - Math.min(1, (1 - bn.frac) * 4)) * -10);
         draw.label(ctx, bn.name, W / 2, ty, { font: "display", size: 24, color: pal.ink, weight: 500 });
-        draw.label(ctx, bn.text, W / 2, ty + 21, { size: 11, color: pal.inkMuted, weight: 500, maxWidth: W - 24 });
+        draw.label(ctx, bn.text, W / 2, ty + 21, { size: 13, fit: true, color: pal.inkSoft, weight: 500, maxWidth: W - 20 });
         ctx.restore();
       }
 
@@ -956,8 +955,8 @@
         canvas: { w: W, h: H, label: "Little Invaders play field" },
         hud: [{ id: "score", label: "Score", value: 0 }, { id: "best", label: "Best", value: A.leaderboard.best(GAME_KEY) }, { id: "wave", label: "Wave", value: "1 of 6" }],
         help: A.isCoarsePointer()
-          ? "Hold the field to fire, slide to steer · or use the buttons · Pause pauses"
-          : "Arrows or A D move · Space or W fires · mouse steers, click fires · P pauses · M mutes · Esc closes",
+          ? "Hold the field to fire and slide to steer, or use the buttons."
+          : "Arrows or A D move, or steer with the mouse. Space, W or a click fires. P pauses. M mutes. Esc closes.",
         touch: [
           { id: "left", label: "◀", aria: "Move left" },
           { id: "fire", label: "Fire", aria: "Fire", wide: true, alsoTap: true },

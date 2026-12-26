@@ -8,7 +8,7 @@ import { TrackPurchase } from "@/components/track";
 import { fulfillClassCheckout } from "@/lib/class-orders.server";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Welcome to Family systems and stress" };
+export const metadata = { title: "Welcome to the family class" };
 
 export default async function FamilyClassSuccessPage({ searchParams }: {
   searchParams: Promise<{ session_id?: string | string[] }>;

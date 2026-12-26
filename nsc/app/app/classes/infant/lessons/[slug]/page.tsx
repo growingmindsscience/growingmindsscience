@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { curly } from "@/lib/curly";
 import { notFound, redirect } from "next/navigation";
 import { requireClassAuth } from "@/lib/auth";
 import { hasClassAccess, progressForUser, publishedLessonTitle, publishedLessons } from "@/lib/classes.server";
@@ -8,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const title = await publishedLessonTitle("infant", (await params).slug);
-  return title ? { title } : {};
+  return { title: title ? curly(title) : "Lesson not found" };
 }
 
 export default async function InfantLessonPage({ params }: { params: Promise<{ slug: string }> }) {

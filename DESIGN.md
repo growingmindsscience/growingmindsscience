@@ -41,13 +41,13 @@ typography:
     fontFamily: "Lora, Georgia, Times New Roman, serif"
     fontSize: "clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem)"
     fontWeight: 400
-    lineHeight: 0.98
+    lineHeight: 1.1
     letterSpacing: "-0.025em"
   title:
     fontFamily: "Lora, Georgia, Times New Roman, serif"
     fontSize: "clamp(2.125rem, 1.4rem + 2.8vw, 3.75rem)"
     fontWeight: 400
-    lineHeight: 1.02
+    lineHeight: 1.1
     letterSpacing: "-0.02em"
   subhead:
     fontFamily: "Lora, Georgia, Times New Roman, serif"
@@ -268,14 +268,25 @@ The brand is From Little Onward, with the sunrise signature. The values at the t
 | Verdigris | Forest (`#154E48`), with leaf (`#316E59`) on hover |
 | Clay and ochre marks | Gold (`#E3A036`), and brown (`#8D5413`) for small warm text |
 | 6px buttons and chips | Fully round. Taller choices take 14px |
-| A chosen option fills with verdigris | On phones it is pale sage with a green outline ("On a phone", below) |
+| A chosen option fills with verdigris | It is pale sage with a green outline and bold words, at every size ("On a phone", below) |
 | 10px panels and photographs | 14px |
 | The dark ink footer, the ink close band | The hill at night (next section) |
 | Photographs only, no illustration | Watercolors, with handwritten notes in Caveat, on every kind of page. The only photographs are the real ones of Matthew |
 | No gradient, no decorative illustration | Still no gradients or glow. The hill, the paint edges and the cat are the exceptions, and they follow the rules below |
 | Warm color never larger than a mark | Early and late light may tint a whole band (next section). Never a button or a heading |
+| Text at 13px | Nothing is under 14px, on the site or in the class app |
+| A 62 to 68ch reading measure | `--read`, 42rem: about 80 letters of DM Sans, whose letters are narrower than Inter's |
 
 **Where it lives.** Inner pages load `assets/css/brand-sunrise.css` last; it resets the shared values and leaves page layouts alone. The homepage loads `assets/css/flo-home.css` instead. The class app keeps the same values in `nsc/app/globals.css`. A color change goes in all three. The homepage has the same header and footer as every other page, and `flo-home.css` repeats how `brand-sunrise.css` styles them, so a change to either goes in both.
+
+**The same everywhere.** These hold on every page and in the class app:
+
+- What a parent has picked looks the same on a phone and on a laptop. The rules are one block in `hill.css`.
+- A form that finds a mistake keeps everything that was typed, moves to the field, and says beside it what to do. A form that was sent says so in place of the form.
+- A link to someone else's site opens a new tab (`target="_blank" rel="noopener"`). A link to a page of ours never does.
+- The menu marks where you are. A tool, a claim and the playground lesson count as Tools; the header's Enroll button goes to the class you are reading about, and is left out on `/classes/`, where every class has its own.
+- The phone browser's own bar takes the page's color in both themes (`chrome.js`, `rightnow.js`, and the theme switch in the class app).
+- A shared link shows the page's own title. When a title changes, repaint its card with `scripts/build-og-cards.mjs`, one job at a time: a busy machine can cut a picture short.
 
 **In the dark theme** the ground is `#142522`, bands are `#1B302B`, type is `#FFFBF3` and the action color lifts to `#A6D5BC`.
 
@@ -342,6 +353,8 @@ The brand is From Little Onward, with the sunrise signature. The values at the t
 
 **Thumbs.** Anything to press is at least 44px tall, and links in small print sit on lines 44px apart.
 
+**How the words are set.** Quotation marks and apostrophes are curly. Ranges are written out in a sentence ("6 to 9 months") and shortened only in a tag ("6–9 months"). Times are "5 p.m." A heading has no period at the end, with one exception: a sentence said to a parent who is worried or in the middle of it ("You can put your baby down."). A hyphenated word in a big heading stays on one line (`.nb`), and so does the site's name. Tools are named in sentence case, "Communication snapshot" as a title and "the communication snapshot" in a sentence, and "Ask the research" keeps its capital. Each class has one everyday name: the baby class, the toddler class, the preschool class, the family class.
+
 **Where the rules live.** Shared phone rules are in `assets/css/hill.css`, the last stylesheet on every page with a footer: places to go, what you picked, sources, small print and the footer. The homepage's are the last block of `flo-home.css`, and the class app's the last block of `nsc/app/globals.css`, on the same condition as Tailwind's `max-sm:` so that both follow a reader's text size. Each page's own sheet keeps what is only true there.
 
 ## Overview
@@ -405,16 +418,16 @@ Both load from Google Fonts with `display=swap`: Newsreader with italics and opt
 
 ### Hierarchy
 - **Display** (Newsreader, homepage hero only, 0.98, -0.025em): the homepage title beside the painting.
-- **Headline** (Newsreader 500, 0.98, -0.025em): the page title in every title block (hubs, classes, Explore, the Lens page steps up to `clamp(2.75rem, 1.6rem + 4vw, 5rem)`; articles step down to `clamp(2rem, 1.35rem + 2.5vw, 3.25rem)` at 26ch).
-- **Title** (Newsreader 500, 1.02, -0.02em): section headings on the homepage; hub split headings use `clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem)`; the close band heading `clamp(2rem, 1.3rem + 2.4vw, 3.25rem)`.
+- **Headline** (Newsreader 500, 1.1, so a title that wraps does not touch itself; -0.025em): the page title in every title block (hubs, classes, Explore, the Lens page steps up to `clamp(2.75rem, 1.6rem + 4vw, 5rem)`; articles step down to `clamp(2rem, 1.35rem + 2.5vw, 3.25rem)` at 26ch).
+- **Title** (Newsreader 500, 1.1, -0.02em): section headings on the homepage; hub split headings use `clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem)`; the close band heading `clamp(2rem, 1.3rem + 2.4vw, 3.25rem)`.
 - **Subhead** (Newsreader 500, 1.1): Lens questions, the age columns, menu-row class names, topic headings on the tools hub.
 - **Row name** (Newsreader 500, 1.15): the name in every quiet-ruled row: tools, articles, principles, places to go, guide lists.
 - **Statement** (Newsreader 400, 1.3): callouts, scripts to say, reflection prompts, the claim verdict, the right-now "Try" line. Set large, never a heading.
 - **Lead** (Inter 400, 1.45, max 44 to 52ch, ink-soft): the line under every page title.
-- **Body** (Inter 400, 17 to 19px, 1.55, 62ch measure): running text everywhere. Article bodies set at 18px, 1.7, 68ch.
+- **Body** (Inter 400, 17 to 19px, 1.55, never wider than `--read`): running text everywhere. Article bodies set at 18px, 1.7.
 - **Meta** (Inter 400, 15px, ink-muted): the one meta line under a title (section, byline, topic, read time), captions, fine print.
-- **Label** (Inter 600, 15px, no tracking): sources headings, Lens subheads, the article contents heading; form labels use 500.
-- **Small** (Inter, 13 to 14px): row meta, plate labels, figure captions, the age axis.
+- **Label** (Inter 600, 15px, no tracking): sources headings, Lens subheads, the article contents heading, form labels.
+- **Small** (Inter, 14px): row meta, plate labels, figure captions, the age axis.
 - **Button** (Inter 500, 16px).
 
 ### Named Rules
@@ -428,7 +441,7 @@ One container, `min(100% - 2 × gutter, 1320px)`, with a gutter of `clamp(16px, 
 
 The recurring composition is the **split**: a heading and its one-line explanation in a 4-column left track, the content (rows, a panel, a form) in an 8-column right track, with a `clamp(32px, 5vw, 80px)` column gap. Title blocks use 7 to 5 (title and lead beside one photograph or one panel). Below about 860px every split becomes one column; where a split holds a photograph, the list comes first on a phone and the photograph follows.
 
-Reading pages (articles, guides, claims, legal and FAQ pages) are one column at a reading measure (62 to 68ch) sharing the title block's left edge. From 1100px the long ones gain a contents rail: articles and `.hb-read` pages put a sticky contents list in a 3-column track beside a 9-column text, and the guides put their "On this page" rail to the right of an 880px column (`.g-layout`).
+Reading pages (articles, guides, claims, legal and FAQ pages) are one column at a reading measure (`--read`, 42rem) sharing the title block's left edge. From 1100px the long ones gain a contents rail: articles and `.hb-read` pages put a sticky contents list in a 3-column track beside a 9-column text, and the guides put their "On this page" rail to the right of an 880px column (`.g-layout`).
 
 Every inline link that sits in a list or action row reaches a 44px touch target with negative block margins, so the line keeps its rhythm. A row name, which can wrap to a second line, takes 7px of inline block padding instead: a flex box with negative margins is only as tall as one line, and the meta beneath ran into a wrapped name. Breakpoints that matter: 1100 (contents rails appear beside reading columns), 1000 (header menu becomes a sheet), 900 (hero stacks, labels become a list), 860 (splits go single column; the homepage age line becomes a five-cell strip), 760 (rows stack), 700 (the homepage Lens frames become a swiped carousel), 640 (action-row buttons go full width).
 
@@ -460,10 +473,10 @@ One shape, flat, calm corners, feedback on press.
 - **Focus:** a 2.5px verdigris outline at 3px offset site-wide (2px at 2px offset inside forms and choice sets); `on-ink` on the ink field.
 
 ### Choices and chips
-Calm outlined buttons, forest when chosen. Used by the guides' decoder, pattern, scenario and stage pickers, the Before / During / After tabs, and the tool apps' chips and filters.
+Calm outlined buttons, pale sage with a forest outline when chosen. Used by the guides' decoder, pattern, scenario and stage pickers, the Before / During / After tabs, and the tool apps' chips and filters.
 - **Rest:** transparent, 1.5px inset `border` outline, ink text, 6px corners, 15px Inter; decoder options are full-width left-aligned blocks (48px), chips are inline (44px, `8px 14px`) in an 8px-gap wrap.
 - **Hover:** sage-mist wash, outline darkens to `ink-muted`.
-- **Chosen:** verdigris fill, soft-white text, no outline. The answer appears beside the choices on a soft-white 10px panel.
+- **Chosen:** pale sage, a verdigris outline and bold words. The answer appears beside the choices on a soft-white 10px panel.
 - **Right now:** the hard-moment router's situations are full-width rows instead (Newsreader, 1px rules above and below, sage-mist hover), so a parent in a hurry reads a list, not a grid of buttons.
 
 ### Rows with quiet rules
@@ -497,7 +510,7 @@ Long reading pages put "On this page" beside the text (`.hb-read`, `.hb-toc`): a
 The guides use their own form of the same idea (`.g-layout`): the sections in an 880px column and a sticky rail to the right holding the "On this page" list (same words as the headings) and, where it helps, one quiet print button. Below 1100px the rail is not shown at all, so it never holds anything that is not also on the page.
 
 ### Words to say
-A script a parent can say, or a single move, set apart (`.hb-say`; `.g-say` inside the guides' answers): an Inter 600 label in ink-soft ("Try saying", "Try:", "Limit line"), then the words in Newsreader at statement size, in typographic quotes, on sage mist with 6px corners and `16px 20px 18px` of padding. Inside a mist panel or on a mist section it steps to soft white. The label is never verdigris: it names, it does not act.
+A script a parent can say, or a single move, set apart (`.hb-say`; `.g-say` inside the guides' answers): an Inter 600 label in ink-soft ("Try saying", "Try:", "Say to yourself:"), then the words in Newsreader at statement size, in typographic quotes, on sage mist with 6px corners and `16px 20px 18px` of padding. Inside a mist panel or on a mist section it steps to soft white. The label is never verdigris: it names, it does not act.
 
 ### Crisis lines
 Help lines are tappable `tel:` and `sms:` links, never plain text (`.hb-crisis`): the number in Inter 600 with tabular numerals, a few words beside it ("Call or text the crisis line"), as a 44px chip with 6px corners and a 1.5px hairline outline, 8 to 12px apart. No alarm color; calm is the point. Hover washes sage mist (soft white on mist). On the ink field the outline and text turn `on-ink` and hover steps to `field-ink-2`.
@@ -506,7 +519,7 @@ Help lines are tappable `tel:` and `sms:` links, never plain text (`.hb-crisis`)
 A sent form is replaced by a confirmation panel that takes focus (`.hb-confirm`): sage mist, 10px corners, a drawn check in `success` beside a Newsreader statement ("Thanks, your message is on its way."), one ink-soft line about what happens next, a short list of places to go meanwhile under `sage-mist-2` rules, and a quiet "Send another message" button. Errors stay with the form, in `danger`, announced as an alert.
 
 ### The grade (claims library)
-Every claim is graded on two independent scales, drawn as figures, not as badges. Evidence strength has five steps: Contradicted by evidence, Not enough evidence, Limited evidence, Moderate evidence, Strong evidence. The first step stands 7px apart from the four that rise, because contradicted is a different kind of answer, not a weaker one. Consensus has four steps: Fringe position, Field is divided, Majority view, Scientific consensus. Each step is an 8px segment with 4px corners and 3px gaps, `sage-mist-2` with a 1px `sage-deep` inset outline; the claim's own step fills ink. Above each scale sits the axis name in ink-soft and the value in Inter 600 ink; under it the two ends in ink-muted at 13px. On a claim page the grade sits on sage mist beside the claim: the verdict in Newsreader first, then both scales under a `sage-mist-2` rule, then a research-blue link to the sources. The claims hub groups claims by evidence strength (each group opened by a 2px ink rule) and keeps an open key to both scales. A small form (`.hub-claim`: the claim in Newsreader, a 16px-per-step scale, the verdict and a research-blue link) carries one graded claim onto other pages; the homepage's tools section shows one the same way, as a Newsreader verdict with its two labels. The grade is never colored by how good or bad the news is.
+Every claim is graded on two independent scales, drawn as figures, not as badges. Evidence strength has five steps: Contradicted by evidence, Not enough evidence, Limited evidence, Moderate evidence, Strong evidence. The first step stands 7px apart from the four that rise, because contradicted is a different kind of answer, not a weaker one. Consensus has four steps: Fringe position, Field is divided, Majority view, Scientific consensus. Each step is an 8px segment with 4px corners and 3px gaps, `sage-mist-2` with a 1px `sage-deep` inset outline; the claim's own step fills ink. Above each scale sits the axis name in ink-soft and the value in Inter 600 ink; under it the two ends in ink-muted at 14px. On a claim page the grade sits on sage mist beside the claim: the verdict in Newsreader first, then both scales under a `sage-mist-2` rule, then a research-blue link to the sources. The claims hub groups claims by evidence strength (each group opened by a 2px ink rule) and keeps an open key to both scales. A small form (`.hub-claim`: the claim in Newsreader, a 16px-per-step scale, the verdict and a research-blue link) carries one graded claim onto other pages; the homepage's tools section shows one the same way, as a Newsreader verdict with its two labels. The grade is never colored by how good or bad the news is.
 
 ### The close band
 The inverted ink field closing each inner page: `field-ink` ground, square, full bleed, one Newsreader statement in `on-ink`, one supporting line in `on-ink-soft` at 46ch, and one or two buttons (paper or forest, plus a quiet button in on-ink outline) kept together on the left. Focus outlines turn `on-ink`. The footer continues on the same field directly below, so the page ends on one dark mass. The homepage variant sets the statement over the last photograph in the right-hand column: the photograph at `brightness(0.8)` under a forest-ink scrim that deepens toward the words (the one gradient on the site, there only to keep type legible over a photograph). Under 800px the photograph stacks above the words, unfiltered, and the scrim goes.
@@ -526,7 +539,7 @@ The homepage's guided-scene variant uses Haze as the light section ground. Four 
 The Right Now tool uses a two-column question and situation list on desktop and one column on phones. Answers show all three steps by default, with optional one-step reading and previous/next controls. The existing spoken phrase sits on sage mist with a copy action; the original explanation is under “Why this helps.” Save, Listen, Ask, Print, answer deep links, browser Back, and the existing safety line remain available. A single 180ms guided-step transition respects reduced motion. Narrated text and recording hashes are independent of interface labels and must stay byte-identical.
 
 ### Forms
-Labels above fields in Inter 500 at 15px; optional hints in ink-muted. Inputs are 48px tall, `10px 14px`, 1.5px `ink-muted` border, 6px corners, soft-white fill on mist panels and field-paper fill elsewhere. Focus adds a 2px verdigris outline at 2px offset and turns the border verdigris. Invalid fields take a `danger` border with a 14px `danger` message; empty error and status slots collapse. Textareas start at 160px and resize vertically. The send button is full width in the contact form; the inline email signup pairs one input with one button.
+Labels above fields in Inter 600 at 15px; optional hints in ink-muted. Inputs are 48px tall, `10px 14px`, 1.5px `ink-muted` border, 6px corners, soft-white fill on mist panels and field-paper fill elsewhere. Focus adds a 2px verdigris outline at 2px offset and turns the border verdigris. Invalid fields take a `danger` border with a 14px `danger` message; empty error and status slots collapse. Textareas start at 160px and resize vertically. The send button is full width in the contact form; the inline email signup pairs one input with one button.
 
 ### Header and footer
 One header and one footer on every page, structured and scripted in `chrome.css` and `chrome.js`, tuned for the field guide in `field-guide.css`.
@@ -565,7 +578,7 @@ The games on `/arcade` keep their own isolated retro palettes in `arcade.css` an
 - **Do** put sources in the research-blue module: a 2px research-blue rule, an Inter 600 heading, research-blue links.
 - **Do** set names, headings and statements in Newsreader and everything a parent reads, taps or fills in, in Inter (The Two Hands Rule).
 - **Do** use the three button shapes only: forest, paper, and quiet with a 1.5px inset outline; 48px tall, 6px corners.
-- **Do** draw choices as calm outlined buttons that fill forest when chosen (on phones, pale sage with a green outline: see "On a phone").
+- **Do** draw choices as calm outlined buttons that turn pale sage with a green outline when chosen (see "On a phone").
 - **Do** close each inner page with one statement and one action on the ink field, flowing into the footer.
 - **Do** use real, observational photographs at 10px corners, or none.
 - **Do** keep entrances gated by `html.anim` and by scroll, put `data-rise` on groups rather than rows, honor reduced motion, and keep every panel visible without script.

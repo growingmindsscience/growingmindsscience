@@ -49,7 +49,7 @@ export default async function ClassGiftCodesPage({ searchParams }: {
       </header>
 
       {(params.error || error) && (
-        <p role="alert" className="rounded-xl bg-rung-glow p-4 text-sm text-danger">
+        <p role="alert" className="rounded-xl bg-tint p-4 text-sm text-danger">
           {params.error ? MINT_ERROR : `Gift codes unavailable: ${error?.message}. Has migration 0023_class_gift_codes.sql been applied?`}
         </p>
       )}

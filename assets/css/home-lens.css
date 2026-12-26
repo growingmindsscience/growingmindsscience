@@ -93,7 +93,7 @@
    Reserve that column so the copy never runs underneath it. */
 @media (min-width: 900px) { .fg .story-next { padding-right: 322px; } }
 .story-next__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
-.fg .story-next__price { font-size: 14px; color: var(--ink-muted); }
+.fg .story-next__price { font-size: 0.875rem; color: var(--ink-muted); }
 .story-next + .story-footer { margin-top: 16px; padding-top: 0; border-top: 0; }
 .story-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px 32px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
 .fg .story-full { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; color: var(--forest); font-size: 1rem; font-weight: 500; text-decoration: underline; text-underline-offset: 0.2em; }
@@ -110,7 +110,7 @@
   .story-next__actions .hb-btn { width: 100%; justify-content: center; }
   .story-footer { margin-top: 24px; gap: 12px; }
   .story-next + .story-footer { margin-top: 8px; }
-  .fg .story-full { font-size: 15px; }
+  .fg .story-full { font-size: 0.9375rem; }
 }
 @media screen and (max-width: 900px) {
   /* Phones and upright tablets: art above, caption below in a reserved block, shorter travel. */

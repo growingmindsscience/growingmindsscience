@@ -6,7 +6,7 @@ import { BundleWelcome, ClassWelcome, welcomeState } from "@/components/class-we
 // The waiter is a client component; outside the app router it needs a stand-in.
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 
-const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
+const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/’/g, "'").replace(/\s+/g, " ");
 
 describe("welcomeState", () => {
   it("treats an owner as ready with or without a checkout reference", () => {
@@ -23,7 +23,7 @@ describe("welcomeState", () => {
 describe("ClassWelcome", () => {
   it("leads a new owner to the first lesson, with the note from Matthew", () => {
     const html = renderToStaticMarkup(createElement(ClassWelcome, { state: "ready", courseSlug: "toddlerhood", firstLessonSlug: "inside-a-tantrum" }));
-    expect(text(html)).toContain("Toddler years is yours to keep");
+    expect(text(html)).toContain("The toddler class is yours to keep");
     expect(html).toContain('href="/app/classes/toddlerhood/lessons/inside-a-tantrum"');
     expect(text(html)).toContain("Start the first lesson");
     expect(html).toContain('href="/app/classes/toddlerhood"');
@@ -43,7 +43,7 @@ describe("ClassWelcome", () => {
     const html = renderToStaticMarkup(createElement(ClassWelcome, { state: "checking", courseSlug: "infant" }));
     const t = text(html);
     expect(t).toContain("Checking your class access");
-    expect(t).toContain("Birth to 12 months");
+    expect(t).toContain("looking for the baby class on your account");
     expect(html).toContain('role="status"');
     // An empty href reloads this exact URL, session_id included, with no JavaScript.
     expect(html).toMatch(/<a href="" [^>]*>Check again<\/a>/);

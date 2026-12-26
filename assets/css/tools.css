@@ -19,7 +19,6 @@
 }
 .decoder-btn:hover { border-color: var(--primary); }
 .decoder-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.decoder-btn.is-active { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
 .decoder-output {
   padding: var(--space-6); border-radius: var(--radius-lg); background: var(--surface);
   border: 1px solid var(--border-soft);
@@ -86,7 +85,6 @@
 }
 .gms-chip:hover { border-color: var(--primary); }
 .gms-chip:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.gms-chip.is-active { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
 .gms-profile__actions { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin-top: var(--space-3); }
 /* Edit, Add another and Remove are inline text buttons; each still gets a 44px target
    without moving the line (DESIGN: inline links in action rows). */
@@ -122,10 +120,12 @@
   border: 1.5px solid var(--ink-muted); background: var(--surface); color: var(--ink);
 }
 .gms-field input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-color: var(--primary); }
+/* Sent back to a field after an error: its label and the sticky header both stay clear of it. */
+.gms-editor input { scroll-margin-top: 120px; }
 .gms-field__hint { font-size: var(--text-xs); color: var(--ink-muted); }
 /* .fg raises these over the hub's paragraph colour (.hub-split__head p), which had
    turned the message into ordinary ink-soft hint text. */
-.fg .gms-field__error { margin: 0; font-size: 14px; font-weight: 500; color: var(--danger); max-width: none; }
+.fg .gms-field__error { margin: 0; font-size: 0.875rem; font-weight: 500; color: var(--danger); max-width: none; }
 .fg .gms-field__error[hidden] { display: none; }
 .fg .gms-field input[aria-invalid="true"] { border-color: var(--danger); }
 .fg .gms-field input[aria-invalid="true"]:focus-visible { outline-color: var(--danger); }
@@ -139,7 +139,6 @@
 }
 .gms-band:hover { border-color: var(--primary); }
 .gms-band:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.gms-band.is-active { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
 .gms-editor__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
 /* Child and stage chips: DESIGN chips, 44px targets. */
 .gms-chip, .gms-band { min-height: 44px; }
@@ -149,7 +148,7 @@
    not an action, so no forest and no fill. */
 .row .gms-foryou {
   display: block; margin: 4px 0 0; padding: 0; border-radius: 0; background: none;
-  font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--ink);
+  font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--ink);
 }
 .gms-foryou {
   display: inline-block; margin-bottom: var(--space-2);

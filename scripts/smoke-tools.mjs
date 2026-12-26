@@ -123,7 +123,7 @@ try {
   ok(await page.locator('.rn-help a[href="tel:988"]').count() === 1 && await page.locator('.rn-help a[href="sms:988"]').count() === 1 && await page.locator('.rn-help a[href="tel:911"]').count() === 1, 'right-now: 988 call/text and 911 are tappable');
   ok(await page.evaluate(() => document.querySelector('.rn-help .hb-crisis').getBoundingClientRect().bottom <= innerHeight), 'right-now: crisis lines sit in the first screen');
   const rnLabels = (await page.locator('.rn-step__title, .rn-step__eyebrow, .rn-choice__name, .rn-choice__hint').allInnerTexts()).join(' ');
-  ok(!/['"]/.test(rnLabels) && /’/.test(rnLabels) && /“no”/.test(rnLabels), 'right-now: typographic quotes in the interface labels');
+  ok(!/['"]/.test(rnLabels) && /’/.test(rnLabels) && /“no,”/.test(rnLabels), 'right-now: typographic quotes in the interface labels');
   await page.locator('.rn-choice', { hasText: 'Meltdown' }).click();
   ok(await page.locator('.rn-answer__title').isVisible(), 'right-now: answer renders');
   ok(new URL(page.url()).hash === '#meltdown', 'right-now: the answer has its own #hash');
@@ -221,7 +221,7 @@ try {
   ok(pdfPages(await page.pdf({ format: 'Letter' })) === 1, 'meltdown: pocket card prints on one page (no blank pages)');
   await page.emulateMedia({ media: 'screen' });
 
-  // --- Communication Snapshot: full run-through to a report ---
+  // --- Communication snapshot: full run-through to a report ---
   await page.goto(`${BASE}/tools/communication-snapshot.html`, { waitUntil: 'networkidle' });
   await page.fill('#cs-age', '20');
   await page.locator('.cs-chip', { hasText: 'No, full term or close' }).click();
@@ -261,7 +261,7 @@ try {
   await page.locator('.cs-nav .btn--primary', { hasText: 'See the snapshot' }).click();
   ok(await page.locator('.cs-now strong', { hasText: 'call your local emergency number now' }).isVisible(), 'snapshot: lost skills says when a sudden change is an emergency');
 
-  // --- Milestone Navigator: hearing concern routes discuss (audiology-led) ---
+  // --- Milestone navigator: hearing concern routes discuss (audiology-led) ---
   await page.goto(`${BASE}/tools/milestone-navigator.html`, { waitUntil: 'networkidle' });
   ok(await page.locator('.nv-domain').count() === 8, 'navigator: 8 worry domains render');
   await page.locator('.nv-domain', { hasText: 'Hearing and responding' }).click();
@@ -294,7 +294,7 @@ try {
   ok(await page.locator('.nv-class--typical_range').count() > 0, 'navigator: clean walking path lands typical_range');
   ok(/bring it up with your pediatrician anyway/i.test(await page.locator('.nv-result').innerText()), 'navigator: typical result carries the standing invitation');
 
-  // --- Activity Library: profile-aware filters + Today's 3 ---
+  // --- Activity library: profile-aware filters + Today's 3 ---
   await page.goto(`${BASE}/tools/activity-library.html`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(300);
   ok(await page.locator('#al-grid .al-row').count() >= 8, 'activities: age-filtered grid renders');
@@ -305,7 +305,7 @@ try {
   await page.locator('#al-today .al-done').first().click();
   ok(await page.locator('#al-today .al-done.is-done').count() === 1, 'activities: mark-done toggles');
 
-  // --- Reading Prompt Cards: filters compose ---
+  // --- Reading prompt cards: filters compose ---
   await page.goto(`${BASE}/tools/reading-prompt-cards.html`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(300);
   ok(await page.locator('.rp-card').count() > 0, 'prompt cards: deck renders');

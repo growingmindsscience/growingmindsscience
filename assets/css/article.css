@@ -13,11 +13,11 @@
 /* ---------- Title block ---------- */
 .art-title { padding-block: clamp(32px, 5vw, 72px) clamp(48px, 6vw, 88px); }
 .art-title__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 5vw, 80px); align-items: end; }
-.art-title h1 { font-size: clamp(2rem, 1.35rem + 2.5vw, 3.25rem); line-height: 1.02; letter-spacing: -0.02em; max-width: 26ch; }
+.art-title h1 { font-size: min(clamp(2rem, 1.35rem + 2.5vw, 3.25rem), 12vw); line-height: 1.1; letter-spacing: -0.02em; max-width: 26ch; }
 .art .art-dek { margin-top: 22px; color: var(--ink-soft); max-width: 52ch; }
 /* One meta line: the section link opens it. The link reaches 44px with a negative block
    margin, so a wrapped line keeps the same pitch as the first. */
-.art .art-meta { margin-top: 16px; font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+.art .art-meta { margin-top: 16px; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
 .art-meta a { display: inline-block; padding-block: 11px; margin-block: -11px; line-height: 22px; color: var(--ink-soft); }
 .fg .art-meta a:hover { color: var(--forest); }
 .art-short { padding: clamp(24px, 3vw, 36px); border-radius: var(--radius-lg); background: var(--sage-mist); }
@@ -38,7 +38,7 @@
 .art-body { padding-block: clamp(40px, 5vw, 72px) clamp(72px, 9vw, 128px); border-top: 1px solid var(--border-soft); }
 
 /* ---------- The reading column ---------- */
-.art-text { max-width: 68ch; font-size: 1.125rem; line-height: 1.7; color: var(--ink); }
+.art-text { max-width: var(--read, 42rem); font-size: 1.125rem; line-height: 1.7; color: var(--ink); }
 .art .art-text p { margin-top: 1.1em; }
 .art .art-text > p:first-child { margin-top: 0; }
 .art .art-text h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem); line-height: 1.1; letter-spacing: -0.015em; margin-top: 2.2em; scroll-margin-top: calc(var(--header-h, 72px) + 24px); }
@@ -48,7 +48,7 @@
 .art .art-text ul:not([class]), .art .art-text ol:not([class]) { margin: 1.1em 0 0; padding-left: 1.25rem; display: grid; gap: 0.6em; }
 .art .art-text li::marker { color: var(--ink-muted); }
 .art-text strong { font-weight: 600; }
-.art-text a { color: var(--forest); }
+.art-text a { color: var(--ink); }
 
 /* A statement set apart: sage mist, Newsreader, no side stripe. */
 .art .art-callout { margin: 2em 0; padding: clamp(20px, 3vw, 32px); border-radius: var(--radius-lg); background: var(--sage-mist); }
@@ -69,7 +69,7 @@
 .art-compare th, .art-compare td { padding: 14px 12px; text-align: left; vertical-align: top; }
 .art-compare thead th { padding-top: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); border-bottom: 2px solid var(--ink); vertical-align: bottom; }
 .art-compare thead th:first-child { font: inherit; }
-.art-compare tbody th { width: 8.5rem; font-size: 15px; font-weight: 600; color: var(--ink); }
+.art-compare tbody th { width: 8.5rem; font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
 .art-compare td { color: var(--ink-soft); }
 .art-compare tbody tr + tr > * { border-top: 1px solid var(--border-soft); }
 .art-compare tbody tr.is-key > * { background: var(--sage-mist); border-top-color: transparent; }
@@ -92,12 +92,12 @@
 /* Panels on sage mist: the cliff-at-three checklist, the milestone-worry signals. */
 .art .checklist { margin: 2em 0; padding: clamp(20px, 3vw, 32px); border-radius: var(--radius-lg); background: var(--sage-mist); }
 .art .checklist h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.2; }
-.art .checklist > p { margin-top: 8px; font-size: 15px; color: var(--ink-soft); }
+.art .checklist > p { margin-top: 8px; font-size: 0.9375rem; color: var(--ink-soft); }
 .art .art-text .checklist :is(ol, ul) { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 0; }
 .art .checklist > :is(ol, ul):first-child { margin-top: 0; }
 .art .checklist li { display: grid; gap: 4px; padding-block: 14px; border-top: 1px solid var(--sage-mist-2); }
 .art .checklist li:first-child { border-top: 0; padding-top: 0; }
-.art .checklist .when { font-size: 14px; font-weight: 600; color: var(--ink); }
+.art .checklist .when { font-size: 0.875rem; font-weight: 600; color: var(--ink); }
 .art .checklist .when--lead { font-size: 1rem; }
 .art .checklist .ask { margin: 0; font-size: 1rem; color: var(--ink-soft); }
 .art .checklist .checklist__close { margin: 0; padding-top: 16px; border-top: 1px solid var(--sage-mist-2); font-family: var(--font-display); font-size: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem); line-height: 1.3; color: var(--ink); }
@@ -122,12 +122,12 @@
 .art-figure .af-head, .art-figure .af-key, .art-figure .af-foot, .art-figure figcaption { max-width: 32rem; margin-inline: auto; }
 .art .art-figure .af-head { margin-block: 0 16px; color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1.4; text-wrap: balance; }
 .art .art-figure .af-foot { margin-block: 16px 0; font-family: var(--font-display); font-style: italic; font-size: 1.125rem; color: var(--ink-soft); line-height: 1.4; text-wrap: balance; }
-.art .art-figure .af-key { display: grid; gap: 12px; margin-block: 20px 0; padding: 16px 0 0; border-top: 1px solid var(--border-soft); list-style: none; color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
+.art .art-figure .af-key { display: grid; gap: 12px; margin-block: 20px 0; padding: 16px 0 0; border-top: 1px solid var(--border-soft); list-style: none; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.5; }
 .art-figure .af-key li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 12px; align-items: start; }
 .art-figure .af-key b { color: var(--ink); font-weight: 600; }
-.art-figure .af-key__num { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1.5px solid var(--forest); border-radius: 50%; color: var(--forest); font-size: 14px; font-weight: 600; }
+.art-figure .af-key__num { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1.5px solid var(--forest); border-radius: 50%; color: var(--forest); font-size: 0.875rem; font-weight: 600; }
 .art-figure .af-key__num--warm { border-color: var(--clay-text); color: var(--clay-text); }
-.art .art-figure figcaption { margin-top: 16px; color: var(--ink-muted); font-size: 14px; line-height: 1.6; }
+.art .art-figure figcaption { margin-top: 16px; color: var(--ink-muted); font-size: 0.875rem; line-height: 1.6; }
 /* "Fig. N" and a caption's source line are evidence marks: research blue. */
 .art .art-figure figcaption > b:first-child { font-weight: 600; color: var(--research); }
 .art .art-figure .af-src { display: block; margin-top: 4px; color: var(--research); }
@@ -152,22 +152,18 @@
    Every item gets the same row; a linked item is research blue and its link reaches 44px
    inline (padding with a matching negative margin), so a sentence can continue after it. */
 .art .art-sources { margin-top: 3em; padding-top: 20px; border-top: 2px solid var(--research); }
-.art .art-sources h2 { margin: 0; font-family: var(--font-body); font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--research); }
+.art .art-sources h2 { margin: 0; font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--research); }
 .art .art-text .art-sources ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 0; }
-.art .art-sources li { padding-block: 10px; border-top: 1px solid var(--border-soft); font-size: 15px; line-height: 1.5; color: var(--ink); }
+.art .art-sources li { padding-block: 10px; border-top: 1px solid var(--border-soft); font-size: 0.9375rem; line-height: 1.5; color: var(--ink); }
 .art .art-sources li:first-child { border-top: 0; }
 .art .art-sources a { padding-block: 13px; margin-block: -13px; color: var(--research); text-underline-offset: 0.16em; }
 .fg .art-sources a:hover { color: var(--research); text-decoration-thickness: 2px; }
 
 /* ---------- Keep reading ---------- */
-/* The reading column's measure (68ch of its 18px text), stated in rem: this block's own text is
-   larger, so 68ch here ran 43px past the column and its sources rule on wide screens. */
-.art-next { margin-top: clamp(56px, 7vw, 88px); max-width: 48.25rem; }
+.art-next { margin-top: clamp(56px, 7vw, 88px); max-width: var(--read, 42rem); }
 
 /* ---------- Close ---------- */
-/* Article closes carry longer statements than the hubs: a step smaller, a shorter measure. */
-.art .hub-close h2 { font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.75rem); max-width: 32ch; }
-.art .art-close__note { margin-top: 10px; font-size: 14px; color: var(--on-ink-muted); }
+.art .art-close__note { margin-top: 10px; font-size: 0.875rem; color: var(--on-ink-muted); }
 
 /* ---------- Print ---------- */
 @media print {
@@ -181,32 +177,34 @@
   body.art-print-checklist .art-body > :not(.hb-read__text),
   body.art-print-checklist .hb-read__text > :not(.art-text),
   body.art-print-checklist .art-text > :not(.checklist--print) { display: none !important; }
-  body.art-print-checklist .art-body { display: block; padding: 0; border: 0; }
+  body.art-print-checklist .art-body { display: block; padding: 0 !important; border: 0; }
   body.art-print-checklist .checklist--print { margin: 0; padding: 0; background: none; }
   body.art-print-checklist .checklist--print,
   body.art-print-checklist .checklist--print * { color: #000 !important; border-color: #999 !important; }
   body.art-print-checklist .checklist--print li { break-inside: avoid; }
+  body.art-print-checklist .checklist--print li:last-child { margin-bottom: 0; padding-bottom: 0; }
 }
 
 /* ---------- Reading-page additions: summary lists, figure takeaways ---------- */
-.art .art-short .art-short__list { margin: 12px 0 0; padding-left: 1.2em; color: var(--ink-soft); }
+.art .art-short .art-short__list { margin: 12px 0 0; padding-left: 1.2em; list-style: disc; color: var(--ink-soft); }
+.art .art-short .art-short__list li::marker { color: var(--ink-muted); }
 .art .art-short .art-short__list li { margin-top: 6px; }
 .art .art-short .art-short__list b, .art .art-short b { color: var(--ink); font-weight: 600; }
-.art .art-short a { color: var(--research); text-decoration: underline; text-underline-offset: 3px; }
+.art .art-short a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .art .art-short .art-short__more a { display: inline-block; padding-block: 11px; margin-block: -11px; }
-.art .art-short .art-short__terms { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-muted); }
+.art .art-short .art-short__terms { display: block; margin-top: 6px; font-size: 0.875rem; color: var(--ink-muted); }
 .art .art-figure .af-take { display: block; margin-top: 8px; color: var(--ink-soft); }
-.art .art-figure .af-gloss { max-width: 32rem; margin: 16px auto 0; color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
+.art .art-figure .af-gloss { max-width: 32rem; margin: 16px auto 0; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.5; }
 .art .art-figure .af-gloss b { color: var(--ink); font-weight: 600; }
 .art .art-figure .af-take a { color: var(--research); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- "The load" (parents-nervous-system): a stack set in HTML so every label wraps ---------- */
-.art-load__plot { display: grid; gap: 6px; max-width: 30rem; margin-inline: auto; font-size: 15px; line-height: 1.4; }
+.art-load__plot { display: grid; gap: 6px; max-width: 30rem; margin-inline: auto; font-size: 0.9375rem; line-height: 1.4; }
 .art .art-load__plot p { margin: 0; }
 .art .art-text .art-load__stack { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .art-load__block { display: block; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--sage-mist-2); color: var(--ink); }
 .art-load__thread { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .art-load__block--thread { position: relative; display: inline-block; padding-left: 30px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ink); font-weight: 600; }
 .art-load__block--thread::before { content: ""; position: absolute; left: 13px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--note-warm); }
-.art-load__note { font-size: 14px; font-style: italic; color: var(--ink-muted); }
+.art-load__note { font-size: 0.875rem; font-style: italic; color: var(--ink-muted); }
 .art-load__note--base { padding-top: 8px; border-top: 2px solid var(--ink); font-style: normal; font-weight: 600; color: var(--ink); }

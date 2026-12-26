@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { DM_Sans, Lora } from "next/font/google";
 import "./globals.css";
 import { brand } from "@/lib/config/brand";
+import { PrintFolds } from "@/components/print-folds";
 import { TimeZoneSync } from "@/components/timezone-sync";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { SITE_CARD, siteOrigin } from "@/lib/site";
 
 // Brand fonts, matching the parent site: Lora for display, DM Sans for
 // everything a parent has to read. next/font downloads them at build time and
@@ -26,10 +28,15 @@ const THEME_SCRIPT =
   "var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin()),
+  // The picture a shared link shows, unless a page brings its own (lib/site.ts, shareCard).
+  ...SITE_CARD,
   title: `${brand.productName} | ${brand.parentSite}`,
   description:
     "A parent-run early-math check-in that places your child on the counting ladder, then gives you household games and daily number talk to match.",
 };
+
+export const viewport: Viewport = { colorScheme: "light dark" };
 
 export default function RootLayout({
   children,
@@ -37,6 +44,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${lora.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
+        {/* The browser's own bar matches the page; the theme switch keeps it right. It stands here and not in
+            `viewport` because Next writes that one again, in white, on every move between pages. */}
+        <meta name="theme-color" content="#ffffff" suppressHydrationWarning />
         {/* Apply the saved or system theme before paint using the main site's key. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
@@ -54,6 +64,7 @@ export default function RootLayout({
         </div>
         <SiteFooter />
         <TimeZoneSync />
+        <PrintFolds />
         {/* Vercel Web Analytics, served by the parent site at its origin root
             (this app is proxied under /nsc there), so page views and funnel
             events from the classes area land beside the marketing pages'. On

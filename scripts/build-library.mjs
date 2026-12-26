@@ -9,7 +9,7 @@
 //
 // Publish is the human sign-off: entries stay status:"draft" (noindex, not in
 // sitemap, DRAFT badge) until someone flips them to "approved". Mirrors the
-// Navigator / Activity Library "draft is invisible in production" pattern.
+// Navigator / Activity library "draft is invisible in production" pattern.
 
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
@@ -32,10 +32,10 @@ const MODE = args.includes("--publish") ? "publish" : args.includes("--preview")
 const CARD = new Map(KNOWLEDGE.map((c) => [c.id, c]));
 const KID_SET = new Set(KNOWLEDGE.map((c) => c.id));
 const CLASS_META = {
-  "birth-to-12-months": { href: "/classes/birth-to-12-months", title: "Birth to 12 Months", tag: "Available now" },
-  toddlerhood: { href: "/classes/toddlerhood", title: "Toddler Years", tag: "Available now" },
-  preschool: { href: "/classes/preschool", title: "Preschool Years", tag: "Available now" },
-  "family-systems": { href: "/classes/family-systems", title: "Family Systems & Stress", tag: "Available now" },
+  "birth-to-12-months": { href: "/classes/birth-to-12-months", title: "Birth to 12 months", tag: "Available now" },
+  toddlerhood: { href: "/classes/toddlerhood", title: "Toddler years", tag: "Available now" },
+  preschool: { href: "/classes/preschool", title: "Preschool years", tag: "Available now" },
+  "family-systems": { href: "/classes/family-systems", title: "The whole family", tag: "Available now" },
 };
 const ARTICLE_TITLE = {
   "serve-and-return": "What “serve and return” means",
@@ -137,13 +137,13 @@ ${extraHead}
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
-  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=469ee02ae6" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=64458bbc39" />
-  <link rel="stylesheet" href="/assets/css/article.css?v=774e63195f" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=db2663fb02" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
+  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=2937c4316e" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=49f829303c" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
+  <link rel="stylesheet" href="/assets/css/article.css?v=6d467f4817" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
 </head>
 <body class="fg fg--page hub art">
   ${header}
@@ -154,8 +154,8 @@ ${body}
 
   ${footer}
 
-  <script src="/assets/js/chrome.js?v=353be381d1"></script>
-  <script src="/assets/js/main.js?v=55fa6b08b6" defer></script>
+  <script src="/assets/js/chrome.js?v=dadfb5a63b"></script>
+  <script src="/assets/js/main.js?v=eb1605be76" defer></script>
   <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>

@@ -14,7 +14,7 @@ const DOMAIN_LABELS = new Map<string, string>(
   NAVIGATOR_DOMAINS.map((d) => [d.slug, d.label]),
 );
 
-/** Navigator → Activity Library domain mapping for "while you wait". */
+/** Navigator → Activity library domain mapping for "while you wait". */
 const ACTIVITY_DOMAIN: Record<string, string> = {
   talking: "language",
   understanding: "language",
@@ -33,10 +33,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { domain } = await params;
   const label = DOMAIN_LABELS.get(domain);
-  if (!label) return { title: "Should I Be Worried? | From Little Onward" };
+  if (!label) return { title: "Should I be worried? | From Little Onward" };
   return {
     title: `${label}: should I be worried? | From Little Onward`,
-    description: `Questions about ${label.toLowerCase()} at your child's age, with the sources cited, the words to say to your pediatrician, and how free early intervention works.`,
+    description: `Questions about ${label.toLowerCase()} at your child’s age, with the sources cited, the words to say to your pediatrician, and how free early intervention works.`,
     // Out of search results until this topic is published.
     ...(getTree(domain) ? {} : { robots: { index: false } }),
   };
@@ -66,8 +66,8 @@ export default async function WorriedDomainPage({
           </p>
           <ul className="mt-3 flex flex-col gap-2 text-ink">
             <li>
-              <Link href="/activities" className="font-semibold text-teal underline">
-                The Activity Library
+              <Link href="/activities" className="underline">
+                The activity library
               </Link>
               : free, age-matched things to do together today.
             </li>
@@ -77,7 +77,7 @@ export default async function WorriedDomainPage({
             </li>
           </ul>
           <p className="mt-4">
-            <Link href="/worried" className="inline-flex min-h-11 items-center text-sm text-ink-muted underline">
+            <Link href="/worried" className="inline-flex min-h-11 items-center text-sm underline">
               ← All guides
             </Link>
           </p>
@@ -100,10 +100,10 @@ export default async function WorriedDomainPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-6 py-10">
       <header className="print:hidden">
-        <Link href="/worried" className="inline-flex min-h-11 items-center text-sm text-ink-muted underline">
+        <Link href="/worried" className="inline-flex min-h-11 items-center text-sm underline">
           ← All guides
         </Link>
-        <h1 className="mt-1 text-3xl text-ink-deep">
+        <h1 className="mt-1 text-3xl text-ink-deep sm:text-4xl">
           {label}: should I be worried?
         </h1>
         <p className="mt-3 max-w-xl text-ink">
