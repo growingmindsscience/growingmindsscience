@@ -165,7 +165,7 @@ export default async function EvidencePage() {
               <p className="mt-1 text-sm leading-relaxed text-ink">{curly(c.scope)}</p>
               <p className="mt-2 text-xs leading-relaxed text-ink-muted">
                 {curly(c.cite)}{" "}
-                <a href={c.href} className="text-research underline" rel="noopener">
+                <a href={c.href} className="text-research underline" target="_blank" rel="noopener">
                   {c.href.replace("https://", "")}
                 </a>
               </p>

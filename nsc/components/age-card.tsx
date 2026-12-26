@@ -49,6 +49,7 @@ export function AgeCard({
             <a
               href={CHECKUP_LINKS.cdcConcerned}
               className="inline-flex min-h-11 items-center text-xs text-research underline"
+              target="_blank"
               rel="noopener"
             >
               Source: CDC, Learn the Signs. Act Early.

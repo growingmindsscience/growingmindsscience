@@ -135,6 +135,7 @@
   html.anim .ex-lens.is-in .ex-lens__label { animation: ex-label 520ms var(--ease-out) 620ms both; }
 }
 @keyframes ex-label { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media print { .ex-lens .ex-lens__label { animation: none !important; } }
 
 /* ---------- Moments and topics, as rows ---------- */
 .ex-sec__title { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem); line-height: 1.02; }
