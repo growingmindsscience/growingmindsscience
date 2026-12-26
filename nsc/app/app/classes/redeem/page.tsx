@@ -20,7 +20,7 @@ export default async function RedeemClassGiftPage({ searchParams }: {
 }) {
   await requireClassAuth(CLASS_GIFT_REDEEM_PATH);
   const { error } = await searchParams;
-  const message = error ? ERRORS[error] ?? ERRORS.error : null;
+  const message = error ? ERRORS[Object.hasOwn(ERRORS, error) ? error : "error"] : null;
   return (
     <main className="mx-auto flex max-w-xl flex-col gap-7 px-6 py-10">
       <header>

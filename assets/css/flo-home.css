@@ -493,6 +493,7 @@ html.far body.flo .path::before{background:none;-webkit-mask:none;mask:none}
 .flo #stories .ink text{font-size:26px}
 html:not(.js) .flo :is(#stories,#another){display:none}
 html:not(.js) .flo .today article[hidden]{display:none!important}
+@media(max-width:18rem){.flo .today .spread{grid-template-columns:minmax(0,1fr)}}   /* very large text: the picture sits above the words */
 @media(min-width:801px){
   .flo .today{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
   .flo #another{margin-top:0}

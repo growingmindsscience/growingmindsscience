@@ -81,6 +81,8 @@ export default async function AccountPage({
     typeof sp.code === "string" ? `code=${sp.code}` : null,
     typeof sp.billing === "string" ? `billing=${sp.billing}` : null,
   ].find(Boolean) as string | undefined;
+  // With Ask the research already on the account there is no code box for a message to sit beside.
+  const codeNotNeeded = summary.unlimitedAi && typeof sp.code === "string" && sp.code !== "ok";
 
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-6 py-10">
@@ -97,7 +99,13 @@ export default async function AccountPage({
         </form>
       </header>
 
-      {notice && <Notice kind={notice} />}
+      {codeNotNeeded ? (
+        <p role="status" className="rounded-card bg-tint px-5 py-4 text-ink">
+          This account already has Ask the research, so you don&rsquo;t need a code.
+        </p>
+      ) : (
+        notice && <Notice kind={notice} />
+      )}
 
       {/* What you have */}
       <Card>
@@ -169,7 +177,7 @@ export default async function AccountPage({
             </p>
             <form action={redeemAccessCode} className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
               <div className="empty:hidden sm:basis-full">
-                <FormError message={typeof sp.code === "string" ? CODE_ERRORS[sp.code] : null} field="code" />
+                <FormError message={typeof sp.code === "string" && Object.hasOwn(CODE_ERRORS, sp.code) ? CODE_ERRORS[sp.code] : null} field="code" />
               </div>
               <Field label="Access code" htmlFor="code">
                 <Input id="code" name="code" autoComplete="off" placeholder="Your access code" />

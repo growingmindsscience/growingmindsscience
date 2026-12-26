@@ -110,7 +110,7 @@ html[data-theme="dark"] :is(.cl-stage,.pl-row):target::before{border-image-sourc
   :is(.lens__conn-list,.lp-explore__ages) a::after{content:"";position:absolute;inset:0}
   :root .hb-next__row::after{top:21px;margin-top:0}   /* beside the name */
   :root body :is(.hb-next__title,.lp-explore__title){font:400 1.75rem/1.14 var(--font-display);letter-spacing:-.02em}
-  :root body .hb-next__name{font-size:1.3125rem;line-height:1.2}
+  :root body .hb-next__name{font-size:min(1.3125rem,10vw);line-height:1.2}
   :root body .hb-next__line{font-size:1rem;line-height:1.5}
   :root body .hb-next__meta{margin-top:1px;font-size:0.9375rem}
 }

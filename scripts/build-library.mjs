@@ -139,7 +139,7 @@ ${extraHead}
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=2937c4316e" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=49f829303c" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=3deabe9da9" />
   <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
   <link rel="stylesheet" href="/assets/css/article.css?v=6d467f4817" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />

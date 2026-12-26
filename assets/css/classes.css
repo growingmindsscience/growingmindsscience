@@ -358,7 +358,7 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 .cp .signup__body .lede { color: var(--ink-soft); max-width: 46ch; }
 .cp .signup__back a { display: inline-flex; align-items: center; min-height: 44px; }
 .cp .signup__back { margin-top: 8px; font-size: 0.9375rem; }
-.cp :is(.signup__fine, .signup__refund) a { display: inline-block; padding-block: 11px; margin-block: -11px; }
+.cp :is(.signup__fine, .signup__refund) a { padding-block: 13px; }
 .cp .form-row { display: grid; gap: 6px; }
 .cp .form-label { font-weight: 700; }
 .cp .form-input { min-height: 48px; padding: 0 14px; border: 1.5px solid var(--ink-muted); border-radius: var(--radius); background: var(--paper); color: var(--ink); font: inherit; }
@@ -427,6 +427,10 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 @media (max-width: 360px) {
   .cl-hub .cl-stage__image { grid-row: auto; }
   .cl-hub .cl-stage .cl-stage__act { grid-column: 1 / -1; }
+}
+@media (max-width: 11.5rem) {   /* very large text: the picture sits above the name */
+  .cl-hub .cl-stage { grid-template-columns: minmax(0, 1fr); }
+  .cl-hub .cl-stage__image { grid-row: auto; width: 5rem; }
 }
 @media (max-width: 640px) {
   .cl-hub .cl-stage { padding-block: 20px; }

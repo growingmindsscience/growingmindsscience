@@ -45,7 +45,7 @@ export default async function ClassAccountPage({ searchParams }: {
       .maybeSingle(),
     searchParams,
   ]);
-  const notice = billing ? BILLING_NOTICE[billing] : undefined;
+  const notice = billing && Object.hasOwn(BILLING_NOTICE, billing) ? BILLING_NOTICE[billing] : undefined;
 
   return (
     <main className="mx-auto flex max-w-2xl flex-col gap-8 px-6 py-10">

@@ -107,7 +107,7 @@
 .fg .rn-save-status { margin-top: 10px; font-size: 0.875rem; color: var(--ink-muted); }
 .fg .rn-save-status:empty { display: none; }
 .fg .rn-next { margin: 20px 0 0; max-width: 60ch; font-size: 0.9375rem; line-height: 1.6; color: var(--ink-soft); }
-.fg .rn-next a { display: inline-block; padding-block: 11px; margin-block: -11px; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+.fg .rn-next a { padding-block: 13px; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
 .fg .rn-next a:hover { color: var(--ink); }
 .fg .rn-next a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
 .fg .rn-back { margin-top: 24px; }
@@ -153,6 +153,11 @@
   .rn-bar .brand__name { font-size: 1.2rem; }
   .rn-bar .brand__desc { font-size: 0.625rem; letter-spacing: 0.24em; }
 }
+/* A phone with the text set very large: the bar takes two lines, and a long word breaks at a syllable. */
+@media (max-width: 18rem) {
+  .fg .rn-bar { flex-wrap: wrap; }
+  .fg.rn-body :is(h1, h2, h3) { hyphens: auto; overflow-wrap: anywhere; }
+}
 @media (prefers-reduced-motion: reduce) {
   .rn-choice__arrow, .rn-why summary .rn-icon, .fg .rn-choice, .fg.rn-body .btn { transition: none; }
   .rn-choice:is(:hover, :focus-visible) .rn-choice__arrow { transform: none; }
@@ -182,7 +187,7 @@
 @media (max-width: 640px) {
   .fg .rn-main { padding-top: 16px; }
   .rn-step { gap: 14px; }
-  .fg .rn-step__title { font-size: 2rem; }
+  .fg .rn-step__title { font-size: min(2rem, 17vw); }
   .fg .rn-step__eyebrow { margin-top: 6px; font-weight: 400; color: var(--ink-soft); }
   .fg .rn-step__lead { margin-top: 4px; font-size: 1rem; line-height: 1.45; }
   .rn-choices { gap: 8px; border-top: 0; }
