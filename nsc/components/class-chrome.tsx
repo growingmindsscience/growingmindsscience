@@ -81,7 +81,7 @@ export function ClassAuthFrame({ title, lede, children, footer, context, back }:
   );
 }
 
-type EnrollCourse = { shortTitle: string; noun?: string; priceDisplay: string; heading?: string; detailsPath?: string };
+type EnrollCourse = { slug?: string; shortTitle: string; noun?: string; priceDisplay: string; heading?: string; detailsPath?: string };
 
 /**
  * The way back from a sign-in, sign-up or check-your-email page partway
@@ -91,7 +91,7 @@ type EnrollCourse = { shortTitle: string; noun?: string; priceDisplay: string; h
 export function enrollBack(course: EnrollCourse): { href: string; label: string } {
   return course.detailsPath
     ? { href: sitePath(course.detailsPath), label: "Back to the class details" }
-    : { href: sitePath("/pricing#all-three"), label: "Back to the bundle on pricing" };
+    : { href: sitePath(course.slug === "all-four" ? "/pricing#all-four" : "/pricing#all-three"), label: "Back to the bundle on pricing" };
 }
 
 /**

@@ -71,7 +71,12 @@ verification pass (keel/REVIEW.md) is running in parallel with this review.
 
 - No account, no sign-in, no server-side processing. Answers are held in
   page memory and discarded on navigation; nothing about the child is
-  transmitted to us or any third party.
+  transmitted to us or any third party. Updated 2026-12-26, one exception the
+  parent chooses: a result has an "Ask the research" button, which writes a
+  question from the child's age and what was flagged and puts it in the box on
+  that page. It stays in the browser (it travels after the # in the address)
+  until the parent sends it. Then it goes to our server and to Anthropic,
+  whose AI writes the answer, and we do not save it.
 - The optional site-wide child profile (name/birthdate for age prefill) lives
   in the browser's localStorage only.
 - The site serves Vercel Analytics (aggregate page views). No answer data
@@ -103,7 +108,9 @@ verification pass (keel/REVIEW.md) is running in parallel with this review.
    transmitted or stored server-side. Confirm COPPA and state minor-privacy
    statutes are satisfied by the local-only design, and whether the privacy
    representations on the page ("everything stays on this device") create any
-   warranty exposure.
+   warranty exposure. Updated 2026-12-26: the line on the page now reads
+   "Everything stays on this device, unless you choose to send a question about
+   it in Ask the research."
 6. **The hearing pathway.** For hearing, the tool advises seeking a hearing
    test on caregiver concern alone (consistent with JCIH 2019) and, on the
    priority path, asking for an "urgent audiology referral". Comfortable?

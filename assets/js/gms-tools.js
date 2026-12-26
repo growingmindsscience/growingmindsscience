@@ -406,8 +406,11 @@
   }
 
   /* ---------- Ask-AI link builder ---------- */
-  // Builds a /tools/ask-the-research?q=... link. When a profile exists and
+  // Builds a /tools/ask-the-research#q=... link. When a profile exists and
   // `personalize` is true, prepends a coarse age phrase (never name/birthdate).
+  // The question can hold a child's age and what the parent marked, and the tools
+  // promise that stays on the device. A browser never sends what follows the #,
+  // so it only reaches the box on the next page, until the parent sends it.
   function askUrl(question, opts) {
     opts = opts || {};
     var q = question || "";
@@ -417,7 +420,7 @@
       var phrase = opts.months != null ? agePhrase(opts.months) : (child ? profile.agePhrase(child) : "");
       if (phrase) q = "For my " + phrase + ": " + q;
     }
-    return "/tools/ask-the-research?q=" + encodeURIComponent(q);
+    return "/tools/ask-the-research#q=" + encodeURIComponent(q);
   }
 
   /* ---------- Decoder enhancer ---------- */

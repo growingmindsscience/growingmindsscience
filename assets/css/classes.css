@@ -279,6 +279,9 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 .cp .fig-curve--b { stroke: var(--forest); stroke-dasharray: 9 7; }
 .cp .fig-dot { fill: var(--note-amber); stroke: var(--surface); stroke-width: 2; }
 .cp .fig-label--band { fill: var(--forest); font-weight: 600; }
+/* The open ring and its tick mark a second point on a curve (12 weeks, on the crying chart). */
+.cp .fig-ring { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.cp .fig-tick { stroke: var(--ink-muted); stroke-width: 1.5; }
 .cp .fig__key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: 0.875rem; color: var(--ink-soft); list-style: none; padding: 0; }
 .cp .fig__key li { display: inline-flex; align-items: center; gap: 8px; }
 .cp .fig__key-line { width: 1.75rem; border-top: 3px solid var(--ink); }
@@ -293,7 +296,9 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 .cp .section--alt .tl { background: var(--paper); }
 .tl__axis, .tl__row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .tl__axis { color: var(--ink-muted); font-size: 0.875rem; margin-bottom: 12px; }
-.tl__axis span:last-child { display: flex; justify-content: space-between; }
+/* Six marks on five columns: the last two share the last column, one at each end of it. */
+.tl__axis span:nth-child(n + 5) { grid-area: 1 / 5; }
+.tl__axis span:last-child { justify-self: end; }
 .tl__rows { display: grid; gap: 8px; }
 .tl__row { text-decoration: none; color: var(--ink); row-gap: 6px; min-height: 44px; --bar: var(--forest); --bar-hover: var(--forest-deep); }
 .tl__row--ink { --bar: var(--ink); --bar-hover: var(--ink-700); }

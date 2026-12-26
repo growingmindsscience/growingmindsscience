@@ -475,6 +475,24 @@ not mean emergency" with nothing about a sudden change.
 - [ ] Both pages set "call your local emergency number now" in bold. No other
   word changed.
 
+## 2026-12-26 — Baby walkers, and the privacy line (needs your sign-off)
+
+- [ ] `claims/claims.v1.json` `baby-walkers`, last sentence of the summary.
+  It told a family that already owns a walker to keep it far from stairs. The
+  American Academy of Pediatrics page the claim links to says walkers are
+  "never safe to use, even with an adult close by" and "Throw out your baby
+  walkers!" (healthychildren.org, "Baby Walkers: A Dangerous Choice", last
+  updated 8/15/2022, read 2026-12-26). The sentence now says: "If a walker is
+  already in your house, the AAP's advice is to throw it out, because walkers
+  are never safe to use, even with an adult close by." The grades, the
+  sources and the review date are unchanged.
+- [ ] The Snapshot and the Navigator promised "Your answers are never sent to
+  us", but their "Ask the research" button put the child's age and what was
+  flagged in the address of the next page, which our host receives. The
+  question now travels after the # in the address, which a browser never
+  sends, and the line reads: "Everything stays on this device, unless you
+  choose to send a question about it in Ask the research."
+
 ## 2026-11-02 — Prompt card edits (needs your sign-off)
 
 `artifacts/drc/prompt-cards.v1.json` stays

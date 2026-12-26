@@ -84,6 +84,12 @@ export default async function UpgradePage({
           Give it as a gift
         </Link>
       </p>
+      <p className="text-sm text-ink-muted sm:text-center">
+        Have a gift code?{" "}
+        <Link href="/redeem" className="inline-flex min-h-11 items-center underline">
+          Redeem it here
+        </Link>
+      </p>
     </main>
   );
 }

@@ -1945,12 +1945,13 @@
       else subEmailInput.focus();
     }
 
-    // Seed a question from ?q= (e.g. an "Ask about this" link from a tool or the
-    // right-now guide). Prefill only, never auto-send, so the free-question
-    // limit is respected and the parent can edit before asking.
+    // Seed a question from #q= (an "Ask about this" link in a tool or the
+    // right-now guide, after the # so the server never sees it) or from ?q=
+    // (a claim page's own public question). Prefill only, never auto-send, so
+    // the free-question limit is respected and the parent can edit before asking.
     // The homepage hands a typed question over in sessionStorage instead, so
     // it never appears in a URL, the browser history, or a server log.
-    let seededQuestion = urlParams.get('q');
+    let seededQuestion = urlParams.get('q') || new URLSearchParams(window.location.hash.slice(1)).get('q');
     if (seededQuestion) window.history.replaceState(null, '', window.location.pathname);
     else {
       seededQuestion = session.get('gms-ai-question');

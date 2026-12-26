@@ -245,7 +245,7 @@
   <script src="/assets/js/chrome.js?v=dadfb5a63b"></script>
 
   <script src="../assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="../assets/js/gms-tools.js?v=549a3b10e2" defer></script>
+  <script src="../assets/js/gms-tools.js?v=bc5ebd5051" defer></script>
   <script type="module">
     import { activitiesForAge, todaysThree } from "/keel/lib/activities.mjs";
 
@@ -409,7 +409,7 @@
 
     function matches(a) {
       const band = BANDS.find((b) => b.key === state.band);
-      if (band.key !== "all" && (a.months_max < band.min || a.months_min >= band.end)) return false;
+      if (band.key !== "all" && (a.months_max <= band.min || a.months_min >= band.end)) return false;
       if (state.domain !== "all" && !a.domains.includes(state.domain)) return false;
       if (state.mess && a.mess_level > state.mess) return false;
       if (state.time && a.duration_min > state.time) return false;

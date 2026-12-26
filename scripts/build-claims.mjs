@@ -616,7 +616,7 @@ ${groups}
           <figure class="cl-key" aria-labelledby="key-cap">
 ${key(AXIS_STRENGTH, STRENGTH_SCALE, a.strength_labels)}
 ${key(AXIS_CONSENSUS, CONSENSUS_SCALE, a.consensus_labels)}
-            <figcaption id="key-cap">The two scales, from evidence against to strong evidence and from a fringe position to scientific consensus. Each claim page fills in its own step on both. A low step on the first scale means the research points against the claim, not that the research is weak.</figcaption>
+            <figcaption id="key-cap">The two scales, from evidence against to strong evidence and from a fringe position to scientific consensus. Each claim page fills in its own step on both. The lowest step on the first scale means the research points against the claim, not that the research is weak.</figcaption>
           </figure>
 ${METHOD_P.slice(1).map((p) => `          <p>${p}</p>`).join("\n")}
           <p class="cl-note">Educational summaries of published research, not medical advice. Grades reflect the cited literature at the review date shown on each page.</p>
