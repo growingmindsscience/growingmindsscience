@@ -232,7 +232,7 @@ html:not(.anim) .label { transition: none; }
 .lens__plate source { display: none; } /* otherwise a grid item, and an extra gap on phones */
 .lens__plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter 400ms ease; }
 [data-step="reflect"] .lens__plate img { filter: saturate(0.6) brightness(0.96); }
-.lens__plate .label { font-size: 13.5px; }
+.lens__plate .label { font-size: 14px; }
 .lens__plate .label[data-active="false"] { display: none; }
 .lens__plate .label[data-active="true"] { opacity: 1; transform: none; }
 .lp--1 { left: 6%; top: 10%; } .lp--2 { left: 52%; top: 6%; } .lp--3 { left: 6%; top: 60%; } .lp--4 { left: 52%; top: 40%; } .lp--5 { left: 30%; top: 82%; }
@@ -241,9 +241,7 @@ html:not(.anim) .label { transition: none; }
 .lens__tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .fg .lens__tab { min-height: 48px; border-radius: var(--radius); background: rgba(255, 253, 248, 0.6); font-weight: 500; font-size: 15px; display: grid; place-items: center; gap: 2px; padding: 8px; }
 [data-theme="dark"] .fg .lens__tab { background: var(--surface); }
-.lens__tab small { font-size: 13px; color: var(--clay-text); letter-spacing: 0.08em; }
-.fg .lens__tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
-.lens__tab[aria-selected="true"] small { color: var(--note-on-ink); }
+.lens__tab small { font-size: 14px; color: var(--clay-text); letter-spacing: 0.08em; }
 .lens__panel { display: grid; gap: 20px; margin-top: 28px; }
 .lens__panel[hidden] { display: none; }
 .fg--home:not(.js) .lens__panel[hidden] { display: grid; }
@@ -268,7 +266,7 @@ html:not(.anim) .label { transition: none; }
 .seq__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; }
 .seq__steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .fg .seq__step { width: 100%; min-height: 48px; display: grid; gap: 2px; justify-items: start; align-content: start; padding: 12px 4px 4px 0; border-top: 3px solid var(--sage-mist-2); background: none; color: var(--ink-muted); font-size: 15px; font-weight: 500; text-align: left; line-height: 1.3; }
-.seq__step small { font-size: 13px; color: var(--clay-text); letter-spacing: 0.08em; }
+.seq__step small { font-size: 14px; color: var(--clay-text); letter-spacing: 0.08em; }
 .fg .seq__step:hover, .fg .seq__step[data-state="past"] { color: var(--ink); }
 .fg .seq__step[data-state="past"] { border-top-color: var(--forest); }
 .fg .seq__step[data-state="next"] { border-top-style: dashed; border-top-color: var(--sage-deep); }
@@ -343,7 +341,7 @@ html:not(.anim) .label { transition: none; }
 .classes .menu__bundle-facts { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 /* Bundle: the full price it is measured against, and the one recommended default. */
 .classes .price__was { margin-left: 6px; color: var(--ink-muted); font-weight: 400; text-decoration-thickness: 1px; }
-.classes .menu__pick { grid-column: 1 / -1; justify-self: start; margin-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: var(--forest); }
+.classes .menu__pick { grid-column: 1 / -1; justify-self: start; margin-top: 6px; font-size: 14px; font-weight: 600; letter-spacing: 0.01em; color: var(--forest); }
 .classes .menu__item .menu__go { margin-top: 20px; }
 /* Desktop: a quiet outlined button, so the row's way in reads as an action (phones fill it forest below). */
 .classes .menu__go { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: var(--radius); box-shadow: inset 0 0 0 1.5px var(--forest); font-size: 15px; font-weight: 500; color: var(--forest); transition: background-color 200ms var(--ease-out); }

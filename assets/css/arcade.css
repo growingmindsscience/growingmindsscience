@@ -139,25 +139,22 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 .gms-arcade-iconbtn.is-muted .w1,
 .gms-arcade-iconbtn.is-muted .w2 { display: none; }
 
-/* HUD: small tracked labels, tabular values. */
+/* The score line: plain labels, tabular values. Nothing here is under 14px. */
 .gms-arcade-scores {
   flex: 0 0 auto;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 22px;
   justify-content: center;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 14px;
   color: var(--ink-muted);
 }
 .gms-arcade-scores strong,
 .gms-arcade-hud__value {
   color: var(--ink);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
   font-size: 15px;
+  font-weight: 700;
   margin-left: 6px;
 }
 .gms-arcade-hud__cell { display: inline-flex; align-items: baseline; }
@@ -221,11 +218,9 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--border);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
   overflow: hidden;
 }
 .gms-arcade-pip::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--pip); flex-shrink: 0; }
@@ -248,7 +243,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   border-radius: 999px;
   background: var(--field-ink);
   color: var(--on-ink);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.3;
   text-align: center;
@@ -280,7 +275,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.3;
   text-align: center;
@@ -323,15 +318,9 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 }
 .gms-arcade-prompt__card.is-compact { max-width: 360px; padding: 18px 22px; }
 @media (prefers-reduced-motion: reduce) { .gms-arcade-prompt__card { animation: none; } }
-.gms-arcade-prompt__kicker {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-.gms-arcade-prompt__kicker[hidden] { display: none; }
+/* What the card is about ("Puzzle #71", the chapter you paused in): a label under the heading. */
+.gms-arcade-prompt__note { margin: 0; font-size: 15px; line-height: 1.4; color: var(--ink); }
+.gms-arcade-prompt__note[hidden] { display: none; }
 .gms-arcade-prompt__title {
   margin: 0;
   font-family: var(--font-display);
@@ -341,6 +330,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   letter-spacing: -0.02em;
   color: var(--ink);
 }
+.gms-arcade-overlay .gms-arcade-prompt__card > p { margin-block: 0; }
 .gms-arcade-prompt__text { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-soft); max-width: 36ch; }
 .gms-arcade-prompt__text[hidden] { display: none; }
 .gms-arcade-prompt__board { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -380,13 +370,12 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   font-weight: 500;
   cursor: pointer;
 }
-.gms-arcade-choice[aria-pressed="true"] { background: var(--forest); color: var(--on-forest); border-color: var(--forest); }
 .gms-arcade-choice:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
 
 .gms-arcade-help {
   flex: 0 0 auto;
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.4;
   color: var(--ink-muted);
   text-align: center;
@@ -397,11 +386,9 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 .gms-arcade-lb { width: 100%; max-width: 280px; margin: 0 auto; pointer-events: none; }
 .gms-arcade-lb__title {
   margin: 0 0 6px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--ink);
   text-align: center;
 }
 .gms-arcade-lb__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -459,9 +446,8 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.04em;
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
@@ -534,7 +520,8 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
    overflow:hidden would otherwise shrink to nothing as a flex child. */
 .gms-arcade-board > * { flex-shrink: 0; }
 .gms-arcade-board:focus-visible { box-shadow: inset 0 0 0 2px var(--forest); border-radius: var(--radius-lg, 10px); }
-.daily__meta { margin: 0; font-size: 13px; color: var(--ink-muted); text-align: center; }
+.daily__meta { margin: 0; font-size: 14px; color: var(--ink-muted); text-align: center; }
+.daily__meta[hidden] { display: none; }
 .daily__share {
   margin: 0;
   font-family: ui-monospace, Menlo, monospace;
@@ -546,7 +533,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   padding: 8px 12px;
   border-radius: var(--radius, 6px);
 }
-.daily__next { margin: 0; font-size: 13px; color: var(--ink-muted); }
+.daily__next { margin: 0; font-size: 14px; color: var(--ink-muted); }
 .daily__stats { display: flex; gap: 18px; justify-content: center; font-size: 14px; }
 
 /* Five Letters: tiles and keyboard. Color plus a glyph for every state. */
@@ -604,7 +591,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   -webkit-user-select: none;
   touch-action: manipulation;
 }
-.five__key.is-wide { min-width: clamp(48px, 13vw, 66px); font-size: 12px; }
+.five__key.is-wide { min-width: clamp(48px, 13vw, 66px); font-size: 14px; }
 .five__key:active { transform: scale(0.96); }
 .five__key:focus-visible { outline: 2px solid var(--forest); outline-offset: 1px; }
 .five__key.is-correct { background: var(--forest); border-color: var(--forest); color: var(--on-forest); }
@@ -622,8 +609,8 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 /* 320px phones: ten keys and nine gaps must fit 296px. */
 @media (max-width: 340px) {
   .five__kbrow { gap: 4px; }
-  .five__key { min-width: 26px; padding: 0 2px; font-size: 13px; }
-  .five__key.is-wide { min-width: 40px; font-size: 11px; }
+  .five__key { min-width: 26px; padding: 0 2px; }
+  .five__key.is-wide { min-width: 40px; padding: 0 1px; }
 }
 /* Short screens: smaller tiles so grid and keyboard share the stage. */
 @media (max-height: 640px) {
@@ -646,7 +633,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   animation: gms-arcade-rise 320ms var(--ease-out, ease) both;
 }
 .groups__band-title { font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; color: var(--ink); letter-spacing: -0.01em; }
-.groups__band-words { font-size: 13px; color: var(--ink-soft); letter-spacing: 0.04em; }
+.groups__band-words { font-size: 14px; color: var(--ink-soft); }
 .groups__band.is-level-1 { background: var(--sage-mist); }
 .groups__band.is-level-2 { background: var(--sage); color: var(--on-sage); }
 .groups__band.is-level-2 .groups__band-title, .groups__band.is-level-2 .groups__band-words { color: var(--on-sage); }
@@ -656,19 +643,20 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 .groups__band.is-level-1::before { border-radius: 2px; }
 .groups__band.is-level-2::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; }
 .groups__band.is-level-3::before { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); border-radius: 0; }
-.groups__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.groups__grid { container-type: inline-size; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; }
 .groups__grid.is-shake { animation: five-shake 420ms ease; }
 .groups__word {
   min-height: 60px;
-  padding: 6px 4px;
+  padding: 6px 1px;
   border-radius: var(--radius, 6px);
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: clamp(11px, 2.6vw, 15px);
-  letter-spacing: 0.02em;
+  /* As large as the square allows, 16px at most: a quarter of the grid less the gaps, over the word's letters. */
+  font-size: 12px;
+  font-size: min(16px, calc((100cqw - 24px) / 4 * 0.9 / (var(--letters, 6) * 0.73)));
   text-transform: uppercase;
   line-height: 1.1;
   overflow-wrap: normal;
@@ -680,12 +668,11 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   touch-action: manipulation;
   transition: background-color 120ms ease, transform 80ms ease;
 }
-.groups__word.is-long { font-size: clamp(9px, 2.2vw, 12px); letter-spacing: 0; padding-inline: 2px; }
-.groups__word.is-xlong { font-size: clamp(8px, 1.9vw, 10px); letter-spacing: 0; padding-inline: 1px; }
 .groups__word:active { transform: scale(0.97); }
 .groups__word.is-selected { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 .groups__word:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
-.groups__mistakes { margin: 0; font-size: 13px; color: var(--ink-muted); letter-spacing: 0.15em; }
+.groups__mistakes { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.groups__dots { letter-spacing: 0.15em; }
 .groups__controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .groups__ctl {
   min-height: 44px; padding: 0 16px;
@@ -748,7 +735,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 .nest__cell[data-pos="5"] { left: 18px; top: 108px; }
 .nest__cell[data-pos="6"] { left: 18px; top: 36px; }
 .nest__controls { display: flex; gap: 8px; justify-content: center; }
-.nest__rank { width: 100%; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-soft); }
+.nest__rank { width: 100%; display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-soft); }
 .nest__rank strong { color: var(--ink); white-space: nowrap; }
 .nest__rankbar { flex: 1; height: 4px; border-radius: 999px; background: var(--surface-2); position: relative; }
 .nest__rankbar span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--forest); transition: width 240ms ease; }
@@ -762,7 +749,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   border: 1px solid var(--border);
   border-radius: var(--radius, 6px);
   background: var(--surface);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--ink-soft);
   line-height: 1.6;
 }
@@ -777,14 +764,13 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   .gms-arcade-panel__head { align-items: center; padding-bottom: 8px; }
   .gms-arcade-title { font-size: 1.15rem; }
   .gms-arcade-title span { display: none; }
-  .gms-arcade-scores { gap: 2px 14px; font-size: 11px; }
-  .gms-arcade-scores strong, .gms-arcade-hud__value { font-size: 14px; }
-  .gms-arcade-help { font-size: 12px; }
+  .gms-arcade-scores { gap: 2px 14px; }
+  .gms-arcade-scores strong, .gms-arcade-hud__value { font-size: 14px; margin-left: 5px; }
   .gms-arcade-touchrow { flex-wrap: wrap; gap: 6px; }
   /* Five buttons share a 320px row (52px each); six wrap one onto a second row. */
-  .gms-arcade-touchbtn { min-width: 52px; padding: 6px 6px; font-size: 12px; white-space: nowrap; }
+  .gms-arcade-touchbtn { min-width: 52px; padding: 6px 4px; font-size: 14px; white-space: nowrap; }
   .gms-arcade-pips { top: 6px; left: 6px; }
-  .gms-arcade-pip { min-width: 0; font-size: 10px; padding: 3px 8px 5px; }
+  .gms-arcade-pip { min-width: 0; padding: 2px 8px 5px; }
   .gms-arcade-prompt { padding: 10px; }
   .gms-arcade-prompt__card { padding: 18px 16px; }
 }
@@ -807,12 +793,12 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   .gms-arcade-title { font-size: 1rem; }
   .gms-arcade-title span { display: none; }
   .gms-arcade-head__actions { gap: 6px; }
-  .gms-arcade-scores { grid-area: hud; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; font-size: 10px; text-align: left; }
-  .gms-arcade-scores strong, .gms-arcade-hud__value { font-size: 13px; }
+  .gms-arcade-scores { grid-area: hud; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; text-align: left; }
+  .gms-arcade-scores strong, .gms-arcade-hud__value { font-size: 14px; }
   .gms-arcade-help { display: none; }
   .gms-arcade-stage { grid-area: stage; align-self: stretch; }
   .gms-arcade-touchrow { grid-area: touch; flex-direction: column; flex-wrap: nowrap; justify-content: center; align-self: stretch; gap: 6px; }
-  .gms-arcade-touchbtn, .gms-arcade-touchbtn.is-wide { flex: 0 0 auto; width: 100%; min-width: 60px; max-width: 96px; min-height: 44px; padding: 4px 6px; font-size: 12px; }
+  .gms-arcade-touchbtn, .gms-arcade-touchbtn.is-wide { flex: 0 0 auto; width: 100%; min-width: 60px; max-width: 96px; min-height: 44px; padding: 4px 4px; font-size: 14px; }
   .gms-arcade-iconbtn, .gms-arcade-close { width: 44px; height: 44px; }
   .gms-arcade-prompt { padding: 8px; }
   .gms-arcade-prompt__card { padding: 14px 16px; gap: 6px; }
@@ -870,7 +856,6 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 .six__digit.is-done { opacity: 0.35; }
 .six__digit:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
 .six__tools { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-.six__tools .groups__ctl[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 
 /* Little Crossword: numbered squares, a clue bar, clue lists, tools. */
 .daily-mini { max-width: 560px; }
@@ -900,11 +885,11 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 [data-theme="dark"] .mini__cell.is-selected { color: #0E1A16; }
 .mini__cell.is-wrong .mini__letter { color: var(--danger); text-decoration: line-through; }
 .mini__cell:focus-visible { outline: 2px solid var(--forest); outline-offset: -3px; }
-.mini__num { position: absolute; top: 2px; left: 4px; font-size: 10px; font-weight: 600; color: var(--ink-muted); }
+.mini__num { position: absolute; top: 2px; left: 4px; font-size: 12px; line-height: 1.2; font-weight: 600; color: var(--ink-muted); }
 .mini__cell.is-selected .mini__num { color: var(--ink); }
 .mini__tools { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .mini__lists { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; width: 100%; }
-.mini__listhead { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+.mini__listhead { margin: 0 0 4px; font-size: 1rem; font-weight: 600; color: var(--ink); }
 .mini__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .mini__cluebtn { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; text-align: left; padding: 6px 8px; border: 0; touch-action: manipulation; border-radius: var(--radius-sm, 4px); background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.35; cursor: pointer; }
 .mini__cluenum { flex: 0 0 1.4em; font-weight: 600; color: var(--ink-muted); }
@@ -912,7 +897,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 .mini__clueitem.is-done .mini__cluetext { color: var(--ink-muted); text-decoration: line-through; text-decoration-color: var(--border); }
 .mini__cluebtn:focus-visible { outline: 2px solid var(--forest); outline-offset: 1px; }
 .mini__kb[hidden] { display: none; }
-@media (max-width: 480px) { .mini__lists { grid-template-columns: 1fr; } .mini__cluebtn { font-size: 13px; } }
+@media (max-width: 480px) { .mini__lists { grid-template-columns: 1fr; } }
 
 /* Phones held sideways, the puzzle boards: smaller cells and no meta line, so
    a board fits a stage about 360px tall. After every board's base rules so
@@ -936,9 +921,9 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
    The hub page (/arcade/): the Daily band and the games grid. Card art is
    inline SVG colored by these classes, so it follows the theme.
    ========================================================================= */
-.ar-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px clamp(32px, 5vw, 80px); align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
+.ar-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px clamp(32px, 5vw, 80px); align-items: first baseline; margin-bottom: clamp(28px, 4vw, 48px); }
 .ar-head h2 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); line-height: 1.05; }
-.ar-head p { color: var(--ink-soft); max-width: 42ch; margin: 0; }
+.ar-head p { color: var(--ink-soft); max-width: 42ch; margin: 0; text-wrap: balance; }
 @media (max-width: 760px) { .ar-head { grid-template-columns: minmax(0, 1fr); } }
 
 /* Grids that always fill their rows: five daily puzzles and ten games, five across from 1100px;
@@ -976,7 +961,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 .fg .ar-card:hover .ar-card__play { background: var(--sage-mist); }
 .fg .ar-card__idea { position: relative; z-index: 2; }
 .fg .ar-card p.ar-card__idea { margin-top: 10px; margin-bottom: 4px; font-size: 15px; line-height: 1.4; }
-.fg .ar-card__idea a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; color: var(--forest); }
+.fg .ar-card__idea a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; color: var(--ink); }
 .fg .ar-card__idea a:hover { color: var(--forest-deep); text-decoration-thickness: 2px; }
 @media (prefers-reduced-motion: reduce) { .ar-card, .ar-card__art { transition: none; } }
 .ar-card--daily .ar-card__art { aspect-ratio: 2 / 1; padding: 8px 20px; }
@@ -1009,9 +994,10 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 [data-theme="dark"] .ar-t .ar-q { fill: var(--on-forest); }
 
 .ar-card__body { display: flex; flex: 1; flex-direction: column; padding: clamp(18px, 2.2vw, 26px); }
+@media (min-width: 1100px) { .ar-card__body { padding-inline: clamp(16px, 1.4vw, 26px); } }   /* every game's name fits on one line */
 .fg .ar-card h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem); line-height: 1.12; letter-spacing: -0.01em; margin: 0; }
 .fg .ar-card p { margin: 8px 0 0; color: var(--ink-soft); font-size: 15px; line-height: 1.45; }
-/* The status chip is a badge: 4px corners, 13px Inter, no tracking. Done reads in ink on the
+/* The status chip is a badge: 4px corners, 14px, no tracking. Done reads in ink on the
    deeper mist (forest fill is for actions only). */
 .fg .ar-card p.ar-card__chip {
   display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
@@ -1019,7 +1005,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   border-radius: var(--radius-sm, 4px);
   background: var(--sage-mist);
   color: var(--ink);
-  font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: 0;
+  font-size: 14px; font-weight: 500; line-height: 1.4; letter-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
 .fg .ar-card p.ar-card__chip.is-done { background: var(--sage-mist-2); color: var(--ink); font-weight: 600; }
@@ -1028,6 +1014,12 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 /* The Play buttons line up along a row of cards: the chip keeps its distance, the button takes the rest. */
 .fg .ar-card__body .ar-card__play { margin-top: auto; }
 .fg .ar-card p.ar-card__chip { margin-bottom: 18px; }
+@media (min-width: 621px) {
+  .fg .ar-card p.ar-card__chip { margin-top: auto; }
+  .fg .ar-card p:has(+ .ar-card__chip) { margin-bottom: 12px; }
+  .fg .ar-card p.ar-card__idea:has(+ .ar-card__chip) { margin-bottom: 24px; }
+  .fg .ar-card__chip + .ar-card__play { margin-top: 0; }
+}
 .ar-card__play span { font-weight: 400; }
 .ar-card__play.is-loading { cursor: progress; }
 .ar-card__play.is-loading span { display: none; }

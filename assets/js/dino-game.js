@@ -172,9 +172,8 @@
     function showStart() {
       var p = A.progress.get(GAME_KEY);
       shell.prompt.show({
-        kicker: "Brain Sprint",
         title: p.plays ? "Off you go again, little sprout" : "From the crib to the cosmos",
-        text: "Space, Up or a tap jumps; hold it to jump higher. Down or a swipe down ducks. Gather seeds, spell each chapter's word, and keep growing.",
+        text: "Space, Up or a tap jumps. Hold it to jump higher. Down or a swipe down ducks. Gather seeds, spell each chapter’s word, and keep growing.",
         actions: [{ label: "Start", primary: true, onClick: start }],
         board: p.plays ? function (m) { A.renderLeaderboard(m, GAME_KEY, {}); } : null
       });
@@ -194,7 +193,7 @@
       shell.prompt.hide();
       wake.acquire();
       focusField();
-      shell.setHelp("Space, Up or W jumps (hold for height) · Down or S ducks · P pauses · M mutes · Esc closes");
+      shell.setHelp("Space, Up or W jumps (hold for height). Down or S ducks. P pauses. M mutes. Esc closes.");
       A.announce("Go. Chapter one, Crib. Spell C R I B.");
     }
     function releaseHolds() {
@@ -208,7 +207,7 @@
       state = "paused";
       releaseHolds();
       wake.release();
-      shell.prompt.show({ kicker: "Paused", title: chapter().name, text: "Score " + Math.floor(score) + " · " + runStats.seeds + " seeds.",
+      shell.prompt.show({ title: "Paused", note: chapter().name, text: "Score " + Math.floor(score) + ", " + runStats.seeds + " seeds.",
         actions: [{ label: "Resume", primary: true, onClick: resume }, { label: "Quit", onClick: function () { A.closeGame(); } }], compact: true });
     }
     function resume() {
@@ -237,7 +236,7 @@
       syncHud();
       var ch = chapter();
       shell.prompt.show({
-        kicker: "A little tumble",
+        note: "A little tumble",
         title: placed ? "A new best: " + final : "Score " + final,
         text: "You reached " + ch.name + " with " + runStats.seeds + " seeds" + (runStats.words ? " and spelled " + runStats.words + (runStats.words === 1 ? " word." : " words.") : "."),
         board: function (m) {
@@ -956,7 +955,7 @@
         ctx.save(); ctx.globalAlpha = a;
         var ty = 34 + (reduce ? 0 : (1 - Math.min(1, (1 - bn.frac) * 4)) * -10);
         draw.label(ctx, bn.name, W / 2, ty, { font: "display", size: 28, color: c.text, weight: 500 });
-        draw.label(ctx, bn.text, W / 2, ty + 25, { size: 12, color: c.muted, weight: 500, maxWidth: W - 32 });
+        draw.label(ctx, bn.text, W / 2, ty + 25, { size: 13, fit: true, color: c.muted, weight: 500, maxWidth: W - 32 });
         ctx.restore();
       }
 
@@ -1038,7 +1037,7 @@
         label: "Brain Sprint game",
         canvas: { w: W, h: H, label: "Brain Sprint play field. Space or Up jumps, Down ducks." },
         hud: [{ id: "score", label: "Score", value: 0 }, { id: "best", label: "Best", value: A.leaderboard.best(GAME_KEY) }, { id: "seeds", label: "Seeds", value: 0 }, { id: "chapter", label: "Chapter", value: "Crib" }],
-        help: "Space, Up or W jumps (hold for height) · Down or S ducks · P pauses · M mutes · Esc closes",
+        help: "Space, Up or W jumps (hold for height). Down or S ducks. P pauses. M mutes. Esc closes.",
         touch: [
           { id: "jump", label: "Jump", aria: "Jump (hold for height)", wide: true },
           { id: "duck", label: "Duck", aria: "Duck" },

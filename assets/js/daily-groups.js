@@ -67,12 +67,12 @@
         puzzle = puzzleForToday(); puzzleNo = A.dayNumber();
         var saved = A.daily.load(GAME_KEY);
         if (saved && saved.id === puzzle.id) { solved = saved.solved || []; guesses = saved.guesses || []; mistakes = saved.mistakes || 0; done = !!saved.done; order = saved.order || []; }
-        meta.textContent = "Puzzle #" + puzzleNo + " · find four groups of four";
+        meta.textContent = "Find four groups of four.";
       } else {
         var today = puzzleForToday();
         var pool = data.puzzles.filter(function (p) { return p !== today; });
         puzzle = pool[Math.floor(Math.random() * pool.length)];
-        meta.textContent = "Practice · find four groups of four";
+        meta.textContent = "Find four groups of four.";
       }
       if (!order.length || order.length !== remainingWords().length) order = shuffle(remainingWords(), mode === "daily" ? A.rng(A.dailySeed("groups")) : null);
       shell.hud.set("mode", mode === "daily" ? "#" + puzzleNo : "Practice");
@@ -92,14 +92,16 @@
       });
       grid.textContent = "";
       order.forEach(function (w) {
-        var b = el("button", "groups__word" + (w.length > 9 ? " is-xlong" : w.length > 6 ? " is-long" : "") + (selected.indexOf(w) !== -1 ? " is-selected" : ""), w);
+        var b = el("button", "groups__word" + (selected.indexOf(w) !== -1 ? " is-selected" : ""), w);
         b.type = "button"; b.setAttribute("aria-pressed", selected.indexOf(w) !== -1 ? "true" : "false"); b.setAttribute("data-word", w);
+        b.style.setProperty("--letters", w.length); // the stylesheet sets each word as large as its square allows
         b.addEventListener("click", function (e) { e.preventDefault(); toggle(w, b); });
         grid.appendChild(b);
       });
       var dots = "";
       for (var i = 0; i < MAX_MISTAKES; i++) dots += i < MAX_MISTAKES - mistakes ? "●" : "○";
-      mistakesRow.textContent = "Mistakes left: " + dots;
+      mistakesRow.textContent = "Mistakes left: ";
+      mistakesRow.appendChild(el("span", "groups__dots", dots));
       mistakesRow.setAttribute("aria-label", "Mistakes left: " + (MAX_MISTAKES - mistakes));
       submitBtn.disabled = selected.length !== 4 || done;
       deselectBtn.disabled = !selected.length || done;
@@ -173,7 +175,7 @@
     }
     function shareText(won) {
       var head = mode === "daily" ? "Groupings #" + puzzleNo : "Groupings (practice)";
-      return head + (won ? " · " + mistakes + (mistakes === 1 ? " mistake" : " mistakes") : " · not today") + "\n" + resultGrid() + "\nfromlittleonward.com/arcade";
+      return head + (won ? ", " + mistakes + (mistakes === 1 ? " mistake" : " mistakes") : ", not today") + "\n" + resultGrid() + "\nfromlittleonward.com/arcade";
     }
     function finish(won, restored) {
       if (mode === "daily" && !restored) A.streak.mark(GAME_KEY, won ? "win" : "loss");
@@ -183,10 +185,10 @@
       }
       syncHud();
       var s = A.streak.get(GAME_KEY);
-      var titles = ["Perfect.", "Great.", "Solid.", "Phew."];
+      var titles = ["Perfect", "Great", "Solid", "Phew"];
       shell.prompt.show({
-        kicker: mode === "daily" ? "Puzzle #" + puzzleNo : "Practice",
-        title: won ? titles[Math.min(mistakes, 3)] : "Next time.",
+        note: mode === "daily" ? "Puzzle #" + puzzleNo : "Practice",
+        title: won ? titles[Math.min(mistakes, 3)] : "Next time",
         text: won ? "All four groups in " + guesses.length + " guesses." : "Four mistakes. The groups are shown behind this card.",
         board: function (m) {
           var dl = el("dl", "gms-arcade-summary");
@@ -208,11 +210,10 @@
       var s = A.streak.get(GAME_KEY);
       var todayDone = A.streak.result(GAME_KEY) !== null;
       shell.prompt.show({
-        kicker: "Groupings",
-        title: todayDone ? "Today's puzzle is done" : "Sixteen words, four groups",
+        title: todayDone ? "Today’s puzzle is done" : "Sixteen words, four groups",
         text: "Pick four words that share something, then Submit. Four mistakes end the round. Groups run from plain to sneaky." + (s.current ? " Current streak: " + s.current + "." : ""),
         actions: [
-          { label: todayDone ? "See today's result" : "Play today's puzzle", primary: true, onClick: function () { shell.prompt.hide(); order = []; setup("daily"); board.focus({ preventScroll: true }); } },
+          { label: todayDone ? "See the result" : "Today’s puzzle", primary: true, onClick: function () { shell.prompt.hide(); order = []; setup("daily"); board.focus({ preventScroll: true }); } },
           { label: "Practice", onClick: function () { shell.prompt.hide(); order = []; setup("practice"); board.focus({ preventScroll: true }); } }
         ]
       });
@@ -236,9 +237,9 @@
       activate: function () {
         syncHud(); shell.hud.set("mode", "…");
         if (data) { showStart(); return; }
-        shell.prompt.show({ kicker: "Groupings", title: "Fetching today's puzzle…", text: "" });
+        shell.prompt.show({ title: "Fetching today’s puzzle…", text: "" });
         A.loadJSON(DATA_URL, function (d) { data = d; showStart(); }, function () {
-          shell.prompt.show({ kicker: "Groupings", title: "The puzzle did not load", text: "Check your connection and try again.", actions: [{ label: "Back to arcade", primary: true, onClick: function () { A.closeGame(); } }] });
+          shell.prompt.show({ title: "The puzzle did not load", text: "Check your connection and try again.", actions: [{ label: "Back to arcade", primary: true, onClick: function () { A.closeGame(); } }] });
         });
       },
       deactivate: function () { synth.close(); },
@@ -256,7 +257,7 @@
         label: "Groupings puzzle",
         canvas: false,
         hud: [{ id: "mode", label: "Puzzle", value: "…" }, { id: "streak", label: "Streak", value: 0 }, { id: "best", label: "Best", value: 0 }],
-        help: "Tap or Tab to four words · Enter submits · Backspace clears · S shuffles · M mutes · Esc closes"
+        help: "Click four words, or move with Tab. Enter submits. Backspace clears. S shuffles. M mutes. Esc closes."
       });
       var game = createGame(shell);
       return shell.mount(game);

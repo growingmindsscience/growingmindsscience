@@ -85,7 +85,7 @@
         var saved = A.daily.load(GAME_KEY);
         if (saved && saved.id === puzzle.id) { letters = saved.letters || letters; done = !!saved.done; elapsed = saved.elapsed || 0; reveals = saved.reveals || 0; }
       }
-      meta.textContent = (mode === "daily" ? "Puzzle #" + puzzleNo : "Practice") + (puzzle.by ? " · by " + puzzle.by : "");
+      meta.textContent = puzzle.by ? "By " + puzzle.by : ""; meta.hidden = !puzzle.by;
       shell.hud.set("mode", mode === "daily" ? "#" + puzzleNo : "Practice");
       buildGrid(); buildLists();
       var first = info.entries.A[0]; sel = [first.r, first.c];
@@ -225,14 +225,14 @@
     revealBtn.addEventListener("click", function (e) { e.preventDefault(); reveal(); board.focus({ preventScroll: true }); });
     clearBtn.addEventListener("click", function (e) { e.preventDefault(); clearAll(); board.focus({ preventScroll: true }); });
 
-    function shareText() { return (mode === "daily" ? "Little Crossword #" + puzzleNo : "Little Crossword (practice)") + " · " + fmt(elapsed) + (reveals ? " · " + reveals + " revealed" : " · nothing revealed") + "\nfromlittleonward.com/arcade"; }
+    function shareText() { return (mode === "daily" ? "Little Crossword #" + puzzleNo : "Little Crossword (practice)") + " in " + fmt(elapsed) + (reveals ? ", " + reveals + " revealed" : ", nothing revealed") + "\nfromlittleonward.com/arcade"; }
     function finish(restored) {
       if (timer) { window.clearInterval(timer); timer = null; }
       syncHud();
       var s = A.streak.get(GAME_KEY);
       shell.prompt.show({
-        kicker: mode === "daily" ? "Puzzle #" + puzzleNo : "Practice",
-        title: reveals ? "Filled." : "Solved clean.",
+        note: mode === "daily" ? "Puzzle #" + puzzleNo : "Practice",
+        title: reveals ? "Filled" : "Solved clean",
         text: "Done in " + fmt(elapsed) + (reveals ? " with " + reveals + (reveals === 1 ? " word revealed." : " words revealed.") : "."),
         board: function (m) {
           var dl = el("gms-arcade-summary" ? "dl" : "dl", "gms-arcade-summary");
@@ -252,11 +252,10 @@
       var s = A.streak.get(GAME_KEY);
       var todayDone = A.streak.result(GAME_KEY) !== null;
       shell.prompt.show({
-        kicker: "Little Crossword",
-        title: todayDone ? "Today's grid is done" : "Five across, five down",
-        text: "Tap a square and type. Tap it again to switch between across and down. Check marks what's off; Reveal fills the word you're on." + (s.current ? " Current streak: " + s.current + "." : ""),
+        title: todayDone ? "Today’s grid is done" : "Five across, five down",
+        text: "Tap a square and type. Tap it again to switch between across and down. Check marks what’s off. Reveal fills the word you’re on." + (s.current ? " Current streak: " + s.current + "." : ""),
         actions: [
-          { label: todayDone ? "See today's grid" : "Play today's grid", primary: true, onClick: function () { shell.prompt.hide(); setup("daily"); board.focus({ preventScroll: true }); } },
+          { label: todayDone ? "See the grid" : "Today’s grid", primary: true, onClick: function () { shell.prompt.hide(); setup("daily"); board.focus({ preventScroll: true }); } },
           { label: "Practice", onClick: function () { shell.prompt.hide(); setup("practice"); board.focus({ preventScroll: true }); } }
         ]
       });
@@ -286,13 +285,13 @@
       activate: function () {
         syncHud(); shell.hud.set("mode", "…");
         if (data) { showStart(); return; }
-        shell.prompt.show({ kicker: "Little Crossword", title: "Fetching today's grid…", text: "" });
+        shell.prompt.show({ title: "Fetching today’s grid…", text: "" });
         A.loadJSON(DATA_URL, function (d) {
           // derive solutions from the grid letters: data grids hold the answer letters, "#" for black
           d.puzzles.forEach(function (p) { p.solution = p.grid.map(function (row) { return row.toLowerCase().split(""); }); p.grid = p.grid.map(function (row) { return row.replace(/[^#]/g, "."); }); });
           data = d; showStart();
         }, function () {
-          shell.prompt.show({ kicker: "Little Crossword", title: "The grid did not load", text: "Check your connection and try again.", actions: [{ label: "Back to arcade", primary: true, onClick: function () { A.closeGame(); } }] });
+          shell.prompt.show({ title: "The grid did not load", text: "Check your connection and try again.", actions: [{ label: "Back to arcade", primary: true, onClick: function () { A.closeGame(); } }] });
         });
       },
       deactivate: function () { if (timer) { window.clearInterval(timer); timer = null; } synth.close(); },
@@ -306,11 +305,12 @@
       var shell = A.makeShell({
         key: GAME_KEY,
         title: "Little Crossword",
+        typing: true,
         tagline: "Five by five. Plain clues.",
         label: "Little Crossword puzzle",
         canvas: false,
         hud: [{ id: "mode", label: "Puzzle", value: "…" }, { id: "time", label: "Time", value: "0:00" }, { id: "streak", label: "Streak", value: 0 }],
-        help: "Type to fill · arrows move · Space switches direction · Tab next clue · M mutes · Esc closes"
+        help: "Type to fill. Arrows move. Space switches direction. Tab goes to the next clue. Esc closes."
       });
       var game = createGame(shell);
       return shell.mount(game);

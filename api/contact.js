@@ -22,7 +22,7 @@ function htmlErrorResponse(status, message) {
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   }[char]));
   return new Response(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact error | From Little Onward</title></head><body><main><h1>Message could not be sent.</h1><p>${safeMessage}</p><p><a href="/contact/">Back to contact</a></p></main></body></html>`,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact | From Little Onward</title></head><body><main><h1>Your message didn’t go through</h1><p>${safeMessage}</p><p><a href="/contact/">Back to contact</a></p></main></body></html>`,
     { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } },
   );
 }
@@ -42,7 +42,7 @@ export default async function handler(request) {
 
   const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
   if (!accessKey) {
-    return errorResponse(request, 503, "The contact form is not configured yet.");
+    return errorResponse(request, 503, "Your message didn’t go through. Please try again in a few minutes.");
   }
 
   let payload;
@@ -93,11 +93,11 @@ export default async function handler(request) {
       body: JSON.stringify(submission),
     });
   } catch (_) {
-    return errorResponse(request, 502, "The contact service could not be reached. Please try again.");
+    return errorResponse(request, 502, "Your message didn’t go through. Please try again in a few minutes.");
   }
 
   if (!upstreamResponse.ok) {
-    return errorResponse(request, 502, "The message could not be sent. Please try again.");
+    return errorResponse(request, 502, "Your message didn’t go through. Please try again in a few minutes.");
   }
 
   // Awaited for the same reason as the waitlist's Kit call: an Edge function

@@ -7,7 +7,7 @@
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
   /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/house'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
   <title>Regulating yourself first | From Little Onward</title>
-  <meta name="description" content="How to notice when you're getting worked up, what helps in the moment, and why looking after yourself isn't selfish." />
+  <meta name="description" content="How to notice when you’re getting worked up, what helps in the moment, and why looking after yourself isn’t selfish." />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />
 
@@ -17,9 +17,10 @@
   <link rel="canonical" href="https://www.fromlittleonward.com/tools/regulating-yourself-first" />
 
   <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="From Little Onward" />
   <meta property="og:url" content="https://www.fromlittleonward.com/tools/regulating-yourself-first" />
   <meta property="og:title" content="Regulating yourself first | From Little Onward" />
-  <meta property="og:description" content="How to notice when you're getting worked up, what helps in the moment, and why looking after yourself isn't selfish." />
+  <meta property="og:description" content="How to notice when you’re getting worked up, what helps in the moment, and why looking after yourself isn’t selfish." />
   <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/regulating-yourself-first.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -30,15 +31,15 @@
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
-  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=a516f3fb0d" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=469ee02ae6" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=032e99e05b" />
-  <link rel="stylesheet" href="/assets/css/tools.css?v=4c6ab1c94c" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=64458bbc39" />
-  <link rel="stylesheet" href="/assets/css/guide.css?v=14a709eca8" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=db2663fb02" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=142dd89377" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=2756efd5a0" />
+  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=368252dfdf" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=aa8ecb1cd7" />
+  <link rel="stylesheet" href="/assets/css/tools.css?v=e5a2b6198d" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=316c3e42ea" />
+  <link rel="stylesheet" href="/assets/css/guide.css?v=9f7e17b651" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=ee442e5861" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=47eb415fd2" />
 
 </head>
 <body class="fg fg--page hub gpage">
@@ -59,13 +60,13 @@
           <li><a class="nav__link" href="/classes/">Classes</a></li>
           <li class="nav__item">
             <details class="nav__details">
-              <summary class="nav__link nav__summary">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+              <summary class="nav__link nav__summary is-current">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
                 <ul class="nav__submenu">
                   <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
                   <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
                   <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication Snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
+                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
                   <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A free ten-minute counting check-in.</span></a></li>
                   <li><a class="nav__submenu-link" href="/explore/"><span class="nav__submenu-title">Explore by age</span><span class="nav__submenu-desc">Guides, tools and articles for each age, birth to five.</span></a></li>
                   <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Developmental science in plain language.</span></a></li>
@@ -158,7 +159,7 @@
 
             <div class="what-block">
               <p class="what-block__label">Your triggers are usually yours</p>
-              <p class="what-block__text">Fatigue, hunger, being rushed, noise, feeling disrespected, your own childhood history: the load was already there before the 5pm witching hour started. The toddler just pulled the thread. A two-year-old refusing shoes is not trying to demote you, even when it feels like rejection.</p>
+              <p class="what-block__text">Fatigue, hunger, being rushed, noise, feeling disrespected, your own childhood history: the load was already there before the 5 p.m. witching hour started. The toddler just pulled the thread. A two-year-old refusing shoes is not trying to demote you, even when it feels like rejection.</p>
             </div>
 
             <div class="what-block">
@@ -197,20 +198,20 @@
               <h3>Good, you noticed</h3>
               <p class="tag tag--sub">You caught it early</p>
               <p>If you can feel the jaw and the heat, you are ahead of where most people are, which is already mid-yell. Unclench your jaw, let your shoulders drop, and make your out-breath longer than your in-breath. A slower exhale is one of the few quick ways to nudge your own body off the gas.</p>
-              <p class="g-say small"><strong class="g-say__label">Try:</strong> <span class="g-say__line">a slow breath out, shoulders down, hands unclenched, before you respond.</span></p>
+              <p class="g-say small"><strong class="g-say__label">Try this:</strong> <span class="g-say__line">A slow breath out, shoulders down, hands unclenched, before you respond.</span></p>
             </article>
 
             <article class="decoder-output" data-output="disrespected" data-ai-question="I feel disrespected when my child defies me. How do I stay steady?">
               <h3>This one is usually about you, and that&rsquo;s okay</h3>
               <p class="tag tag--sub">An old feeling</p>
               <p>Feeling defied or disrespected can hit hard, because it touches your own history and your sense of authority. But a young child saying no is doing their developmental job. They aren&rsquo;t staging a coup. It helps to name it to yourself: this is my trigger.</p>
-              <p class="g-say small"><strong class="g-say__label">Try internally:</strong> <span class="g-say__line">&ldquo;They&rsquo;re not trying to disrespect me. I can hold the limit without the heat.&rdquo;</span></p>
+              <p class="g-say small"><strong class="g-say__label">Say to yourself:</strong> <span class="g-say__line">&ldquo;They&rsquo;re not trying to disrespect me. I can hold the limit without the heat.&rdquo;</span></p>
             </article>
 
             <article class="decoder-output" data-output="rushed" data-ai-question="I lose my patience when we're rushed and out of time. What helps in that moment?">
               <h3>Lower the demand before you raise your voice</h3>
               <p class="tag tag--sub">The clock is the trigger</p>
-              <p>The 7:45am shoe standoff is rarely about the shoes. It&rsquo;s the deadline pressing on you. You can&rsquo;t add minutes, but you can cut the task: do it for them, drop a step, carry the shoes to the car. Getting there a little late and a little connected usually beats getting there on time and blown up.</p>
+              <p>The 7:45 a.m. shoe standoff is rarely about the shoes. It&rsquo;s the deadline pressing on you. You can&rsquo;t add minutes, but you can cut the task: do it for them, drop a step, carry the shoes to the car. Getting there a little late and a little connected usually beats getting there on time and blown up.</p>
               <p class="g-say small"><strong class="g-say__label">Try:</strong> <span class="g-say__line">&ldquo;I&rsquo;m going to help your body get to the car. We&rsquo;ll finish the shoes there.&rdquo;</span></p>
             </article>
 
@@ -218,7 +219,7 @@
               <h3>Lower the bar for today, on purpose</h3>
               <p class="tag tag--sub">Running on empty</p>
               <p>On no sleep, your reserves are gone before the day starts. This is not the day to teach the big lesson or win the standoff. Aim for safe and connected, keep the demands small, and let some things slide that you&rsquo;d normally hold. Doing less today isn&rsquo;t giving up.</p>
-              <p class="g-say small"><strong class="g-say__label">Try:</strong> <span class="g-say__line">pick the one limit that matters right now, and let the rest be easy.</span></p>
+              <p class="g-say small"><strong class="g-say__label">Try this:</strong> <span class="g-say__line">Pick the one limit that matters right now, and let the rest be easy.</span></p>
             </article>
 
             <article class="decoder-output" data-output="lostit" data-ai-question="I already lost my temper with my child. How do I repair it?">
@@ -244,7 +245,7 @@
 
     <section class="g-sec" id="in-the-moment">
       <div class="hb-container g-narrow">
-        <h2>A simple in-the-moment sequence</h2>
+        <h2>A simple <span class="nb">in-the-moment</span> sequence</h2>
         <p class="section-intro">You&rsquo;re trying to put a few seconds between the spike and the reaction.</p>
 
         <figure class="hb-fig" data-rise>
@@ -359,7 +360,7 @@
             <li>Siegel, D. J., &amp; Bryson, T. P. <em>The Whole-Brain Child</em> and <em>No-Drama Discipline.</em></li>
             <li>Centers for Disease Control and Prevention: <a href="https://www.cdc.gov/child-abuse-neglect/about/about-abusive-head-trauma.html" target="_blank" rel="noopener noreferrer">About abusive head trauma</a>, on putting a crying baby somewhere safe and walking away to calm down.</li>
             <li>National Institute of Mental Health: <a href="https://www.nimh.nih.gov/health/publications/perinatal-depression" target="_blank" rel="noopener noreferrer">Perinatal depression</a>, including when to talk with a health care provider.</li>
-            <li>Health Resources and Services Administration: <a href="https://mchb.hrsa.gov/national-maternal-mental-health-hotline" target="_blank" rel="noopener noreferrer">National Maternal Mental Health Hotline</a>, 1-833-852-6262, call or text.</li>
+            <li>Health Resources and Services Administration: <a href="https://mchb.hrsa.gov/national-maternal-mental-health-hotline" target="_blank" rel="noopener noreferrer">National Maternal Mental Health Hotline</a>, <a href="tel:+18338526262">1-833-852-6262</a>, call or text.</li>
             <li><a href="https://988lifeline.org/" target="_blank" rel="noopener noreferrer">988 Suicide &amp; Crisis Lifeline</a>, call or text 988.</li>
           </ul>
         </div>
@@ -436,7 +437,7 @@
             <li><a href="/tools/ask-the-research">Ask the research</a></li>
             <li><a href="/milestones">Milestone tracker</a></li>
             <li><a href="/claims/">Claims library</a></li>
-            <li><a href="/tools/communication-snapshot">Communication Snapshot</a></li>
+            <li><a href="/tools/communication-snapshot">Communication snapshot</a></li>
             <li><a href="/nsc">Tallykin, for counting</a></li>
             <li><a href="/tools/">All tools and guides</a></li>
           </ul>
@@ -463,7 +464,7 @@
     <div class="night" aria-hidden="true"><i class="night__window"></i></div>
     <div class="container site-footer__close">
       <div class="footer-bottom">
-        <p>&copy; <span data-year>2026</span> From Little Onward</p><!-- TODO legal: confirm entity name and structure with attorney -->
+        <p>&copy; <span data-year>2026</span> From Little Onward</p>
         <p class="footer-legal"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of use</a> <a href="/terms-of-sale/">Terms of sale</a></p>
         <p>Educational content only. Not medical or psychological advice.</p>
       </div>
@@ -472,10 +473,10 @@
 <!-- footer:end -->
 
 
-  <script src="/assets/js/chrome.js?v=353be381d1"></script>
+  <script src="/assets/js/chrome.js?v=a0a87bd85f"></script>
 
-  <script src="../assets/js/main.js?v=55fa6b08b6" defer></script>
-  <script src="../assets/js/gms-tools.js?v=9257d31b26" defer></script>
+  <script src="../assets/js/main.js?v=eb1605be76" defer></script>
+  <script src="../assets/js/gms-tools.js?v=a80f770942" defer></script>
   <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>

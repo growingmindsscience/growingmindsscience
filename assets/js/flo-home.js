@@ -93,7 +93,7 @@
   function route(hash,focus=true) {
     if(['room','stories','today','top'].includes(hash)||pages.some(p=>p.id===hash)) {
       display(hash==='stories'?story:hash,focus);
-    }else if(!hash) display('top',focus);
+    }else if(!hash) display(pages.some(p=>!p.hidden)?'today':'top',focus);
   }
   function go(key) {
     if(key==='stories') key=story;

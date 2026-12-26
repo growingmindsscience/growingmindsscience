@@ -38,7 +38,7 @@ a { color: inherit; }
 /* The browser's own parts: scrollbar, caret, checkboxes and radios take the palette instead of system blue and gray. */
 html:has(> body.fg) { scrollbar-color: var(--sage-deep) var(--paper); }
 .fg { accent-color: var(--forest); caret-color: var(--forest); }
-.fg :focus-visible { outline: 2.5px solid var(--forest); outline-offset: 3px; border-radius: 0; }
+.fg :focus-visible { outline: 2.5px solid var(--forest); outline-offset: 3px; }
 
 .fg h1, .fg h2, .fg h3 {
   font-family: var(--font-display);
@@ -47,7 +47,9 @@ html:has(> body.fg) { scrollbar-color: var(--sage-deep) var(--paper); }
   hyphens: none;
   letter-spacing: var(--head-tracking);
 }
-.fg p { max-width: 62ch; text-wrap: pretty; }
+.fg main { text-wrap: pretty; }
+.fg p { max-width: 62ch; }
+.fg h4 { text-wrap: balance; }
 .fg p + p { margin-top: 0.9em; }
 
 .u-visually-hidden, .sr-only {
@@ -85,6 +87,7 @@ html:has(> body.fg) { scrollbar-color: var(--sage-deep) var(--paper); }
 .fg-small { font-size: var(--step-small); line-height: 1.45; }
 .fg-muted { color: var(--ink-muted); }
 .fg-nums { font-variant-numeric: tabular-nums; }
+:root { --read: 42rem; } /* running text on every inner page: about 75 to 80 letters a line */
 :root { --fg-statement-size: clamp(1.4rem, 1.05rem + 1.4vw, 2.25rem); } /* 22–36px: a statement set large, never a headline */
 .fg-statement { font-family: var(--font-display); font-weight: 400; font-size: var(--fg-statement-size); line-height: 1.2; letter-spacing: -0.01em; max-width: 30ch; }
 
@@ -182,15 +185,16 @@ html:has(> body.fg) { scrollbar-color: var(--sage-deep) var(--paper); }
   --chrome-on-dark-muted: var(--on-ink-muted);
 }
 .fg .site-footer .site-footer__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
-.fg .site-footer .site-footer__nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Each column is as wide as its longest link, so "Communication snapshot" stays on one line. */
+.fg .site-footer .site-footer__nav { grid-template-columns: repeat(4, max-content); justify-content: space-between; gap: 2rem 1.5rem; }
 .fg .site-footer .brand__mark { border: 0; }
 .fg .site-footer .site-footer__heading { font-family: var(--font-body); font-weight: 500; }
 .fg .site-footer .site-footer__tag,
-.fg .site-footer .footer-list a { font-family: var(--font-body); font-size: var(--step-body); }
+.fg .site-footer .footer-list a { font-family: var(--font-body); font-size: 1.0625rem; }
 .fg .site-footer .footer-list a { color: var(--on-ink-soft); }
 .fg .site-footer .footer-list a:hover { color: var(--on-ink); }
 .fg .site-footer .site-footer__nav > div { min-width: 0; }
-.fg .site-footer .footer-list a { overflow-wrap: anywhere; }
+.fg .site-footer .footer-list a { overflow-wrap: break-word; }
 .fg .site-footer .footer-bottom {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem;
   margin-top: 0; padding-top: 0; border-top: 0;
@@ -198,12 +202,12 @@ html:has(> body.fg) { scrollbar-color: var(--sage-deep) var(--paper); }
 }
 .fg .site-footer .footer-bottom p { margin: 0; }
 .fg .site-footer :focus-visible { outline-color: var(--on-ink); }
-/* Below 1180px the logo sits above the columns, so four columns keep room for "Communication Snapshot". */
+/* Below 1180px the logo sits above the columns. */
 @media (max-width: 1180px) {
   .fg .site-footer .site-footer__inner { grid-template-columns: 1fr; gap: 2rem; }
 }
-@media (max-width: 900px) {
-  .fg .site-footer .site-footer__nav { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
+@media (max-width: 720px) {
+  .fg .site-footer .site-footer__nav { grid-template-columns: 1fr 1fr; }
 }
 
 /* =========================================================

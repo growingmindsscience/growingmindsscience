@@ -22,9 +22,11 @@
 .hb-display--l { font-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.75rem); }
 .hb-display--m { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1.1; }
 .hb-lead { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); line-height: 1.45; max-width: 44ch; text-wrap: pretty; }
+/* Words that stay on one line together: a hyphenated word in a heading, a short link, a name. */
+.nb { white-space: nowrap; }
 .hb-soft { color: var(--ink-soft); }
 .hb-muted { color: var(--ink-muted); }
-.hb-note { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+.hb-note { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
 .hb-note--clay { color: var(--clay-text); }
 .hb-note--research { color: var(--research); }
 :is(.fg--home, .fg--page) p { max-width: none; }
@@ -91,7 +93,7 @@
 .range { display: grid; gap: 6px; }
 .range__track { height: 8px; background: var(--sage-mist); border-radius: 4px; position: relative; box-shadow: inset 0 0 0 1px var(--sage-deep); } /* the hairline draws the whole span, birth to five, on paper and on mist */
 .range__track i { position: absolute; top: 0; bottom: 0; background: var(--forest); border-radius: 4px; left: var(--from); right: calc(100% - var(--to)); }
-.range small { color: var(--ink-muted); font-size: 13px; display: flex; justify-content: space-between; }
+.range small { color: var(--ink-muted); font-size: 14px; display: flex; justify-content: space-between; }
 
 /* =========================================================
    Shared components. Every value is a field-guide token, so each works
@@ -180,7 +182,7 @@
 .fg .hb-short li { padding-block: 10px; border-top: 1px solid var(--sage-mist-2); }
 .fg .hb-short li:first-child { border-top: 0; padding-top: 0; }
 .fg .hb-short :is(b, strong) { color: var(--ink); font-weight: 600; }
-.fg .hb-short a:not(.hb-btn) { color: var(--forest); }
+.fg .hb-short a:not(.hb-btn) { color: var(--ink); }
 .fg .hb-short a:not(.hb-btn):hover { color: var(--forest-deep); text-decoration-thickness: 2px; }
 
 /* ---------- Words to say: a label over the words, on sage mist ----------
@@ -198,7 +200,10 @@
    field (outline and text turn on-ink; also .hb-crisis--ink on any other dark ground). */
 .hb-crisis { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .fg .hb-crisis__line { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px; border-radius: var(--radius); box-shadow: inset 0 0 0 1.5px var(--border); color: var(--ink); font-size: 15px; line-height: 1.3; text-decoration: none; transition: background-color var(--t-hover) ease, box-shadow var(--t-hover) ease; }
-.hb-crisis__line b { font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.hb-crisis__line b { font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; white-space: nowrap; }
+/* A number is never split over two lines; in a narrow column the words after it drop below. */
+.fg .hb-crisis__line { flex-wrap: wrap; column-gap: 10px; row-gap: 0; }
+.fg :is(a[href^="tel:"], a[href^="sms:"]) { white-space: nowrap; }
 .fg .hb-crisis__line:hover { background: var(--sage-mist); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink-muted); }
 .fg :is(.hub-sec--mist, .hb-short, .pg-form) .hb-crisis__line:hover { background: var(--surface); }
 .fg :is(.hub-close, .fg-ink-field, .hb-crisis--ink) .hb-crisis__line { color: var(--on-ink); box-shadow: inset 0 0 0 1.5px var(--on-ink-muted); }
@@ -235,3 +240,15 @@
 .pq--inline { background: none; margin-top: clamp(48px, 6vw, 88px); }
 .pq__heading { font-family: var(--font-display); font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); }
 .pq--inline .pq__list { margin-top: clamp(20px, 2.5vw, 28px); }
+
+/* The fold mark: one drawn plus for every question, list and panel that opens. Its upright folds away when
+   the row is open. */
+:is(.qa, .hb-toc__fold, .cp-more, .faq-class-item, .cs-guidance, .al-card, .rp-explainers, .more-filters) summary::after {
+  content: ""; flex: none; width: 14px; height: 14px; background: var(--ink-muted);
+  clip-path: polygon(43% 0, 57% 0, 57% 43%, 100% 43%, 100% 57%, 57% 57%, 57% 100%, 43% 100%, 43% 57%, 0 57%, 0 43%, 43% 43%);
+  transition: clip-path 220ms var(--ease-out), background-color var(--t-hover) ease;
+}
+:is(.qa, .hb-toc__fold, .cp-more, .faq-class-item, .cs-guidance, .al-card, .rp-explainers, .more-filters)[open] > summary::after,
+:is(.qa, .cs-guidance, .al-card, .rp-explainers) details[open] > summary::after { clip-path: polygon(43% 43%, 57% 43%, 57% 43%, 100% 43%, 100% 57%, 57% 57%, 57% 57%, 43% 57%, 43% 57%, 0 57%, 0 43%, 43% 43%); }
+:is(.qa, .hb-toc__fold, .cp-more, .faq-class-item, .cs-guidance, .al-card, .rp-explainers, .more-filters) summary:hover::after { background: var(--forest); }
+@media (prefers-reduced-motion: reduce) { :is(.qa, .hb-toc__fold, .cp-more, .faq-class-item, .cs-guidance, .al-card, .rp-explainers, .more-filters) summary::after { transition: none; } }

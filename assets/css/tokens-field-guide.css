@@ -102,7 +102,7 @@
   --font-body: "Inter", "DM Sans", "DM Sans Fallback", "Helvetica Neue", Arial, sans-serif;
 
   /* Five steps, far apart. Nothing sits between lead and head. */
-  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);   /* 13–14px captions, table meta */
+  --step-small: 0.875rem;   /* 14px at every width: captions, table meta. Nothing on the site is smaller. */
   --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);     /* 17–19px reading */
   --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);       /* 20–26px standfirst, statements */
   --step-head: clamp(2rem, 1.3rem + 2.6vw, 3.6rem);            /* 32–58px section headings */
@@ -111,7 +111,7 @@
   --head-tracking: -0.02em;
 
   /* Legacy names some shared components still read */
-  --text-xs: 0.8125rem;
+  --text-xs: 0.875rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
   --text-md: 1.1875rem;

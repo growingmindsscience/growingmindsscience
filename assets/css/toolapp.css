@@ -1,8 +1,8 @@
 /* =========================================================
    Growing Minds Science: toolapp.css
    The interactive tools that share the guides' title block (body.tool-app):
-   Communication Snapshot (cs-), the activity library (al-), the reading
-   prompt cards (rp-) and the Milestone Navigator (nv-). The title block,
+   Communication snapshot (cs-), the activity library (al-), the reading
+   prompt cards (rp-) and the milestone navigator (nv-). The title block,
    sections and sources come from guide.css; this file styles what each
    tool's script renders, on the annotated-observation system: the working
    surface on soft white, choices as calm outlined buttons, explanations on
@@ -26,6 +26,7 @@
 .tool-app :is(.cs-step-title, .nv-title) { margin-top: 6px; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem); line-height: 1.1; letter-spacing: -0.015em; }
 .tool-app :is(.cs-step-lede, .nv-lede) { margin-top: 10px; color: var(--ink-soft); max-width: 60ch; }
 .tool-app :is(.cs-step-lede, .nv-lede, .nv-help) + * { margin-top: 24px; }
+.tool-app .cs-step-title + :not(.cs-step-lede) { margin-top: 24px; }
 .tool-app :is(.cs-note, .nv-fine, .al-note, .rp-note) { font-size: 15px; line-height: 1.55; color: var(--ink-muted); max-width: 64ch; }
 
 /* ---------- Tool beside its notes (.ta-side wraps the tool section and "How this works") ---------- */
@@ -40,23 +41,30 @@
 /* From 1100px: the tool on the left, the notes a sticky side column on the right, top-aligned.
    Source order stays tool first, notes second. */
 @media screen and (min-width: 1100px) {
-  .ta-side { width: min(100% - 2 * var(--hb-gutter), 1320px); margin-inline: auto; display: grid; grid-template-columns: minmax(0, min(880px, calc(100% - 298px))) minmax(0, 1fr); column-gap: 40px; align-items: start; border-top: 1px solid var(--border-soft); padding-top: clamp(48px, 6vw, 80px); }
+  .ta-side { width: min(100% - 2 * var(--hb-gutter), 1320px); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 880px) minmax(320px, 1fr); column-gap: 40px; align-items: start; border-top: 1px solid var(--border-soft); padding-top: clamp(48px, 6vw, 80px); }
   .ta-side > .g-sec { padding-block: 0; }
   .ta-side > .g-sec:first-child > .g-narrow { border-top: 0; padding-top: 0; }
   .ta-side .hb-container { width: auto; margin-inline: 0; }
-  .ta-side > .ta-note { position: sticky; top: calc(var(--header-h, 72px) + 24px); }
   .ta-side:has(+ .ta-src) { padding-bottom: 0; }
   .tool-app .ta-src { padding-top: clamp(36px, 5vw, 64px); }
   .tool-app .ta-src .sources-panel { margin-top: 0; }
   .ta-note.g-sec { padding-bottom: 0; }
   .ta-side > .g-sec:first-child { padding-bottom: clamp(36px, 5vw, 64px); }
+  /* The notes follow the page with their last lines, the phone numbers, always on screen. */
+  .ta-side > .ta-note { position: sticky; bottom: 24px; align-self: end; }
   .gpage .ta-note h2 { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.2; letter-spacing: -0.01em; }
   .gpage .ta-note .section-intro { max-width: none; font-size: 15px; line-height: 1.6; }
   .gpage .ta-note .section-intro:first-of-type { margin-top: 12px; }
+  /* The sources under both line up with the tool, not with the notes. */
+  .tool-app .ta-src .g-narrow > * { max-width: min(880px, calc(100% - 360px)); }
+}
+/* Where all of them fit on the screen, they stay under the header instead. */
+@media screen and (min-width: 1100px) and (min-height: 1060px) {
+  .ta-side > .ta-note { top: calc(var(--header-h, 72px) + 24px); bottom: auto; align-self: start; }
 }
 
 /* The script's own buttons, in the system's two shapes. */
-.fg.tool-app .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 48px; padding: 0 1.25rem; border: 0; border-radius: var(--radius); background: var(--forest); color: var(--on-forest); font: inherit; font-size: 1rem; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color 160ms ease; }
+.fg.tool-app .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 48px; padding: 0 1.25rem; border: 0; border-radius: var(--radius); background: var(--forest); color: var(--on-forest); font: inherit; font-size: 1rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color 160ms ease; }
 .fg.tool-app .btn:hover { background: var(--forest-deep); color: var(--on-forest); }
 .fg.tool-app .btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .fg.tool-app .btn--ghost:hover { background: var(--sage-mist); color: var(--ink); }
@@ -72,23 +80,23 @@
 
 /* Fields */
 .tool-app :is(.cs-field, .nv-field) { display: grid; gap: 6px; margin-bottom: 22px; }
-.tool-app :is(.cs-field label, .cs-field__label, .nv-field label, .nv-field__label) { font-weight: 500; color: var(--ink); }
+.tool-app :is(.cs-field label, .cs-field__label, .nv-field label, .nv-field__label) { font-weight: 700; color: var(--ink); }
 .tool-app :is(.cs-field, .nv-field) input[type="number"] { width: 8rem; min-height: 48px; padding: 8px 12px; border: 1.5px solid var(--ink-muted); border-radius: var(--radius); background: var(--paper); color: var(--ink); font: inherit; font-variant-numeric: tabular-nums; }
 .tool-app :is(.cs-field, .nv-field) input:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; border-color: var(--forest); }
 /* An invalid field says so on the field itself, and keeps saying so while it has focus. */
 .tool-app :is(.cs-field, .nv-field) input[aria-invalid="true"], .tool-app :is(.cs-field, .nv-field) input[aria-invalid="true"]:focus-visible { border-color: var(--danger); }
 .tool-app :is(.cs-hint, .nv-hint) { font-size: 15px; color: var(--ink-muted); }
 
-/* Choices: calm outlined buttons, forest when chosen (the guides' decoder). */
+/* Choices: calm outlined buttons on paper, so they read as something to press on a sage panel too.
+   The chosen one is styled in hill.css ("What you picked"). */
 .tool-app :is(.cs-chips, .nv-chips, .al-filter-row, .rp-filter-row) { display: flex; flex-wrap: wrap; gap: 8px; }
 .fg.tool-app :is(.cs-chip, .nv-chip, .al-chip, .rp-chip) {
   min-height: 44px; padding: 8px 14px; border: 0; border-radius: var(--radius);
-  background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--border);
+  background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--border);
   font: inherit; font-size: 15px; line-height: 1.3; cursor: pointer;
   transition: background-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
 }
 .fg.tool-app :is(.cs-chip, .nv-chip, .al-chip, .rp-chip):hover { background: var(--sage-mist); box-shadow: inset 0 0 0 1.5px var(--ink-muted); }
-.fg.tool-app :is(.cs-chip, .nv-chip, .al-chip, .rp-chip).is-active { background: var(--forest); color: var(--on-forest); box-shadow: none; }
 .tool-app :is(.cs-chip, .nv-chip, .al-chip, .rp-chip):focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
 .tool-app :is(.al-filter-label, .rp-filter-label) { min-width: 6rem; font-size: 15px; font-weight: 500; color: var(--ink); }
 .tool-app #rp-filters { display: grid; gap: 12px; }
@@ -99,12 +107,17 @@
 }
 @media (max-width: 600px) { .tool-app :is(.al-filter-label, .rp-filter-label) { flex-basis: 100%; } }
 
-/* ---------- Communication Snapshot ---------- */
+/* No activity fits the filters: said where the activities would be. */
+.tool-app .al-none { display: grid; justify-items: start; gap: 8px; padding-block: 8px; }
+.tool-app .al-none p { margin: 0; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.35; color: var(--ink); max-width: 30ch; text-wrap: pretty; }
+.tool-app #al-today-title { scroll-margin-top: calc(var(--header-h, 72px) + 16px); }
+
+/* ---------- Communication snapshot ---------- */
 .tool-app .cs-item { padding-block: 20px; border-top: 1px solid var(--border-soft); }
 .tool-app .cs-item:first-of-type { border-top: 0; padding-top: 0; }
 .tool-app .cs-item__prompt { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.25; color: var(--ink); }
 .tool-app .cs-item__help { margin: 4px 0 12px; font-size: 15px; color: var(--ink-muted); max-width: 60ch; }
-.tool-app .cs-item.is-missing .cs-item__prompt::after { content: " \00B7 needs an answer"; font-family: var(--font-body); font-size: 14px; color: var(--danger); }
+.tool-app .cs-item.is-missing .cs-item__prompt::after { content: "Needs an answer"; display: block; margin-top: 4px; font-family: var(--font-body); font-size: 15px; color: var(--danger); }
 
 /* The read: the heading says it, then the lead, the invitation and the flags. The level in words is shown
    only when it says how soon. It is text, not a box: an outline on this site is something to press. */
@@ -123,8 +136,6 @@
 .tool-app .cs-guidance details:last-child { border-bottom: 1px solid var(--border-soft); }
 .tool-app .cs-guidance summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; min-height: 52px; padding-block: 10px; font-weight: 500; }
 .tool-app .cs-guidance summary::-webkit-details-marker { display: none; }
-.tool-app .cs-guidance summary::after { content: "+"; font-size: 1.25rem; color: var(--ink-muted); }
-.tool-app .cs-guidance details[open] summary::after { content: "\2212"; }
 .tool-app .cs-guidance summary:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
 .tool-app .cs-guidance__body { padding-bottom: 16px; color: var(--ink-soft); max-width: 62ch; }
 .tool-app .cs-recap { margin-top: 28px; padding: clamp(18px, 2.4vw, 28px); border-radius: var(--radius-lg); background: var(--sage-mist); }
@@ -141,7 +152,8 @@
 .tool-app :is(.cp-text, .cp-questions input):focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; border-color: var(--forest); }
 .tool-app .cp-area .cs-item__prompt { display: block; }
 .tool-app .cp-starters { margin: 10px 0 12px; }
-.fg.tool-app .cp-starter { font-size: 14px; color: var(--ink-soft); }
+.fg.tool-app .cp-starter { font-size: 14px; color: var(--ink-soft); text-align: left; text-wrap: balance; }
+.tool-app .cp-section + .cp-area { margin-top: 16px; }
 .tool-app .cp-questions { margin: 16px 0 0; padding-left: 1.4rem; display: grid; gap: 10px; }
 .tool-app .cp-questions li::marker { color: var(--ink-muted); }
 .tool-app .cp-visit-note { margin-top: 12px; max-width: 62ch; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
@@ -155,20 +167,19 @@
 .tool-app .cp-worried { margin-top: 24px; padding: clamp(18px, 2.4vw, 28px); border-radius: var(--radius-lg); background: var(--sage-mist); }
 .tool-app .cp-worried h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.375rem; line-height: 1.2; }
 .tool-app .cp-worried p { margin-top: 8px; max-width: 62ch; color: var(--ink-soft); }
-.tool-app .cp-worried a { color: var(--forest); }
+.tool-app .cp-worried a { color: var(--ink); }
+.tool-app .cp-worried + .cs-item { margin-top: 24px; }
 
-/* ---------- Milestone Navigator ---------- */
+/* ---------- Milestone navigator ---------- */
 .tool-app .nv-domains { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .fg.tool-app :is(.nv-domain, .nv-answer) {
   display: block; width: 100%; text-align: left; border: 0; border-radius: var(--radius);
-  background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--border);
+  background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--border);
   font: inherit; cursor: pointer; transition: background-color 160ms ease, box-shadow 160ms ease;
 }
 .fg.tool-app .nv-domain { min-height: 72px; padding: 14px 18px; }
 .fg.tool-app .nv-answer { min-height: 52px; padding: 12px 16px; font-weight: 500; }
 .fg.tool-app :is(.nv-domain, .nv-answer):hover { background: var(--sage-mist); box-shadow: inset 0 0 0 1.5px var(--ink-muted); }
-/* The answer already given (seen after Back) reads as chosen, the same way a chosen chip does. */
-.fg.tool-app .nv-answer.is-active { background: var(--forest); color: var(--on-forest); box-shadow: none; }
 .tool-app :is(.nv-domain, .nv-answer):focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
 .tool-app .nv-domain strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.2; }
 .tool-app .nv-domain span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--ink-muted); }
@@ -192,6 +203,7 @@
 .tool-app :is(.al-sub, .rp-sub) { margin-top: 10px; margin-bottom: 20px; color: var(--ink-soft); max-width: 60ch; }
 .tool-app .al-profile { margin-top: 16px; }
 .tool-app #al-today-panel { padding: clamp(22px, 3vw, 36px); border-radius: var(--radius-lg); background: var(--sage-mist); }
+@media (min-width: 641px) { .tool-app #al-today-panel:not([hidden]) + #al-browse { margin-top: 40px; } }
 .tool-app .al-filters { display: grid; gap: 12px; }
 .tool-app :is(.al-count, .rp-count) { margin-top: 16px; font-size: 15px; color: var(--ink-muted); }
 .tool-app :is(.al-grid, .rp-grid) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 16px; margin-top: 20px; }
@@ -200,15 +212,13 @@
 .tool-app .al-today:has(details[open]) { align-items: start; }
 .tool-app :is(.al-card, .rp-card) { display: flex; flex-direction: column; gap: 8px; padding: clamp(18px, 2vw, 24px); border-radius: var(--radius-lg); background: var(--surface); }
 .tool-app :is(.al-card__meta, .rp-card__meta) { display: flex; flex-wrap: wrap; gap: 6px; }
-.tool-app :is(.al-badge, .rp-badge) { padding: 2px 8px; border-radius: var(--radius-sm); background: var(--sage-mist); font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.tool-app :is(.al-badge, .rp-badge) { padding: 2px 8px; border-radius: var(--radius-sm); background: var(--sage-mist); font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
 .tool-app .rp-badge--type { color: var(--forest); font-weight: 600; }
 .tool-app .al-card > h3 { order: -1; }
 .tool-app .al-card h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.3125rem; line-height: 1.2; letter-spacing: -0.01em; }
 .tool-app .al-card__intent { font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
 .tool-app .al-card details { margin-top: 2px; }
 .tool-app .al-card summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-size: 15px; font-weight: 500; color: var(--forest); }
-.tool-app .al-card summary::after { content: "+"; font-size: 1.25rem; line-height: 1; color: var(--ink-muted); }
-.tool-app .al-card details[open] > summary::after { content: "\2212"; }
 .tool-app .al-card summary:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
 .tool-app .al-detail :is(h4, h5) { margin: 14px 0 4px; font-size: 14px; font-weight: 600; color: var(--ink); }
 .tool-app :is(.al-detail ol, .al-detail ul) { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; font-size: 15px; color: var(--ink-soft); }
@@ -220,6 +230,7 @@
 /* Activity library: a grouped index beside a filter rail. Each activity is one
    line (title, why, facts) that opens its how-to in place. */
 .gpage .g-narrow.al-wrap > #al-browse { max-width: none; }
+@media (min-width: 641px) { .tool-app .g-narrow.al-wrap { gap: clamp(48px, 5vw, 72px); } }
 .tool-app .al-browse { display: grid; gap: 24px 56px; }
 .tool-app .al-rail .al-count { font-variant-numeric: tabular-nums; }
 .tool-app .al-group + .al-group { margin-top: clamp(36px, 4vw, 56px); }
@@ -231,7 +242,7 @@
 .tool-app .al-row summary { display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 4px 20px; align-items: start; padding: 18px 0; cursor: pointer; list-style: none; }
 .tool-app .al-row summary::-webkit-details-marker { display: none; }
 .tool-app .al-row summary:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
-.tool-app .al-row__title { grid-column: 1; font-family: var(--font-display); font-weight: 400; font-size: 1.3125rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
+.tool-app .al-row__title { grid-column: 1; font-family: var(--font-display); font-weight: 400; font-size: 1.3125rem; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; color: var(--ink); }
 .tool-app .al-row summary:hover .al-row__title { color: var(--forest); }
 .tool-app .al-row__why { grid-column: 1; font-size: 15px; line-height: 1.55; color: var(--ink-soft); max-width: 62ch; }
 .tool-app .al-row__meta { grid-column: 1; font-size: 14px; line-height: 1.5; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
@@ -272,21 +283,33 @@
 .tool-app .rp-explainers details:last-child { border-bottom: 1px solid var(--border-soft); }
 .tool-app .rp-explainers summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; min-height: 52px; padding-block: 10px; font-weight: 500; }
 .tool-app .rp-explainers summary::-webkit-details-marker { display: none; }
-.tool-app .rp-explainers summary::after { content: "+"; font-size: 1.25rem; color: var(--ink-muted); }
-.tool-app .rp-explainers details[open] summary::after { content: "\2212"; }
 .tool-app .rp-explainers summary:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
 .tool-app .rp-explainers p { padding-bottom: 16px; color: var(--ink-soft); max-width: 62ch; }
+/* What the filters don't show waits under one line. */
+.tool-app .more-filters { border-block: 1px solid var(--border-soft); }
+.tool-app .more-filters > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; cursor: pointer; list-style: none; }
+.tool-app .more-filters > summary::-webkit-details-marker { display: none; }
+.tool-app .more-filters > summary:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+.tool-app .more-filters > :is(.al-filter-row, .rp-filter-row) { margin: 4px 0 16px; }
+.tool-app .more-filters .rp-explainers { margin: 0 0 12px; }
+.tool-app .more-filters .rp-explainers details:last-child { border-bottom: 0; }
+.tool-app .rp-panel > .more-filters { margin-top: 24px; }
+/* Printing is for later; the cards are what you came for. */
+.fg.tool-app #rp-print { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--forest); }
 /* The PEER loop in the title panel is filled by the script. */
 .tool-app .g-glance .dot { display: none; }
 
 /* ---------- Print sheets (unchanged from the inline styles) ---------- */
 #visit-sheet, #al-pocket, #rp-deck, #nv-sheet, #cp-sheet { display: none; }
 @media print {
-  body.printing-visit > :not(#visit-sheet) { display: none !important; }
-  body.printing-visit #visit-sheet { display: block; color: #000; font: 12pt/1.5 Georgia, serif; padding: 1rem; }
+  body.cs-has-sheet > :not(#visit-sheet) { display: none !important; }
+  body.cs-has-sheet #visit-sheet { display: block; color: #000; font: 12pt/1.5 Georgia, serif; padding: 1rem; }
   #visit-sheet h2 { font: 700 16pt/1.2 "Helvetica Neue", sans-serif; margin: 0 0 .3rem; }
   #visit-sheet h3 { font: 700 12pt/1.2 "Helvetica Neue", sans-serif; margin: 1rem 0 .3rem; }
   #visit-sheet ul { margin: .2rem 0; padding-left: 1.2rem; }
+  #visit-sheet .vs-cols { columns: 2; column-gap: 2rem; }   /* so the notes stay on one page */
+  #visit-sheet :is(p, li) { break-inside: avoid; }
+  #visit-sheet h3 { break-after: avoid; }
   #visit-sheet .vs-foot { margin-top: 1.2rem; font-size: 9pt; color: #444; border-top: 1px solid #999; padding-top: .5rem; }
 
   body.printing-al > :not(#al-pocket) { display: none !important; }
@@ -336,28 +359,15 @@
 .gpage .g-sec p:is(.cs-invitation, .nv-invitation) { line-height: 1.35; }
 
 /* ---------- On phones ----------
-   One dark green thing at a time: the button that moves you on, or the choice you've made. "All ages" and
-   "Any book" are the filter before anything is chosen, so they stay pale until something is. */
+   One dark green thing at a time: the button that moves you on. */
 @media (max-width: 640px) {
   .tool-app :is(.cs-nav, .nv-nav) .btn--primary { flex: 1 1 100%; }
   .fg.tool-app .nv-domain { position: relative; min-height: 64px; padding: 14px 48px 15px 18px; background: var(--paper); box-shadow: none; }
   /* An answer is the one thing to press on its screen, so it stands out from the panel. */
-  .fg.tool-app :is(.nv-answer, .nv-chip, .cs-chip):not(.is-active) { background: var(--paper); }
   .fg.tool-app .nv-answer:not(.is-active) { box-shadow: inset 0 0 0 1.5px var(--forest); }
   .nv-domain::after { content: ""; position: absolute; right: 18px; top: 50%; width: 20px; height: 20px; margin-top: -10px; background: var(--leaf); -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; }
-  .fg.tool-app :is(.al-filter-row, .rp-filter-row) > .is-active:nth-child(2) { background: var(--sage-mist-2); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--forest); }
-  .tool-app .more-filters { border-block: 1px solid var(--border-soft); }
-  .tool-app .more-filters > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; cursor: pointer; list-style: none; }
-  .tool-app .more-filters > summary::-webkit-details-marker { display: none; }
-  .tool-app .more-filters > summary::after { content: "+"; font-size: 1.5rem; line-height: 1; }
-  .tool-app .more-filters[open] > summary::after { content: "\2212"; }
-  .tool-app .more-filters > summary:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
-  .tool-app .more-filters > :is(.al-filter-row, .rp-filter-row) { margin: 4px 0 16px; }
-  .tool-app .more-filters .rp-explainers { margin: 0 0 12px; }
-  .tool-app .more-filters .rp-explainers details:last-child { border-bottom: 0; }
-
-  /* Printing is for later; the cards are what you came for. */
-  .fg.tool-app #rp-print { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--forest); width: 100%; }
+  .tool-app #al-browse { margin-top: 56px; }
+  .fg.tool-app #rp-print { width: 100%; }
   .tool-app .rp-panel .cs-nav { margin-top: 14px; }
 
   /* A card's type, age and book are one quiet line over the words to say. */

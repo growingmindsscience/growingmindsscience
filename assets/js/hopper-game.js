@@ -238,8 +238,7 @@
     function showStart() {
       var p = A.progress.get(GAME_KEY);
       shell.prompt.show({
-        kicker: "Special Delivery",
-        title: p.plays ? "Another letter to carry" : "Carry the letter home.",
+        title: p.plays ? "Another letter to carry" : "Carry the letter home",
         text: "Hop with the arrow keys, a swipe or a tap. Dodge the rolling toys, ride the picture books across the story stream, and drop a letter in each of the five mailboxes.",
         actions: [{ label: "Start", primary: true, onClick: start }],
         board: p.plays ? function (m) { A.renderLeaderboard(m, GAME_KEY, {}); } : null
@@ -259,8 +258,8 @@
       if (state !== "running") return;
       state = "paused";
       wake.release();
-      shell.prompt.show({ kicker: "Paused", title: CHAPTERS[story.index()].name,
-        text: "Your letter waits right where it stands. Score " + score + " · " + lives + (lives === 1 ? " life" : " lives") + " left.",
+      shell.prompt.show({ title: "Paused", note: CHAPTERS[story.index()].name,
+        text: "Your letter waits right where it stands. Score " + score + ", " + lives + (lives === 1 ? " life" : " lives") + " left.",
         actions: [{ label: "Resume", primary: true, onClick: resume }, { label: "Quit", onClick: function () { A.closeGame(); } }], compact: true });
     }
     function resume() {
@@ -277,7 +276,7 @@
       syncHud();
       var ch = CHAPTERS[story.index()];
       shell.prompt.show({
-        kicker: "Out of letters",
+        note: "Out of letters",
         title: placed ? "A new best: " + score : "Score " + score,
         text: "You reached " + ch.name + " (round " + round + ") and delivered " + delivered + (delivered === 1 ? " letter." : " letters."),
         board: function (m) {
@@ -307,12 +306,12 @@
         floaters.spawn(x, y - 16, "Squish!", pal.clayText, { size: 22, font: "display", life: 64, stroke: pal.surface, vy: -0.3 });
       } else {
         sfx.squish(); camera.shake(0.3);
-        floaters.spawn(x, y - 16, "Time's up", pal.clayText, { size: 20, font: "display", life: 70, stroke: pal.surface, vy: -0.3 });
+        floaters.spawn(x, y - 16, "Time’s up", pal.clayText, { size: 20, font: "display", life: 70, stroke: pal.surface, vy: -0.3 });
       }
       A.haptics.crash();
       camera.freeze(5);
       syncHud(); shell.hud.flash("lives");
-      A.announce(reason === "time" ? "Time's up. " : (reason === "splash" ? "Splash. " : "Squish. ") + (lives > 0 ? lives + (lives === 1 ? " life" : " lives") + " left." : ""));
+      A.announce(reason === "time" ? "Time’s up. " : (reason === "splash" ? "Splash. " : "Squish. ") + (lives > 0 ? lives + (lives === 1 ? " life" : " lives") + " left." : ""));
     }
     function afterDeath() {
       deathT = 0;
@@ -917,8 +916,8 @@
       var bx = W - 122, by = START_ROW * CELL + 24, bw = 80;
       draw.pill(ctx, bx, by, bw, 5, { fill: pal.alpha(look.text, 0.14) });
       draw.pill(ctx, bx, by, Math.max(5, bw * frac), 5, { fill: frac < 0.17 ? pal.clay : (look.night && !pal.isDark ? pal.onInk : pal.forest) });
-      draw.label(ctx, Math.ceil(letterTimer / 60) + "s", W - 10, by + 2.5, { size: 11, weight: 600, color: frac < 0.17 ? pal.clayText : look.text, align: "right" });
-      if (shelterT > 0) draw.label(ctx, "Sheltered", bx - 8, by + 2.5, { size: 10, weight: 600, color: look.muted, align: "right" });
+      draw.label(ctx, Math.ceil(letterTimer / 60) + "s", W - 10, by + 2.5, { size: 13, weight: 600, color: frac < 0.17 ? pal.clayText : look.text, align: "right" });
+      if (shelterT > 0) draw.label(ctx, "Sheltered", bx - 8, by + 2.5, { size: 12, weight: 600, color: look.muted, align: "right" });
     }
 
     function drawBanner() {
@@ -928,9 +927,8 @@
       ctx.save(); ctx.globalAlpha = a;
       var ty = 82 + (reduce ? 0 : (1 - Math.min(1, (1 - bn.frac) * 4)) * -10);
       draw.box(ctx, W / 2 - 150, ty - 34, 300, 70, 6, { fill: pal.alpha(pal.surface, 0.94), stroke: pal.rule, lineWidth: 1, shadow: 3, shadowColor: pal.shadow });
-      draw.label(ctx, "Round " + round, W / 2, ty - 20, { size: 10, weight: 600, color: pal.inkMuted, tracking: "1px" });
-      draw.label(ctx, bn.name, W / 2, ty + 1, { font: "display", size: 26, color: pal.ink, weight: 500 });
-      draw.label(ctx, bn.text, W / 2, ty + 23, { size: 11, color: pal.inkSoft, weight: 500, maxWidth: 284 });
+      draw.label(ctx, "Round " + round + ": " + bn.name, W / 2, ty - 10, { font: "display", size: 24, fit: true, color: pal.ink, weight: 500, maxWidth: 276 });
+      draw.label(ctx, bn.text, W / 2, ty + 16, { size: 13, fit: true, color: pal.inkSoft, weight: 500, maxWidth: 284 });
       ctx.restore();
     }
 
@@ -1031,7 +1029,7 @@
         label: "Special Delivery game",
         canvas: { w: W, h: H, label: "Special Delivery play field" },
         hud: [{ id: "score", label: "Score", value: 0 }, { id: "best", label: "Best", value: A.leaderboard.best(GAME_KEY) }, { id: "round", label: "Round", value: 1 }, { id: "lives", label: "Lives", value: 3 }],
-        help: "Arrows or WASD hop · tap hops forward · swipe to hop, keep the finger down to chain · Space pauses · M mutes · Esc closes",
+        help: "Arrows or WASD hop. A tap hops forward, and a swipe hops any way. Keep your finger down to keep hopping. Space pauses. M mutes. Esc closes.",
         touch: [
           { id: "left", label: "◀", aria: "Hop left", tap: true },
           { id: "up", label: "▲", aria: "Hop forward", tap: true },

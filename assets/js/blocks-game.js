@@ -522,7 +522,6 @@
     function showStart() {
       var p = A.progress.get(GAME_KEY);
       shell.prompt.show({
-        kicker: "Tidy Up",
         title: p.plays ? "Back to the playroom" : "Clean-up time in the playroom",
         text: "Slide and turn the falling toy blocks. Fill a whole row and it folds away. Keep the bin from overflowing.",
         board: function (m) {
@@ -555,15 +554,15 @@
       shell.prompt.hide();
       wake.acquire();
       spawnNext();
-      shell.setHelp("← → move · ↑ or X turn (Z back) · ↓ soft drop · Space drop · C hold · P pauses · M mutes · Esc closes");
+      shell.setHelp("← → move. ↑ or X turns, Z turns back. ↓ drops slowly, Space drops at once. C holds a block. P pauses. M mutes. Esc closes.");
       A.announce(mode === "bedtime" ? "Go. Bedtime mode: two minutes until lights out." : "Go. Marathon mode. Room one, Blocks.");
     }
     function pause() {
       if (state !== "running") return;
       state = "paused";
       wake.release(); input.release();
-      shell.prompt.show({ kicker: "Paused", title: CHAPTERS[story.index()].name,
-        text: "The blocks will wait right where they are. Score " + score + " · " + lines + (lines === 1 ? " line." : " lines."),
+      shell.prompt.show({ title: "Paused", note: CHAPTERS[story.index()].name,
+        text: "The blocks will wait right where they are. Score " + score + ", " + lines + (lines === 1 ? " line." : " lines."),
         actions: [{ label: "Resume", primary: true, onClick: resume }, { label: "Quit", onClick: function () { A.closeGame(); } }], compact: true });
     }
     function resume() {
@@ -601,7 +600,7 @@
       syncHud();
       var timeUp = endReason === "time";
       shell.prompt.show({
-        kicker: timeUp ? "Lights out" : "The toy bin overflowed",
+        note: timeUp ? "Lights out" : "The toy bin overflowed",
         title: placed ? "A new best: " + score : "Score " + score,
         text: "You tidied " + lines + (lines === 1 ? " row" : " rows") + " and reached " + ch.name + (timeUp ? " before bedtime." : "."),
         board: function (m) {
@@ -933,7 +932,7 @@
     }
 
     function shelfLabel(text, y) {
-      draw.label(ctx, text.toUpperCase(), PX + 6, y, { size: 10, weight: 600, color: pal.inkMuted, align: "left", tracking: "1px" });
+      draw.label(ctx, text, PX + 6, y, { size: 13, weight: 500, color: pal.inkSoft, align: "left" });
     }
     function shelfRule(y) {
       // a shelf plank: a rule with two little brackets underneath
@@ -994,7 +993,7 @@
         var ty = FY + 52 + (reduce ? 0 : (1 - Math.min(1, (1 - bn.frac) * 4)) * -10);
         draw.box(ctx, FX + 18, ty - 24, FW - 36, 56, 6, { fill: pal.alpha(pal.surface, 0.94), stroke: pal.rule, lineWidth: 1 });
         draw.label(ctx, bn.name, FX + FW / 2, ty - 4, { font: "display", size: 26, color: pal.ink, weight: 500 });
-        draw.label(ctx, bn.text, FX + FW / 2, ty + 18, { size: 11, color: pal.inkMuted, weight: 500, maxWidth: FW - 48 });
+        draw.label(ctx, bn.text, FX + FW / 2, ty + 18, { size: 13, fit: true, color: pal.inkSoft, weight: 500, maxWidth: FW - 40 });
         ctx.restore();
       }
       cv.end();
@@ -1079,7 +1078,7 @@
           { id: "time", label: "Time", value: "2:00" },
           { id: "room", label: "Room", value: "Blocks" }
         ],
-        help: "← → move · ↑ turn · ↓ soft drop · Space drop · C hold · tap turns, drag slides, flick down drops, flick up holds · P pauses · M mutes · Esc closes",
+        help: "← → move. ↑ turns. ↓ drops slowly, Space drops at once. C holds a block. A tap turns, a drag slides, a flick down drops, a flick up holds. P pauses. M mutes. Esc closes.",
         touch: [
           { id: "left", label: "◀", aria: "Move left", alsoTap: true },
           { id: "rotate", label: "Turn", aria: "Turn", tap: true },

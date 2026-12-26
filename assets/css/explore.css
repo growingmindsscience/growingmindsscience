@@ -12,7 +12,7 @@
 
 /* ---------- Title block ---------- */
 .ex-title { padding-block: clamp(40px, 6vw, 96px) 0; }
-.ex-title__head h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem); line-height: 0.98; letter-spacing: -0.025em; }
+.ex-title__head h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem); line-height: 1.1; letter-spacing: -0.025em; }
 .ex-title__head .hb-lead { margin-top: 22px; color: var(--ink-soft); max-width: 50ch; }
 
 /* ---------- The age line: the door on the gate, the way between periods on a period's page ---------- */
@@ -45,13 +45,11 @@
 .ex-line--nav .ex-line__stages { border-top: 0; }
 .ex-line--nav .ex-line__stage { padding: 8px 14px 12px; }
 .ex-line--nav .ex-line__stage strong { font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem); }
-.ex-line__stage.is-current { background: var(--ink); color: var(--on-ink); }
-.explore .ex-line__stage.is-current:hover { background: var(--ink); color: var(--on-ink); }
+/* No rules touching the picked age, so its edge stays clean. */
+.ex-line--nav :is(.is-current, .is-current + .ex-line__stage) { border-left-color: transparent; }
 [data-theme="dark"] .ex-line__stage { border-left-color: rgba(255, 251, 243, 0.2); color: var(--on-sage); }
 [data-theme="dark"] .explore .ex-line__stage:hover { color: var(--on-sage); }
-[data-theme="dark"] .explore .ex-line__stage.is-current:hover { background: var(--paper); color: var(--ink); }
 [data-theme="dark"] .ex-line__track { border-top-color: rgba(255, 251, 243, 0.2); }
-[data-theme="dark"] .ex-line__stage.is-current { background: var(--paper); color: var(--ink); }
 @media (max-width: 900px) {
   .ex-line__stages { grid-template-columns: minmax(0, 1fr); }
   .ex-line__stage { padding: 14px 0; border-left: 0; border-top: 1px solid rgba(18, 63, 59, 0.28); }
@@ -71,7 +69,6 @@
   .ex-line--nav .ex-line__stages { grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr)); }   /* "Birth to 1" is the long one */
   .ex-line--nav .ex-line__stage { border-top: 0; border-left: 1px solid rgba(18, 63, 59, 0.28); min-height: 44px; padding: 8px 6px 10px; align-content: center; text-align: center; }
   .ex-line--nav .ex-line__stage:first-child { border-left: 0; }
-  .ex-line--nav :is(.is-current, .is-current + .ex-line__stage) { border-left-color: transparent; }
   .ex-line--nav .ex-line__stage strong { display: none; }
   .ex-line--nav .ex-line__years { line-height: 1.25; }
 }
@@ -86,7 +83,7 @@
 .ex-beats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1100px; margin: 6px auto 0; font: 400 clamp(1.5rem, 2.2vw, 1.875rem)/1.1 Caveat, cursive; text-align: center; color: var(--ink); }
 @media (max-width: 640px) { .ex-strip img { max-width: 300px; } .ex-beats { display: none; } }
 [data-theme="dark"] .ex-strip img { filter: brightness(0.88) saturate(1.05); }
-.ex-stage-head h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem); line-height: 0.98; letter-spacing: -0.025em; }
+.ex-stage-head h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem); line-height: 1.1; letter-spacing: -0.025em; }
 /* The years are meta, not an action: ink-muted Inter 500. */
 .explore .ex-stage-head__years { margin-top: 12px; font-size: 16px; font-weight: 500; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .ex-stage-head .hb-lead { margin-top: 18px; color: var(--ink-soft); max-width: 46ch; }
@@ -115,6 +112,7 @@
 .ex-lens__title { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem); line-height: 1.02; letter-spacing: -0.02em; }
 .explore .ex-lens__meta { margin-top: -4px; font-size: 15px; color: var(--ink-muted); }
 .explore .ex-lens__lead { color: var(--ink-soft); max-width: 52ch; }
+@media (min-width: 641px) { .ex-lens__also { display: none; } }   /* the four steps under it say the same thing */
 .explore .ex-lens__steps { list-style: none; margin: 6px 0 4px; padding: 0; display: grid; width: 100%; }
 .ex-lens__steps li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding-block: 12px; border-top: 1px solid var(--sage-mist-2); }
 .ex-lens__steps li:first-child { border-top: 0; }
@@ -194,6 +192,8 @@
   .ex-line:not(.ex-line--nav) .ex-line__stage strong { font: 400 1rem/1.4 var(--font-body); letter-spacing: 0; color: var(--ink-soft); }
   .ex-line:not(.ex-line--nav) .ex-line__sum { display: none; }
 
+  .ex-lens__title, .ex-sec__title { font-size: 1.75rem; line-height: 1.14; }
+
   /* The Lens in one sentence, one button and its picture. The four steps are the page behind the button. */
   .explore .ex-lens__steps { display: none; }
 
@@ -214,4 +214,12 @@
   /* "Guide" or "Article" beside every name is a second thing to read. A claim keeps its grade. */
   .ex-type:not(:has(.ex-grade)) { display: none; }
   .ex-links .ex-type { padding-bottom: 10px; }
+}
+
+/* ---------- Laptops: an age's name keeps its words together, and five topics share one row ---------- */
+@media (min-width: 901px) {
+  .ex-line:not(.ex-line--nav) .ex-line__stage strong { font-size: clamp(1.375rem, 1.1rem + 0.55vw, 1.625rem); text-wrap: balance; }
+}
+@media (min-width: 1100px) {
+  .ex-topics:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(24px, 2.6vw, 40px); }
 }

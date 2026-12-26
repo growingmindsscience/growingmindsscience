@@ -89,10 +89,10 @@
         puzzleNo = A.dayNumber();
         var saved = A.daily.load(GAME_KEY);
         if (saved && saved.answer === answer) { guesses = saved.guesses || []; done = !!saved.done; }
-        meta.textContent = "Puzzle #" + puzzleNo + " · one a day, the same for everyone";
+        meta.textContent = "One a day, the same for everyone.";
       } else {
         answer = data.answers[Math.floor(Math.random() * data.answers.length)];
-        meta.textContent = "Practice · a fresh word each time";
+        meta.textContent = "A fresh word each time.";
       }
       shell.hud.set("mode", mode === "daily" ? "#" + puzzleNo : "Practice");
       renderAll();
@@ -198,11 +198,11 @@
       syncHud();
       var s = A.streak.get(GAME_KEY);
       var titles = ["Genius", "Magnificent", "Impressive", "Splendid", "Great", "Phew"];
-      var kicker = mode === "daily" ? "Puzzle #" + puzzleNo : "Practice";
+      var note = mode === "daily" ? "Puzzle #" + puzzleNo : "Practice";
       shell.prompt.show({
-        kicker: kicker,
-        title: won ? titles[guesses.length - 1] + "." : "The word was " + answer.toUpperCase() + ".",
-        text: won ? "Solved in " + guesses.length + (guesses.length === 1 ? " guess." : " guesses.") : "Six guesses, no luck today. Tomorrow's word is new.",
+        note: note,
+        title: won ? titles[guesses.length - 1] : "The word was " + answer.toUpperCase(),
+        text: won ? "Solved in " + guesses.length + (guesses.length === 1 ? " guess." : " guesses.") : "Six guesses, no luck today. Tomorrow’s word is new.",
         board: function (m) {
           var dl = el("dl", "gms-arcade-summary");
           [["Played", s.played], ["Won", s.played ? Math.round(100 * s.won / s.played) + "%" : "0%"], ["Streak", s.current], ["Best streak", s.best]].forEach(function (row) {
@@ -225,11 +225,10 @@
       var s = A.streak.get(GAME_KEY);
       var todayDone = A.streak.result(GAME_KEY) !== null;
       shell.prompt.show({
-        kicker: "Five Letters",
-        title: todayDone ? "Today's puzzle is done" : "Guess the word in six tries",
+        title: todayDone ? "Today’s puzzle is done" : "Guess the word in six tries",
         text: "Each guess must be a real five-letter word. Green with a tick means the letter is in the right spot; gold with a dot means it is in the word, somewhere else." + (s.current ? " Current streak: " + s.current + "." : ""),
         actions: [
-          { label: todayDone ? "See today's result" : "Play today's puzzle", primary: true, onClick: function () { shell.prompt.hide(); setup("daily"); board.focus({ preventScroll: true }); } },
+          { label: todayDone ? "See the result" : "Today’s puzzle", primary: true, onClick: function () { shell.prompt.hide(); setup("daily"); board.focus({ preventScroll: true }); } },
           { label: "Practice", onClick: function () { shell.prompt.hide(); setup("practice"); board.focus({ preventScroll: true }); } }
         ]
       });
@@ -255,9 +254,9 @@
         syncHud();
         shell.hud.set("mode", "…");
         if (data) { showStart(); return; }
-        shell.prompt.show({ kicker: "Five Letters", title: "Fetching the word list…", text: "" });
+        shell.prompt.show({ title: "Fetching the word list…", text: "" });
         A.loadJSON(DATA_URL, function (d) { data = d; showStart(); }, function () {
-          shell.prompt.show({ kicker: "Five Letters", title: "The word list did not load", text: "Check your connection and try again.", actions: [{ label: "Back to arcade", primary: true, onClick: function () { A.closeGame(); } }] });
+          shell.prompt.show({ title: "The word list did not load", text: "Check your connection and try again.", actions: [{ label: "Back to arcade", primary: true, onClick: function () { A.closeGame(); } }] });
         });
       },
       deactivate: function () { synth.close(); },
@@ -271,11 +270,12 @@
       var shell = A.makeShell({
         key: GAME_KEY,
         title: "Five Letters",
+        typing: true,
         tagline: "One word a day. Six guesses.",
         label: "Five Letters puzzle",
         canvas: false,
         hud: [{ id: "mode", label: "Puzzle", value: "…" }, { id: "streak", label: "Streak", value: 0 }, { id: "best", label: "Best", value: 0 }],
-        help: "Type a word and press Enter · Backspace removes a letter · M mutes · Esc closes"
+        help: "Type a word and press Enter. Backspace removes a letter. Esc closes."
       });
       var game = createGame(shell);
       return shell.mount(game);

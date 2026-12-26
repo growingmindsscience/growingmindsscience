@@ -433,8 +433,7 @@
     function showStart() {
       var p = A.progress.get(GAME_KEY);
       shell.prompt.show({
-        kicker: "Crumb Chase",
-        title: p.plays ? "Back to the playroom" : "Sweep up every crumb.",
+        title: p.plays ? "Back to the playroom" : "Sweep up every crumb",
         text: "Arrow keys, WASD or a swipe steer. Grab a broom and the dust bunnies go shy, so you can sweep them up. Bump a bold bunny and you sneeze. Three tries.",
         actions: [{ label: "Start", primary: true, onClick: start }],
         board: p.plays ? function (m) { A.renderLeaderboard(m, GAME_KEY, {}); } : null
@@ -455,7 +454,7 @@
       if (state !== "running") return;
       state = "paused";
       wake.release();
-      shell.prompt.show({ kicker: "Paused", title: CHAPTERS[story.index()].name, text: "The crumbs are not going anywhere. Score " + Math.floor(score) + " · level " + level + " · " + lives + (lives === 1 ? " try" : " tries") + " left.",
+      shell.prompt.show({ title: "Paused", note: CHAPTERS[story.index()].name, text: "The crumbs are not going anywhere. Score " + Math.floor(score) + ", level " + level + ", " + lives + (lives === 1 ? " try" : " tries") + " left.",
         actions: [{ label: "Resume", primary: true, onClick: resume }, { label: "Quit", onClick: function () { A.closeGame(); } }], compact: true });
     }
     function resume() {
@@ -473,7 +472,7 @@
       syncHud();
       var ch = CHAPTERS[story.index()];
       shell.prompt.show({
-        kicker: "Time for a nap",
+        note: "Time for a nap",
         title: placed ? "A new best: " + final : "Score " + final,
         text: "You reached level " + level + " (" + ch.name + ") and swept up " + runStats.crumbs + " crumbs.",
         board: function (m) {
@@ -1100,14 +1099,14 @@
       var tw = ctx.measureText(bn.name).width;
       draw.leaf(ctx, W / 2 - tw / 2 - 18, cy - 9, 12, -0.5, { fill: pal.sageDeep, stroke: pal.ink, lineWidth: 1 });
       draw.label(ctx, bn.name, W / 2, cy - 9, { font: "display", size: 22, color: pal.ink, weight: 500 });
-      draw.label(ctx, bn.text, W / 2, cy + 14, { size: 11, color: pal.inkMuted, weight: 500, maxWidth: bw - 16 });
+      draw.label(ctx, bn.text, W / 2, cy + 14, { size: 13, fit: true, color: pal.inkSoft, weight: 500, maxWidth: bw - 16 });
       ctx.restore();
     }
 
     function drawBands() {
       // top band: level and room, crumbs left or the tidy-round clock
       var ch = CHAPTERS[story.index()];
-      draw.label(ctx, "Level " + level + " · " + ch.name, W / 2, TOP / 2 + 1, { size: 11, color: pal.inkSoft, weight: 600 });
+      draw.label(ctx, "Level " + level + ": " + ch.name, W / 2, TOP / 2 + 1, { size: 11, color: pal.inkSoft, weight: 600 });
       if (tidyTimer > 0 && state !== "idle") {
         var secs = Math.ceil(tidyTimer / 60);
         draw.label(ctx, "Tidy round " + secs + "s", W - 10, TOP / 2 + 1, { size: 11, color: pal.forest, weight: 700, align: "right" });
@@ -1269,7 +1268,7 @@
         label: "Crumb Chase game",
         canvas: { w: W, h: H, label: "Crumb Chase play field" },
         hud: [{ id: "score", label: "Score", value: 0 }, { id: "best", label: "Best", value: A.leaderboard.best(GAME_KEY) }, { id: "level", label: "Level", value: 1 }, { id: "tries", label: "Tries", value: 3 }],
-        help: "Arrows or WASD steer · swipe on the field · Space starts and pauses · M mutes · Esc closes",
+        help: "Arrows or WASD steer, or swipe on the field. Space starts and pauses. M mutes. Esc closes.",
         touch: [
           { id: "left", label: "◀", aria: "Steer left", tap: true },
           { id: "up", label: "▲", aria: "Steer up", tap: true },

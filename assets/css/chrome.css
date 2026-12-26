@@ -591,10 +591,11 @@
   text-decoration: none;
   transition: color var(--chrome-t);
 }
-/* 44px touch targets on phones; the taller links carry the row spacing. */
-@media (max-width: 720px) {
-  .site-footer .footer-list { gap: 0; }
-  .site-footer .footer-list a { display: flex; align-items: center; min-height: 44px; }
+/* The links carry the row spacing themselves: 40px for a mouse, 44px for a fingertip. */
+.site-footer .footer-list { gap: 0; }
+.site-footer .footer-list a { display: flex; align-items: center; min-height: 40px; }
+@media (max-width: 720px), (pointer: coarse) {
+  .site-footer .footer-list a { min-height: 44px; }
 }
 .site-footer .footer-list a:hover,
 .site-footer .footer-list a[aria-current="page"] { color: #FFFFFF; }
@@ -609,7 +610,7 @@
   border-top: 3px solid var(--chrome-on-dark);
   color: var(--chrome-on-dark-muted);
   font-family: var(--chrome-body); /* fine print is the text face, never the display face */
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 .site-footer .footer-bottom p { margin: 0; color: inherit; font-size: inherit; max-width: none; }

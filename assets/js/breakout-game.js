@@ -55,13 +55,13 @@
   var MYTHS = ["spoiling", "sugar high", "terrible 2s", "just a phase", "genius apps", "too young", "bad habits", "cry it out"];
   var TRUTHS = {
     "spoiling": "Responding builds trust",
-    "sugar high": "Studies don't find a sugar high",
+    "sugar high": "Studies don’t find a sugar high",
     "terrible 2s": "Big feelings, small bodies",
     "just a phase": "Phases still deserve support",
     "genius apps": "Talk beats apps",
     "too young": "Learning starts at birth",
     "bad habits": "Habits can change",
-    "cry it out": "Comfort isn't a habit",
+    "cry it out": "Comfort isn’t a habit",
     "perfect parent": "Good enough is good enough"
   };
   var BOSS_MYTH = "perfect parent";
@@ -268,8 +268,7 @@
     function showStart() {
       var p = A.progress.get(GAME_KEY);
       shell.prompt.show({
-        kicker: "Myth Buster",
-        title: p.plays ? "Back to the wall" : "Bust the myths, card by card.",
+        title: p.plays ? "Back to the wall" : "Bust the myths, card by card",
         text: "Move the ruler with the mouse, the arrow keys or a drag. Space, a click or a tap launches the ball. Myth cards take two hits, then flip to show what is true.",
         actions: [{ label: "Start", primary: true, onClick: start }],
         board: p.plays ? function (m) { A.renderLeaderboard(m, GAME_KEY, {}); } : null
@@ -289,7 +288,7 @@
       shell.prompt.hide();
       wake.acquire();
       enterWall(false);
-      shell.setHelp("Mouse, arrows or drag move · Space, click or tap launches · P pauses · M mutes · Esc closes");
+      shell.setHelp("Move with the mouse, the arrows or a drag. Space, a click or a tap launches. P pauses. M mutes. Esc closes.");
       A.announce("Go. Wall one, Sleep. " + CHAPTERS[0].text);
       try { cv.el.focus({ preventScroll: true }); } catch (e) {}
     }
@@ -298,7 +297,7 @@
       state = "paused";
       wake.release();
       input.release();
-      shell.prompt.show({ kicker: "Paused", title: CHAPTERS[story.index()].name, text: "The myths will wait. Score " + Math.floor(score) + " · wall " + wall + " · " + lives + (lives === 1 ? " ball" : " balls") + " left.",
+      shell.prompt.show({ title: "Paused", note: CHAPTERS[story.index()].name, text: "The myths will wait. Score " + Math.floor(score) + ", wall " + wall + ", " + lives + (lives === 1 ? " ball" : " balls") + " left.",
         actions: [{ label: "Resume", primary: true, onClick: resume }, { label: "Quit", onClick: function () { A.closeGame(); } }], compact: true });
     }
     function resume() {
@@ -317,11 +316,11 @@
       syncHud();
       var ch = CHAPTERS[story.index()];
       shell.prompt.show({
-        kicker: "The wall held, this time",
+        note: "The wall held, this time",
         title: placed ? "A new best: " + final : "Score " + final,
         text: "You reached wall " + wall + ", " + ch.name + ", and busted " + runStats.myths + (runStats.myths === 1 ? " myth." : " myths."),
         board: function (m) {
-          A.runSummary(m, { gameKey: GAME_KEY, score: final, lines: [["Wall", wall + " · " + ch.name], ["Myths busted", runStats.myths], ["Best chain", combo.best() + "x"], ["Power-ups", runStats.powers]],
+          A.runSummary(m, { gameKey: GAME_KEY, score: final, lines: [["Wall", wall + ", " + ch.name], ["Myths busted", runStats.myths], ["Best chain", combo.best() + "x"], ["Power-ups", runStats.powers]],
             onSaved: function () { best = A.leaderboard.best(GAME_KEY); syncHud(); } });
         },
         actions: [{ label: "Play again", primary: true, onClick: start }, { label: "Back to arcade", onClick: function () { A.closeGame(); } }]
@@ -849,13 +848,13 @@
 
       // aim hint while a ball waits on the ruler
       if (state === "running" && balls.length && balls[0].stuck && !story.banner()) {
-        draw.label(ctx, balls[0].caught ? "Space or tap lets go" : "Space or tap to launch", W / 2, PADDLE_Y - 26, { size: 11, weight: 500, color: pal.inkMuted });
+        draw.label(ctx, balls[0].caught ? "Space or tap lets go" : "Space or tap to launch", W / 2, PADDLE_Y - 26, { size: 13, weight: 500, color: pal.inkSoft });
       }
 
       // chain readout, top right
       if (state === "running" && combo.count() > 1) {
         var cm = combo.mult();
-        draw.label(ctx, "Chain ×" + cm + " · " + combo.count(), W - 12, 16, { size: 11, weight: 600, color: cm >= 3 ? pal.forest : pal.inkSoft, align: "right" });
+        draw.label(ctx, "Chain " + combo.count() + ", ×" + cm, W - 12, 16, { size: 12, weight: 600, color: cm >= 3 ? pal.forest : pal.inkSoft, align: "right" });
         ctx.fillStyle = pal.alpha(pal.forest, 0.5); ctx.fillRect(W - 72, 25, 60 * combo.frac(), 2);
       }
 
@@ -867,8 +866,8 @@
         var ty = 24 + (reduce ? 0 : (1 - Math.min(1, (1 - bn.frac) * 4)) * -10);
         var bw = Math.min(W - 24, 300);
         draw.box(ctx, W / 2 - bw / 2, ty - 20, bw, 54, 6, { fill: pal.alpha(pal.paper, 0.92), stroke: pal.rule, lineWidth: 1 });
-        draw.label(ctx, "Wall " + wall + " · " + bn.name, W / 2, ty, { font: "display", size: 22, color: pal.ink, weight: 500 });
-        draw.label(ctx, bn.text, W / 2, ty + 21, { size: 11, color: pal.inkMuted, weight: 500 });
+        draw.label(ctx, "Wall " + wall + ": " + bn.name, W / 2, ty, { font: "display", size: 22, color: pal.ink, weight: 500 });
+        draw.label(ctx, bn.text, W / 2, ty + 21, { size: 13, fit: true, color: pal.inkSoft, weight: 500, maxWidth: bw - 20 });
         ctx.restore();
       }
 
@@ -944,11 +943,11 @@
       var shell = A.makeShell({
         key: GAME_KEY,
         title: "Myth Buster",
-        tagline: "Bust the myths, card by card.",
+        tagline: "Bust the myths, card by card",
         label: "Myth Buster game",
         canvas: { w: W, h: H, label: "Myth Buster play field", smooth: true },
         hud: [{ id: "score", label: "Score", value: 0 }, { id: "best", label: "Best", value: A.leaderboard.best(GAME_KEY) }, { id: "wall", label: "Wall", value: 1 }, { id: "lives", label: "Balls", value: 3 }],
-        help: "Mouse, arrows or drag move · Space, click or tap launches · P pauses · M mutes · Esc closes",
+        help: "Move with the mouse, the arrows or a drag. Space, a click or a tap launches. P pauses. M mutes. Esc closes.",
         touch: [
           { id: "left", label: "◀", aria: "Move left" },
           { id: "launch", label: "Launch", aria: "Launch or fire", wide: true, tap: true },

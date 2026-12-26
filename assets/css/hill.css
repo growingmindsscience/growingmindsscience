@@ -58,26 +58,22 @@
 /* What sits inside a band takes its tints from the same paint. */
 @supports (color:color-mix(in srgb,red 40%,blue)){
   :root body:not(.flo) .wash{--sage-mist:color-mix(in srgb,var(--pig) 64%,var(--paper));--sage-mist-2:color-mix(in srgb,var(--pig) 90%,var(--paper));--border-soft:color-mix(in srgb,var(--ink) 15%,transparent)}
-  @media screen{:root[data-theme="dark"] body:not(.flo) .wash{--surface:color-mix(in srgb,var(--pig) 58%,var(--paper));--paper-2:var(--surface)}}
+  @media screen{:root[data-theme="dark"] body:not(.flo) .wash{--surface:color-mix(in srgb,var(--pig) 58%,var(--paper));--paper-2:var(--surface);--sage-mist:color-mix(in srgb,var(--pig) 64%,var(--paper));--sage-mist-2:color-mix(in srgb,var(--pig) 90%,var(--paper))}}
 }
 /* A panel is a patch of the same paint, any size: the corners stay put and the sides repeat. */
 .patch{position:relative;isolation:isolate;overflow:visible!important;background:none!important;border-radius:0!important}
 .patch::before{content:"";position:absolute;z-index:-1;inset:-20px;pointer-events:none;border:64px solid transparent;border-image:url(/assets/flo/world/panel.webp) 96 fill/64px round}
 html[data-theme="dark"] .patch::before{border-image-source:url(/assets/flo/world/panel-dark.webp)}
 /* The class you picked. An age or a price at the top of a page leads to its class further down, and that
-   one is waiting on a patch. On a phone a list of classes is a list of equals, so the buttons are outlined
-   and only the one you picked is green. */
+   one is waiting on a patch. A list of classes is a list of equals, so the buttons are outlined and only
+   the one you picked is green. */
 :is(.cl-stage,.pl-row):target{position:relative;isolation:isolate;border-color:transparent;background:none}
 :is(.cl-stage,.pl-row):target + *{border-top-color:transparent}
 :is(.cl-stage,.pl-row):target::before{content:"";position:absolute;z-index:-1;inset:-8px -22px;pointer-events:none;border:64px solid transparent;border-image:url(/assets/flo/world/panel.webp) 96 fill/64px round}
 html[data-theme="dark"] :is(.cl-stage,.pl-row):target::before{border-image-source:url(/assets/flo/world/panel-dark.webp)}
-@media(max-width:640px){
-  :root body :is(.cl-stage,.pl-row):target{padding-inline:12px}
-  :root body :is(.cl-stage,.cl-family,.pl-row):not(:target) > :is(.cl-stage__act,.pl-row__act,.cl-family__panel) .hb-btn{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--forest)}
-  /* The patch means "the one you picked", so the family class waits for it like the others. */
-  .cl-family:not(:target) .cl-family__panel.patch{padding-inline:0;border-top:1px solid var(--border-soft)}
-  .cl-family:not(:target) .cl-family__panel.patch::before{display:none}
-}
+:root body :is(.cl-stage,.pl-row):not(:target) > :is(.cl-stage__act,.pl-row__act) .hb-btn{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--forest)}
+:root body :is(.cl-stage,.pl-row):not(:target) > :is(.cl-stage__act,.pl-row__act) .hb-btn:hover{background:var(--sage-mist-2)}
+@media(max-width:640px){:root body :is(.cl-stage,.pl-row):target{padding-inline:12px}}
 /* The same patch after dark, for the way into the hard-moment page. */
 :root body .hard-door{position:relative;isolation:isolate;margin:16px;padding:clamp(20px,2.4vw,30px) clamp(16px,2vw,24px);border-radius:0;background:linear-gradient(var(--night),var(--night)) 50%/calc(100% - 32px) calc(100% - 32px) no-repeat;color:var(--night-ink)}
 .hard-door::before{content:"";position:absolute;z-index:-1;inset:-20px;pointer-events:none;border:64px solid transparent;border-image:url(/assets/flo/world/panel-night.webp) 96 fill/64px round}
@@ -119,19 +115,36 @@ html[data-theme="dark"] :is(.cl-stage,.pl-row):target::before{border-image-sourc
   :root body .hb-next__meta{margin-top:1px;font-size:15px}
 }
 
-/* ---------- What you picked, on phones ----------
-   Dark green is kept for the next step. A choice that is already made is pale sage with a green edge. */
-@media screen and (max-width:640px){
+/* ---------- What you picked ----------
+   Dark green is kept for the next step. A choice that is already made is pale sage with a green edge, at
+   every size. This is the only place that styles it; paper prints a choice like the ones around it. */
+@media screen{
   :root body.fg :is(.decoder-btn,.pattern-btn,.scenario-btn,.stage-btn,.cs-chip,.nv-chip,.al-chip,.rp-chip,.nv-answer,.gms-chip,.gms-band).is-active,
-  :root body.fg :is(.tab-btn,.lens__tab)[aria-selected="true"],
-  :root body.fg :is(.chip,.mark-btn,.age-tabs button)[aria-pressed="true"],
+  :root body.fg :is(.tab-btn,.lens__tab,.topic-tab)[aria-selected="true"],
+  :root body.fg :is(.chip,.mark-btn,.age-tabs button,.gms-arcade-choice,.groups__ctl)[aria-pressed="true"],
   :root body.fg .ex-line__stage.is-current{background:var(--sage-mist-2);color:var(--ink);box-shadow:inset 0 0 0 2px var(--forest);font-weight:700}
   :root body.fg :is(.lens__tab[aria-selected="true"],.ex-line__stage.is-current) :is(small,span,strong){color:var(--ink)}
   :root body.fg .ex-line__stage.is-current{border-radius:12px}
   :root body.fg .ex-line__stage.is-current .ex-line__years{font-weight:700}
-  :root body.fg :is(.gms-chip,.gms-band).is-active{border-color:transparent}
+  :root body.fg :is(.gms-chip,.gms-band,.topic-tab,.gms-arcade-choice,.groups__ctl):is(.is-active,[aria-selected="true"],[aria-pressed="true"]){border-color:transparent}
   :root body.fg .mark-btn[aria-pressed="true"] .mark-tick{box-shadow:inset 0 0 0 1.5px var(--forest)}
 }
+/* High-contrast settings drop shadows and fills, so the pick gets a real outline. */
+@media (forced-colors:active){
+  :root body.fg :is(.decoder-btn,.pattern-btn,.scenario-btn,.stage-btn,.cs-chip,.nv-chip,.al-chip,.rp-chip,.nv-answer,.gms-chip,.gms-band).is-active,
+  :root body.fg :is(.tab-btn,.lens__tab,.topic-tab)[aria-selected="true"],
+  :root body.fg :is(.chip,.mark-btn,.age-tabs button,.gms-arcade-choice,.groups__ctl)[aria-pressed="true"],
+  :root body.fg .ex-line__stage.is-current{outline:2px solid Highlight;outline-offset:-2px}
+}
+
+/* ---------- Titles on phones: room between the lines, so tails and tops never touch ---------- */
+@media(max-width:640px){
+  :root body :is(.hub-title,.ex-title__head,.ex-stage-head,.g-title,.art-title,.cl-title,.moment,.cl-welcome) h1{line-height:1.1}
+  :root body .hub-close h2{font-size:1.75rem;line-height:1.14}
+}
+/* A phone on its side is short: the header stays at the top of the page and gives the room back.
+   With the menu open it holds still again, so the menu covers the page as usual. */
+@media (max-height:480px) and (orientation:landscape){.site-header:not(:has(.nav.is-open)){position:relative}}
 
 /* ---------- Small print on phones: never under 14px ---------- */
 @media(max-width:640px){
@@ -253,10 +266,6 @@ html[data-theme="dark"] .horizon--bare{--wide:url(/assets/flo/world/hills-dark.w
   .horizon{height:172px;margin-top:0}
   .horizon::before{background-image:var(--phone);background-size:640px 172px}
   .horizon__who{bottom:22px;left:calc(50% - 98px);height:calc(var(--tall,150px)*.7)}
-  .horizon__cat{left:24px;bottom:20px;gap:10px}
-  .horizon__cat img{width:48px}
-  .horizon__cat span{position:absolute;left:44px;bottom:112px;margin:0;font-size:1.5rem;width:max-content;max-width:calc(100vw - 84px)}
-  .hub-title__grid:has(+ .horizon .horizon__cat){margin-bottom:34px}
 }
 /* Pictures with their own sky are turned down a little at night. */
 :where(html[data-theme="dark"]) :where(.lens__plate,.model__photo,.ex-lens__plate) img{filter:brightness(.84)}
@@ -264,6 +273,10 @@ html[data-theme="dark"] .horizon--bare{--wide:url(/assets/flo/world/hills-dark.w
 .horizon__cat{position:absolute;left:max(24px,calc(50% - 420px));bottom:30px;display:flex;align-items:flex-end;gap:14px;margin:0;color:var(--ink)}
 .horizon__cat img{width:62px;height:auto}
 .horizon__cat span{margin-bottom:26px;font:400 1.75rem/1.1 Caveat,cursive}
+@media(max-width:800px){   /* its line floats over the hills, clear of the card above */
+  .horizon__cat span{position:absolute;left:44px;bottom:138px;margin:0;font-size:1.5rem;width:max-content;max-width:calc(100vw - 84px)}
+  .hub-title__grid:has(+ .horizon .horizon__cat){margin-bottom:3rem}
+}
 /* The ages stand on the ground under it. */
 :root body .ex-line.wash{color:var(--ink)}
 .on-hill + .ex-line{margin-top:0}
@@ -290,6 +303,9 @@ html[data-theme="dark"] .horizon--bare{--wide:url(/assets/flo/world/hills-dark.w
 }
 /* The painted edge has done the job of the hairline that used to sit under a title. */
 .on-hill + :is(.art-body,.g-layout),.on-hill + .g-sec > .g-narrow,.on-hill + :is(.pg-body,.cl-body) > :is(.hb-container,.cl-narrow){border-top:0!important;padding-top:clamp(20px,3vw,44px)!important}
+.on-hill + .ta-side,.on-hill + .ta-side > .g-sec:first-child > .g-narrow{border-top:0!important}
+@media(min-width:1100px){.on-hill + .ta-side{padding-top:clamp(20px,3vw,44px)!important}}
+@media(max-width:1099px){.on-hill + .ta-side > .g-sec:first-child > .g-narrow{padding-top:clamp(20px,3vw,44px)!important}}
 .on-hill .patch{margin-bottom:clamp(12px,2.4vw,34px)}
 
 /* ---------- Night ----------
@@ -305,6 +321,7 @@ html[data-theme="dark"] .horizon--bare{--wide:url(/assets/flo/world/hills-dark.w
 :root body .site-footer .brand .sunrise-inverse{display:block}
 :root body .site-footer :is(.site-footer__line,.site-footer__heading){color:var(--night-ink)}
 :root body .site-footer :is(.site-footer__tag,.footer-list a,.footer-bottom,.footer-bottom a){color:var(--night-soft)}
+:root body .site-footer .site-footer__tag{text-wrap:balance}
 :root body .site-footer :is(.footer-list,.footer-bottom) a:is(:hover,[aria-current="page"]){color:#fff;text-decoration:underline}
 :root body .site-footer :focus-visible{outline-color:var(--lamp)}
 :root body .site-footer .site-footer__inner{position:relative;z-index:1}
@@ -328,11 +345,8 @@ html[data-theme="dark"] .horizon--bare{--wide:url(/assets/flo/world/hills-dark.w
 :root body .site-footer .footer-bottom{margin:0;padding:0;border:0}
 @media(max-width:640px){
   /* Two even columns: About sits under Classes, and nothing in the small print is under 14px. */
-  :root body .site-footer .site-footer__nav{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;gap:20px 24px}
-  :root body .site-footer .site-footer__nav > div:nth-child(1){grid-area:1/1}
-  :root body .site-footer .site-footer__nav > div:nth-child(2){grid-area:1/2/3/3}
-  :root body .site-footer .site-footer__nav > div:nth-child(3){grid-area:2/1/4/2}
-  :root body .site-footer .site-footer__nav > div:nth-child(4){grid-area:3/2}
+  :root body .site-footer .site-footer__nav{grid-template-columns:repeat(auto-fit,minmax(max(7.6rem,50% - 12px),1fr));grid-template-rows:auto auto 1fr;gap:20px 24px}
+  :root body .site-footer .site-footer__nav > div:is(:nth-child(2),:nth-child(3)){grid-row:span 2}
   :root body .site-footer .footer-list a{line-height:1.25;padding-block:6px}
   :root body .site-footer :is(.footer-bottom,.footer-bottom p,.footer-legal,.footer-legal a,.footer-legal button){font-size:.875rem}
 }

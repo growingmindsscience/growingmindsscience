@@ -833,7 +833,8 @@
             x.classList.toggle("is-active", on);
             x.setAttribute("aria-pressed", on ? "true" : "false");
           });
-          if (chosenBand) { dateInput.value = ""; clearDateError(); } // band and date are mutually exclusive
+          clearDateError();
+          if (chosenBand) dateInput.value = ""; // band and date are mutually exclusive
         });
         bandWrap.appendChild(btn);
       });
@@ -861,11 +862,13 @@
           showDateError("That birthday is more than 8 years ago. Check the year, or pick a stage below.");
           return;
         }
-        if (!birthdate && !chosenBand && !name.trim()) { closeEditor(); return; }
+        if (!birthdate && !chosenBand && !name.trim()) { showDateError("Add a birthday or pick a stage."); return; }
         var id;
         if (child) { profile.update(child.id, { name: name, birthdate: birthdate, band: chosenBand }); id = child.id; }
         else { id = profile.add({ name: name, birthdate: birthdate, band: chosenBand }).id; }
         focusOn("chip:" + id);
+        // A page whose content follows from the child can bring it into view (the activity library's daily picks).
+        host.dispatchEvent(new CustomEvent("gms:child-saved", { bubbles: true }));
       });
       card.appendChild(form);
       var first = form.querySelector("input");
@@ -1019,7 +1022,7 @@
   // the class list. The HTML default is the class list, so nothing is lost
   // without script or storage.
   var NEXT_CLASSES = [
-    { max: 11, href: "/classes/birth-to-12-months", name: "Birth to 12 months", short: "first-year class" },
+    { max: 11, href: "/classes/birth-to-12-months", name: "Birth to 12 months", short: "baby class" },
     { max: 35, href: "/classes/toddlerhood", name: "Toddler years, 1 to 3", short: "toddler class" },
     { max: 71, href: "/classes/preschool", name: "Preschool years, 3 to 5", short: "preschool class" }
   ];

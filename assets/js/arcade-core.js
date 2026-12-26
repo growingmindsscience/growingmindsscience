@@ -820,8 +820,11 @@
       opts: opts, dialog: opts.dialog, opener: opener,
       x: window.pageXOffset || 0, y: window.pageYOffset || 0,
       inerted: [], ariaHidden: [], saved: [], open: false, closing: false,
-      observer: null, keeper: null
+      observer: null, keeper: null, entry: false, left: false
     };
+    // An open game is a history entry of its own, so the phone's Back closes the
+    // game instead of leaving the arcade.
+    try { history.pushState({ arcadeGame: true }, ""); s.entry = true; } catch (e) {}
     liveRegion();
     s.saved = tearPageAway(function () {
       if (session !== s) return;
@@ -837,6 +840,7 @@
       // the next frame in case the game was still building its prompt.
       focusEl(initialFocus(s));
       window.requestAnimationFrame(function () { keepFocus(s); });
+      if (s.left) closeGame(); // Back was pressed while the game was still opening
     });
     return true;
   }
@@ -857,7 +861,15 @@
     if (canFocus(s.opener)) focusEl(s.opener);
     scrollBack(s); // in case focusing nudged the page
     session = null;
+    // Closed with a button or Escape: take the game's history entry away again.
+    if (s.entry) { s.entry = false; try { history.back(); } catch (e) {} }
   }
+  if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("popstate", function (e) {
+    var s = session;
+    if (!s || !s.entry || (e.state && e.state.arcadeGame)) return;
+    s.entry = false;
+    if (s.open) closeGame(); else s.left = true;
+  });
 
   // Scroll lock for touch browsers. overflow:hidden on body does not stop
   // iOS Safari from panning the document under a fixed overlay, and every pan
@@ -887,22 +899,22 @@
   // scripts/stamp-assets.mjs can version it: /assets is served immutable, and a
   // URL that never changes would keep serving a stale game.
   var GAME_JS = {
-    asteroids: "/assets/js/asteroids-game.js?v=94eec66920",
-    blocks: "/assets/js/blocks-game.js?v=5e2c8990af",
-    breakout: "/assets/js/breakout-game.js?v=e4be87b4dc",
-    dino: "/assets/js/dino-game.js?v=726e654361",
-    echo: "/assets/js/echo-game.js?v=2cf8428aef",
-    hopper: "/assets/js/hopper-game.js?v=be33bbbeb8",
-    invaders: "/assets/js/invaders-game.js?v=d7112a5432",
-    maze: "/assets/js/maze-game.js?v=161ebc3d55",
-    pong: "/assets/js/pong-game.js?v=9ccd6de2c5",
-    snake: "/assets/js/snake-game.js?v=94bbf0eb93",
+    asteroids: "/assets/js/asteroids-game.js?v=7d2cf930f9",
+    blocks: "/assets/js/blocks-game.js?v=d19010b7e0",
+    breakout: "/assets/js/breakout-game.js?v=b9a348e0f1",
+    dino: "/assets/js/dino-game.js?v=150bd9d185",
+    echo: "/assets/js/echo-game.js?v=2902b759c1",
+    hopper: "/assets/js/hopper-game.js?v=063c4ac345",
+    invaders: "/assets/js/invaders-game.js?v=b99a2fbdbc",
+    maze: "/assets/js/maze-game.js?v=18e2d4a427",
+    pong: "/assets/js/pong-game.js?v=cbe1583ca8",
+    snake: "/assets/js/snake-game.js?v=5c4e8fa386",
     // Daily puzzles (DOM games on the same shell)
-    five: "/assets/js/daily-five.js?v=985bf60346",
-    groups: "/assets/js/daily-groups.js?v=5da97da408",
-    nest: "/assets/js/daily-nest.js?v=357ded8b43",
-    mini: "/assets/js/daily-mini.js?v=bccec371d4",
-    six: "/assets/js/daily-six.js?v=722be5f3ea"
+    five: "/assets/js/daily-five.js?v=5087e837e9",
+    groups: "/assets/js/daily-groups.js?v=2cf346aed9",
+    nest: "/assets/js/daily-nest.js?v=5df54dba61",
+    mini: "/assets/js/daily-mini.js?v=db1f937427",
+    six: "/assets/js/daily-six.js?v=c05de073dd"
   };
   var GAME_CSS = {};
 
@@ -1070,7 +1082,7 @@
       var key = chip.getAttribute("data-arcade-daily");
       var s = streak.get(key), res = streak.result(key);
       var text = res ? (res === "win" ? "Done today" : "Played today") : "Puzzle #" + n;
-      if (s.current > 1) text += " · " + s.current + "-day streak";
+      if (s.current > 1) text += ", " + s.current + "-day streak";
       chip.textContent = text;
       chip.classList.toggle("is-done", !!res);
     });
@@ -1376,7 +1388,12 @@
       opts = opts || {};
       var fam = opts.font === "display" ? FONT_DISPLAY : FONT_BODY;
       var weight = opts.weight || (opts.font === "display" ? 500 : 600);
-      ctx.font = (opts.italic ? "italic " : "") + weight + " " + (opts.size || 10) + "px " + fam;
+      var size = opts.size || 10;
+      ctx.font = (opts.italic ? "italic " : "") + weight + " " + size + "px " + fam;
+      // fit: true draws a sentence at its size, or as much smaller as maxWidth asks for, never squeezed
+      while (opts.fit && opts.maxWidth && size > 9 && ctx.measureText(String(text)).width > opts.maxWidth) {
+        size -= 0.5; ctx.font = (opts.italic ? "italic " : "") + weight + " " + size + "px " + fam;
+      }
       ctx.fillStyle = opts.color || "#000";
       ctx.textAlign = opts.align || "center";
       ctx.textBaseline = opts.baseline || "middle";
@@ -1763,7 +1780,7 @@
 
   // ---------- Shell: the one overlay every game shares ----------
   // opts: { key, title, tagline, label, hud: [{id,label,value}], help, touch: [{id,label,aria,tap}],
-  //         canvas: {w,h,smooth,label} | false, muteKey, onClose }
+  //         canvas: {w,h,smooth,label} | false, muteKey, typing, onClose }
   // Returns the shell; the game calls shell.mount({...}) from its defineGame build().
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function makeShell(opts) {
@@ -1824,12 +1841,12 @@
     }
     var prompt = el("div", NS + "-prompt"); prompt.setAttribute("data-egg-prompt", ""); prompt.hidden = true;
     var pCard = el("div", NS + "-prompt__card");
-    var pKicker = el("p", NS + "-prompt__kicker"); pKicker.hidden = true;
     var pTitle = el("h2", NS + "-prompt__title"); pTitle.setAttribute("data-egg-prompt-title", "");
+    var pNote = el("p", NS + "-prompt__note"); pNote.hidden = true; // what the card is about, under the heading: the puzzle's number, the chapter
     var pText = el("p", NS + "-prompt__text"); pText.setAttribute("data-egg-prompt-text", "");
     var pBoard = el("div", NS + "-prompt__board");
     var pActions = el("div", NS + "-prompt__actions");
-    pCard.appendChild(pKicker); pCard.appendChild(pTitle); pCard.appendChild(pText); pCard.appendChild(pBoard); pCard.appendChild(pActions);
+    pCard.appendChild(pTitle); pCard.appendChild(pNote); pCard.appendChild(pText); pCard.appendChild(pBoard); pCard.appendChild(pActions);
     prompt.appendChild(pCard); stage.appendChild(prompt);
 
     // Help line and touch row.
@@ -1878,10 +1895,10 @@
       },
       prompt: {
         el: prompt,
-        // show({ kicker, title, text, actions: [{label, primary, onClick, autofocus}], board: fn(mount), compact })
+        // show({ title, note, text, actions: [{label, primary, onClick, autofocus}], board: fn(mount), compact })
         show: function (p) {
           p = p || {};
-          pKicker.hidden = !p.kicker; pKicker.textContent = p.kicker || "";
+          pNote.hidden = !p.note; pNote.textContent = p.note || "";
           pTitle.textContent = p.title || "";
           pText.textContent = p.text || ""; pText.hidden = !p.text;
           pBoard.textContent = "";
@@ -1967,7 +1984,8 @@
           if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
           if (tag === "BUTTON" && (e.key === " " || e.key === "Enter")) return;
           if (e.key === "Escape") { e.preventDefault(); if (typeof opts.onClose === "function") opts.onClose(); closeGame(); return; }
-          if (e.key === "m" || e.key === "M") { if (synth) { synth.toggleMute(); syncMute(); } return; }
+          // The word puzzles set typing: true. There M is a letter, and the sound button mutes.
+          if (!opts.typing && (e.key === "m" || e.key === "M")) { if (synth) { synth.toggleMute(); syncMute(); } return; }
           if (typeof game.onKeydown === "function") game.onKeydown(e);
         };
         overlay._onKeyup = function (e) { if (typeof game.onKeyup === "function") game.onKeyup(e); };

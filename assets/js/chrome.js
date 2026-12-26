@@ -56,6 +56,14 @@
     else if (compact.addListener) compact.addListener(placeTheme);
     var menus = Array.prototype.slice.call(header.querySelectorAll(".nav__details"));
 
+    // The phone browser's own bar takes the page's color, so it isn't a white strip over a dark page.
+    var barColor = document.querySelector('meta[name="theme-color"]');
+    function syncBar() {
+      var page = getComputedStyle(document.body).backgroundColor;
+      if (barColor && page && page !== "transparent" && page !== "rgba(0, 0, 0, 0)") barColor.setAttribute("content", page);
+    }
+    syncBar();
+
     // Theme. A toggle button with a stable name and a pressed state, so screen
     // readers hear "Dark theme, toggle button, pressed / not pressed".
     if (themeBtn) {
@@ -72,6 +80,7 @@
         else root.removeAttribute("data-theme");
         try { window.localStorage.setItem(THEME_KEY, next); } catch (_) {}
         syncThemeBtn();
+        syncBar();
       });
     }
 

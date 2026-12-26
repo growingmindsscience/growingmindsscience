@@ -143,6 +143,18 @@ verification pass (keel/REVIEW.md) is running in parallel with this review.
    this age and links to the CDC milestone checklists. The bands are listed
    per category in the copy inventory. Is that wording appropriately modest?
 
+## Also for counsel: the whole site
+
+These two notes used to sit as comments in the source of the public pages. They
+are kept here instead.
+
+- **The company's legal name and structure.** Please confirm the entity name and
+  structure to use. It affects the copyright line at the foot of every page
+  ("© 2026 From Little Onward"), "Using the site" and "Our content" in the terms,
+  "Who we are" in the privacy policy, and the terms of sale.
+- **Number Path is now Tallykin.** The privacy policy, the terms and the terms of
+  sale use the new name. Please read them once with the rename in mind.
+
 ## Launch mechanics once cleared
 
 One command: `node keel/scripts/launch-navigator.mjs`. It removes the page's
