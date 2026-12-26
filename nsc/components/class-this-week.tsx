@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import type { ClassCourseSlug } from "@/lib/classes";
 import { curly } from "@/lib/curly";
+import { helpLineParts } from "@/lib/help-lines";
 import { lessonJumpPoints, lessonParagraphId, thisWeekPlan } from "@/lib/class-this-week";
 
 const focusLink = "inline-flex min-h-11 items-center rounded-sm underline";
@@ -136,7 +137,11 @@ export function ClassLessonText({
             {names.has(i) && (
               <Name id={lessonParagraphId(i)} tabIndex={-1} className="-mb-2 mt-5 scroll-mt-6 font-display text-lg leading-snug text-ink-deep focus:outline-none">{curly(names.get(i) ?? "")}</Name>
             )}
-            <p>{curly(paragraph)}</p>
+            <p>
+              {helpLineParts(curly(paragraph)).map((part, n) => (
+                typeof part === "string" ? part : <a key={n} href={part.href} className="whitespace-nowrap py-2.5 underline">{part.shown}</a>
+              ))}
+            </p>
           </Fragment>
         ))}
       </div>

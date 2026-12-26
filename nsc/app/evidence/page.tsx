@@ -58,6 +58,17 @@ function groupOf(c: Citation): number {
   return GROUPS.findIndex((g) => g.prefix.some((p) => c.tag_id.startsWith(p)));
 }
 
+/** A reference with its web address, where it carries one, as a link to the study. */
+function Cite({ text }: { text: string }) {
+  return text.split(/(https:\/\/doi\.org\/\S*[^\s.,;)])/).map((part, i) =>
+    part.startsWith("https://doi.org/") ? (
+      <a key={i} href={part} className="text-research underline" target="_blank" rel="noopener">
+        {part.replace("https://", "")}
+      </a>
+    ) : part,
+  );
+}
+
 export default async function EvidencePage() {
   const { citations } = await getCitations();
 
@@ -137,7 +148,7 @@ export default async function EvidencePage() {
                   </p>
                   {c.full_cite && (
                     <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                      {curly(c.full_cite)}
+                      <Cite text={curly(c.full_cite)} />
                     </p>
                   )}
                 </Card>
@@ -149,7 +160,7 @@ export default async function EvidencePage() {
 
       <section className="flex flex-col gap-3" id="for-their-age">
         <h2 className="text-2xl text-ink-deep">
-          Where the for-their-age ranges come from
+          Where the <span className="whitespace-nowrap">for-their-age</span> ranges come from
         </h2>
         <p className="text-sm text-ink-muted">
           The typical ranges lean on the knower-level studies above (Wynn; Le
@@ -164,10 +175,7 @@ export default async function EvidencePage() {
               <p className="font-semibold text-ink-deep">{curly(c.anchor)}</p>
               <p className="mt-1 text-sm leading-relaxed text-ink">{curly(c.scope)}</p>
               <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                {curly(c.cite)}{" "}
-                <a href={c.href} className="text-research underline" target="_blank" rel="noopener">
-                  {c.href.replace("https://", "")}
-                </a>
+                <Cite text={`${curly(c.cite)} ${c.href}`} />
               </p>
             </Card>
           ))}
