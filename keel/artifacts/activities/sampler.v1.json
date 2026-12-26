@@ -462,7 +462,7 @@
       "steps": [
         "Dance together while the music plays; big moves, full commitment.",
         "Stop the music and freeze like statues, holding whatever ridiculous shape you were in.",
-        "Trade the conductor job: let them control the music and freeze YOU.",
+        "Trade the conductor job: let them control the music and freeze you.",
         "Add styles: slow-motion dancing, tiny-mouse dancing, stompy-giant dancing."
       ],
       "adapt_down": "You call 'freeze!' with the music still going and hold their hands through the stop.",
@@ -585,7 +585,7 @@
         "During the day, narrate weather changes gently as they happen: 'Ooh, a storm rolled in when the block tower fell.'"
       ],
       "adapt_down": "Just name feelings in others: point out happy and sad faces in books and label them.",
-      "adapt_up": "Add sizes and forecasts: 'A little mad or a BIG mad? What might help the storm pass?'",
+      "adapt_up": "Add sizes and forecasts: 'A little mad or a big mad? What might help the storm pass?'",
       "evidence_note": "Emotion labeling by caregivers predicts children's later emotion regulation; the weather frame gives feelings a shared, unashamed vocabulary.",
       "duration_min": 5, "mess_level": 1,
       "setting": ["indoor", "on_the_go"],
