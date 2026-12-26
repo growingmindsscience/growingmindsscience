@@ -10,6 +10,7 @@ vi.mock("server-only", () => ({}));
 vi.mock("@/lib/gift.server", () => ({ giftCodeForSession: async () => state.code }));
 const { enrollBack } = await import("@/components/class-chrome");
 const { default: GiftSuccessPage } = await import("@/app/gift/success/page");
+const { ClassLessonText } = await import("@/components/class-this-week");
 
 describe("the way back out of buying", () => {
   const pricing = readFileSync(join(__dirname, "../../pricing.html"), "utf8");
@@ -29,6 +30,18 @@ describe("the way back out of buying", () => {
 
   it("goes to a class's own page", () => {
     for (const course of Object.values(CLASS_COURSES)) expect(enrollBack(course).href).toContain(course.detailsPath);
+  });
+});
+
+describe("a lesson recorded before the check-in was renamed", () => {
+  const read = (...paragraphs: string[]) =>
+    renderToStaticMarkup(ClassLessonText({ courseSlug: "preschool", lessonSlug: "early-math-the-counting-ladder", paragraphs }));
+
+  it("says what the check-in is called now, only where the old name is", () => {
+    const old = read("If you'd like help, Number Path on the Growing Minds Science site is a short check-in.", "Games help too.");
+    expect(old.match(/now called/g)).toHaveLength(1);
+    expect(old).toMatch(/That check-in is now called <a[^>]*>Tallykin<\/a>/);
+    expect(read("If you'd like help, Tallykin is a short check-in.")).not.toContain("now called");
   });
 });
 

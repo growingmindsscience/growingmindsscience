@@ -154,7 +154,7 @@ export default async function AccountPage({
         <p className="mt-2 text-sm text-ink">
           {summary.numberPath
             ? "Full access. Games, weekly plans, and the number-talk prompts are unlocked."
-            : "Free check-in. Run the counting check-in free, then unlock games and weekly plans."}
+            : "The check-in, one matched game a week, and a daily number-talk prompt are free. The full plan opens every game and the whole week of prompts."}
         </p>
         <LinkButton href="/app" variant="peer" size="sm" className="mt-4 w-full sm:w-auto">
           Open Tallykin

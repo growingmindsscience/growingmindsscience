@@ -491,7 +491,17 @@ not mean emergency" with nothing about a sudden change.
   flagged in the address of the next page, which our host receives. The
   question now travels after the # in the address, which a browser never
   sends, and the line reads: "Everything stays on this device, unless you
-  choose to send a question about it in Ask the research."
+  choose to send a question about it in Ask the research." The line shown
+  without JavaScript says the same, and the saved-child card says "We see the
+  age only if you send a question that includes it."
+
+For the record, no sign-off needed: Today's 3 in the Activity library no longer
+offers an activity in the month its age range ends (a child of exactly 6 months
+is past a 0–6 month one), which is how the filters below it and the class app
+already work. And before the "Should I be worried?" guide in the class app
+(`/nsc/worried`, no topic published) opens, the privacy page needs a line for
+it: it would set a one-year cookie and store the age, the answers and the
+result on our server.
 
 ## 2026-11-02 — Prompt card edits (needs your sign-off)
 

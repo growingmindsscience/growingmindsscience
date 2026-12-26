@@ -242,10 +242,10 @@
 <!-- footer:end -->
 
 
-  <script src="/assets/js/chrome.js?v=dadfb5a63b"></script>
+  <script src="/assets/js/chrome.js?v=5f3c40687c"></script>
 
   <script src="../assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="../assets/js/gms-tools.js?v=bc5ebd5051" defer></script>
+  <script src="../assets/js/gms-tools.js?v=624f0285fb" defer></script>
   <script type="module">
     import { activitiesForAge, todaysThree } from "/keel/lib/activities.mjs";
 
@@ -324,10 +324,13 @@
       return band ? band.key : null;
     }
 
-    /* Filters live in the address bar too, so a reload or a shared link keeps them. */
+    /* Filters live in the address too, so a reload or a shared link keeps them. They stand after the #, which a browser
+       never sends: the age can come from the saved child, and the page promises that stays here. Older links have them
+       after a ?, so those are still read, then moved. */
+    const FILTERS = ["age", "area", "mess", "time"];
     function readURL() {
-      let q;
-      try { q = new URLSearchParams(location.search); } catch (e) { return false; }
+      const q = new URLSearchParams(location.search);
+      new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (FILTERS.includes(k)) q.set(k, v); });
       let any = false;
       const age = q.get("age");
       if (age && BANDS.some((b) => b.key === age)) { state.band = age; any = true; }
@@ -341,17 +344,19 @@
     }
     function writeURL() {
       try {
-        const q = new URLSearchParams(location.search);
-        const set = (k, v, dflt) => { if (v === dflt) q.delete(k); else q.set(k, String(v)); };
+        const q = new URLSearchParams(location.search), h = new URLSearchParams();
+        FILTERS.forEach((k) => q.delete(k));
+        const set = (k, v, dflt) => { if (v !== dflt) h.set(k, String(v)); };
         set("age", state.band, "all"); set("area", state.domain, "all");
         set("mess", state.mess, 0); set("time", state.time, 0);
-        const qs = q.toString();
-        history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+        const kept = q.toString(), filters = h.toString();
+        history.replaceState(history.state, "", location.pathname + (kept ? "?" + kept : "") + (filters ? "#" + filters : ""));
       } catch (e) {}
     }
 
     /* A link with filters wins; otherwise preselect the band from the shared child profile. */
-    if (!readURL()) {
+    if (readURL()) writeURL();
+    else {
       const k = bandForMonths(profileMonths());
       if (k) state.band = k;
     }
@@ -682,7 +687,7 @@
       }
     } catch (e) {}
   </script>
-  <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
+  <script src="/assets/js/home.js?v=a6b13d1096" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

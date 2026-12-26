@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireClassAuth } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { CLASS_COURSES, classNoun, isClassCourseSlug } from "@/lib/classes";
+import { bundleForSlug, CLASS_COURSES, classNoun, isClassCourseSlug } from "@/lib/classes";
 import { getEntitlementSummary } from "@/lib/entitlements.server";
 import { Card, LinkButton } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
@@ -90,7 +90,9 @@ export default async function ClassAccountPage({ searchParams }: {
             {orders.map((order) => (
               <li key={order.stripe_checkout_session_id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 last:pb-0">
                 <span className="font-semibold text-ink-deep">
-                  {isClassCourseSlug(order.course_slug) ? CLASS_COURSES[order.course_slug].shortTitle : order.course_slug}
+                  {isClassCourseSlug(order.course_slug)
+                    ? CLASS_COURSES[order.course_slug].shortTitle
+                    : bundleForSlug(order.course_slug)?.shortTitle ?? order.course_slug}
                 </span>
                 <span className="text-sm text-ink-muted">
                   {new Date(order.purchased_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}

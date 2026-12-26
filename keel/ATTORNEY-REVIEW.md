@@ -104,13 +104,14 @@ verification pass (keel/REVIEW.md) is running in parallel with this review.
    page (limitation of liability, no clinician-patient relationship,
    informational use) needed before launch, and does it need affirmative
    assent for this tool specifically?
-5. **Minors' data.** Parents enter observations about their child; nothing is
-   transmitted or stored server-side. Confirm COPPA and state minor-privacy
-   statutes are satisfied by the local-only design, and whether the privacy
-   representations on the page ("everything stays on this device") create any
-   warranty exposure. Updated 2026-12-26: the line on the page now reads
-   "Everything stays on this device, unless you choose to send a question about
-   it in Ask the research."
+5. **Minors' data.** Parents enter observations about their child. Nothing
+   leaves the device unless the parent sends a question to Ask the research.
+   That question can hold the child's age and what was flagged; it goes to our
+   server and to Anthropic, and we do not save it. Confirm COPPA and state
+   minor-privacy statutes are satisfied by this design, and whether the privacy
+   representation on the page creates any warranty exposure. Updated
+   2026-12-26: it now reads "Everything stays on this device, unless you choose
+   to send a question about it in Ask the research."
 6. **The hearing pathway.** For hearing, the tool advises seeking a hearing
    test on caregiver concern alone (consistent with JCIH 2019) and, on the
    priority path, asking for an "urgent audiology referral". Comfortable?

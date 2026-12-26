@@ -295,6 +295,9 @@ try {
   ok(/bring it up with your pediatrician anyway/i.test(await page.locator('.nv-result').innerText()), 'navigator: typical result carries the standing invitation');
 
   // --- Activity library: profile-aware filters + Today's 3 ---
+  const sentAge = [];
+  const watchAge = r => { if (/age=/.test(`${r.url().split('#')[0]} ${r.headers().referer || ''}`)) sentAge.push(r.url()); };
+  page.on('request', watchAge);
   await page.goto(`${BASE}/tools/activity-library.html`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(300);
   ok(await page.locator('#al-grid .al-row').count() >= 8, 'activities: age-filtered grid renders');
@@ -304,6 +307,20 @@ try {
   ok(await page.evaluate(() => (document.activeElement.textContent || '').trim() === 'All ages'), 'activities: focus stays on the chosen filter');
   await page.locator('#al-today .al-done').first().click();
   ok(await page.locator('#al-today .al-done.is-done').count() === 1, 'activities: mark-done toggles');
+  // The chosen age stands after the #, where no request carries it, and the visit counter is told the page alone.
+  await page.locator('.al-chip', { hasText: '12–18 mo' }).click();
+  await page.reload({ waitUntil: 'networkidle' });
+  ok(/activity-library\.html#age=12-18$/.test(page.url()) && await page.locator('.al-chip[aria-pressed="true"]', { hasText: '12–18 mo' }).count() === 1, 'activities: the chosen age is kept after the #');
+  ok(!sentAge.length, 'activities: no request carries the age');
+  const told = await page.evaluate(() => {
+    const rule = Array.from(window.vaq || []).map(a => Array.from(a)).find(a => a[0] === 'beforeSend');
+    return rule && [location.href, `${location.origin}/tools/?utm_source=instagram&age=2#x`].map(url => rule[1]({ type: 'pageview', url }).url.replace(location.origin, ''));
+  });
+  ok(JSON.stringify(told) === '["/tools/activity-library.html","/tools/?utm_source=instagram"]', `activities: the visit counter is told the page alone (${JSON.stringify(told)})`);
+  page.off('request', watchAge);
+  await page.goto('about:blank');
+  await page.goto(`${BASE}/tools/activity-library.html?age=12-18`, { waitUntil: 'networkidle' });
+  ok(/activity-library\.html#age=12-18$/.test(page.url()), 'activities: an older link keeps its age, moved after the #');
 
   // --- Reading prompt cards: filters compose ---
   await page.goto(`${BASE}/tools/reading-prompt-cards.html`, { waitUntil: 'networkidle' });

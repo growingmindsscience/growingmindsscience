@@ -136,7 +136,7 @@ const CLASS_CLOSE = {
   },
   "/classes/toddlerhood": {
     h: "There’s a class on the toddler years",
-    p: "It covers language, attention, big feelings, and what shapes the first three years.",
+    p: "It covers language, attention, big feelings, and what changes between one and three.",
     btn: "See the toddler class",
   },
   "/classes/preschool": {
@@ -375,10 +375,10 @@ ${body}
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=dadfb5a63b"></script>
+  <script src="/assets/js/chrome.js?v=5f3c40687c"></script>
 
   <script src="/assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
+  <script src="/assets/js/home.js?v=a6b13d1096" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

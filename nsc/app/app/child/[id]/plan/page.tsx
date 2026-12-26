@@ -162,8 +162,9 @@ export default async function PlanPage({
           <h2 className="text-2xl text-on-dark">Unlock the full plan</h2>
           <p className="mx-auto mt-2 max-w-[32rem] text-sm text-balance text-on-dark-soft">
             Every game each week, the whole week of prompts to read ahead,
-            where {ctx.child.nickname} sits in the typical range for their age,
-            and the printable pack. One payment, yours for good.
+            {ctx.child.nickname}&rsquo;s place in the typical range for their
+            age on the progress page, and the printable pack. One payment,
+            yours for good.
           </p>
           <LinkButton href="/app/upgrade" variant="amber" className="mt-4">
             See the price

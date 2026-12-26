@@ -783,8 +783,8 @@
       }
 
       card.appendChild(el("p", { class: "gms-profile__privacy",
-        text: persistent ? "Saved only in this browser. No account, and nothing is sent to us."
-          : "Your browser isn’t letting this page save, so this lasts only until you leave the page. Nothing is sent to us." }));
+        text: persistent ? "Saved only in this browser, with no account. We see the age only if you send a question that includes it."
+          : "Your browser isn’t letting this page save, so this lasts only until you leave the page. We see the age only if you send a question that includes it." }));
       host.appendChild(card);
       focusOn(keep);
     }

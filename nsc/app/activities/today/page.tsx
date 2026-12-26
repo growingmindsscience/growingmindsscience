@@ -215,7 +215,7 @@ export default async function TodaysThreePage({
                         <p className="mt-1 text-sm text-ink">{curly(a.intention)}</p>
                         <p className="mt-2 text-xs text-ink-muted">
                           {a.domains.map((d) => DOMAIN_LABEL[d] ?? d).join(", ")}, {a.duration_min} min. Mess: {a.mess_level} of 3.
-                          {!unlocked && " Full steps with membership."}
+                          {!unlocked && " The steps for this one aren’t open yet."}
                         </p>
                       </div>
                       {a.is_free && (

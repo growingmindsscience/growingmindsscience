@@ -43,7 +43,7 @@ const FAQ = [
   },
   {
     q: "What do I get free?",
-    a: `The whole check-in (and every re-check-in), your child’s place on the ladder, one matched game each week, and a daily number-talk prompt, all free. One payment of ${PRICE} unlocks every game, the whole week of prompts to read ahead, the for-their-age view, and the printable pack. Yours for good, no subscription.`,
+    a: `The whole check-in (and every re-check-in), your child’s place on the ladder and in the typical range for their age, one matched game each week, and a daily number-talk prompt, all free. One payment of ${PRICE} unlocks every game, the whole week of prompts to read ahead, the for-their-age view on the progress page, and the printable pack. Yours for good, no subscription.`,
   },
 ];
 
@@ -214,8 +214,8 @@ export default async function Home() {
           <h3 className="text-lg text-ink-deep">The full plan, {PRICE} once</h3>
           <p className="mt-1 text-ink">
             Every game matched to the exact rung, the whole week of prompts
-            to read ahead, where they sit for their age, and the printable
-            pack. Yours for good.
+            to read ahead, the for-their-age view on the progress page, and
+            the printable pack. Yours for good.
           </p>
           <LinkButton href={start} className="mt-6 max-sm:w-full">
             Start the free check-in
