@@ -123,7 +123,7 @@ try {
   ok(await page.locator('.rn-help a[href="tel:988"]').count() === 1 && await page.locator('.rn-help a[href="sms:988"]').count() === 1 && await page.locator('.rn-help a[href="tel:911"]').count() === 1, 'right-now: 988 call/text and 911 are tappable');
   ok(await page.evaluate(() => document.querySelector('.rn-help .hb-crisis').getBoundingClientRect().bottom <= innerHeight), 'right-now: crisis lines sit in the first screen');
   const rnLabels = (await page.locator('.rn-step__title, .rn-step__eyebrow, .rn-choice__name, .rn-choice__hint').allInnerTexts()).join(' ');
-  ok(!/['"]/.test(rnLabels) && /’/.test(rnLabels) && /“no”/.test(rnLabels), 'right-now: typographic quotes in the interface labels');
+  ok(!/['"]/.test(rnLabels) && /’/.test(rnLabels) && /“no,”/.test(rnLabels), 'right-now: typographic quotes in the interface labels');
   await page.locator('.rn-choice', { hasText: 'Meltdown' }).click();
   ok(await page.locator('.rn-answer__title').isVisible(), 'right-now: answer renders');
   ok(new URL(page.url()).hash === '#meltdown', 'right-now: the answer has its own #hash');

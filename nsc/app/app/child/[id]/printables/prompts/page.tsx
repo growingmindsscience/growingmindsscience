@@ -41,11 +41,11 @@ export default async function PromptsSheet({
           Cut these out and drop them by the table, the tub, the door. One a day
           is plenty.
         </p>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 print:gap-2">
           {prompts.map((p, i) => (
             <div
               key={i}
-              className="flex min-h-24 items-center rounded-xl border border-dashed border-teal p-3 text-sm"
+              className="flex min-h-24 items-center rounded-xl border border-dashed border-teal p-3 text-sm print:min-h-0 print:break-inside-avoid print:py-1.5"
             >
               {curly(p)}
             </div>

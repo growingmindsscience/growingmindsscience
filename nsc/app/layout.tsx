@@ -3,6 +3,7 @@ import Script from "next/script";
 import { DM_Sans, Lora } from "next/font/google";
 import "./globals.css";
 import { brand } from "@/lib/config/brand";
+import { PrintFolds } from "@/components/print-folds";
 import { TimeZoneSync } from "@/components/timezone-sync";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { SITE_CARD, siteOrigin } from "@/lib/site";
@@ -63,6 +64,7 @@ export default function RootLayout({
         </div>
         <SiteFooter />
         <TimeZoneSync />
+        <PrintFolds />
         {/* Vercel Web Analytics, served by the parent site at its origin root
             (this app is proxied under /nsc there), so page views and funnel
             events from the classes area land beside the marketing pages'. On

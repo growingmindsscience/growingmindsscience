@@ -868,24 +868,28 @@
     session = null;
     // Closed with a button or Escape: take the game's history entry away again.
     if (s.entry) { s.entry = false; try { history.back(); } catch (e) {} }
+    else rememberPlace();
+  }
+  // Once a step back has settled, the browser may remember the reader's place again.
+  function rememberPlace() {
+    window.setTimeout(function () { if (!session) try { history.scrollRestoration = "auto"; } catch (e) {} }, 100);
   }
   if (typeof window !== "undefined" && window.addEventListener) {
-    // Reloaded with a game open: this entry is an ordinary page again.
-    try {
-      if (history.state && history.state.arcadeGame) {
-        history.replaceState(null, "");
-        history.scrollRestoration = "auto";
-      }
-    } catch (e) {}
     window.addEventListener("popstate", function (e) {
       if (e.state && e.state.arcadeGame) return;
-      // After this step has settled, the browser may remember the reader's place again.
-      window.setTimeout(function () { if (!session) try { history.scrollRestoration = "auto"; } catch (err) {} }, 100);
+      rememberPlace();
       var s = session;
       if (!s || !s.entry) return;
       s.entry = false;
       if (s.open) closeGame(); else s.left = true;
     });
+    // Reloaded with a game open: the game is gone, so its entry goes too, or the first Back would do nothing.
+    try {
+      if (history.state && history.state.arcadeGame) {
+        history.replaceState(null, "");
+        history.back();
+      }
+    } catch (e) {}
   }
 
   // Scroll lock for touch browsers. overflow:hidden on body does not stop

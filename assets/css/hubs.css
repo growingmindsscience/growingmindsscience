@@ -397,7 +397,7 @@
 @media (max-width: 420px) { .ct__who { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; } .ct__face { width: 64px; } }
 
 /* ---------- Forms: a visible hint under a label (Programs) ---------- */
-.fg .pg-form .form-hint { margin-top: -2px; font-size: 0.875rem; line-height: 1.45; color: var(--ink-muted); }
+.fg .pg-form .form-hint { margin-top: -2px; font-size: 0.875rem; line-height: 1.45; color: var(--ink-soft); }
 /* The one link that closes a short-version panel reaches a 44px target without moving the line. */
 .fg .hb-short__go a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
 

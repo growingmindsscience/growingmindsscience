@@ -376,15 +376,15 @@ html.far .night{background-image:none}
   main{padding-bottom:0!important}
   body:not(.gpage) main section{padding-block:12pt 0!important}   /* nothing below the last line, or it makes a blank sheet */
   main .art-body{padding-bottom:0!important}
-  body:not(.gpage) main :has(> h2:first-child):not([hidden],[hidden] *,dialog){display:block}   /* a grid would let the heading part from its text */
-  body:not(.gpage) main :has(> h2:first-child):not([hidden],[hidden] *,dialog) > h2:first-child{margin-bottom:8pt!important}   /* the air the grid gave it */
+  body:not(.gpage) main :has(> h2:first-child):not([hidden],[hidden] *,dialog,.reading-mode){display:block}   /* a grid would let the heading part from its text */
+  body:not(.gpage) main :has(> h2:first-child):not([hidden],[hidden] *,dialog,.reading-mode) > h2:first-child{margin-bottom:8pt!important}   /* the air the grid gave it */
   main :is(.pg-form,section:has(.inline-signup),.ct__crisis .hb-crisis,.acts,button.act,.signup__back,.al-chip:not(.is-active)){display:none!important}   /* nothing to fill in or press; Contact's sentence has the numbers */
   main :is(h1,h2,h3,h4,summary,:has(> h2:last-child),:has(> h2 + :is(p,.pl-terms):last-child)){break-after:avoid}
   /* a list's opening rule travels with its first row, so a heading and a bare line never end a sheet */
   main :is(.cp-benefits,.syllabus,.pq__list,.topic .rows,.ah-rows,.rows--price,.hub-split--stack .pl-list){border-top:0!important}
   main :is(.cp-benefits,.syllabus,.pq__list,.topic .rows,.ah-rows,.rows--price,.hub-split--stack .pl-list) > :first-child{border-top:2px solid var(--ink)!important}
   main :has(> h2 + :is(p,.pl-terms):last-child) > :last-child{break-inside:avoid}
-  main :is(figure,blockquote,tr,li,.btn,.hb-btn,.pl-row,.row,.principles > div,.ex-row,.ex-topics,.hard-door,:has(> a[href^="tel:"])){break-inside:avoid}
+  main :is(figure,blockquote,tr,li,.cs-item,.btn,.hb-btn,.pl-row,.row,.principles > div,.ex-row,.ex-topics,.hard-door,:has(> a[href^="tel:"])){break-inside:avoid}
   .on-hill > .ex-strip{margin-bottom:0}   /* the drawing only hangs down where there is a hill under it */
   :root body main .topic{padding-top:20pt}
   main :is(.cl-scale,.hub-claim__scale){-webkit-print-color-adjust:exact;print-color-adjust:exact}   /* the marked step has to show */

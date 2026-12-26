@@ -29,15 +29,15 @@
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=368252dfdf" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=2937c4316e" />
   <link rel="stylesheet" href="/assets/css/fg-base.css?v=49f829303c" />
   <link rel="stylesheet" href="/assets/css/tools.css?v=adf8890ad3" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=ee795e3105" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
   <link rel="stylesheet" href="/assets/css/guide.css?v=ac0d902419" />
   <link rel="stylesheet" href="/assets/css/toolapp.css?v=37555fe8e8" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=3fe20a0cde" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=78022909fa" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
   /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/swing'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
@@ -323,7 +323,10 @@
     function complaint() {
       const err = el("p", { class: "cs-error", id: "cs-error", role: "alert", hidden: "hidden" });
       return {
-        clear() { err.hidden = true; err.textContent = ""; },
+        clear(question) {   // only once the question it stands in is answered
+          if (question && !question.contains(err)) return;
+          err.hidden = true; err.textContent = "";
+        },
         show(msg, question) {
           question.appendChild(err);
           err.hidden = false;
@@ -409,16 +412,22 @@
         state.bornEarly,
         (o) => {
           state.bornEarly = o.value;
-          if (!o.value) state.weeksEarly = 0;
           weeksField.style.display = o.value ? "" : "none";
-          problem.clear();
+          problem.clear(earlyField);
+          if (!o.value) {
+            const weeksIn = weeksField.querySelector("input");
+            state.weeksEarly = 0;
+            weeksIn.value = "";
+            weeksIn.removeAttribute("aria-invalid");
+            problem.clear(weeksField);
+          }
         },
         earlyQuestion
       ));
       wrap.appendChild(earlyField);
       wrap.appendChild(weeksField);
 
-      wrap.addEventListener("input", (e) => { problem.clear(); e.target.removeAttribute("aria-invalid"); });
+      wrap.addEventListener("input", (e) => { problem.clear(e.target.closest(".cs-field")); e.target.removeAttribute("aria-invalid"); });
       wrap.appendChild(el("div", { class: "cs-nav" }, [
         el("button", {
           type: "button", class: "btn btn--primary", text: "Continue",
@@ -484,7 +493,7 @@
         el("p", { class: "cs-item__prompt", text: says.prompt }),
         el("p", { class: "cs-item__help", text: says.help }),
       ]);
-      saysItem.appendChild(chipRow(says.buckets, state.says, (o) => { state.says = o.value; state.saysLabel = o.label; problem.clear(); }, says.prompt));
+      saysItem.appendChild(chipRow(says.buckets, state.says, (o) => { state.says = o.value; state.saysLabel = o.label; problem.clear(saysItem); }, says.prompt));
       wrap.appendChild(saysItem);
 
       const und = instrument.vocab.vocab_understands;
@@ -492,7 +501,7 @@
         el("p", { class: "cs-item__prompt", text: und.prompt }),
         el("p", { class: "cs-item__help", text: und.help }),
       ]);
-      undItem.appendChild(chipRow(und.buckets, state.understands, (o) => { state.understands = o.value; state.understandsLabel = o.label; problem.clear(); }, und.prompt));
+      undItem.appendChild(chipRow(und.buckets, state.understands, (o) => { state.understands = o.value; state.understandsLabel = o.label; problem.clear(undItem); }, und.prompt));
       wrap.appendChild(undItem);
 
       wrap.appendChild(el("div", { class: "cs-nav" }, [

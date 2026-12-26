@@ -72,7 +72,7 @@ export function Ladder({
           : "Counting ladder"
       }
     >
-      <div className={`relative mx-auto flex w-full flex-col gap-2 ${meanings ? "" : "max-w-xs"}`}>
+      <div className={`relative mx-auto flex w-full flex-col gap-2 print:break-inside-avoid ${meanings ? "" : "max-w-xs"}`}>
         {/* rails: with the meanings beside it, the ladder is the first 20rem */}
         <div className="pointer-events-none absolute inset-y-2 left-6 w-1 rounded bg-teal" />
         <div className={`pointer-events-none absolute inset-y-2 right-6 w-1 rounded bg-teal ${meanings ? "sm:left-[18.25rem] sm:right-auto" : ""}`} />

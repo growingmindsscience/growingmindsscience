@@ -207,7 +207,7 @@ export default async function PlanPage({
         )}
       </Card>
 
-      <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+      <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm print:hidden">
         <Link href={`/app/child/${id}/progress`} className={NAV_LINK}>
           Progress and where they stand
         </Link>

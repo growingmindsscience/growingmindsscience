@@ -138,9 +138,9 @@ ${extraHead}
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=368252dfdf" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=2937c4316e" />
   <link rel="stylesheet" href="/assets/css/fg-base.css?v=49f829303c" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=ee795e3105" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
   <link rel="stylesheet" href="/assets/css/article.css?v=cd9a70c408" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />

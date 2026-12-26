@@ -99,8 +99,9 @@
     if(key==='stories') key=story;
     if(location.hash!=='#'+key) {
       try{
-        // A story opens partway down the page. Remember the place, so the browser's Back returns to it.
-        if(pages.every(p=>p.hidden))history.replaceState({at:scrollY},'');
+        // A story opens partway down the page. Remember how far down the screen the story buttons were, so
+        // the browser's Back returns there, even after a reload has closed something above them.
+        if(pages.every(p=>p.hidden))history.replaceState({at:get('[data-story]').getBoundingClientRect().top},'');
         history.pushState(null,'','#'+key);
       }catch(e){location.hash=key}
     }
@@ -154,12 +155,13 @@
   lesson(age);
 
   const navigate=(focus=true)=>{
-    if(history.state?.at>=0 && pages.some(p=>!p.hidden)){
+    const at=history.state?.at;
+    if(typeof at==='number' && pages.some(p=>!p.hidden)){
       pages.forEach(p=>p.hidden=true);
       const stories=all('[data-story]');
       stories.forEach(b=>cur(b,false));
       stories.find(b=>story.startsWith(b.dataset.story)).focus({preventScroll:true});
-      window.scrollTo({top:history.state.at,behavior:'instant'});
+      window.scrollBy({top:stories[0].getBoundingClientRect().top-at,behavior:'instant'});
       return;
     }
     const fragment=location.hash.slice(1);

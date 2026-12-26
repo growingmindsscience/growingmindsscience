@@ -61,16 +61,16 @@
 .pg-form__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem); line-height: 1.15; letter-spacing: -0.01em; }
 .pg-form .form-row { display: grid; gap: 6px; }
 .pg-form .form-label { font-size: 0.9375rem; font-weight: 700; color: var(--ink); }
-.pg-form .muted { font-weight: 400; color: var(--ink-muted); }
+.pg-form .muted { font-weight: 400; color: var(--ink-soft); }   /* the panel darkens at dusk, so its small words stay a step darker */
 .pg-form .form-input { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--ink-muted); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; }
 .pg-form textarea.form-input { min-height: 160px; resize: vertical; line-height: 1.55; }
 .pg-form .form-input::placeholder { color: var(--ink-muted); }
 .pg-form .form-input:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; border-color: var(--forest); }
 .pg-form .form-input[aria-invalid="true"] { border-color: var(--danger); }
-.pg-form .field-error { font-size: 0.875rem; color: var(--danger); }
+.pg-form .field-error { font-size: 0.875rem; color: color-mix(in srgb, var(--danger) 90%, var(--ink)); }
 .pg-form .field-error:empty, .pg-form .form-status:empty { display: none; }
 .pg-form .form-status { font-size: 0.9375rem; color: var(--ink-soft); }
-.pg-form .form-status[data-tone="error"] { color: var(--danger); font-weight: 500; }
+.pg-form .form-status[data-tone="error"] { color: color-mix(in srgb, var(--danger) 90%, var(--ink)); font-weight: 500; }
 /* The no-JavaScript confirmation: /api/contact redirects back to #sent. */
 .pg-form .form-sent { display: none; }
 .pg-form .form-sent:target { display: block; }

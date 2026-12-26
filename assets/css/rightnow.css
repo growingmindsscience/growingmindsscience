@@ -165,6 +165,7 @@
   .rn-step { display: block; }
   .rn-choices { margin-top: 12pt; }
   .fg .rn-choice { padding: 9pt 0; }
+  .fg .rn-choice:last-child { border-bottom: 0; }   /* the safety note under it has its own line */
   .fg .rn-choice .rn-choice__arrow { display: none; }
   .fg .rn-safety { margin-top: 12pt; padding-block: 10pt 0; }
   .rn-body details.rn-why:not([open]), .rn-body .rn-why details:not([open]) { display: none; }

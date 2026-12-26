@@ -519,8 +519,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 /* A short stage must scroll the board, never squash it: a grid with
    overflow:hidden would otherwise shrink to nothing as a flex child. */
 .gms-arcade-board > * { flex-shrink: 0; }
-.gms-arcade-board:focus-visible { box-shadow: inset 0 0 0 2px var(--forest); border-radius: var(--radius-lg, 10px); }
-.fg .gms-arcade-board:focus-visible { outline: none; }   /* one ring, inside, where nothing cuts it off */
+.fg .gms-arcade-board:focus-visible { outline: 2px solid var(--forest); outline-offset: -2px; border-radius: var(--radius-lg, 10px); }   /* one ring, inside, where nothing cuts it off */
 .daily__meta { margin: 0; font-size: 14px; color: var(--ink-muted); text-align: center; }
 .daily__meta[hidden] { display: none; }
 .daily__share {
@@ -670,7 +669,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   transition: background-color 120ms ease, transform 80ms ease;
 }
 .groups__word:active { transform: scale(0.97); }
-.groups__word.is-selected { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.groups__word.is-selected { background: var(--sage-mist-2); border-color: transparent; box-shadow: inset 0 0 0 2px var(--forest); font-weight: 700; }   /* picked, as on every other page */
 .groups__word:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
 .groups__mistakes { margin: 0; font-size: 14px; color: var(--ink-soft); }
 .groups__dots { letter-spacing: 0.15em; }
@@ -837,7 +836,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 .six__cell.is-peer { background: var(--paper-2); }
 .six__cell.is-same { background: var(--sage-mist); }
 .six__cell.is-selected { background: var(--sage-mist-2); box-shadow: inset 0 0 0 2px var(--forest); }
-.six__cell.is-conflict .six__value { color: var(--danger); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.six__cell.is-conflict .six__value { color: var(--danger); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .six__cell.is-wrong { background: color-mix(in oklab, var(--note-warm) 22%, var(--surface)); }
 .six__cell.is-wrong .six__value { color: var(--clay-text); }
 .six__cell:focus-visible { outline: 2px solid var(--forest); outline-offset: -2px; }
@@ -887,7 +886,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 .mini__cell.is-wrong .mini__letter { color: var(--danger); text-decoration: line-through; }
 .mini__cell:focus-visible { outline: 2px solid var(--forest); outline-offset: -3px; }
 .mini__num { position: absolute; top: 2px; left: 4px; font-size: 12px; line-height: 1.2; font-weight: 600; color: var(--ink-muted); }
-.mini__cell.is-selected .mini__num { color: var(--ink); }
+.mini__cell.is-selected .mini__num { color: inherit; }
 .mini__tools { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .mini__lists { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; width: 100%; }
 .mini__listhead { margin: 0 0 4px; font-size: 1rem; font-weight: 600; color: var(--ink); }

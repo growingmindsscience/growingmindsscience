@@ -52,7 +52,7 @@ export function GameCard({
   const panelId = `how-${game.id}`;
 
   return (
-    <Card>
+    <Card className="print:break-inside-avoid">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="text-lg text-ink-deep">{curly(game.title)}</h3>
@@ -80,48 +80,47 @@ export function GameCard({
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls={panelId}
-            className="mt-2 inline-flex min-h-11 items-center text-sm underline"
+            className="mt-2 inline-flex min-h-11 items-center text-sm underline print:hidden"
           >
             {open ? "Hide how to play" : "How to play"}
           </button>
 
-          {open && (
-            <div id={panelId} className="mt-2 flex flex-col gap-4">
-              {game.materials.length > 0 && (
-                <p className="text-sm text-ink">
-                  <span className="font-semibold">You need:</span>{" "}
-                  {curly(game.materials.join(", "))}
-                </p>
-              )}
-              <ol className="flex list-decimal flex-col gap-2 pl-5 text-ink">
-                {game.script.map((line, i) => (
-                  <li key={i}>
-                    <span className="inline-flex items-center gap-1">
-                      <span>{curly(interpolate(line, vars))}</span>
-                      <AudioButton key={line} line={line} available={audioSet} clipPath={gameClipPath} />
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <div className="grid gap-2 text-sm text-ink sm:grid-cols-2">
-                <p className="rounded-xl bg-sea-glass/30 px-3 py-2">
-                  <span className="font-semibold">Too easy?</span>{" "}
-                  {curly(interpolate(game.level_up, vars))}
-                </p>
-                <p className="rounded-xl bg-sea-glass/30 px-3 py-2">
-                  <span className="font-semibold">Too hard?</span>{" "}
-                  {curly(interpolate(game.level_down, vars))}
-                </p>
-              </div>
-              <p className="text-sm text-ink-muted">{curly(game.bilingual_note)}</p>
-              <EvidenceChips
-                strength={game.evidence.strength}
-                consensus={game.evidence.consensus}
-              />
+          {/* Always on the page, so a printed plan says how to play. */}
+          <div id={panelId} className={`mt-2 flex-col gap-4 print:flex ${open ? "flex" : "hidden"}`}>
+            {game.materials.length > 0 && (
+              <p className="text-sm text-ink">
+                <span className="font-semibold">You need:</span>{" "}
+                {curly(game.materials.join(", "))}
+              </p>
+            )}
+            <ol className="flex list-decimal flex-col gap-2 pl-5 text-ink">
+              {game.script.map((line, i) => (
+                <li key={i}>
+                  <span className="inline-flex items-center gap-1">
+                    <span>{curly(interpolate(line, vars))}</span>
+                    {open && <AudioButton key={line} line={line} available={audioSet} clipPath={gameClipPath} className="print:hidden" />}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <div className="grid gap-2 text-sm text-ink sm:grid-cols-2">
+              <p className="rounded-xl bg-sea-glass/30 px-3 py-2">
+                <span className="font-semibold">Too easy?</span>{" "}
+                {curly(interpolate(game.level_up, vars))}
+              </p>
+              <p className="rounded-xl bg-sea-glass/30 px-3 py-2">
+                <span className="font-semibold">Too hard?</span>{" "}
+                {curly(interpolate(game.level_down, vars))}
+              </p>
             </div>
-          )}
+            <p className="text-sm text-ink-muted">{curly(game.bilingual_note)}</p>
+            <EvidenceChips
+              strength={game.evidence.strength}
+              consensus={game.evidence.consensus}
+            />
+          </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="How did it go?">
+          <div className="mt-4 flex flex-wrap items-center gap-2 print:hidden" role="group" aria-label="How did it go?">
             <span className="w-full text-sm text-ink-muted sm:w-auto">We played it:</span>
             {(["loved", "fine", "flopped"] as const).map((r) => (
               <button

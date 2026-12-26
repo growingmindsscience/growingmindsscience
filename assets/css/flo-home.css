@@ -33,6 +33,7 @@
   --button:#a6d5bc;--label:#123f3b;--gold:#f3b855;--note:#fbd394;--focus:#fbc762;
 }}
 @media print{html[data-theme="dark"]:root{color-scheme:light;--research:#426b91}
+  .flo .opening .scene{display:block}   /* a grid here would end the sentence at the section's edge */
   .js .flo .qa{display:block!important}
   .js .flo .answer{display:block!important;visibility:visible!important}}   /* paper gets every answer, under its question */
 /* The shared shell reads these names. */

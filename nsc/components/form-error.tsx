@@ -6,6 +6,8 @@ import { curly } from "@/lib/curly";
 
 // What was typed in the form that is being sent, by field name. It lives in this page's memory and is never stored.
 let typed: Record<string, string> = {};
+// Back can return to an old error after the form went through. Nothing typed since belongs in it.
+if (typeof window !== "undefined") window.addEventListener("popstate", () => { typed = {}; }, true);
 
 /**
  * A form's error line. When a form comes back with one, the cursor goes to the

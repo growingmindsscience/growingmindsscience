@@ -82,6 +82,17 @@ export default async function WeeklyPlanPage({
     listActivities({}),
   ]);
   const children = (childRows ?? []) as ChildRow[];
+  const weeks = children.map((child) => {
+    const months = ageInMonths(String(child.birth_month).slice(0, 7), now);
+    const plan = weeklyActivityPlan({
+      activities,
+      ageMonths: months,
+      seed: weekSeed(child.id, now, tz),
+      maxMess,
+      maxDuration,
+    });
+    return { child, months, plan };
+  });
 
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-6 py-10">
@@ -135,7 +146,7 @@ export default async function WeeklyPlanPage({
           </select>
         </div>
         <Button type="submit" size="sm" variant="peer">Rebuild the week</Button>
-        <PrintButton label="Print the week" />
+        {weeks.some(({ plan }) => plan.days.length > 0) && <PrintButton label="Print the week" />}
       </form>
 
       {children.length === 0 && (
@@ -150,22 +161,14 @@ export default async function WeeklyPlanPage({
         </Card>
       )}
 
-      {children.map((child) => {
-        const months = ageInMonths(String(child.birth_month).slice(0, 7), now);
-        const plan = weeklyActivityPlan({
-          activities,
-          ageMonths: months,
-          seed: weekSeed(child.id, now, tz),
-          maxMess,
-          maxDuration,
-        });
+      {weeks.map(({ child, months, plan }) => {
         return (
-          <section key={child.id} className="flex flex-col gap-3">
+          <section key={child.id} className={plan.days.length ? "flex flex-col gap-3" : "flex flex-col gap-3 print:hidden"}>
             <h2 className="text-xl text-ink-deep">
               {child.nickname}, {months} months
             </h2>
             {plan.days.length === 0 ? (
-              <Card className="bg-sea-glass/30 print:hidden">
+              <Card className="bg-sea-glass/30">
                 <p className="text-ink">
                   {activities.length === 0
                     ? "The library is still filling. The planner lights up as soon as activities are published."

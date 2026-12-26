@@ -365,8 +365,8 @@ html .site-footer .site-wordmark__dark {
   gap: 2rem;
 }
 .site-footer__nav {
-  display: grid;
-  grid-template-columns: repeat(4, max-content);
+  display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 2rem 1.5rem;
 }
@@ -406,6 +406,7 @@ html .site-footer .site-wordmark__dark {
 }
 @media (max-width: 720px) {
   .site-footer__nav {
+    display: grid;
     grid-template-columns: 1fr 1fr;
     justify-content: normal;
   }
@@ -413,21 +414,12 @@ html .site-footer .site-wordmark__dark {
 /* Two even columns: About sits under Classes. */
 @media (max-width: 640px) {
   .site-footer__nav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(max(7.6rem, 50% - 12px), 1fr));
     grid-template-rows: auto auto 1fr;
     gap: 20px 24px;
   }
-  .site-footer__nav > :nth-child(1) {
-    grid-area: 1 / 1;
-  }
-  .site-footer__nav > :nth-child(2) {
-    grid-area: 1 / 2 / 3 / 3;
-  }
-  .site-footer__nav > :nth-child(3) {
-    grid-area: 2 / 1 / 4 / 2;
-  }
-  .site-footer__nav > :nth-child(4) {
-    grid-area: 3 / 2;
+  .site-footer__nav > :is(:nth-child(2), :nth-child(3)) {
+    grid-row: span 2;
   }
   .site-footer__nav a {
     padding-block: 6px;
@@ -499,15 +491,27 @@ html .site-footer .site-wordmark__dark {
     display: none;
   }
   /* A browser leaves fills off the paper, so a filled button is drawn in ink. */
-  .text-on-teal {
+  .text-on-teal,
+  a.bg-amber {
     border-color: currentcolor;
     background: none;
     box-shadow: none;
     color: var(--color-ink-deep);
   }
+  .ink-band {
+    border: 1px solid var(--color-ink-deep);
+    background: none;
+  }
+  .ink-band :is(h2, p) {
+    color: var(--color-ink-deep);
+  }
   main {
     min-height: 0 !important;
     padding-block: 0 !important;
+  }
+  /* A heading stays with what it heads. */
+  main :is(h1, h2, h3, summary) {
+    break-after: avoid;
   }
 }
 
@@ -772,6 +776,13 @@ main a.closing-button {
 main a.closing-button:hover {
   background: var(--color-teal-hover);
   color: var(--color-on-teal);
+}
+@media print {
+  main a.closing-button {
+    border: 1px solid;
+    background: none;
+    color: var(--color-ink-deep);
+  }
 }
 
 /* One scale for headings on every page: the page's title, then the headings under it. */
