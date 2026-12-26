@@ -187,10 +187,10 @@ const LENS = {
   // The part in the span shows only where the four steps under it don't (phones).
   lead: `Go through one hard moment step by step<span class="ex-lens__also">: what you see, what may be developing, what you could do, and what to notice next time</span>.`,
   steps: [
-    ["Observe", "What you see"],
-    ["Understand", "What may be developing"],
-    ["Respond", "What you could do"],
-    ["Reflect", "What to notice next time"],
+    ["Observe", "What are we actually seeing?"],
+    ["Understand", "What might be developing beneath the surface?"],
+    ["Respond", "What can this understanding change?"],
+    ["Reflect", "What might you notice next time?"],
   ],
   img: `<img src="/assets/flo/hill/playground-park-560.webp" srcset="/assets/flo/hill/playground-park-560.webp 560w, /assets/flo/hill/playground-park.webp 1000w" sizes="(min-width: 861px) 34vw, 92vw" width="1000" height="1250" alt="A toddler stands with one hand on the slide and a wobbly face; a parent crouches facing them with one hand held out low." loading="lazy" decoding="async" />`,
   label: "<b>A hand on the slide</b>the run back",

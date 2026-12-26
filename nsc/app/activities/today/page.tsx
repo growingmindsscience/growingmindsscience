@@ -190,7 +190,7 @@ export default async function TodaysThreePage({
                   {activities.length === 0
                     ? "The library is still filling. Picks appear as soon as activities are published."
                     : months >= 36
-                      ? `The activity library covers 0–36 months for now. For ${child.nickname}’s age, Tallykin has a full week of counting games.`
+                      ? `The activity library covers 0 to 36 months for now. For ${child.nickname}’s age, Tallykin has a full week of counting games.`
                       : "No age-matched activities yet. New batches are on the way."}
                 </p>
                 {months >= 36 && activities.length > 0 && (
@@ -250,7 +250,7 @@ export default async function TodaysThreePage({
       })}
 
       {children.length > 0 && (
-        <details open={Boolean(at)} className="rounded-2xl border border-line bg-surface px-5 py-4">
+        <details open={Boolean(at)} className="rounded-2xl border border-line bg-surface px-5 py-4 print:hidden">
           <summary className="flex min-h-11 cursor-pointer items-center text-sm text-ink-deep">
             Add another child
           </summary>

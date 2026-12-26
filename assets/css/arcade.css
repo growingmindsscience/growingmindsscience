@@ -884,6 +884,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 .mini__cell.is-selected { background: var(--note-amber); color: var(--ink); }
 [data-theme="dark"] .mini__cell.is-selected { color: #0E1A16; }
 .mini__cell.is-wrong .mini__letter { color: var(--danger); text-decoration: line-through; }
+.mini__cell.is-wrong.is-selected .mini__letter { color: inherit; }
 .mini__cell:focus-visible { outline: 2px solid var(--forest); outline-offset: -3px; }
 .mini__num { position: absolute; top: 2px; left: 4px; font-size: 12px; line-height: 1.2; font-weight: 600; color: var(--ink-muted); }
 .mini__cell.is-selected .mini__num { color: inherit; }
@@ -960,8 +961,8 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 .ar-card:is(:hover, :has(.ar-card__play:focus-visible)) .ar-card__art { background: var(--sage-mist-2); }
 .fg .ar-card:hover .ar-card__play { background: var(--sage-mist); }
 .fg .ar-card__idea { position: relative; z-index: 2; }
-.fg .ar-card p.ar-card__idea { margin-top: 10px; margin-bottom: 4px; font-size: 15px; line-height: 1.4; }
-.fg .ar-card__idea a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; color: var(--ink); }
+.fg .ar-card p.ar-card__idea { margin-top: 10px; margin-bottom: 4px; font-size: 0.9375rem; line-height: 1.4; }
+.fg .ar-card__idea a { display: inline-block; vertical-align: top; padding-block: 12px; margin-block: -12px; overflow-wrap: anywhere; color: var(--ink); }
 .fg .ar-card__idea a:hover { color: var(--forest-deep); text-decoration-thickness: 2px; }
 @media (prefers-reduced-motion: reduce) { .ar-card, .ar-card__art { transition: none; } }
 .ar-card--daily .ar-card__art { aspect-ratio: 2 / 1; padding: 8px 20px; }
@@ -996,7 +997,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 .ar-card__body { display: flex; flex: 1; flex-direction: column; padding: clamp(18px, 2.2vw, 26px); }
 @media (min-width: 1100px) { .ar-card__body { padding-inline: clamp(16px, 1.4vw, 26px); } }   /* every game's name fits on one line */
 .fg .ar-card h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem); line-height: 1.12; letter-spacing: -0.01em; margin: 0; }
-.fg .ar-card p { margin: 8px 0 0; color: var(--ink-soft); font-size: 15px; line-height: 1.45; }
+.fg .ar-card p { margin: 8px 0 0; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.45; }
 /* The status chip is a badge: 4px corners, 14px, no tracking. Done reads in ink on the
    deeper mist (forest fill is for actions only). */
 .fg .ar-card p.ar-card__chip {
@@ -1005,7 +1006,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   border-radius: var(--radius-sm, 4px);
   background: var(--sage-mist);
   color: var(--ink);
-  font-size: 14px; font-weight: 500; line-height: 1.4; letter-spacing: 0;
+  font-size: 0.875rem; font-weight: 500; line-height: 1.4; letter-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
 .fg .ar-card p.ar-card__chip.is-done { background: var(--sage-mist-2); color: var(--ink); font-weight: 600; }
@@ -1023,8 +1024,8 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
 .ar-card__play span { font-weight: 400; }
 .ar-card__play.is-loading { cursor: progress; }
 .ar-card__play.is-loading span { display: none; }
-.ar-card__play.is-loading::after { content: "Loading\2026"; font-weight: 400; font-size: 14px; }
-.ar-card .gms-arcade-load-error { margin-top: 12px; font-size: 14px; color: var(--ink); }
+.ar-card__play.is-loading::after { content: "Loading\2026"; font-weight: 400; font-size: 0.875rem; }
+.ar-card .gms-arcade-load-error { margin-top: 12px; font-size: 0.875rem; color: var(--ink); }
 .arcade-page .gms-arcade-title span { display: none; }
 
 /* Between 621 and 1099px a game card is short: the drawing beside its words. */
@@ -1044,9 +1045,9 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   .ar-card__art svg { max-height: 72px; }
   .ar-card__body { padding: 14px 44px 14px 16px; }
   .fg .ar-card h3 { font-size: 1.25rem; }
-  .fg .ar-card p { margin-top: 4px; font-size: 14px; }
+  .fg .ar-card p { margin-top: 4px; font-size: 0.875rem; }
   .fg .ar-card p.ar-card__chip { margin-top: 8px; margin-bottom: 0; }
-  .fg .ar-card p.ar-card__idea { margin-top: 6px; font-size: 14px; }
+  .fg .ar-card p.ar-card__idea { margin-top: 6px; font-size: 0.875rem; }
   .fg .ar-card__body .ar-card__play {
     position: absolute; inset: 0; z-index: 1; width: auto; min-height: 0; margin: 0; padding: 0;
     border-radius: inherit; background: transparent; box-shadow: none; color: transparent;
@@ -1063,6 +1064,5 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   .ar-card:hover::after { background: var(--forest); }
   /* A slow load still says so, at the row's foot. */
   .fg .ar-card__body .ar-card__play.is-loading { color: var(--ink); align-items: flex-end; justify-content: flex-end; padding: 0 44px 10px 0; }
-  .fg .ar-card__play.is-loading::after { font-size: 13px; }
   .fg.arcade-page .hub-title__actions > .hb-btn { flex: 1 1 0; width: auto; padding-inline: 0.75rem; }
 }

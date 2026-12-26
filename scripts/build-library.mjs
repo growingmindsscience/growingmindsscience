@@ -141,7 +141,7 @@ ${extraHead}
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=2937c4316e" />
   <link rel="stylesheet" href="/assets/css/fg-base.css?v=49f829303c" />
   <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
-  <link rel="stylesheet" href="/assets/css/article.css?v=cd9a70c408" />
+  <link rel="stylesheet" href="/assets/css/article.css?v=6d467f4817" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
 </head>

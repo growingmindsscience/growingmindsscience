@@ -37,7 +37,7 @@
   <link rel="stylesheet" href="/assets/css/toolapp.css?v=37555fe8e8" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=a4ae62f760" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=7985dcc248" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
   /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/swing'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
@@ -238,7 +238,7 @@
   <script src="/assets/js/chrome.js?v=dadfb5a63b"></script>
 
   <script src="../assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="../assets/js/gms-tools.js?v=141e1bb581" defer></script>
+  <script src="../assets/js/gms-tools.js?v=549a3b10e2" defer></script>
   <script type="module">
     /* Reading prompt cards: the deck lives in the keel artifact
        (keel/artifacts/drc/prompt-cards.v1.json, graded by keel/graders/drc.mjs).

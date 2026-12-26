@@ -56,8 +56,8 @@
       var act = btn.closest(".checklist__act");
       if (act) act.hidden = false;
       btn.addEventListener("click", function () {
-        // As GMS.printOnly does: a phone draws the sheet late, so there the flag stays until the page is touched again.
-        var back = ["pointerdown", "keydown"];
+        // As GMS.printOnly does: a phone draws the sheet late, so there the flag stays until the page is touched again or left.
+        var back = ["pointerdown", "keydown", "click", "pagehide"];
         if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) back.push("afterprint");
         var done = function () {
           document.body.classList.remove("art-print-checklist");

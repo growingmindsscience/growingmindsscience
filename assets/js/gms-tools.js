@@ -377,14 +377,18 @@
   /* ---------- Print one part of the page ---------- */
   // A flag on <body> picks the part out in the print styles; on screen it does nothing.
   // A phone draws the sheet late, and can say it's done while the print window is still
-  // open, so there the flag stays until the reader touches the page again.
+  // open, so there the flag stays until the reader touches the page again or leaves it.
+  var printed = null;
   function printOnly(flag) {
-    var back = ["pointerdown", "keydown"];
+    var back = ["pointerdown", "keydown", "click", "pagehide"];
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) back.push("afterprint");
     function done() {
       document.body.classList.remove(flag);
       back.forEach(function (type) { window.removeEventListener(type, done, true); });
+      printed = null;
     }
+    if (printed) printed();   // one part at a time
+    printed = done;
     document.body.classList.add(flag);
     back.forEach(function (type) { window.addEventListener(type, done, true); });
     window.print();

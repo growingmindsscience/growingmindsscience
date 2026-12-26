@@ -6,8 +6,8 @@ import { ageInMonths, MAX_ASSESSMENT_MONTHS, MIN_ASSESSMENT_MONTHS } from "@/lib
 import { CHECKUP_LINKS } from "@/lib/norms";
 import { sitePath } from "@/lib/site";
 import { brand } from "@/lib/config/brand";
-import { curly } from "@/lib/curly";
 import { Card, EnrichmentFooter, LinkButton } from "@/components/ui";
+import { FormError } from "@/components/form-error";
 import { SubmitButton } from "@/components/submit-button";
 
 export const metadata = { title: "Check-in | Tallykin" };
@@ -137,12 +137,8 @@ export default async function PrescreenPage({
           So the game uses the number words {child.nickname} knows best.
         </p>
       </div>
-      {error && (
-        <p role="alert" className="rounded-xl bg-rung-glow px-4 py-3 text-sm text-ink-deep">
-          {curly(error)}
-        </p>
-      )}
       <form action={beginAssessment.bind(null, id)} className="flex flex-col gap-5">
+        <FormError message={error} field="number_language" />
         {questions.map((q) => (
           <Card key={q.name}>
             <fieldset>

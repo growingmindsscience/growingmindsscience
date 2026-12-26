@@ -40,8 +40,9 @@ button:hover{background:#316e59}
 a{color:#123f3b;text-underline-offset:.2em}
 .on a{display:inline-block;padding:.5rem 0}
 :focus-visible{outline:3px solid #154e48;outline-offset:3px}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark}body{background:#142522;color:#d4e0d7}h1,a{color:#fffbf3}button{background:#a6d5bc;color:#123f3b}button:hover{background:#b1d7bb}:focus-visible{outline-color:#a6d5bc}}
 </style></head>
-<body><main><a class="logo" href="${sitePath("/")}"><img src="/assets/flo/signature-color.svg" alt="From Little Onward" width="294" height="46"></a>
+<body><main><a class="logo" href="${sitePath("/")}"><picture><source media="(prefers-color-scheme:dark)" srcset="/assets/flo/signature-dark.svg"><img src="/assets/flo/signature-color.svg" alt="From Little Onward" width="294" height="46"></picture></a>
 <h1>${title}</h1>
 ${body}
 </main></body></html>`,

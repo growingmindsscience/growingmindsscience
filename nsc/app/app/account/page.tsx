@@ -6,6 +6,7 @@ import { brand } from "@/lib/config/brand";
 import { CLASS_COURSES, classNoun } from "@/lib/classes";
 import { sitePath } from "@/lib/site";
 import { Card, Field, Input, LinkButton, buttonClasses } from "@/components/ui";
+import { FormError } from "@/components/form-error";
 import { SubmitButton } from "@/components/submit-button";
 import { signout } from "@/app/auth/actions";
 import { openBillingPortal, redeemAccessCode } from "./actions";
@@ -24,14 +25,18 @@ function scopeLabel(scope: string): string {
   return SCOPE_LABELS[scope] ?? (scope.startsWith("class:") ? `Class: ${scope.slice(6)}` : scope);
 }
 
+/** Said beside the access-code box. */
+const CODE_ERRORS: Record<string, string> = {
+  invalid: "That code didn’t work. Check it and try again.",
+  empty: "Enter your access code first.",
+  error: "Something went wrong linking your code. Please try again.",
+  locked: "You’ve reached today’s limit for trying access codes. Please try again tomorrow.",
+  unavailable: "We couldn’t check access codes just now. Please try again later.",
+};
+
 function Notice({ kind }: { kind: string | undefined }) {
   const messages: Record<string, { tone: "ok" | "err"; text: string }> = {
     "code=ok": { tone: "ok", text: "Access code accepted. Ask the research is linked to your account." },
-    "code=invalid": { tone: "err", text: "That code didn’t work. Check it and try again." },
-    "code=empty": { tone: "err", text: "Enter your access code first." },
-    "code=error": { tone: "err", text: "Something went wrong linking your code. Please try again." },
-    "code=locked": { tone: "err", text: "You’ve reached today’s limit for trying access codes. Please try again tomorrow." },
-    "code=unavailable": { tone: "err", text: "We couldn’t check access codes just now. Please try again later." },
     "billing=none": { tone: "ok", text: "There is no subscription to manage on this account." },
     "billing=error": { tone: "err", text: "The billing portal could not be opened. Please try again." },
   };
@@ -162,7 +167,10 @@ export default async function AccountPage({
               Have an older access code for Ask the research? Enter it here to
               link it to this account. Classes you buy are linked automatically.
             </p>
-            <form action={redeemAccessCode} className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
+            <form action={redeemAccessCode} className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
+              <div className="empty:hidden sm:basis-full">
+                <FormError message={typeof sp.code === "string" ? CODE_ERRORS[sp.code] : null} field="code" />
+              </div>
               <Field label="Access code" htmlFor="code">
                 <Input id="code" name="code" autoComplete="off" placeholder="Your access code" />
               </Field>

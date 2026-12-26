@@ -177,11 +177,12 @@
   body.art-print-checklist .art-body > :not(.hb-read__text),
   body.art-print-checklist .hb-read__text > :not(.art-text),
   body.art-print-checklist .art-text > :not(.checklist--print) { display: none !important; }
-  body.art-print-checklist .art-body { display: block; padding: 0; border: 0; }
+  body.art-print-checklist .art-body { display: block; padding: 0 !important; border: 0; }
   body.art-print-checklist .checklist--print { margin: 0; padding: 0; background: none; }
   body.art-print-checklist .checklist--print,
   body.art-print-checklist .checklist--print * { color: #000 !important; border-color: #999 !important; }
   body.art-print-checklist .checklist--print li { break-inside: avoid; }
+  body.art-print-checklist .checklist--print li:last-child { margin-bottom: 0; padding-bottom: 0; }
 }
 
 /* ---------- Reading-page additions: summary lists, figure takeaways ---------- */

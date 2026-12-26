@@ -374,6 +374,9 @@ html.far .night{background-image:none}
 @media print{
   .skip-link,main :is(.hb-toc,.art-next,.cl-next,.src-more,.age-prompt,.lens__nav,.lens__tabs){display:none!important}
   main{padding-bottom:0!important}
+  /* Safari sets a page printed from a wide window in that window's columns: no empty column beside the text, and no word squeezed to a letter a line. */
+  main .hb-read,.tool-app .al-browse{display:block}
+  :root body{overflow-wrap:normal}
   body:not(.gpage) main section{padding-block:12pt 0!important}   /* nothing below the last line, or it makes a blank sheet */
   main .art-body{padding-bottom:0!important}
   body:not(.gpage) main :has(> h2:first-child):not([hidden],[hidden] *,dialog,.reading-mode){display:block}   /* a grid would let the heading part from its text */
@@ -390,7 +393,6 @@ html.far .night{background-image:none}
   :root body main .topic{padding-top:20pt}
   main :is(.cl-scale,.hub-claim__scale){-webkit-print-color-adjust:exact;print-color-adjust:exact}   /* the marked step has to show */
   :root body.fg :is(.decoder-btn,.pattern-btn,.scenario-btn,.stage-btn){border-radius:0}
-  main p{orphans:3;widows:3}
   :root body .hard-door{gap:2pt;margin:12pt 0 0;padding:9pt 12pt;border:1px solid var(--ink);background:none;color:var(--ink)}   /* the night door, in ink */
   :root body .hard-door > span{color:var(--ink)}
   :root body .hard-door > span::before{display:none}
