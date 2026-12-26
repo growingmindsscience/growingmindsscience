@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { type ReactNode } from "react";
 import { signoutClasses } from "@/app/auth/actions";
+import { classNoun } from "@/lib/classes";
 import { sitePath } from "@/lib/site";
 import { CLASS_REFUND_POLICY } from "@/lib/refund-policy";
 
@@ -9,32 +10,24 @@ const NAV_BASE =
 const NAV_LINK = `${NAV_BASE} px-3 font-medium text-ink-soft`;
 
 /**
- * The classes area's own navigation, a quiet bar under the site header.
- * Classes and Tallykin share an account and nothing else, so no Number
- * Path navigation appears here unless the account owns both (`showNumberPath`).
- * A visitor on a free lesson sees only the way in for people who own a class.
+ * The classes area's own navigation for someone signed in, a quiet bar under
+ * the site header and on the same edges. Classes and Tallykin share an account
+ * and nothing else, so no Tallykin link appears here unless the account owns
+ * both (`showNumberPath`). `class-bar` tells globals.css that "My classes" is
+ * already on the page.
  */
-export function ClassHeader({ email, showNumberPath }: { email?: string; showNumberPath: boolean }) {
+export function ClassHeader({ showNumberPath }: { showNumberPath: boolean }) {
   return (
-    <div className="border-b border-line bg-ground print:hidden">
-      <nav aria-label="Classes" className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-4 px-6 py-1">
-        {email ? (
-          <>
-            <Link href="/app/classes" className={`${NAV_BASE} font-semibold text-ink-deep`}>My classes</Link>
-            <div className="-mr-3 flex flex-wrap items-center">
-              <Link href="/app/classes/account" className={NAV_LINK}>Account</Link>
-              {showNumberPath && <Link href="/app" className={NAV_LINK}>Tallykin</Link>}
-              <form action={signoutClasses}>
-                <button type="submit" className={NAV_LINK}>Sign out</button>
-              </form>
-            </div>
-          </>
-        ) : (
-          <p className="ml-auto text-sm text-ink-soft">
-            Already enrolled?{" "}
-            <Link href="/class-login" className="inline-flex min-h-11 items-center font-semibold text-teal underline underline-offset-4">Sign in</Link>
-          </p>
-        )}
+    <div className="class-bar border-b border-line bg-ground print:hidden">
+      <nav aria-label="Classes" className="site-edges flex flex-wrap items-center justify-between gap-x-4 py-1">
+        <Link href="/app/classes" className={`${NAV_BASE} font-semibold text-ink-deep`}>My classes</Link>
+        <div className="-mr-3 flex flex-wrap items-center">
+          <Link href="/app/classes/account" className={NAV_LINK}>Account</Link>
+          {showNumberPath && <Link href="/app" className={NAV_LINK}>Tallykin</Link>}
+          <form action={signoutClasses}>
+            <button type="submit" className={NAV_LINK}>Sign out</button>
+          </form>
+        </div>
       </nav>
     </div>
   );
@@ -78,7 +71,7 @@ export function ClassAuthFrame({ title, lede, children, footer, context, back }:
       {children}
       <div className="flex flex-col items-center gap-1 text-center text-sm text-ink-soft">
         {footer}
-        <a href={way.href} className="inline-flex min-h-11 items-center text-teal underline underline-offset-4">
+        <a href={way.href} className="inline-flex min-h-11 items-center text-teal underline">
           {way.label}
         </a>
       </div>
@@ -87,7 +80,7 @@ export function ClassAuthFrame({ title, lede, children, footer, context, back }:
   );
 }
 
-type EnrollCourse = { shortTitle: string; priceDisplay: string; heading?: string; detailsPath?: string };
+type EnrollCourse = { shortTitle: string; noun?: string; priceDisplay: string; heading?: string; detailsPath?: string };
 
 /**
  * The way back from a sign-in, sign-up or check-your-email page partway
@@ -96,7 +89,7 @@ type EnrollCourse = { shortTitle: string; priceDisplay: string; heading?: string
  */
 export function enrollBack(course: EnrollCourse): { href: string; label: string } {
   return course.detailsPath
-    ? { href: sitePath(course.detailsPath.replace(/\.html$/, "")), label: "Back to the class details" }
+    ? { href: sitePath(course.detailsPath), label: "Back to the class details" }
     : { href: sitePath("/pricing#all-three"), label: "Back to the bundle on pricing" };
 }
 
@@ -114,10 +107,10 @@ export function EnrollContext({ course, step }: {
   return (
     <section aria-label={`Enrolling in ${course.shortTitle}`} className="rounded-card border border-line bg-surface px-5 py-4 shadow-sm">
       <p className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <span className="font-display text-lg font-semibold text-ink-deep">{course.heading ?? `${course.shortTitle} class`}</span>
+        <span className="font-display text-lg font-semibold text-ink-deep">{course.heading ?? (course.noun ? classNoun({ noun: course.noun }) : course.shortTitle)}</span>
         <span className="font-semibold tabular-nums text-ink-deep">{course.priceDisplay} once</span>
       </p>
-      <p className="mt-1 text-[0.9375rem] font-semibold text-amber-deep [text-wrap:pretty]">
+      <p className="mt-1 text-ink [text-wrap:pretty]">
         {step === "confirm"
           ? "Open the link on this device to continue to checkout."
           : "After this step, continue to secure payment."}

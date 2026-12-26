@@ -39,7 +39,7 @@ export async function hasFullAccess(): Promise<boolean> {
 }
 
 /**
- * Membership gate (Activity Library, full Claims Library, …). Distinct from
+ * Membership gate (Activity library, full Claims Library, …). Distinct from
  * hasFullAccess: a standalone Tallykin purchase does NOT unlock
  * membership surfaces; membership unlocks Tallykin (plan 2.2).
  */

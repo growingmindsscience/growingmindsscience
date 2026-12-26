@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CLASS_COURSES, lessonPath, transcriptParagraphs, type ClassCourseSlug, type ClassLesson } from "@/lib/classes";
 import type { JourneyProgressRow } from "@/lib/class-journey";
+import { curly } from "@/lib/curly";
 import { lessonNumbers, sameLesson } from "@/lib/class-parts";
 import { ClassPlayer } from "@/components/class-player";
 import { ClassLessonNav, ClassLessonText, ClassThisWeek } from "@/components/class-this-week";
@@ -9,7 +10,7 @@ import { LinkButton } from "@/components/ui";
 /** At or past this many paragraphs, the written lesson ends with a short way on. */
 export const LONG_LESSON_PARAGRAPHS = 4;
 
-const jumpLink = "inline-flex min-h-11 items-center rounded-sm text-teal underline underline-offset-4 hover:text-teal-hover";
+const jumpLink = "inline-flex min-h-11 items-center rounded-sm underline";
 
 function minutes(seconds: number | null | undefined): number | null {
   return seconds ? Math.max(1, Math.round(seconds / 60)) : null;
@@ -47,14 +48,14 @@ export function ClassLessonView({ courseSlug, lessons, index, place }: {
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-7 px-6 py-10">
       <header>
-        <Link href={outlineHref} className="inline-flex min-h-11 items-center text-sm text-ink-muted underline underline-offset-4">
+        <Link href={outlineHref} className="inline-flex min-h-11 items-center text-sm underline">
           <span aria-hidden="true" className="mr-1">←</span>Class outline
         </Link>
-        <h1 className="mt-2 text-3xl text-ink-deep sm:text-4xl">{lesson.title}</h1>
+        <h1 className="mt-2 text-3xl text-ink-deep sm:text-4xl">{curly(lesson.title)}</h1>
         <p className="mt-2 text-sm text-ink-muted">
           Module {lesson.module_number}: {course.modules[lesson.module_number - 1]}. {position}.
         </p>
-        {lesson.summary && <p className="mt-3 max-w-[60ch] text-ink [text-wrap:pretty]">{lesson.summary}</p>}
+        {lesson.summary && <p className="mt-3 max-w-[60ch] text-ink [text-wrap:pretty]">{curly(lesson.summary)}</p>}
       </header>
 
       {/* The shortcuts sit right above the video, so the rest of the page is one tap away on a phone. */}
@@ -82,13 +83,13 @@ export function ClassLessonView({ courseSlug, lessons, index, place }: {
                 quiet
                 href={lessonPath(previous.slug, courseSlug)}
                 label={<><span aria-hidden="true">← </span>Previous {unit(previous)}{moduleNote(previous)}</>}
-                title={previous.title}
+                title={curly(previous.title)}
               />
             </li>
           )}
           <li className={`${previous ? "border-line sm:border-l" : "sm:col-start-2"} sm:text-right`}>
             {upcoming
-              ? <PagerLink href={lessonPath(upcoming.slug, courseSlug)} label={<>Next {unit(upcoming)}{moduleNote(upcoming)}<span aria-hidden="true"> →</span></>} title={upcoming.title} />
+              ? <PagerLink href={lessonPath(upcoming.slug, courseSlug)} label={<>Next {unit(upcoming)}{moduleNote(upcoming)}<span aria-hidden="true"> →</span></>} title={curly(upcoming.title)} />
               : <PagerLink href="/app/classes" label={<>Last lesson of the class<span aria-hidden="true"> →</span></>} title="My classes" />}
           </li>
         </ul>
@@ -107,16 +108,16 @@ export function ClassLessonView({ courseSlug, lessons, index, place }: {
 
       {/* A long read ends with a short way on, so the next step never sits under a couple of thousand words. */}
       {paragraphs.length >= LONG_LESSON_PARAGRAPHS && (
-        <nav aria-label="After reading" className="-mt-2 flex flex-wrap justify-between gap-x-5 border-t border-line pt-3 text-sm font-semibold max-sm:flex-col max-sm:gap-y-2 max-sm:pt-6">
+        <nav aria-label="After reading" className="-mt-2 flex flex-wrap justify-between gap-x-5 border-t border-line pt-3 text-sm max-sm:flex-col max-sm:gap-y-2 max-sm:pt-6">
           <a href="#watch" className={`${jumpLink} max-sm:order-2 max-sm:self-center`}><span aria-hidden="true" className="mr-1">↑</span>Back to the video</a>
           {/* On a phone the next lesson is the page's last button. */}
           {upcoming && (
             <LinkButton href={lessonPath(upcoming.slug, courseSlug)} className="w-full sm:hidden">
-              Next {unit(upcoming)}<span className="sr-only">: {upcoming.title}</span>
+              Next {unit(upcoming)}<span className="sr-only">: {curly(upcoming.title)}</span>
             </LinkButton>
           )}
           {upcoming
-            ? <Link href={lessonPath(upcoming.slug, courseSlug)} className={`${jumpLink} text-right max-sm:hidden`}>Next: {upcoming.title}<span aria-hidden="true" className="ml-1">→</span></Link>
+            ? <Link href={lessonPath(upcoming.slug, courseSlug)} className={`${jumpLink} text-right max-sm:hidden`}>Next: {curly(upcoming.title)}<span aria-hidden="true" className="ml-1">→</span></Link>
             : <Link href="/app/classes" className={`${jumpLink} max-sm:self-center`}>My classes<span aria-hidden="true" className="ml-1">→</span></Link>}
         </nav>
       )}
@@ -124,12 +125,12 @@ export function ClassLessonView({ courseSlug, lessons, index, place }: {
   );
 }
 
-/** One side of the lesson pager: a short teal label over the neighbouring lesson's title. `quiet`, the way back, is lighter on a phone. */
+/** One side of the lesson pager: which way it goes, over the neighbouring lesson's title. `quiet`, the way back, is lighter. */
 function PagerLink({ href, label, title, quiet = false }: { href: string; label: React.ReactNode; title: string; quiet?: boolean }) {
   return (
     <Link href={href} className="group flex min-h-11 flex-col gap-0.5 px-3 py-3 transition-colors hover:bg-tint/60">
-      <span className="text-sm font-semibold text-teal max-sm:font-normal">{label}</span>
-      <span className={`font-semibold leading-snug text-ink-deep underline decoration-field-line underline-offset-4 [text-wrap:pretty] group-hover:decoration-current max-sm:no-underline ${quiet ? "max-sm:font-normal" : ""}`}>{title}</span>
+      <span className="text-sm text-ink-soft">{label}</span>
+      <span className={`leading-snug text-ink-deep [text-wrap:pretty] group-hover:underline ${quiet ? "" : "font-semibold"}`}>{title}</span>
     </Link>
   );
 }

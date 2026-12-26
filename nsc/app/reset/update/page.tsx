@@ -2,11 +2,14 @@ import { redirect } from "next/navigation";
 import { updatePassword } from "@/app/auth/actions";
 import { getUser } from "@/lib/auth";
 import { Card, Field } from "@/components/ui";
+import { FormError } from "@/components/form-error";
 import { PasswordInput } from "@/components/password-input";
 import { SubmitButton } from "@/components/submit-button";
 import { brand } from "@/lib/config/brand";
 import { ClassShell } from "@/components/class-chrome";
 import { classDestination } from "@/lib/class-paths";
+
+export const metadata = { title: "Choose a new password | From Little Onward" };
 
 export default async function UpdatePasswordPage({
   searchParams,
@@ -23,10 +26,10 @@ export default async function UpdatePasswordPage({
   const page = (
     <main className={`mx-auto flex w-full max-w-md flex-col justify-center gap-6 px-6 py-12 ${classFlow ? "flex-1" : "min-h-screen"}`}>
       <div className="text-center">
-        {!classFlow && <p className="text-[0.9375rem] font-semibold text-amber-deep">{brand.productName}</p>}
-        <h1 className="mt-1 text-3xl text-ink-deep sm:text-4xl">
+        <h1 className="text-3xl text-ink-deep sm:text-4xl">
           Choose a new password
         </h1>
+        {!classFlow && <p className="mt-2 text-ink-soft">{brand.productName}</p>}
       </div>
       <Card>
         <form action={updatePassword} className="flex flex-col gap-4">
@@ -35,16 +38,12 @@ export default async function UpdatePasswordPage({
           <Field label="New password" htmlFor="password" hint="At least 10 characters.">
             <PasswordInput id="password" name="password" autoComplete="new-password" minLength={10} aria-describedby="password-hint" required />
           </Field>
-          {error && (
-            <p className="text-sm text-danger" role="alert">
-              {error}
-            </p>
-          )}
+          <FormError message={error} field="password" />
           <SubmitButton className="mt-2">Save and continue</SubmitButton>
         </form>
       </Card>
     </main>
   );
-  // Class visitors keep the class look (and its dark theme) through a reset.
+  // Class visitors keep the class look through a reset.
   return classFlow ? <ClassShell>{page}</ClassShell> : page;
 }

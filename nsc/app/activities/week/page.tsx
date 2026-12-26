@@ -8,13 +8,14 @@ import { weekSeed, weekStartISO } from "@/lib/isoweek";
 import { calendarDay } from "@/lib/tz";
 import { getTimeZone } from "@/lib/tz.server";
 import { ageInMonths } from "@/lib/age";
-import { Card, LinkButton } from "@/components/ui";
+import { Button, Card, LinkButton } from "@/components/ui";
 import { PrintButton } from "@/components/print-button";
+import { curly } from "@/lib/curly";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "This Week's Plan | From Little Onward",
+  title: "This week’s plan | From Little Onward",
   description:
     "A printable week of developmental activities, one anchor and one backup per day, inside your mess and time budget.",
 };
@@ -49,7 +50,7 @@ export default async function WeeklyPlanPage({
           <LinkButton href="/login?next=/activities/week">Sign in</LinkButton>
           <Link
             href="/signup?next=/activities/week"
-            className="inline-flex min-h-11 items-center text-sm text-ink-muted underline"
+            className="inline-flex min-h-11 items-center text-sm underline"
           >
             New here? Create a free account
           </Link>
@@ -85,10 +86,10 @@ export default async function WeeklyPlanPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-6 py-10">
       <header className="print:hidden">
-        <Link href="/activities" className="text-sm text-ink-muted underline">
-          ← Activity Library
+        <Link href="/activities" className="inline-flex min-h-11 items-center text-sm underline">
+          ← Activity library
         </Link>
-        <h1 className="mt-1 text-3xl text-ink-deep">
+        <h1 className="mt-1 text-3xl text-ink-deep sm:text-4xl">
           Week of {weekLabel}
         </h1>
         <p className="mt-2 text-ink">
@@ -110,7 +111,7 @@ export default async function WeeklyPlanPage({
             id="mess"
             name="mess"
             defaultValue={sp.mess ?? ""}
-            className="min-h-11 rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink"
+            className="min-h-12 rounded-control border border-field-line bg-ground px-3 py-2 text-base text-ink"
           >
             <option value="">Any mess</option>
             <option value="1">Tidy only</option>
@@ -125,7 +126,7 @@ export default async function WeeklyPlanPage({
             id="time"
             name="time"
             defaultValue={sp.time ?? ""}
-            className="min-h-11 rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink"
+            className="min-h-12 rounded-control border border-field-line bg-ground px-3 py-2 text-base text-ink"
           >
             <option value="">Any length</option>
             <option value="5">5 minutes a day</option>
@@ -133,12 +134,7 @@ export default async function WeeklyPlanPage({
             <option value="15">15 minutes a day</option>
           </select>
         </div>
-        <button
-          type="submit"
-          className="min-h-11 rounded-control bg-teal px-5 py-2 text-sm font-semibold text-white hover:bg-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
-        >
-          Rebuild the week
-        </button>
+        <Button type="submit" size="sm" variant="peer">Rebuild the week</Button>
         <PrintButton label="Print the week" />
       </form>
 
@@ -146,8 +142,8 @@ export default async function WeeklyPlanPage({
         <Card className="bg-sea-glass/30 print:hidden">
           <p className="text-ink">
             Add a child on the{" "}
-            <Link href="/activities/today" className="font-semibold text-teal underline">
-              Today&rsquo;s 3
+            <Link href="/activities/today" className="underline">
+              Today&rsquo;s three
             </Link>{" "}
             page first. The planner builds around their age.
           </p>
@@ -165,8 +161,8 @@ export default async function WeeklyPlanPage({
         });
         return (
           <section key={child.id} className="flex flex-col gap-3">
-            <h2 className="text-[0.9375rem] font-semibold text-amber-deep">
-              {child.nickname} · {months} months
+            <h2 className="text-xl text-ink-deep">
+              {child.nickname}, {months} months
             </h2>
             {plan.days.length === 0 ? (
               <Card className="bg-sea-glass/30 print:hidden">
@@ -174,7 +170,7 @@ export default async function WeeklyPlanPage({
                   {activities.length === 0
                     ? "The library is still filling. The planner lights up as soon as activities are published."
                     : months >= 36
-                      ? `The Activity Library covers 0–36 months for now. For ${child.nickname}, Tallykin plans the week instead.`
+                      ? `The activity library covers 0–36 months for now. For ${child.nickname}, Tallykin plans the week instead.`
                       : "Nothing fits that budget yet. Loosen the mess or time filter and rebuild."}
                 </p>
               </Card>
@@ -188,7 +184,7 @@ export default async function WeeklyPlanPage({
                       i > 0 ? "border-t border-line" : "",
                     ].join(" ")}
                   >
-                    <span className="w-24 shrink-0 text-sm font-semibold text-teal">
+                    <span className="w-24 shrink-0 text-sm text-ink-soft">
                       {DAY_NAMES[i]}
                     </span>
                     <span className="text-ink">
@@ -196,20 +192,20 @@ export default async function WeeklyPlanPage({
                         href={`/activities/${day.anchor.slug}`}
                         className="font-medium hover:underline"
                       >
-                        {day.anchor.title}
+                        {curly(day.anchor.title)}
                       </Link>
-                      <span className="text-xs text-ink-muted">
-                        {" "}
-                        · {day.anchor.duration_min} min
+                      {" "}
+                      <span className="whitespace-nowrap text-xs text-ink-muted">
+                        ({day.anchor.duration_min} min)
                       </span>
                       {day.backup && (
                         <span className="block text-sm text-ink-muted">
-                          backup:{" "}
+                          Backup:{" "}
                           <Link
                             href={`/activities/${day.backup.slug}`}
                             className="underline"
                           >
-                            {day.backup.title}
+                            {curly(day.backup.title)}
                           </Link>
                         </span>
                       )}

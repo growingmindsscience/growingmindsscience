@@ -2,19 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requestPasswordReset } from "@/app/auth/actions";
 import { Card, Field, Input } from "@/components/ui";
+import { FormError } from "@/components/form-error";
 import { SubmitButton } from "@/components/submit-button";
 import { brand } from "@/lib/config/brand";
 import { ClassShell } from "@/components/class-chrome";
 import { classDestination } from "@/lib/class-paths";
+import { sitePath } from "@/lib/site";
 
 export async function generateMetadata({ searchParams }: {
   searchParams: Promise<{ class?: string }>;
 }): Promise<Metadata> {
-  // Class visitors stay on class branding; everyone else keeps the default.
-  if ((await searchParams).class !== "1") return {};
+  const classFlow = (await searchParams).class === "1";
   return {
     title: "Reset your password | From Little Onward",
-    description: "Reset the password for your From Little Onward classes account.",
+    description: `Reset the password for your From Little Onward ${classFlow ? "classes " : ""}account.`,
   };
 }
 
@@ -30,18 +31,22 @@ export default async function ResetPage({
   const page = (
     <main className={`mx-auto flex w-full max-w-md flex-col justify-center gap-6 px-6 py-12 ${classFlow ? "flex-1" : "min-h-screen"}`}>
       <div className="text-center">
-        {!classFlow && <p className="text-[0.9375rem] font-semibold text-amber-deep">{brand.productName}</p>}
-        <h1 className="mt-1 text-3xl text-ink-deep sm:text-4xl">
-          Reset your password
+        <h1 className="text-3xl text-ink-deep sm:text-4xl">
+          {sent ? "Check your email" : "Reset your password"}
         </h1>
+        {!classFlow && <p className="mt-2 text-ink-soft">{brand.productName}</p>}
       </div>
       {sent ? (
-        <Card className="text-center">
-          <p className="text-ink">
+        <div role="status" className="flex flex-col gap-3 rounded-card bg-tint px-5 py-4 text-center text-ink">
+          <p>
             If that email has an account, a reset link is on its way. Open it
             on this device and you&rsquo;ll choose a new password.
           </p>
-        </Card>
+          <p className="text-sm">
+            Nothing in your inbox after a minute or two? Check spam, then{" "}
+            <a href={sitePath("/contact/")} className="underline">contact us</a> and we will help.
+          </p>
+        </div>
       ) : (
         <Card>
           <form action={requestPasswordReset} className="flex flex-col gap-4">
@@ -50,23 +55,19 @@ export default async function ResetPage({
             <Field label="Email" htmlFor="email">
               <Input id="email" name="email" type="email" autoComplete="email" required />
             </Field>
-            {error && (
-              <p className="text-sm text-danger" role="alert">
-                {error}
-              </p>
-            )}
+            <FormError message={error} field="email" />
             <SubmitButton className="mt-2">Send reset link</SubmitButton>
           </form>
         </Card>
       )}
       <p className="text-center text-sm text-ink-muted">
         Remembered it?{" "}
-        <Link href={classFlow ? `/class-login?next=${encodeURIComponent(destination)}` : "/login"} className="inline-flex min-h-11 items-center font-semibold text-teal underline">
+        <Link href={classFlow ? `/class-login?next=${encodeURIComponent(destination)}` : "/login"} className="inline-flex min-h-11 items-center underline">
           Sign in
         </Link>
       </p>
     </main>
   );
-  // Class visitors keep the class look (and its dark theme) through a reset.
+  // Class visitors keep the class look through a reset.
   return classFlow ? <ClassShell>{page}</ClassShell> : page;
 }

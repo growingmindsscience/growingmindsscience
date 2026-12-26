@@ -22,7 +22,7 @@ export function ClassOffer({ courseSlug, lessons, salesOpen, error, checkout }: 
   const course = CLASS_COURSES[courseSlug];
   return (
     <Card>
-      <h2 className="text-xl text-ink-deep">Get lifetime access</h2>
+      <h2 className="text-2xl text-ink-deep">Get lifetime access</h2>
       {error === "not-open" && <p role="alert" className="mt-2 text-sm text-coral-deep">Enrollment is not open for this account yet.</p>}
       {error === "checkout-unavailable" && <p role="alert" className="mt-2 text-sm text-coral-deep">Checkout is unavailable right now. Please try again later.</p>}
       <p className="mt-2 text-ink-soft">
@@ -41,7 +41,7 @@ export function ClassOffer({ courseSlug, lessons, salesOpen, error, checkout }: 
       )}
       <p className="mt-3 text-[0.9375rem] leading-snug text-ink-soft">{CLASS_REFUND_POLICY}</p>
       <PurchaseTerms narration className="mt-2" />
-      <a href={sitePath(course.detailsPath)} className="mt-3 inline-flex min-h-11 items-center font-semibold text-teal underline underline-offset-4">View class details</a>
+      <a href={sitePath(course.detailsPath)} className="mt-3 inline-flex min-h-11 items-center underline">View class details</a>
     </Card>
   );
 }

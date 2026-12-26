@@ -9,14 +9,13 @@ export const metadata: Metadata = {
   description: "The link may be old, or the address may have a typo.",
 };
 
-const QUIET_LINK = "inline-flex min-h-11 items-center text-sm text-ink-soft underline underline-offset-4";
+const QUIET_LINK = "inline-flex min-h-11 items-center text-sm underline";
 
 /**
  * Not-found page for any address the app does not have, signed in or not, and
  * what a non-admin sees for /admin. The class pages and Tallykin share it, so
  * it offers both. Each has its own for a missing lesson or child
- * (app/app/classes/not-found.tsx, app/app/not-found.tsx). The class shell
- * gives it the dark theme.
+ * (app/app/classes/not-found.tsx, app/app/not-found.tsx).
  */
 export default function NotFound() {
   return (
@@ -25,7 +24,7 @@ export default function NotFound() {
         <Card>
           <h1 className="text-2xl text-ink-deep sm:text-3xl">We couldn&rsquo;t find that page</h1>
           <p className="mt-3 text-ink">The link may be old, or the address may have a typo.</p>
-          <a href={sitePath("/classes/")} className={buttonClasses("primary", "md", "mt-6")}>See the classes</a>
+          <a href={sitePath("/classes/")} className={buttonClasses("primary", "md", "mt-6 w-full sm:w-auto")}>See the classes</a>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5">
             <Link href="/app/classes" className={QUIET_LINK}>My classes</Link>
             <Link href="/" className={QUIET_LINK}>Tallykin</Link>

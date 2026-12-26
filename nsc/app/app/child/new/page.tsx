@@ -5,6 +5,8 @@ import { BirthMonthField } from "@/components/birth-month-field";
 import { localDateISO } from "@/lib/tz";
 import { getTimeZone } from "@/lib/tz.server";
 
+export const metadata = { title: "Add a child | Tallykin" };
+
 export default async function NewChildPage({
   searchParams,
 }: {
@@ -15,8 +17,8 @@ export default async function NewChildPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-6 py-12">
       <div className="text-center">
-        <h1 className="text-2xl text-ink-deep">Add a child</h1>
-        <p className="mt-2 text-sm text-ink-muted">
+        <h1 className="text-3xl text-ink-deep sm:text-4xl">Add a child</h1>
+        <p className="mt-2 text-ink-soft [text-wrap:pretty]">
           A nickname and a birth month are all we need. Home languages are optional.
         </p>
       </div>
@@ -29,7 +31,7 @@ export default async function NewChildPage({
           <Field
             label="Home languages"
             htmlFor="home_languages"
-            hint="Optional, comma-separated. The counting steps carry across languages; each language's first number words are learned on their own."
+            hint="Optional, comma-separated. The counting steps carry across languages; each language’s first number words are learned on their own."
           >
             <Input id="home_languages" name="home_languages" placeholder="English, Spanish" />
           </Field>

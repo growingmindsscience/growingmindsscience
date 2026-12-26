@@ -12,7 +12,7 @@ import { siteOrigin } from "@/lib/site";
  */
 export async function startGiftCheckout() {
   const priceId = process.env.NSC_PRICE_ID;
-  if (!priceId) redirect("/gift?error=Gifting+is+not+configured+yet.");
+  if (!priceId) redirect("/gift?error=Gifts+aren%E2%80%99t+working+right+now.+Please+try+again+later.");
 
   const hdrs = await headers();
   const origin = siteOrigin(`https://${hdrs.get("host") ?? "www.fromlittleonward.com"}`);
@@ -32,6 +32,6 @@ export async function startGiftCheckout() {
     console.error(`[gift] checkout create failed: ${(err as Error).message}`);
   }
 
-  if (!url) redirect("/gift?error=We+couldn%27t+start+checkout.+Please+try+again.");
+  if (!url) redirect("/gift?error=We+couldn%E2%80%99t+start+checkout.+Please+try+again.");
   redirect(url);
 }

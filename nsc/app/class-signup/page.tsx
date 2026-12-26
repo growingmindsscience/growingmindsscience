@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { signup } from "@/app/auth/actions";
 import { Card, Field, Input } from "@/components/ui";
+import { FormError } from "@/components/form-error";
 import { PasswordInput } from "@/components/password-input";
 import { SubmitButton } from "@/components/submit-button";
 import { ClassAuthFrame, EnrollContext, enrollBack } from "@/components/class-chrome";
@@ -28,7 +29,7 @@ export default async function ClassSignupPage({ searchParams }: {
       lede={enrolling ? undefined : "One place for the classes you own, your lesson progress, and everything else in your account."}
       footer={
         <p>Already have an account?{" "}
-          <Link href={`/class-login?next=${encodeURIComponent(destination)}`} className="inline-flex min-h-11 items-center font-semibold text-teal underline">Sign in</Link>
+          <Link href={`/class-login?next=${encodeURIComponent(destination)}`} className="inline-flex min-h-11 items-center underline">Sign in</Link>
         </p>
       }
     >
@@ -38,7 +39,7 @@ export default async function ClassSignupPage({ searchParams }: {
           <input type="hidden" name="next" value={destination} />
           <Field label="Email" htmlFor="email"><Input id="email" name="email" type="email" autoComplete="email" required /></Field>
           <Field label="Password" htmlFor="password" hint="At least 10 characters."><PasswordInput id="password" name="password" autoComplete="new-password" minLength={10} aria-describedby="password-hint" required /></Field>
-          {error && <p className="text-sm text-danger" role="alert">{error}</p>}
+          <FormError message={error} field="password" keep="email" />
           <SubmitButton className="mt-2" pendingLabel="Creating your account…">Create account</SubmitButton>
         </form>
       </Card>

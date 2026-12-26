@@ -6,6 +6,8 @@ import { PrintButton } from "@/components/print-button";
 import type { Placement } from "@/lib/titration";
 
 /** The counting-ladder poster, with the child's current rung marked if known. */
+export const metadata = { title: "The counting ladder | Tallykin" };
+
 export default async function LadderSheet({
   params,
 }: {
@@ -35,9 +37,9 @@ export default async function LadderSheet({
     .maybeSingle();
 
   return (
-    <main className="min-h-screen bg-white p-8 text-ink-deep">
+    <main className="light-only min-h-screen bg-white px-4 py-8 text-ink-deep sm:px-8">
       <div className="mx-auto max-w-md">
-        <div className="mb-6 flex items-center justify-between print:hidden">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
           <h1 className="text-2xl">The counting ladder</h1>
           <PrintButton />
         </div>
@@ -49,7 +51,7 @@ export default async function LadderSheet({
           nearCP={latest?.near_cp ?? false}
           className="w-full"
         />
-        <p className="mt-8 text-center text-sm text-ink">
+        <p className="mt-8 text-center text-sm text-balance text-ink">
           Every child climbs one rung at a time, at their own pace.
         </p>
       </div>

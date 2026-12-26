@@ -2,12 +2,14 @@ export const TODDLER_COURSE = {
   slug: "toddlerhood",
   title: "Toddler years: language, autonomy, and big feelings",
   shortTitle: "Toddler years",
+  noun: "toddler class",
   scope: "class:toddlerhood",
   product: "class_bundle_toddlerhood",
   priceDisplay: "$49",
   ages: "Ages 1 to 3",
   blurb: "Four modules on the toddler brain, language, autonomy, and big feelings.",
-  detailsPath: "/classes/toddlerhood.html",
+  detailsPath: "/classes/toddlerhood",
+  shareImage: "class-toddlerhood.jpg",
   modules: [
     "The Toddler Brain, Briefly",
     "Language, the Everyday Version",
@@ -28,15 +30,17 @@ export const INFANT_COURSE = {
   slug: "infant",
   title: "Birth to 12 months: cues, attachment, and the first year",
   shortTitle: "Birth to 12 months",
+  noun: "baby class",
   scope: "class:infant",
   product: "class_infant",
   priceDisplay: "$49",
   ages: "Birth to 12 months",
   blurb: "Four modules on the first year of development and everyday connection.",
-  detailsPath: "/classes/birth-to-12-months.html",
+  detailsPath: "/classes/birth-to-12-months",
+  shareImage: "class-birth-to-12-months.jpg",
   modules: [
     "The Newborn Brain",
-    "Reading Your Baby's Cues",
+    "Reading Your Baby’s Cues",
     "Attachment in the First Year",
     "The Explorer: Language, Movement, and Play",
   ],
@@ -44,14 +48,16 @@ export const INFANT_COURSE = {
 
 export const PRESCHOOL_COURSE = {
   slug: "preschool",
-  title: "Preschool Years (3 to 5)",
+  title: "Preschool years: thinking, play, and friendships",
   shortTitle: "Preschool years",
+  noun: "preschool class",
   scope: "class:preschool",
   product: "class_preschool",
   priceDisplay: "$49",
   ages: "Ages 3 to 5",
   blurb: "Four modules on thinking, play, friendships, and getting ready for school.",
-  detailsPath: "/classes/preschool.html",
+  detailsPath: "/classes/preschool",
+  shareImage: "class-preschool.jpg",
   modules: [
     "The Thinking Preschooler",
     "Play as the Work",
@@ -62,14 +68,16 @@ export const PRESCHOOL_COURSE = {
 
 export const FAMILY_COURSE = {
   slug: "family",
-  title: "Family systems and stress",
-  shortTitle: "Family systems and stress",
+  title: "The whole family: adults, siblings, and stress",
+  shortTitle: "The whole family",
+  noun: "family class",
   scope: "class:family",
   product: "class_family",
   priceDisplay: "$49",
   ages: "Any age, any family structure",
-  blurb: "Four modules on how the whole family, its adults, siblings, and stress, shapes the developing child.",
-  detailsPath: "/classes/family-systems.html",
+  blurb: "Four modules on how the adults, siblings, and stress in a family shape the developing child.",
+  detailsPath: "/classes/family-systems",
+  shareImage: "class-family-systems.jpg",
   modules: [
     "The Family as a System",
     "The Adults",
@@ -86,6 +94,15 @@ export const CLASS_COURSES = {
 } as const;
 
 export type ClassCourseSlug = keyof typeof CLASS_COURSES;
+
+/**
+ * A class has two names, the same two as on the public pages: `shortTitle` for a card, a row or a
+ * heading ("Toddler years"), and `noun` inside a sentence ("the toddler class"). This is the noun at
+ * the start of a line.
+ */
+export function classNoun(course: { noun: string }): string {
+  return course.noun[0].toUpperCase() + course.noun.slice(1);
+}
 
 export function courseForProduct(product: string | undefined) {
   return Object.values(CLASS_COURSES).find((course) => course.product === product);
@@ -112,7 +129,7 @@ export const CLASS_BUNDLE = {
   courses: ["infant", "toddlerhood", "preschool"] as ClassCourseSlug[],
 } as const;
 
-/** All four classes, the three age classes plus Family systems and stress (CLASS_BUNDLE_FOUR_PRICE_ID, $159). */
+/** All four classes, the three age classes plus the family class (CLASS_BUNDLE_FOUR_PRICE_ID, $159). */
 export const CLASS_BUNDLE_FOUR = {
   slug: "all-four",
   title: "All four classes",

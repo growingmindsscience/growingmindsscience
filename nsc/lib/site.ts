@@ -36,3 +36,35 @@ export function siteOrigin(fallback: string = DEFAULT_SITE_ORIGIN): string {
 export function sitePath(path: string): string {
   return `${siteOrigin()}${path.startsWith("/") ? path : `/${path}`}`;
 }
+
+/** A share picture from the main site (assets/img/og/ there, 1200 by 630). */
+const cardPicture = (image: string, alt: string) => [{ url: sitePath(`/assets/img/og/${image}`), width: 1200, height: 630, alt }];
+
+/** The app-wide default card, for a page without its own; Next adds that page's title and description. */
+export const SITE_CARD = {
+  openGraph: {
+    type: "website" as const,
+    siteName: "From Little Onward",
+    images: cardPicture("site-brand.jpg", "Every parent deserves to understand child development. A toddler points at a cat while a parent looks on."),
+  },
+  twitter: { card: "summary_large_image" as const },
+};
+
+/**
+ * What a message or a post shows when someone shares the page: the same kind of picture card as the
+ * main site's pages.
+ */
+export function shareCard({ title, description, url, image, alt }: {
+  title: string;
+  description: string;
+  /** The page's own address. */
+  url?: string;
+  image: string;
+  alt: string;
+}) {
+  const images = cardPicture(image, alt);
+  return {
+    openGraph: { type: "website" as const, siteName: "From Little Onward", title, description, url, images },
+    twitter: { card: "summary_large_image" as const, title, description, images },
+  };
+}

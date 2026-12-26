@@ -2,6 +2,8 @@ import { requirePaid } from "@/lib/entitlements.server";
 import { PrintButton } from "@/components/print-button";
 
 /** Dot cards 1–6 for peek-and-count play (game.l4.dot-card-flash). */
+export const metadata = { title: "Dot cards 1–6 | Tallykin" };
+
 export default async function DotCardsSheet() {
   await requirePaid();
   const cards = [1, 2, 3, 4, 5, 6];
@@ -17,9 +19,9 @@ export default async function DotCardsSheet() {
   };
 
   return (
-    <main className="min-h-screen bg-white p-8 text-ink-deep">
+    <main className="light-only min-h-screen bg-white px-4 py-8 text-ink-deep sm:px-8">
       <div className="mx-auto max-w-3xl">
-        <div className="mb-6 flex items-center justify-between print:hidden">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
           <h1 className="text-2xl">Dot cards 1–6</h1>
           <PrintButton />
         </div>
@@ -31,12 +33,12 @@ export default async function DotCardsSheet() {
           {cards.map((n) => (
             <div
               key={n}
-              className="relative aspect-[3/2] rounded-xl border-2 border-dashed border-[#1E5F62]"
+              className="relative aspect-[3/2] rounded-xl border-2 border-dashed border-teal"
             >
               {layout[n].map(([x, y], i) => (
                 <span
                   key={i}
-                  className="absolute h-8 w-8 rounded-full bg-[#1E5F62]"
+                  className="absolute aspect-square w-[13%] rounded-full bg-teal"
                   style={{
                     left: `${x}%`,
                     top: `${y}%`,

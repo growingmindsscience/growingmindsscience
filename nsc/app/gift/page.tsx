@@ -9,9 +9,9 @@ import { GIFT_REFUND_POLICY } from "@/lib/refund-policy";
 import { PRICE_DISPLAY } from "@/lib/stripe";
 
 export const metadata = {
-  title: "Give Tallykin as a gift",
+  title: "Give Tallykin as a gift | From Little Onward",
   description:
-    "Give a screen-free way to share early math at home. One payment, no subscription: a code the family redeems whenever they're ready.",
+    "Give a screen-free way to share early math at home. One payment, no subscription: a code the family redeems whenever they’re ready.",
 };
 
 export default async function GiftPage({
@@ -63,7 +63,7 @@ export default async function GiftPage({
 
       <p className="text-sm text-ink-muted sm:text-center">
         Have a code to redeem?{" "}
-        <Link href="/redeem" className="font-semibold text-teal underline">
+        <Link href="/redeem" className="inline-flex min-h-11 items-center underline">
           Redeem it here
         </Link>
       </p>

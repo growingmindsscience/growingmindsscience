@@ -1,11 +1,12 @@
 import { sitePath } from "@/lib/site";
 import { CurrentYear } from "@/components/current-year";
 import { Night } from "@/components/horizon";
+import { SiteMenu } from "@/components/site-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 /**
- * The Field Guide chrome for every page of this app (Tallykin and the
- * classes), matching the marketing site's header and footer so the two read
+ * The header and footer of every page of this app (Tallykin and the classes):
+ * the main site's, on the same edges and with the same links, so the two read
  * as one site. Links point at the main site through `sitePath`.
  */
 
@@ -15,9 +16,9 @@ import { ThemeToggle } from "@/components/theme-toggle";
  * right one). Plain <img>: Next does not add the basePath to it, so the path
  * carries /nsc.
  */
-export function SiteWordmark({ href, label = "From Little Onward, home" }: { href: string; label?: string }) {
+export function SiteWordmark({ href, label = "From Little Onward, home", className = "w-[clamp(196px,18vw,236px)]" }: { href: string; label?: string; className?: string }) {
   return (
-    <a href={href} aria-label={label} className="site-wordmark inline-flex min-h-11 w-[clamp(196px,18vw,236px)] shrink-0 items-center no-underline">
+    <a href={href} aria-label={label} className={`site-wordmark inline-flex min-h-11 shrink-0 items-center no-underline ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/nsc/brand/signature-color.svg" alt="" width={294} height={46} className="site-wordmark__light h-auto w-full" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -26,43 +27,53 @@ export function SiteWordmark({ href, label = "From Little Onward, home" }: { hre
   );
 }
 
+const RIGHT_NOW: [string, string] = ["It’s hard right now", "/tools/right-now"];
 const SITE_LINKS: [string, string][] = [
-  ["It’s hard right now", "/tools/right-now"],
   ["Classes", "/classes/"],
   ["Tools", "/tools/"],
   ["About", "/about/"],
 ];
 
 const NAV_LINK =
-  "inline-flex min-h-11 items-center px-3 text-[0.9375rem] font-medium text-ink-soft underline decoration-transparent decoration-1 underline-offset-[0.35em] transition-colors hover:text-ink-deep hover:decoration-current";
+  "inline-flex min-h-11 items-center gap-1.5 px-3 text-[0.9375rem] font-medium underline decoration-transparent decoration-1 underline-offset-[0.35em] transition-colors hover:text-ink-deep hover:decoration-current";
 
-/** The site header: the wordmark, then the main site's sections. Below 1000px
- *  (the main header's fold) they fold into a menu that opens, as on the main
- *  site, with "It's hard right now" on a sage-mist tile; on a wide screen that
- *  link lives in the Tools menu, so the bar leaves it out. */
+/** The way back in for someone who owns a class. A plain link: the menu is part of the page frame and would stay open over a client-side move. */
+function MyClassesLink({ className }: { className: string }) {
+  return (
+    <a href="/nsc/class-login" className={className}>
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round">
+        <circle cx="8" cy="5.25" r="2.75" />
+        <path d="M2.75 14.5c0-2.9 2.35-4.9 5.25-4.9s5.25 2 5.25 4.9" />
+      </svg>
+      My classes
+    </a>
+  );
+}
+
+/** The site header: the signature, then the main site's sections. Up to 1000px wide they fold into a
+ *  menu, with "It's hard right now" first on a sage tile; the bar has room for that link from 1280px.
+ *  "My classes" stays out of the wide bar on pages that carry the classes' own (class-chrome.tsx). */
 export function SiteHeader() {
   return (
     <header className="site-header border-b border-line bg-ground print:hidden">
-      <div className="mx-auto flex min-h-16 max-w-5xl items-center justify-between gap-6 px-4 sm:px-6">
+      <div className="site-edges flex min-h-16 items-center justify-between gap-6 min-[721px]:min-h-[72px]">
         <SiteWordmark href={sitePath("/")} />
-        <nav aria-label="Primary" className="hidden items-center min-[1000px]:flex">
-          {SITE_LINKS.slice(1).map(([label, path]) => (
+        <nav aria-label="Primary" className="hidden items-center gap-1 min-[1001px]:flex">
+          <a href={sitePath(RIGHT_NOW[1])} className={`${NAV_LINK} max-[1279px]:hidden`}>{RIGHT_NOW[0]}</a>
+          {SITE_LINKS.map(([label, path]) => (
             <a key={path} href={sitePath(path)} className={NAV_LINK}>{label}</a>
           ))}
+          <MyClassesLink className={`site-header__mine ${NAV_LINK} ml-2`} />
+          <span className="ml-2 inline-flex"><ThemeToggle /></span>
         </nav>
-        <details className="site-menu relative min-[1000px]:hidden">
-          <summary className="inline-flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center text-ink-deep [&::-webkit-details-marker]:hidden">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-            <span className="sr-only">Menu</span>
-          </summary>
-          <nav aria-label="Primary" className="absolute right-0 top-full z-20 mt-2 w-64 rounded-card border border-line bg-surface p-2 shadow-lg">
-            {SITE_LINKS.map(([label, path], i) => (
-              <a key={path} href={sitePath(path)} className={`${NAV_LINK} w-full ${i === 0 ? "mb-1 rounded-control bg-tint font-semibold text-ink-deep" : ""}`}>{label}</a>
-            ))}
-          </nav>
-        </details>
+        <SiteMenu>
+          <a href={sitePath(RIGHT_NOW[1])} className="site-menu__now">{RIGHT_NOW[0]}</a>
+          {SITE_LINKS.map(([label, path]) => (
+            <a key={path} href={sitePath(path)}>{label}</a>
+          ))}
+          <MyClassesLink className="gap-1.5" />
+          <div className="site-menu__theme">Dark theme <ThemeToggle /></div>
+        </SiteMenu>
       </div>
     </header>
   );
@@ -70,8 +81,9 @@ export function SiteHeader() {
 
 const FOOTER_COLS: [string, [string, string][]][] = [
   ["Classes", [["Birth to 12 months", "/classes/birth-to-12-months"], ["Toddler years", "/classes/toddlerhood"], ["Preschool years", "/classes/preschool"], ["The whole family", "/classes/family-systems"], ["Pricing", "/pricing"]]],
-  ["Tools", [["It’s hard right now", "/tools/right-now"], ["Ask the research", "/tools/ask-the-research"], ["Milestone tracker", "/milestones"], ["All tools and guides", "/tools/"]]],
+  ["Tools", [["It’s hard right now", "/tools/right-now"], ["Ask the research", "/tools/ask-the-research"], ["Milestone tracker", "/milestones"], ["Claims library", "/claims/"], ["Communication snapshot", "/tools/communication-snapshot"], ["Tallykin, for counting", "/nsc"], ["All tools and guides", "/tools/"]]],
   ["About", [["Our approach", "/about/"], ["Articles", "/articles/"], ["FAQ", "/faq/"], ["For programs", "/programs/"], ["Contact", "/contact/"]]],
+  ["Elsewhere", [["Instagram", "https://www.instagram.com/fromlittleonward/"], ["Arcade games", "/arcade/"]]],
 ];
 
 const LEGAL_LINKS: [string, string][] = [
@@ -80,38 +92,37 @@ const LEGAL_LINKS: [string, string][] = [
   ["Terms of sale", "/terms-of-sale/"],
 ];
 
-const FOOTER_LINK =
-  "inline-flex min-h-11 items-center text-ink-soft underline decoration-transparent decoration-1 underline-offset-[0.35em] transition-colors hover:text-ink-deep hover:decoration-current";
+function FooterLink({ label, path }: { label: string; path: string }) {
+  return path.startsWith("https:")
+    ? <a href={path} target="_blank" rel="noopener noreferrer">{label}</a>
+    : <a href={sitePath(path)}>{label}</a>;
+}
 
-/** The site footer: the hill after dark, as on the main site. The wordmark and the site's
- *  sections are on the sky; the one disclaimer is on the grass. Its colors are in globals.css. */
+/** The site footer: the hill after dark, as on the main site. The signature and the site's sections are
+ *  on the sky; the small print is on the grass. Its layout and colors are in globals.css. */
 export function SiteFooter() {
   return (
-    <footer className="site-footer relative isolate mt-14 text-ink-soft print:hidden">
-      <div className="relative z-10 mx-auto grid max-w-5xl gap-10 px-4 pt-8 pb-4 sm:px-6 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:pb-12">
-        <div className="flex flex-col gap-4">
-          <SiteWordmark href={sitePath("/")} />
-          <div className="flex flex-col gap-1.5">
-            <p className="max-w-[30ch] font-display text-[1.1875rem] leading-snug text-ink-deep">
-              Every grown-up starts little.
-            </p>
-            <p className="max-w-[30ch] text-[0.9375rem] text-ink-soft">
-              Child development classes and free tools for anyone raising a child from birth to five.
-            </p>
-            <p className="mt-3 max-w-[34ch] text-[0.9375rem] text-ink-soft">
-              Up with a baby at 3 a.m.?{" "}
-              <a href={sitePath("/tools/right-now")} className="site-footer__lamp font-semibold underline underline-offset-[3px]">Start here</a>.
-            </p>
-          </div>
+    <footer className="site-footer relative isolate mt-14 pt-5 text-ink-soft print:hidden">
+      <div className="site-footer__inner site-edges relative z-10">
+        <div>
+          <SiteWordmark href={sitePath("/")} className="w-[232px] max-w-full" />
+          <p className="mt-[1.1rem] max-w-[30ch] font-display text-[1.1875rem] leading-[1.35] text-ink-deep">
+            Every grown-up starts little.
+          </p>
+          <p className="mt-[0.35rem] max-w-[30ch] text-base [text-wrap:balance]">
+            Child development classes and free tools for anyone raising a child from birth to five.
+          </p>
+          <p className="mt-[1.15rem] max-w-[34ch] text-[0.9375rem] leading-[1.55]">
+            Up with a baby at 3 a.m.?{" "}
+            <a href={sitePath("/tools/right-now")} className="site-footer__lamp font-semibold underline underline-offset-[3px]">Start here</a>.
+          </p>
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3">
+        <nav aria-label="Footer" className="site-footer__nav">
           {FOOTER_COLS.map(([heading, links]) => (
             <div key={heading}>
-              <h2 className="font-body text-[0.9375rem] font-semibold tracking-normal text-ink-deep">{heading}</h2>
-              <ul className="mt-2">
-                {links.map(([label, path]) => (
-                  <li key={path}><a href={sitePath(path)} className={FOOTER_LINK}>{label}</a></li>
-                ))}
+              <h2 className="mb-4 font-body text-base font-medium leading-[1.3] tracking-normal text-ink-deep">{heading}</h2>
+              <ul>
+                {links.map(([label, path]) => <li key={path}><FooterLink label={label} path={path} /></li>)}
               </ul>
             </div>
           ))}
@@ -119,16 +130,14 @@ export function SiteFooter() {
       </div>
       <Night />
       <div className="site-footer__grass">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 pb-5 text-xs text-ink-muted sm:px-6">
-        {/* TODO legal: confirm entity name and structure with attorney */}
-        <p>&copy; <CurrentYear rendered={new Date().getFullYear()} /> From Little Onward. Educational content only. Not medical or psychological advice.</p>
-        <p className="flex flex-wrap gap-x-4">
-          {LEGAL_LINKS.map(([label, path]) => (
-            <a key={path} href={sitePath(path)} className={FOOTER_LINK}>{label}</a>
-          ))}
-        </p>
-        <ThemeToggle className={FOOTER_LINK} />
-      </div>
+        {/* The company's legal name is still to be confirmed: keel/ATTORNEY-REVIEW.md. */}
+        <div className="site-edges flex flex-wrap justify-between gap-x-8 gap-y-2 pb-[22px] text-xs">
+          <p>&copy; <CurrentYear rendered={new Date().getFullYear()} /> From Little Onward</p>
+          <p className="site-footer__legal">
+            {LEGAL_LINKS.map(([label, path]) => <FooterLink key={path} label={label} path={path} />)}
+          </p>
+          <p>Educational content only. Not medical or psychological advice.</p>
+        </div>
       </div>
     </footer>
   );

@@ -1,7 +1,7 @@
 import { birthYearOptions, MONTH_NAMES } from "@/lib/birth-month";
 
 const SELECT =
-  "min-h-11 rounded-xl border border-line bg-surface px-3 py-2 text-base text-ink focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/30";
+  "min-h-12 w-full min-w-0 rounded-control border border-field-line bg-ground px-3 py-2 text-base text-ink focus:border-teal focus-visible:outline-teal";
 
 /**
  * Month + year pickers for a child's birth month. Works the same in every
@@ -19,8 +19,8 @@ export function BirthMonthField({
   return (
     <fieldset className="flex flex-col gap-1.5" aria-describedby={hintId}>
       <legend className="mb-1.5 text-sm font-medium text-ink">Birth month</legend>
-      <div className="flex flex-wrap gap-3">
-        <label className="flex flex-col gap-1 text-xs text-ink" htmlFor={`${idPrefix}-m`}>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-3">
+        <label className="flex min-w-0 flex-col gap-1 text-xs text-ink" htmlFor={`${idPrefix}-m`}>
           Month
           <select
             id={`${idPrefix}-m`}
@@ -39,7 +39,7 @@ export function BirthMonthField({
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-xs text-ink" htmlFor={`${idPrefix}-y`}>
+        <label className="flex min-w-0 flex-col gap-1 text-xs text-ink" htmlFor={`${idPrefix}-y`}>
           Year
           <select
             id={`${idPrefix}-y`}

@@ -21,7 +21,7 @@ export default async function ClassesLayout({ children }: { children: ReactNode 
     ownsBoth = classes.length > 0 && numberPath;
   }
   return (
-    <ClassShell header={<ClassHeader email={user?.email} showNumberPath={ownsBoth} />}>
+    <ClassShell header={user && <ClassHeader showNumberPath={ownsBoth} />}>
       {children}
     </ClassShell>
   );

@@ -3,7 +3,6 @@ import { requireAuth } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { signout } from "@/app/auth/actions";
 import { ownedClassSlugs } from "@/lib/classes.server";
-import { hasFullAccess } from "@/lib/entitlements.server";
 import { Card, LinkButton } from "@/components/ui";
 import { brand } from "@/lib/config/brand";
 import { rungLabelFor } from "@/lib/labels";
@@ -11,17 +10,16 @@ import { nextCheckin, shortDate } from "@/lib/checkin";
 import { ageInMonths, RESUME_WINDOW_MS } from "@/lib/age";
 import { formatAge } from "@/lib/norms";
 
+export const metadata = { title: "Your children | Tallykin" };
+
 export default async function AppHome({
   searchParams,
 }: {
   searchParams: Promise<{ redeemed?: string; error?: string }>;
 }) {
   const user = await requireAuth();
-  // Classes are a separate product; link across only when this account owns both.
-  const [classes, fullAccess] = await Promise.all([
-    ownedClassSlugs(user.id).catch(() => []), hasFullAccess(),
-  ]);
-  const ownsClass = classes.length > 0 && fullAccess;
+  // Classes are a separate product; link across when this account owns one.
+  const ownsClass = (await ownedClassSlugs(user.id).catch(() => [])).length > 0;
   const { redeemed, error } = await searchParams;
   const supabase = await createClient();
 
@@ -67,21 +65,19 @@ export default async function AppHome({
 
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-6 py-10">
-      <header className="flex items-center justify-between">
+      <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-1">
         <div>
-          <h1 className="text-2xl text-ink-deep">Your children</h1>
-          <p className="mt-1 text-[0.9375rem] font-semibold text-amber-deep">
-            {brand.productName}
-          </p>
+          <h1 className="text-3xl text-ink-deep sm:text-4xl">Your children</h1>
+          <p className="mt-1 text-ink-soft">{brand.productName}</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-5">
           {ownsClass && (
-            <Link href="/app/classes" className="inline-flex min-h-11 items-center px-2 text-sm text-ink-muted underline">
+            <Link href="/app/classes" className="inline-flex min-h-11 items-center text-sm underline">
               My classes
             </Link>
           )}
           <form action={signout}>
-            <button type="submit" className="inline-flex min-h-11 items-center px-2 text-sm text-ink-muted underline">
+            <button type="submit" className="inline-flex min-h-11 items-center text-sm underline">
               Sign out
             </button>
           </form>
@@ -99,8 +95,14 @@ export default async function AppHome({
         </p>
       )}
 
-      <div className="flex flex-col gap-4">
-        {(children ?? []).map((c) => {
+      {!children?.length && (
+        <Card>
+          <p className="text-ink">Start by adding your child. The <span className="whitespace-nowrap">check-in</span> takes about ten minutes.</p>
+          <LinkButton href="/app/child/new" className="mt-5 w-full sm:w-auto">Add a child</LinkButton>
+        </Card>
+      )}
+      <div className="flex flex-col gap-4 empty:hidden">
+        {(children ?? []).map((c, index) => {
           const latest = latestByChild.get(c.id);
           // Point and Seek routes content but never names a rung (A5).
           const rung = latest ? rungLabelFor(latest) : null;
@@ -117,9 +119,11 @@ export default async function AppHome({
             inFlight &&
             now.getTime() - new Date(latest.started_at).getTime() <
               RESUME_WINDOW_MS;
+          // The first child's button is the next step; the others are the same thing again.
+          const button = { variant: index ? "peer" : "primary", className: "w-full shrink-0 whitespace-nowrap sm:w-auto" } as const;
           return (
             <Card key={c.id}>
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="flex items-baseline gap-2">
                     <h2 className="text-lg text-ink-deep">{c.nickname}</h2>
@@ -139,11 +143,11 @@ export default async function AppHome({
                         </Link>
                       </p>
                       {checkin?.ready ? (
-                        <p className="mt-1 text-sm font-semibold text-teal">
+                        <p className="mt-1 text-sm text-ink">
                           Time for the next check-in. See where things stand.{" "}
                           <Link
                             href={`/app/child/${c.id}/plan`}
-                            className="font-normal text-ink-muted underline"
+                            className="underline"
                           >
                             This week&rsquo;s plan →
                           </Link>
@@ -164,11 +168,11 @@ export default async function AppHome({
                 </div>
                 {latest?.status === "complete" ? (
                   checkin?.ready ? (
-                    <LinkButton href={`/app/child/${c.id}/prescreen`}>
-                      Re-run check-in
+                    <LinkButton href={`/app/child/${c.id}/prescreen`} {...button}>
+                      Re-run the check-in
                     </LinkButton>
                   ) : (
-                    <LinkButton href={`/app/child/${c.id}/plan`}>This week</LinkButton>
+                    <LinkButton href={`/app/child/${c.id}/plan`} {...button}>This week</LinkButton>
                   )
                 ) : inFlight ? (
                   <LinkButton
@@ -177,12 +181,13 @@ export default async function AppHome({
                         ? `/app/assess/${latest.id}`
                         : `/app/child/${c.id}/prescreen`
                     }
+                    {...button}
                   >
                     Continue
                   </LinkButton>
                 ) : (
-                  <LinkButton href={`/app/child/${c.id}/prescreen`}>
-                    Start the game
+                  <LinkButton href={`/app/child/${c.id}/prescreen`} {...button}>
+                    Start the check-in
                   </LinkButton>
                 )}
               </div>
@@ -191,13 +196,14 @@ export default async function AppHome({
         })}
       </div>
 
-      <Link
-        href="/app/child/new"
-        className="rounded-2xl border border-dashed border-teal/40 px-6 py-5 text-center font-semibold text-teal hover:bg-sea-glass/30"
-      >
-        + Add a child
-      </Link>
-
+      {!!children?.length && (
+        <Link
+          href="/app/child/new"
+          className="rounded-2xl border border-dashed border-field-line px-6 py-5 text-center text-ink-deep hover:bg-tint"
+        >
+          + Add a child
+        </Link>
+      )}
     </main>
   );
 }

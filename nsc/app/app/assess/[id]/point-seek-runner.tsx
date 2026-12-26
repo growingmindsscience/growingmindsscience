@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Button, Card, EnrichmentFooter } from "@/components/ui";
+import { Button, Card, EnrichmentFooter, LinkButton } from "@/components/ui";
 import { AudioButton } from "@/components/audio-button";
 import { brand } from "@/lib/config/brand";
 import { interpolate } from "@/lib/assessment";
+import { curly } from "@/lib/curly";
 import type { AssessmentCopy } from "@/lib/content-types";
 import {
   PS_PLAN,
@@ -126,10 +126,10 @@ export function PointSeekRunner({
 
   if (phase === "setup") {
     return (
-      <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
+      <main className="light-only mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
         <div className="text-center">
-          <h1 className="text-2xl text-ink-deep">Point and Seek</h1>
-          <p className="mt-1 text-sm text-ink-muted">A two-minute watching game</p>
+          <h1 className="text-3xl text-ink-deep sm:text-4xl">Point and Seek</h1>
+          <p className="mt-2 text-ink-soft">A two-minute watching game</p>
         </div>
         <Card>
           <ul className="flex flex-col gap-2 text-ink">
@@ -140,7 +140,7 @@ export function PointSeekRunner({
                 <span aria-hidden className="text-teal">
                   •
                 </span>
-                <span>{l}</span>
+                <span>{curly(l)}</span>
               </li>
             ))}
           </ul>
@@ -156,30 +156,25 @@ export function PointSeekRunner({
       "All done. Thank you for playing.",
     ]);
     return (
-      <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
+      <main className="light-only mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
         <Card>
           <div className="flex flex-col gap-3">
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="text-lg text-ink-deep focus:outline-none"
+              className="text-[1.5rem] leading-snug text-ink-deep focus:outline-none"
             >
-              {headline}
+              {curly(headline)}
             </h1>
             {rest.map((l, i) => (
               <p key={i} className="text-ink">
-                {l}
+                {curly(l)}
               </p>
             ))}
           </div>
         </Card>
         {noticeLine}
-        <Link
-          href={`/app/child/${childId}/plan`}
-          className="inline-flex min-h-12 items-center justify-center rounded-control bg-teal px-6 py-3 text-base font-semibold text-white hover:bg-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
-        >
-          See this week&rsquo;s plan
-        </Link>
+        <LinkButton href={`/app/child/${childId}/plan`}>See this week&rsquo;s plan</LinkButton>
         <EnrichmentFooter text={brand.enrichmentFooter} />
       </main>
     );
@@ -191,20 +186,20 @@ export function PointSeekRunner({
   const prompt = lines(psTrialKey(state.index), [`Which card has ${spec.target}?`]);
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-between gap-6 px-6 py-10">
+    <main className="light-only mx-auto flex min-h-screen max-w-lg flex-col justify-between gap-6 px-6 py-10">
       <div className="flex flex-1 flex-col justify-center gap-6">
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="text-center text-[0.9375rem] font-semibold text-amber-deep focus:outline-none"
+          className="text-center text-xl text-ink-deep focus:outline-none"
         >
-          Point and Seek · {state.index + 1} of {PS_PLAN.length}
+          Point and Seek, {state.index + 1} of {PS_PLAN.length}
         </h1>
         <Card className="text-center">
           <div className="flex flex-col gap-2">
             {prompt.map((l, i) => (
               <div key={`${i}:${l}`} className="flex items-center justify-center gap-2">
-                <p className="text-lg text-ink">{l}</p>
+                <p className="text-lg text-ink">{curly(l)}</p>
                 <AudioButton key={l} line={l} available={audioSet} />
               </div>
             ))}
@@ -228,7 +223,7 @@ export function PointSeekRunner({
           type="button"
           disabled={pending}
           onClick={() => record("skip")}
-          className="inline-flex min-h-11 items-center justify-center px-3 py-2 text-center text-sm text-ink-muted underline disabled:opacity-50"
+          className="inline-flex min-h-11 items-center justify-center px-3 py-2 text-center text-sm underline disabled:opacity-50"
         >
           No point this time: skip
         </button>
@@ -238,7 +233,7 @@ export function PointSeekRunner({
         Read it exactly. No hints, no pointing for them. Every answer earns a
         &ldquo;thank you.&rdquo;
         {otherNumberLanguage &&
-          ` Say the number words in ${childName}'s counting language.`}
+          ` Say the number words in ${childName}’s counting language.`}
       </p>
     </main>
   );

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireClassAuth } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { CLASS_COURSES, isClassCourseSlug } from "@/lib/classes";
+import { CLASS_COURSES, classNoun, isClassCourseSlug } from "@/lib/classes";
 import { getEntitlementSummary } from "@/lib/entitlements.server";
 import { Card, LinkButton } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
@@ -15,10 +15,7 @@ const SCOPE_LABELS: Record<string, string> = {
   membership: "Membership",
   numberpath_full: "Tallykin, full access",
   "ai:unlimited": "Ask the research, included with your class",
-  "class:toddlerhood": `${CLASS_COURSES.toddlerhood.shortTitle} class, lifetime access`,
-  "class:infant": `${CLASS_COURSES.infant.shortTitle} class, lifetime access`,
-  "class:preschool": `${CLASS_COURSES.preschool.shortTitle} class, lifetime access`,
-  "class:family": `${CLASS_COURSES.family.shortTitle} class, lifetime access`,
+  ...Object.fromEntries(Object.values(CLASS_COURSES).map((course) => [course.scope, `${classNoun(course)}, lifetime access`])),
 };
 
 const ORDER_STATUS: Record<string, string> = { paid: "Paid", refunded: "Refunded", disputed: "Disputed" };
@@ -53,12 +50,12 @@ export default async function ClassAccountPage({ searchParams }: {
   return (
     <main className="mx-auto flex max-w-2xl flex-col gap-8 px-6 py-10">
       <header>
-        <Link href="/app/classes" className="inline-flex min-h-11 items-center text-sm text-ink-soft underline">← My classes</Link>
+        <Link href="/app/classes" className="inline-flex min-h-11 items-center text-sm underline">← My classes</Link>
         <h1 className="mt-1 text-3xl text-ink-deep sm:text-4xl">Account</h1>
-        <p className="mt-1 text-ink-soft">{user.email}</p>
+        <p className="mt-1 text-ink-soft [overflow-wrap:anywhere]">{user.email}</p>
       </header>
 
-      {notice && <p role="alert" className="rounded-control border border-line bg-tint px-4 py-3 text-sm text-danger">{notice}</p>}
+      {notice && <p role="alert" className={`rounded-card bg-tint px-5 py-4 ${billing === "error" ? "text-danger" : "text-ink"}`}>{notice}</p>}
 
       <Card>
         <h2 className="text-xl text-ink-deep">What you have</h2>
@@ -78,7 +75,7 @@ export default async function ClassAccountPage({ searchParams }: {
         )}
         {sub?.stripe_customer_id && (
           <form action={openClassBillingPortal} className="mt-5">
-            <SubmitButton variant="ghost" size="sm" className="border border-line">Manage billing</SubmitButton>
+            <SubmitButton variant="peer" size="sm">Manage billing</SubmitButton>
             {sub.cancel_at_period_end && (
               <p className="mt-2 text-sm text-ink-muted">Your plan is set to cancel at the end of the current period.</p>
             )}
@@ -89,9 +86,9 @@ export default async function ClassAccountPage({ searchParams }: {
       <Card>
         <h2 className="text-xl text-ink-deep">Class purchases</h2>
         {orders?.length ? (
-          <ul className="mt-3 divide-y divide-line">
+          <ul className="mt-1 divide-y divide-line">
             {orders.map((order) => (
-              <li key={order.stripe_checkout_session_id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+              <li key={order.stripe_checkout_session_id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 last:pb-0">
                 <span className="font-semibold text-ink-deep">
                   {isClassCourseSlug(order.course_slug) ? CLASS_COURSES[order.course_slug].shortTitle : order.course_slug}
                 </span>
@@ -114,9 +111,9 @@ export default async function ClassAccountPage({ searchParams }: {
         <h2 className="text-xl text-ink-deep">Sign-in</h2>
         <p className="mt-3 text-ink-soft">One login covers your classes and everything else in your account.</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <LinkButton href="/reset?class=1" variant="ghost" size="sm" className="border border-line">Change password</LinkButton>
+          <LinkButton href="/reset?class=1" variant="peer" size="sm">Change password</LinkButton>
           <form action={signoutClasses}>
-            <SubmitButton variant="ghost" size="sm" className="border border-line">Sign out</SubmitButton>
+            <SubmitButton variant="peer" size="sm">Sign out</SubmitButton>
           </form>
         </div>
       </Card>

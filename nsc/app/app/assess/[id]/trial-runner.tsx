@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Button, Card, EnrichmentFooter } from "@/components/ui";
+import { Button, Card, EnrichmentFooter, LinkButton } from "@/components/ui";
 import { AudioButton } from "@/components/audio-button";
 import { Ladder } from "@/components/ladder";
 import { brand } from "@/lib/config/brand";
 import { stepView } from "@/lib/assessment";
 import type { AssessmentCopy } from "@/lib/content-types";
 import { interpolate } from "@/lib/assessment";
+import { curly } from "@/lib/curly";
 import { getResult, type Outcome, type Placement, type TitrationState } from "@/lib/titration";
 import { ageReadout } from "@/lib/norms";
 import { AgeCard } from "@/components/age-card";
@@ -29,7 +30,7 @@ const RANK: Record<string, number> = { L0: 0, L1: 1, L2: 2, L3: 3, L4: 4, CP: 5 
 
 /** Text-style buttons still get a 44px tap target. */
 const LINK_BUTTON =
-  "inline-flex min-h-11 items-center justify-center px-3 py-2 text-sm text-ink-muted underline disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center px-3 py-2 text-sm underline disabled:opacity-50";
 
 export function TrialRunner({
   assessmentId,
@@ -144,12 +145,12 @@ export function TrialRunner({
 
   if (phase === "setup") {
     return (
-      <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
+      <main className="light-only mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
         <div className="text-center">
-          <h1 className="text-2xl text-ink-deep">Before you start</h1>
+          <h1 className="text-3xl text-ink-deep sm:text-4xl">Before you start</h1>
         </div>
         <Card>
-          <h2 className="mb-3 text-[0.9375rem] font-semibold text-amber-deep">
+          <h2 className="mb-3 text-xl text-ink-deep">
             You will need
           </h2>
           <ul className="flex flex-col gap-2 text-ink">
@@ -158,13 +159,13 @@ export function TrialRunner({
                 <span aria-hidden className="text-teal">
                   •
                 </span>
-                <span>{interpolate(l, vars)}</span>
+                <span>{curly(interpolate(l, vars))}</span>
               </li>
             ))}
           </ul>
         </Card>
         <Card className="bg-sea-glass/30">
-          <h2 className="mb-3 text-[0.9375rem] font-semibold text-amber-deep">
+          <h2 className="mb-3 text-xl text-ink-deep">
             The three rules
           </h2>
           <ul className="flex flex-col gap-2 text-ink">
@@ -173,7 +174,7 @@ export function TrialRunner({
                 <span aria-hidden className="text-teal">
                   •
                 </span>
-                <span>{interpolate(l, vars)}</span>
+                <span>{curly(interpolate(l, vars))}</span>
               </li>
             ))}
             {otherNumberLanguage && (
@@ -219,20 +220,20 @@ export function TrialRunner({
         : null;
     const [headline, ...rest] = view.lines;
     return (
-      <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
+      <main className="light-only mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
         <Ladder current={view.placement} nearCP={view.nearCP} animate />
         <Card>
           <div className="flex flex-col gap-3">
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="text-lg text-ink-deep focus:outline-none"
+              className="text-[1.5rem] leading-snug text-ink-deep focus:outline-none"
             >
-              {headline || "All done. Thank you for playing."}
+              {curly(headline || "All done. Thank you for playing.")}
             </h1>
             {rest.map((l, i) => (
               <p key={i} className="text-ink">
-                {l}
+                {curly(l)}
               </p>
             ))}
           </div>
@@ -280,9 +281,9 @@ export function TrialRunner({
                 Typical ranges are wide: a map, never a race.{" "}
                 <Link
                   href={`/app/child/${childId}/progress`}
-                  className="font-semibold underline"
+                  className="underline"
                 >
-                  Watch it over time →
+                  Watch it over time
                 </Link>
               </p>
             }
@@ -314,18 +315,13 @@ export function TrialRunner({
                   setNotice("flag");
                 }
               }}
-              className="min-h-11 px-3 py-2 text-center text-sm text-ink-muted underline"
+              className="min-h-11 px-3 py-2 text-center text-sm underline"
             >
               Was today an off day (tired, distracted, bear mobbed)? Tap to
               mark it, and we&rsquo;ll read today gently.
             </button>
           ))}
-        <Link
-          href={`/app/child/${childId}/plan`}
-          className="inline-flex min-h-12 items-center justify-center rounded-control bg-teal px-6 py-3 text-base font-semibold text-white hover:bg-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-ground"
-        >
-          See this week&rsquo;s plan
-        </Link>
+        <LinkButton href={`/app/child/${childId}/plan`}>See this week&rsquo;s plan</LinkButton>
         {state.stopReason === "skips" && !offerPointAndSeek && (
           <p className="text-center text-sm text-ink-muted">
             The bear got mobbed? Try the bear game again on a fresh day.
@@ -335,7 +331,7 @@ export function TrialRunner({
           <form action={startPointAndSeek.bind(null, childId)}>
             <button
               type="submit"
-              className="min-h-11 w-full px-3 py-2 text-center text-sm text-ink-muted underline"
+              className="min-h-11 w-full px-3 py-2 text-center text-sm underline"
             >
               The bear got mobbed? Try Point and Seek, a two-minute watching
               game, no setup
@@ -354,19 +350,19 @@ export function TrialRunner({
   if (confirmPause) {
     const [pauseHeadline, ...pauseRest] = pauseLines.map((l) => interpolate(l, vars));
     return (
-      <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
+      <main className="light-only mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 px-6 py-12">
         <Card className="text-center">
           <div className="flex flex-col gap-3">
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="text-lg text-ink-deep focus:outline-none"
+              className="text-[1.5rem] leading-snug text-ink-deep focus:outline-none"
             >
-              {pauseHeadline ?? "Good stopping point."}
+              {curly(pauseHeadline ?? "Good stopping point.")}
             </h1>
             {pauseRest.map((l, i) => (
               <p key={i} className="text-ink">
-                {l}
+                {curly(l)}
               </p>
             ))}
           </div>
@@ -376,7 +372,7 @@ export function TrialRunner({
             Pause: the bear naps
           </Button>
         </form>
-        <Button variant="ghost" onClick={() => setConfirmPause(false)}>
+        <Button variant="peer" onClick={() => setConfirmPause(false)}>
           Keep playing
         </Button>
       </main>
@@ -384,13 +380,13 @@ export function TrialRunner({
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-between gap-6 px-6 py-10">
+    <main className="light-only mx-auto flex min-h-screen max-w-lg flex-col justify-between gap-6 px-6 py-10">
       <div className="flex flex-1 flex-col justify-center gap-6">
         {showResumeNote && (
           <Card className="bg-sea-glass/30">
             <p className="font-medium text-ink-deep">
               {resumeLine
-                ? interpolate(resumeLine, vars)
+                ? curly(interpolate(resumeLine, vars))
                 : "Ready to keep playing?"}{" "}
               <span className="font-normal text-ink">
                 You&rsquo;re picking up right where you left off.
@@ -403,7 +399,7 @@ export function TrialRunner({
                     <span aria-hidden className="text-teal">
                       •
                     </span>
-                    <span>{interpolate(l, vars)}</span>
+                    <span>{curly(interpolate(l, vars))}</span>
                   </li>
                 ))}
               </ul>
@@ -411,7 +407,7 @@ export function TrialRunner({
             <button
               type="button"
               onClick={() => setShowResumeNote(false)}
-              className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-teal underline"
+              className="mt-2 inline-flex min-h-11 items-center text-sm underline"
             >
               Got it
             </button>
@@ -420,7 +416,7 @@ export function TrialRunner({
         <h1
           ref={headingRef}
           tabIndex={-1}
-          className="text-center text-[0.9375rem] font-semibold text-amber-deep focus:outline-none"
+          className="text-center text-xl text-ink-deep focus:outline-none"
         >
           {view.kind === "bonus" ? "One last one" : "Feed the bear"}
         </h1>
@@ -431,7 +427,7 @@ export function TrialRunner({
           <div className="flex flex-col gap-2">
             {view.lines.map((l, i) => (
               <div key={`${i}:${l}`} className="flex items-center justify-center gap-2">
-                <p className="text-lg text-ink">{l}</p>
+                <p className="text-lg text-ink">{curly(l)}</p>
                 <AudioButton key={l} line={l} available={audioSet} />
               </div>
             ))}
@@ -471,14 +467,14 @@ export function TrialRunner({
               Yes, that&rsquo;s {bigN}
             </Button>
             <Button
-              variant="ghost"
+              variant="peer"
               disabled={pending}
               onClick={() => record("correct", true)}
               className="border border-line"
             >
               Yes, after fixing it during the check
             </Button>
-            <Button variant="ghost" disabled={pending} onClick={() => record("incorrect")}>
+            <Button variant="peer" disabled={pending} onClick={() => record("incorrect")}>
               Not quite
             </Button>
             <button
@@ -497,7 +493,7 @@ export function TrialRunner({
             <Button disabled={pending} onClick={() => record("correct")}>
               They did it!
             </Button>
-            <Button variant="ghost" disabled={pending} onClick={() => record("incorrect")}>
+            <Button variant="peer" disabled={pending} onClick={() => record("incorrect")}>
               Not this time
             </Button>
             <button
@@ -526,7 +522,7 @@ export function TrialRunner({
             <button
               type="button"
               onClick={() => setConfirmPause(true)}
-              className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-teal underline"
+              className="mt-1 inline-flex min-h-11 items-center text-sm underline"
             >
               Pause for now
             </button>
@@ -536,7 +532,7 @@ export function TrialRunner({
           Read it exactly. Don&rsquo;t count for {childName}. Every answer earns
           a &ldquo;thank you.&rdquo;
           {otherNumberLanguage &&
-            ` Number words go in ${childName}'s counting language.`}
+            ` Number words go in ${childName}’s counting language.`}
         </p>
         <button
           type="button"

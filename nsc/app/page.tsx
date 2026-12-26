@@ -20,11 +20,11 @@ const STEPS = [
   },
   {
     title: "See the ladder",
-    body: "Your child lands on a rung of the counting ladder: the order most children climb between reciting number words and knowing what they mean. You'll see the rung in plain words, and what usually comes next.",
+    body: "Your child lands on a rung of the counting ladder: the order most children climb between reciting number words and knowing what they mean. You’ll see the rung in plain words, and what usually comes next.",
   },
   {
     title: "Play the week",
-    body: "Household games matched to that exact rung, plus a daily ten-second number-talk prompt. One matched game each week is free, and the unlock opens all three. A fresh set arrives each week, and every six weeks you re-run the check-in to see where things stand. Rungs take months, so it's normal to see the same one again at the next check-in.",
+    body: "Household games matched to that exact rung, plus a daily ten-second number-talk prompt. One matched game each week is free, and the full plan opens all three. A fresh set arrives each week, and every six weeks you re-run the check-in to see where things stand. Rungs take months, so it’s normal to see the same one again at the next check-in.",
   },
 ];
 
@@ -35,7 +35,7 @@ const FAQ = [
   },
   {
     q: "What if the game falls apart halfway?",
-    a: "That's toddlers. Pause any time and pick up where you left off within two days. Off days get a gentler read, never a scary one. And a fresh bear usually fixes everything.",
+    a: "That’s toddlers. Pause any time and pick up where you left off within two days. Off days get a gentler read, never a scary one. And a fresh bear usually fixes everything.",
   },
   {
     q: "Do I need to be good at math?",
@@ -43,7 +43,7 @@ const FAQ = [
   },
   {
     q: "What do I get free?",
-    a: `The whole check-in (and every re-check-in), your child's place on the ladder, one matched game each week, and a daily number-talk prompt, all free. One payment of ${PRICE} unlocks every game, the whole week of prompts to read ahead, the for-their-age view, and the printable pack. Yours for good, no subscription.`,
+    a: `The whole check-in (and every re-check-in), your child’s place on the ladder, one matched game each week, and a daily number-talk prompt, all free. One payment of ${PRICE} unlocks every game, the whole week of prompts to read ahead, the for-their-age view, and the printable pack. Yours for good, no subscription.`,
   },
 ];
 
@@ -54,7 +54,7 @@ export default async function Home() {
   const start = user ? "/app" : "/signup";
 
   return (
-    <main className="tallykin-public mx-auto flex min-h-screen max-w-3xl flex-col gap-14 px-6 py-10 sm:gap-20 sm:py-16">
+    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-14 px-6 py-10 sm:gap-20 sm:py-16">
       {/* Hero */}
       <section className="flex flex-col gap-4 sm:items-center sm:gap-6 sm:text-center">
         <h1 className="text-4xl text-ink-deep sm:text-5xl">
@@ -67,18 +67,15 @@ export default async function Home() {
         </p>
         <p className="text-sm text-ink-muted sm:-mt-3">A From Little Onward tool</p>
         <p className="text-sm text-ink-muted">You need a bowl, ten blocks and any stuffed animal.</p>
-        <LinkButton href={start} className="max-sm:w-full">Start the game</LinkButton>
-        <p className="text-sm text-ink-muted">
-          The check-in is free.{" "}
-          {!user && (
-            <>
-              Already have an account?{" "}
-              <Link href="/login" className="font-semibold text-teal underline">
-                Sign in
-              </Link>
-            </>
-          )}
-        </p>
+        <LinkButton href={start} className="max-sm:w-full">Start the free check-in</LinkButton>
+        {!user && (
+          <p className="-my-2 text-sm text-ink-muted">
+            Already have an account?{" "}
+            <Link href="/login" className="inline-flex min-h-11 items-center underline">
+              Sign in
+            </Link>
+          </p>
+        )}
         <Horizon who="blocks" className="-mt-4 sm:-mt-8" />
       </section>
 
@@ -173,7 +170,7 @@ export default async function Home() {
             We don&rsquo;t sell brain-training or flash-card drills, and we
             don&rsquo;t train the &ldquo;number sense&rdquo; some apps promise.{" "}
             {exclusion
-              ? "The evidence that it transfers to real math is contested, so we won't charge you for it."
+              ? "The evidence that it transfers to real math is contested, so we won’t charge you for it."
               : ""}{" "}
             Tallykin only does what the research supports: everyday counting,
             together.
@@ -196,8 +193,8 @@ export default async function Home() {
         </Card>
         <p className="text-sm text-ink-muted">
           Every claim above has a citation behind it.{" "}
-          <Link href="/evidence" className="font-semibold text-teal underline">
-            Read the evidence table →
+          <Link href="/evidence" className="inline-flex min-h-11 items-center underline">
+            Read the evidence table
           </Link>
         </p>
       </section>
@@ -208,17 +205,13 @@ export default async function Home() {
           One price, no subscription
         </h2>
         <Card className="sm:text-center">
-          <p className="text-[0.9375rem] font-semibold text-amber-deep">
-            Free
-          </p>
+          <h3 className="text-lg text-ink-deep">Free</h3>
           <p className="mt-1 text-ink">
             The full Feed-the-Bear check-in, your child&rsquo;s place on the
             ladder, one matched game, and a number-talk prompt.
           </p>
           <div className="my-5 h-px bg-line sm:mx-auto sm:w-24" />
-          <p className="text-[0.9375rem] font-semibold text-amber-deep">
-            The whole thing, {PRICE} once
-          </p>
+          <h3 className="text-lg text-ink-deep">The full plan, {PRICE} once</h3>
           <p className="mt-1 text-ink">
             Every game matched to the exact rung, the whole week of prompts
             to read ahead, where they sit for their age, and the printable
@@ -229,7 +222,7 @@ export default async function Home() {
           </LinkButton>
           <p className="mt-4 text-sm text-ink-muted">
             Or{" "}
-            <Link href="/gift" className="font-semibold text-teal underline">
+            <Link href="/gift" className="inline-flex min-h-11 items-center underline">
               give it as a gift
             </Link>
             . It&rsquo;s one payment, with nothing to cancel.
@@ -248,7 +241,7 @@ export default async function Home() {
             <details key={f.q} open={index === 0} className="group border-t border-line">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg text-ink-deep [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <span aria-hidden="true" className="shrink-0 text-xl text-teal group-open:rotate-45">+</span>
+                <span aria-hidden="true" className="fold-mark" />
               </summary>
               <p className="max-w-[60ch] pb-5 leading-relaxed text-ink">{f.a}</p>
             </details>

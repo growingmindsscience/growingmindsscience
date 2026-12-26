@@ -5,6 +5,7 @@ import { brand } from "@/lib/config/brand";
 import type { Citation } from "@/lib/content-types";
 import { NORMS_SOURCES } from "@/lib/norms";
 import { DEFAULT_SITE_ORIGIN } from "@/lib/site";
+import { curly } from "@/lib/curly";
 
 export const metadata = {
   title: "The evidence | Tallykin",
@@ -61,9 +62,9 @@ export default async function EvidencePage() {
   const { citations } = await getCitations();
 
   return (
-    <main className="tallykin-public mx-auto flex min-h-screen max-w-3xl flex-col gap-14 px-6 py-16">
+    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-14 px-6 py-10 sm:py-16">
       <header className="flex flex-col gap-4">
-        <Link href="/" className="text-sm text-ink-muted underline">
+        <Link href="/" className="-mb-2 inline-flex min-h-11 items-center self-start text-sm underline">
           ← {brand.productName}
         </Link>
         <h1 className="text-3xl text-ink-deep sm:text-4xl">
@@ -81,7 +82,7 @@ export default async function EvidencePage() {
 
       {/* How to read the chips */}
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl text-ink-deep">
+        <h2 className="text-2xl text-ink-deep">
           How we label evidence in the app
         </h2>
         <p className="text-ink">
@@ -97,7 +98,7 @@ export default async function EvidencePage() {
 
       {/* The engine */}
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl text-ink-deep">
+        <h2 className="text-2xl text-ink-deep">
           How the question engine is tested
         </h2>
         <Card>
@@ -125,18 +126,18 @@ export default async function EvidencePage() {
         if (rows.length === 0) return null;
         return (
           <section key={g.title} className="flex flex-col gap-3">
-            <h2 className="text-xl text-ink-deep">{g.title}</h2>
+            <h2 className="text-2xl text-ink-deep">{g.title}</h2>
             <p className="text-sm text-ink-muted">{g.blurb}</p>
             <div className="flex flex-col gap-3">
               {rows.map((c) => (
                 <Card key={c.tag_id}>
-                  <p className="font-semibold text-ink-deep">{c.anchor}</p>
+                  <p className="font-semibold text-ink-deep">{curly(c.anchor)}</p>
                   <p className="mt-1 text-sm leading-relaxed text-ink">
-                    {c.claim_scope}
+                    {curly(c.claim_scope)}
                   </p>
                   {c.full_cite && (
                     <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                      {c.full_cite}
+                      {curly(c.full_cite)}
                     </p>
                   )}
                 </Card>
@@ -147,7 +148,7 @@ export default async function EvidencePage() {
       })}
 
       <section className="flex flex-col gap-3" id="for-their-age">
-        <h2 className="text-xl text-ink-deep">
+        <h2 className="text-2xl text-ink-deep">
           Where the for-their-age ranges come from
         </h2>
         <p className="text-sm text-ink-muted">
@@ -160,10 +161,10 @@ export default async function EvidencePage() {
         <div className="flex flex-col gap-3">
           {NORMS_SOURCES.map((c) => (
             <Card key={c.href}>
-              <p className="font-semibold text-ink-deep">{c.anchor}</p>
-              <p className="mt-1 text-sm leading-relaxed text-ink">{c.scope}</p>
+              <p className="font-semibold text-ink-deep">{curly(c.anchor)}</p>
+              <p className="mt-1 text-sm leading-relaxed text-ink">{curly(c.scope)}</p>
               <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                {c.cite}{" "}
+                {curly(c.cite)}{" "}
                 <a href={c.href} className="text-research underline" rel="noopener">
                   {c.href.replace("https://", "")}
                 </a>
@@ -174,7 +175,7 @@ export default async function EvidencePage() {
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl text-ink-deep">
+        <h2 className="text-2xl text-ink-deep">
           What the effects look like
         </h2>
         <p className="text-ink">

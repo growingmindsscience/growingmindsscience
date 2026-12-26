@@ -1,7 +1,7 @@
 import { startClassCheckout } from "../actions";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Enroll in Toddler years" };
+export const metadata = { title: "Enroll in the toddler class" };
 
 /**
  * Where an "Enroll now" link lands after sign-in or sign-up: it goes

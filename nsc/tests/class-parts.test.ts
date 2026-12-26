@@ -52,7 +52,7 @@ describe("whole lessons", () => {
 // the sales page said 16 lessons and the free lesson said 32. These read the
 // static class pages, so the two cannot drift apart again unnoticed.
 describe("the app and the class pages count lessons the same way", () => {
-  const page = (slug: ClassCourseSlug) => readFileSync(join(__dirname, "../..", CLASS_COURSES[slug].detailsPath), "utf8");
+  const page = (slug: ClassCourseSlug) => readFileSync(join(__dirname, "../..", `${CLASS_COURSES[slug].detailsPath}.html`), "utf8");
   const slugs = Object.keys(CLASS_COURSES) as ClassCourseSlug[];
 
   it.each(slugs)("%s: as many lessons in the class, and in each module, as the page lists", (slug) => {

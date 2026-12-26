@@ -6,12 +6,13 @@ import {
   ACTIVITY_DOMAINS,
   ACTIVITY_SETTINGS,
 } from "@/lib/activity-types";
-import { Card } from "@/components/ui";
+import { Button, Card } from "@/components/ui";
+import { curly } from "@/lib/curly";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Activity Library | From Little Onward",
+  title: "Activity library | From Little Onward",
   description:
     "Developmental activities for ages 0–36 months, each with an explicit why, household materials, and easier/harder adaptations.",
 };
@@ -49,31 +50,21 @@ export default async function ActivitiesPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-8 px-6 py-10">
       <header>
-        <h1 className="text-3xl text-ink-deep">
-          Activity Library
+        <h1 className="text-3xl text-ink-deep sm:text-4xl">
+          Activity library
         </h1>
-        <p className="mt-2 max-w-xl text-ink">
+        <p className="mt-3 max-w-xl text-ink">
           Simple things to do together, each with the developmental why spelled
           out, household materials, and a way to make it easier or harder.
         </p>
-        <p className="mt-3 flex flex-wrap gap-4">
-          <Link
-            href="/activities/today"
-            className="text-sm font-semibold text-teal underline"
-          >
-            Today&rsquo;s 3 for your child →
-          </Link>
-          <Link
-            href="/activities/week"
-            className="text-sm font-semibold text-teal underline"
-          >
-            This week&rsquo;s plan →
-          </Link>
+        <p className="mt-2 flex flex-wrap gap-x-5 text-sm">
+          <Link href="/activities/today" className="inline-flex min-h-11 items-center underline">Today&rsquo;s three for your child</Link>
+          <Link href="/activities/week" className="inline-flex min-h-11 items-center underline">This week&rsquo;s plan</Link>
         </p>
       </header>
 
-      <form method="get" className="flex flex-wrap items-end gap-3">
-        <div className="flex flex-col gap-1">
+      <form method="get" className="grid grid-cols-2 items-end gap-3 sm:grid-cols-3">
+        <div className="flex min-w-0 flex-col gap-1">
           <label htmlFor="band" className="text-xs font-medium text-ink-muted">
             Age
           </label>
@@ -81,7 +72,7 @@ export default async function ActivitiesPage({
             id="band"
             name="band"
             defaultValue={sp.band ?? ""}
-            className="min-h-11 rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink"
+            className="min-h-12 w-full rounded-control border border-field-line bg-ground px-3 py-2 text-base text-ink"
           >
             <option value="">Any age</option>
             {ACTIVITY_BANDS.map((b) => (
@@ -91,7 +82,7 @@ export default async function ActivitiesPage({
             ))}
           </select>
         </div>
-        <div className="flex flex-col gap-1">
+        <div className="flex min-w-0 flex-col gap-1">
           <label htmlFor="domain" className="text-xs font-medium text-ink-muted">
             Area
           </label>
@@ -99,7 +90,7 @@ export default async function ActivitiesPage({
             id="domain"
             name="domain"
             defaultValue={sp.domain ?? ""}
-            className="min-h-11 rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink"
+            className="min-h-12 w-full rounded-control border border-field-line bg-ground px-3 py-2 text-base text-ink"
           >
             <option value="">Any area</option>
             {ACTIVITY_DOMAINS.map((d) => (
@@ -109,7 +100,7 @@ export default async function ActivitiesPage({
             ))}
           </select>
         </div>
-        <div className="flex flex-col gap-1">
+        <div className="flex min-w-0 flex-col gap-1">
           <label htmlFor="mess" className="text-xs font-medium text-ink-muted">
             Mess
           </label>
@@ -117,14 +108,14 @@ export default async function ActivitiesPage({
             id="mess"
             name="mess"
             defaultValue={sp.mess ?? ""}
-            className="min-h-11 rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink"
+            className="min-h-12 w-full rounded-control border border-field-line bg-ground px-3 py-2 text-base text-ink"
           >
             <option value="">Any mess</option>
             <option value="1">Tidy only</option>
             <option value="2">A little mess</option>
           </select>
         </div>
-        <div className="flex flex-col gap-1">
+        <div className="flex min-w-0 flex-col gap-1">
           <label htmlFor="time" className="text-xs font-medium text-ink-muted">
             Time
           </label>
@@ -132,14 +123,14 @@ export default async function ActivitiesPage({
             id="time"
             name="time"
             defaultValue={sp.time ?? ""}
-            className="min-h-11 rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink"
+            className="min-h-12 w-full rounded-control border border-field-line bg-ground px-3 py-2 text-base text-ink"
           >
             <option value="">Any length</option>
             <option value="5">5 minutes or less</option>
             <option value="10">10 minutes or less</option>
           </select>
         </div>
-        <div className="flex flex-col gap-1">
+        <div className="flex min-w-0 flex-col gap-1">
           <label htmlFor="setting" className="text-xs font-medium text-ink-muted">
             Where
           </label>
@@ -147,7 +138,7 @@ export default async function ActivitiesPage({
             id="setting"
             name="setting"
             defaultValue={sp.setting ?? ""}
-            className="min-h-11 rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink"
+            className="min-h-12 w-full rounded-control border border-field-line bg-ground px-3 py-2 text-base text-ink"
           >
             <option value="">Anywhere</option>
             {ACTIVITY_SETTINGS.map((s) => (
@@ -157,12 +148,7 @@ export default async function ActivitiesPage({
             ))}
           </select>
         </div>
-        <button
-          type="submit"
-          className="min-h-11 rounded-control bg-teal px-5 py-2 text-sm font-semibold text-white hover:bg-teal-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
-        >
-          Filter
-        </button>
+        <Button type="submit" size="sm" className="justify-self-start">Filter</Button>
       </form>
 
       {activities.length === 0 ? (
@@ -190,9 +176,9 @@ export default async function ActivitiesPage({
                 >
                   <div>
                     <h2 className="font-display text-[clamp(1.25rem,1.05rem+0.7vw,1.625rem)] font-medium leading-[1.15] tracking-[-0.01em] text-ink-deep underline decoration-transparent underline-offset-[0.16em] group-hover:text-teal group-hover:decoration-current">
-                      {a.title}
+                      {curly(a.title)}
                     </h2>
-                    <p className="mt-1 text-[0.9375rem] text-ink-soft">{a.intention}</p>
+                    <p className="mt-1 text-[0.9375rem] text-ink-soft">{curly(a.intention)}</p>
                     <p className="mt-2 text-xs text-ink-muted">
                       {a.months_min}–{a.months_max} months, {a.duration_min} min.{" "}
                       {a.domains.map((d) => DOMAIN_LABEL[d]).join(", ")}.

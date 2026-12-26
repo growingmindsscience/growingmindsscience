@@ -144,14 +144,14 @@ export function NavigatorWalker({
   if (phase === "age") {
     return (
       <Card>
-        <h2 className="font-semibold text-ink-deep">How old is your child?</h2>
+        <h2 className="text-xl text-ink-deep">How old is your child?</h2>
         <div className="mt-4 flex flex-wrap items-end gap-3">
           <label className="flex flex-col gap-1 text-sm text-ink">
             Years
             <select
               value={years}
               onChange={(e) => setYears(Number(e.target.value))}
-              className="min-h-11 rounded-xl border border-line bg-surface px-3 py-2"
+              className="min-h-11 rounded-control border border-field-line bg-ground px-3 py-2"
             >
               {[0, 1, 2, 3].map((y) => (
                 <option key={y} value={y}>
@@ -165,7 +165,7 @@ export function NavigatorWalker({
             <select
               value={months}
               onChange={(e) => setMonths(Number(e.target.value))}
-              className="min-h-11 rounded-xl border border-line bg-surface px-3 py-2"
+              className="min-h-11 rounded-control border border-field-line bg-ground px-3 py-2"
             >
               {Array.from({ length: 12 }, (_, m) => (
                 <option key={m} value={m}>
@@ -190,7 +190,7 @@ export function NavigatorWalker({
             <select
               value={weeksEarly}
               onChange={(e) => setWeeksEarly(Number(e.target.value))}
-              className="min-h-11 w-32 rounded-xl border border-line bg-surface px-3 py-2"
+              className="min-h-11 w-32 rounded-control border border-field-line bg-ground px-3 py-2"
             >
               {[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map((w) => (
                 <option key={w} value={w}>
@@ -216,7 +216,7 @@ export function NavigatorWalker({
   if (node.kind === "question") {
     return (
       <div className="flex flex-col gap-4">
-        <p className="text-[0.9375rem] font-semibold text-amber-deep">
+        <p className="text-sm text-ink-soft">
           Question {path.length + 1}
         </p>
         <Card>
@@ -235,7 +235,7 @@ export function NavigatorWalker({
                 // Keyed by question: every question gets fresh buttons.
                 key={`${node.id}:${i}`}
                 onClick={() => answer(i)}
-                className="min-h-11 rounded-xl border border-line bg-surface px-4 py-3 text-left text-ink transition-colors hover:border-teal hover:bg-sea-glass/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+                className="min-h-12 rounded-control border border-line bg-surface px-4 py-3 text-left text-ink transition-colors hover:border-teal hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               >
                 {o.label}
               </button>
@@ -245,7 +245,7 @@ export function NavigatorWalker({
         <button
           type="button"
           onClick={back}
-          className="inline-flex min-h-11 items-center self-start text-sm text-ink-muted underline"
+          className="inline-flex min-h-11 items-center self-start text-sm underline"
         >
           ← Back
         </button>
@@ -286,7 +286,7 @@ export function NavigatorWalker({
 
       {path.length > 0 && (
         <Card className="bg-sea-glass/20">
-          <h3 className="text-[0.9375rem] font-semibold text-amber-deep">
+          <h3 className="text-xl text-ink-deep">
             What you told us
           </h3>
           <ul className="mt-2 flex flex-col gap-1.5 text-sm text-ink">
@@ -300,7 +300,7 @@ export function NavigatorWalker({
       )}
 
       <Card>
-        <h3 className="text-[0.9375rem] font-semibold text-amber-deep">
+        <h3 className="text-xl text-ink-deep">
           What&rsquo;s typical, and what this means
         </h3>
         <div className="mt-2 flex flex-col gap-3 text-ink">
@@ -322,7 +322,7 @@ export function NavigatorWalker({
       </Card>
 
       <Card>
-        <h3 className="text-[0.9375rem] font-semibold text-amber-deep">
+        <h3 className="text-xl text-ink-deep">
           What to say to your pediatrician
         </h3>
         <p className="mt-1 text-sm text-ink-muted">
@@ -341,7 +341,7 @@ export function NavigatorWalker({
       </Card>
 
       <Card>
-        <h3 className="text-[0.9375rem] font-semibold text-amber-deep">
+        <h3 className="text-xl text-ink-deep">
           {underThree ? PART_C_BLOCK.title : PART_B_BLOCK.title}
         </h3>
         <div className="mt-2 flex flex-col gap-3 text-ink">
@@ -358,9 +358,9 @@ export function NavigatorWalker({
                 href={PART_C_BLOCK.fallback.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-semibold text-teal underline"
+                className="inline-flex min-h-11 items-center text-sm underline"
               >
-                {PART_C_BLOCK.fallback.label} →
+                {PART_C_BLOCK.fallback.label}
               </a>
             )}
           </div>
@@ -368,7 +368,7 @@ export function NavigatorWalker({
       </Card>
 
       <Card>
-        <h3 className="text-[0.9375rem] font-semibold text-amber-deep">
+        <h3 className="text-xl text-ink-deep">
           {EVALUATION_BLOCK.title}
         </h3>
         <div className="mt-2 flex flex-col gap-3 text-ink">
@@ -380,13 +380,13 @@ export function NavigatorWalker({
 
       {freeActivities.length > 0 && (
         <Card>
-          <h3 className="text-[0.9375rem] font-semibold text-amber-deep">
+          <h3 className="text-xl text-ink-deep">
             While you wait: things that help
           </h3>
           <ul className="mt-2 flex flex-col gap-2 text-ink">
             {freeActivities.map((a) => (
               <li key={a.slug}>
-                <Link href={`/activities/${a.slug}`} className="font-semibold text-teal underline">
+                <Link href={`/activities/${a.slug}`} className="underline">
                   {a.title}
                 </Link>{" "}
                 <span className="text-sm text-ink-muted">{a.intention}</span>
@@ -397,14 +397,14 @@ export function NavigatorWalker({
       )}
 
       <Card className="bg-sea-glass/20">
-        <h3 className="text-sm font-semibold text-ink-deep">
+        <h3 className="text-xl text-ink-deep">
           {SEEK_CARE_BLOCK.title}
         </h3>
-        <p className="mt-1 text-sm text-ink">{SEEK_CARE_BLOCK.body}</p>
+        <p className="mt-2 text-ink">{SEEK_CARE_BLOCK.body}</p>
       </Card>
 
       <div className="flex flex-wrap items-center gap-4 print:hidden">
-        <PrintButton label="Print / save this plan" />
+        <PrintButton label="Print or save this plan" />
         <button
           type="button"
           onClick={() => {
@@ -413,11 +413,11 @@ export function NavigatorWalker({
             setPath([]);
             setHistory([]);
           }}
-          className="inline-flex min-h-11 items-center text-sm text-ink-muted underline"
+          className="inline-flex min-h-11 items-center text-sm underline"
         >
           Start over
         </button>
-        <Link href="/worried" className="inline-flex min-h-11 items-center text-sm text-ink-muted underline">
+        <Link href="/worried" className="inline-flex min-h-11 items-center text-sm underline">
           Other guides
         </Link>
       </div>
@@ -441,7 +441,7 @@ function StatePicker({ rows }: { rows: PartCRow[] }) {
         <select
           value={state}
           onChange={(e) => setState(e.target.value)}
-          className="min-h-11 w-64 max-w-full rounded-xl border border-line bg-surface px-3 py-2"
+          className="min-h-11 w-64 max-w-full rounded-control border border-field-line bg-ground px-3 py-2"
         >
           <option value="">Choose a state</option>
           {rows.map((r) => (

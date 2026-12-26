@@ -116,7 +116,7 @@ export default async function ReviewItemPage({
               className="w-full rounded-xl border border-line bg-surface p-4 font-mono text-xs text-ink focus:border-teal focus:outline-none"
               spellCheck={false}
             />
-            <Button type="submit" variant="ghost" className="self-start border border-line">
+            <Button type="submit" variant="peer" className="self-start">
               Save edits &amp; re-grade
             </Button>
           </form>
@@ -137,8 +137,8 @@ export default async function ReviewItemPage({
               />
               <Button
                 type="submit"
-                variant="ghost"
-                className="self-start border border-line"
+                variant="peer"
+                className="self-start"
               >
                 Reject
               </Button>

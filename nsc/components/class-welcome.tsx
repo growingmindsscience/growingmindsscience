@@ -35,10 +35,10 @@ function ReturnLine() {
 function ReceiptHelp({ plural }: { plural: boolean }) {
   return (
     <p className="mt-5 border-t border-line pt-4 text-sm text-ink-muted">
-      Have a receipt but don&apos;t see {plural ? "the classes" : "the class"}? Make sure you&apos;re signed in
+      Have a receipt but don&rsquo;t see {plural ? "the classes" : "the class"}? Make sure you&rsquo;re signed in
       with the account you used at checkout, or{" "}
-      <a href={sitePath("/contact/")} className="font-semibold text-teal underline">write to us</a> with the
-      receipt and we&apos;ll sort it out. If you were charged, there&apos;s no need to pay again.
+      <a href={sitePath("/contact/")} className="underline">write to us</a> with the
+      receipt and we&rsquo;ll sort it out. If you were charged, there&rsquo;s no need to pay again.
     </p>
   );
 }
@@ -46,7 +46,7 @@ function ReceiptHelp({ plural }: { plural: boolean }) {
 /** The two states without access: the same shape for one class or the bundle. */
 function NotReady({ state, subject, plural }: {
   state: Exclude<WelcomeState, "ready">;
-  /** "Toddler years", or "the classes in the bundle". */
+  /** "the toddler class", or "the classes in the bundle". */
   subject: string;
   plural: boolean;
 }) {
@@ -55,10 +55,10 @@ function NotReady({ state, subject, plural }: {
       <>
         <h1 className="text-2xl text-ink-deep sm:text-3xl">Checking your class access</h1>
         <p className="mt-3 text-ink">
-          We&apos;re looking for {subject} on your account. After checkout, access usually appears within a few seconds.
+          We&rsquo;re looking for {subject} on your account. After checkout, access usually appears within a few seconds.
         </p>
         <AwaitClassAccess />
-        <Link href={MY_CLASSES} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-teal underline">Go to My classes</Link>
+        <Link href={MY_CLASSES} className="mt-2 inline-flex min-h-11 items-center text-sm underline">Go to My classes</Link>
         <ReceiptHelp plural={plural} />
       </>
     );
@@ -66,7 +66,7 @@ function NotReady({ state, subject, plural }: {
   return (
     <>
       <h1 className="text-2xl text-ink-deep sm:text-3xl">{plural ? "Find your classes in My classes" : "Find your class in My classes"}</h1>
-      <p className="mt-3 text-ink">There&apos;s no checkout to confirm on this page. Every class on your account is listed in My classes.</p>
+      <p className="mt-3 text-ink">There&rsquo;s no checkout to confirm on this page. Every class on your account is listed in My classes.</p>
       <div className="mt-5 flex flex-col items-center">
         <LinkButton href={MY_CLASSES} className="w-full sm:w-auto">Go to My classes</LinkButton>
       </div>
@@ -96,7 +96,7 @@ export function FounderNote({ className = "" }: { className?: string }) {
         </p>
         <p className="mt-2 text-sm text-ink">
           If anything in a lesson is unclear,{" "}
-          <a href={sitePath("/contact/")} className="font-semibold text-teal underline">write to me</a>.
+          <a href={sitePath("/contact/")} className="underline">write to me</a>.
           I read every message.
         </p>
       </div>
@@ -116,18 +116,18 @@ export function ClassWelcome({ state, courseSlug, firstLessonSlug }: {
 }) {
   const course = CLASS_COURSES[courseSlug];
   const classHref = `/app/classes/${courseSlug}`;
-  if (state !== "ready") return <Card><NotReady state={state} subject={course.shortTitle} plural={false} /></Card>;
+  if (state !== "ready") return <Card><NotReady state={state} subject={`the ${course.noun}`} plural={false} /></Card>;
   return (
     <>
       <Horizon who="wave" className="-mt-10" />
       <Card>
         <h1 className="text-2xl text-ink-deep sm:text-3xl">Welcome. Your class is ready.</h1>
-        <p className="mt-3 text-ink">{`${course.shortTitle} is yours to keep. Each lesson comes in two short parts, and your place is saved as you go.`}</p>
+        <p className="mt-3 text-ink">{`The ${course.noun} is yours to keep. Each lesson comes in two short parts, and your place is saved as you go.`}</p>
         <div className="mt-5 flex flex-col items-center gap-2">
-          <LinkButton href={firstLessonSlug ? lessonPath(firstLessonSlug, courseSlug) : classHref}>
+          <LinkButton href={firstLessonSlug ? lessonPath(firstLessonSlug, courseSlug) : classHref} className="w-full sm:w-auto">
             {firstLessonSlug ? "Start the first lesson" : "Open class"}
           </LinkButton>
-          {firstLessonSlug && <Link href={classHref} className="inline-flex min-h-11 items-center text-sm font-semibold text-teal underline">See all lessons</Link>}
+          {firstLessonSlug && <Link href={classHref} className="inline-flex min-h-11 items-center text-sm underline">See all lessons</Link>}
         </div>
         <FounderNote className="mt-6 border-t border-line pt-5" />
         <ReturnLine />
@@ -152,7 +152,7 @@ export function BundleWelcome({ title = CLASS_BUNDLE.title, state, starts }: {
       <Horizon who="wave" className="-mt-10" />
       <Card>
         <h1 className="text-2xl text-ink-deep sm:text-3xl">Welcome. {title} are ready.</h1>
-        <p className="mt-3 text-ink">They are yours to keep. Start with the class for your child&apos;s age today; the others will be here as they grow.</p>
+        <p className="mt-3 text-ink">They are yours to keep. Start with the class for your child&rsquo;s age today; the others will be here as they grow.</p>
         <ul className="mt-5 flex flex-col border-b border-line text-left">
           {starts.map(({ courseSlug, firstLessonSlug }) => {
             const course = CLASS_COURSES[courseSlug];
@@ -160,9 +160,9 @@ export function BundleWelcome({ title = CLASS_BUNDLE.title, state, starts }: {
               <li key={courseSlug} className="flex items-center justify-between gap-4 border-t border-line py-3">
                 <span className="min-w-0">
                   <strong className="block font-semibold text-ink-deep">{course.shortTitle}</strong>
-                  <span className="block text-sm text-ink-muted">{course.ages}</span>
+                  {course.ages !== course.shortTitle && <span className="block text-sm text-ink-muted">{course.ages}</span>}
                 </span>
-                <LinkButton size="sm" className="shrink-0 whitespace-nowrap" href={firstLessonSlug ? lessonPath(firstLessonSlug, courseSlug) : `/app/classes/${courseSlug}`}>
+                <LinkButton size="sm" variant="peer" className="shrink-0 whitespace-nowrap" href={firstLessonSlug ? lessonPath(firstLessonSlug, courseSlug) : `/app/classes/${courseSlug}`}>
                   {firstLessonSlug ? "Start lesson 1" : "Open class"}
                 </LinkButton>
               </li>

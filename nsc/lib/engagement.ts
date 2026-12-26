@@ -1,4 +1,5 @@
 import { shortDate } from "@/lib/checkin";
+import { curly } from "@/lib/curly";
 
 /**
  * Engagement-email building blocks (the daily cron in
@@ -90,31 +91,32 @@ export function renderEmail(opts: {
   ctaUrl: string;
   unsubUrl: string;
 }): RenderedEmail {
-  const ps = opts.paragraphs
+  const [subject, heading, ctaLabel, ...paragraphs] = [opts.subject, opts.heading, opts.ctaLabel, ...opts.paragraphs].map(curly);
+  const ps = paragraphs
     .map(
       (p) =>
-        `<p style="margin:0 0 14px;color:#15393C;font-size:16px;line-height:1.55">${escapeHtml(p)}</p>`,
+        `<p style="margin:0 0 14px;color:#123F3B;font-size:16px;line-height:1.55">${escapeHtml(p)}</p>`,
     )
     .join("");
-  const html = `<!doctype html><html><body style="margin:0;padding:0;background:#F0F5F3;font-family:Georgia,'Times New Roman',serif">
+  const html = `<!doctype html><html><body style="margin:0;padding:0;background:#EFF6F5;font-family:Georgia,'Times New Roman',serif">
   <div style="max-width:520px;margin:0 auto;padding:32px 20px">
-    <p style="margin:0 0 20px;color:#1E5F62;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-family:Helvetica,Arial,sans-serif">Tallykin</p>
-    <div style="background:#FFFFFF;border:1px solid #CFE3DE;border-radius:16px;padding:28px 24px">
-      <h1 style="margin:0 0 16px;color:#0E2A2D;font-size:22px;line-height:1.3">${escapeHtml(opts.heading)}</h1>
+    <p style="margin:0 0 20px;color:#154E48;font-size:15px;font-family:Helvetica,Arial,sans-serif">Tallykin</p>
+    <div style="background:#FFFFFF;border:1px solid #CBDCD9;border-radius:16px;padding:28px 24px">
+      <h1 style="margin:0 0 16px;color:#123F3B;font-size:22px;line-height:1.3">${escapeHtml(heading)}</h1>
       ${ps}
-      <a href="${escapeHtml(opts.ctaUrl)}" style="display:inline-block;margin-top:6px;background:#1E5F62;color:#FFFFFF;text-decoration:none;font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold;padding:12px 24px;border-radius:999px">${escapeHtml(opts.ctaLabel)}</a>
+      <a href="${escapeHtml(opts.ctaUrl)}" style="display:inline-block;margin-top:6px;background:#154E48;color:#FFFFFF;text-decoration:none;font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold;padding:12px 24px;border-radius:999px">${escapeHtml(ctaLabel)}</a>
     </div>
-    <p style="margin:20px 0 0;color:#3D5A5A;font-size:12px;line-height:1.5;font-family:Helvetica,Arial,sans-serif">
+    <p style="margin:20px 0 0;color:#4F665F;font-size:14px;line-height:1.5;font-family:Helvetica,Arial,sans-serif">
       This is an enrichment tool, not a medical or developmental screening.
-      <a href="${escapeHtml(opts.unsubUrl)}" style="color:#1E5F62">Stop these emails</a>
+      <a href="${escapeHtml(opts.unsubUrl)}" style="color:#154E48">Stop these emails</a>
     </p>
   </div>
 </body></html>`;
   const text =
-    `${opts.heading}\n\n` +
-    opts.paragraphs.join("\n\n") +
-    `\n\n${opts.ctaLabel}: ${opts.ctaUrl}\n\nStop these emails: ${opts.unsubUrl}\n`;
-  return { subject: opts.subject, html, text };
+    `${heading}\n\n` +
+    paragraphs.join("\n\n") +
+    `\n\n${ctaLabel}: ${opts.ctaUrl}\n\nStop these emails: ${opts.unsubUrl}\n`;
+  return { subject, html, text };
 }
 
 export interface EmailLinks {
@@ -141,7 +143,7 @@ export function weeklyEmail(
     subject: `New games for ${names} this week`,
     heading: "A fresh week of games is ready",
     paragraphs: [
-      `Three new games are ready for ${names} this morning, matched to ${match}, plus a fresh number-talk prompt for every day.`,
+      `A new week is ready for ${names}, with games matched to ${match} and a number-talk prompt for each day.`,
       "Ten relaxed minutes here and there is the whole assignment.",
     ],
     ctaLabel: "See this week's plan",

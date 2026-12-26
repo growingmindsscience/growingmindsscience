@@ -7,9 +7,9 @@ import { Card } from "@/components/ui";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Should I Be Worried? | From Little Onward",
+    title: "Should I be worried? | From Little Onward",
     description:
-      "A guide, with its sources cited, for when something about your child worries you: what's typical at their age, what to say to your pediatrician, and how free early intervention works.",
+      "When something about your child worries you: what’s typical at their age, what to say to your pediatrician, and how free early intervention works.",
     // Out of search results until a topic is published.
     ...(visibleDomains().size ? {} : { robots: { index: false } }),
   };
@@ -19,7 +19,7 @@ export function generateMetadata(): Metadata {
 const MEANWHILE: [title: string, path: string, note: string][] = [
   ["Milestone tracker", "/milestones", "Development from birth to 36 months, stage by stage, and when not to wait."],
   ["What to do with milestone worry", "/articles/milestone-worry", "What the ranges mean, and when a missed milestone is worth a conversation."],
-  ["Communication Snapshot", "/tools/communication-snapshot", "A few questions about words, gestures and understanding, with notes to print."],
+  ["Communication snapshot", "/tools/communication-snapshot", "A few questions about words, gestures and understanding, with notes to print."],
   ["Before your child’s checkup", "/tools/checkup-prep", "Write down what you have noticed and want to ask, then print one page for the visit."],
 ];
 
@@ -27,9 +27,9 @@ export default async function WorriedIndexPage() {
   const visible = visibleDomains();
   if (!visible.size) {
     return (
-      <main className="tallykin-public mx-auto flex max-w-2xl flex-col gap-8 px-6 py-10">
+      <main className="mx-auto flex max-w-2xl flex-col gap-8 px-6 py-10">
         <header>
-          <h1 className="text-3xl text-ink-deep">Should I be worried?</h1>
+          <h1 className="text-3xl text-ink-deep sm:text-4xl">Should I be worried?</h1>
           <p className="mt-3 max-w-xl text-ink">
             These guides are still being written and reviewed, so none is open yet. The pages below
             can help today. If something about your child worries you, you can call your pediatrician
@@ -53,7 +53,7 @@ export default async function WorriedIndexPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-6 py-10">
       <header>
-        <h1 className="text-3xl text-ink-deep">
+        <h1 className="text-3xl text-ink-deep sm:text-4xl">
           Should I be worried?
         </h1>
         <p className="mt-3 max-w-xl text-ink">

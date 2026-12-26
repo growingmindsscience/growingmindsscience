@@ -117,7 +117,7 @@ describe("email copy (N13: Point and Seek is never named as a rung)", () => {
   it("check-in reminder names no rung for a Point and Seek child", () => {
     const mail = checkinEmail({ nickname: "Mia" }, { completedAt: "2026-08-01T10:00:00Z", rung: null }, links);
     expect(mail.text).not.toMatch(KNOWER_WORDS);
-    expect(mail.subject).toBe("Mia's next check-in is ready");
+    expect(mail.subject).toBe("Mia’s next check-in is ready");
   });
 
   it("escapes parent-typed nicknames in HTML and uses no em dashes", () => {

@@ -6,6 +6,7 @@ import { hasMembership } from "@/lib/entitlements.server";
 import type { ActivityMaterial } from "@/lib/activity-types";
 import { Card, LinkButton } from "@/components/ui";
 import { PrintButton } from "@/components/print-button";
+import { curly } from "@/lib/curly";
 
 export const dynamic = "force-dynamic";
 
@@ -18,8 +19,8 @@ export async function generateMetadata({
   const a = await getActivity(slug);
   if (!a) return { title: "Activity | From Little Onward" };
   return {
-    title: `${a.title} (${a.months_min}–${a.months_max} months) | From Little Onward`,
-    description: a.intention,
+    title: `${curly(a.title)} (${a.months_min}–${a.months_max} months) | From Little Onward`,
+    description: curly(a.intention),
   };
 }
 
@@ -38,24 +39,23 @@ export default async function ActivityPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 px-6 py-10">
       <header className="print:hidden">
-        <Link href="/activities" className="text-sm text-ink-muted underline">
+        <Link href="/activities" className="inline-flex min-h-11 items-center text-sm underline">
           ← All activities
         </Link>
       </header>
 
       <header>
-        <p className="text-[0.9375rem] font-semibold text-amber-deep">
-          {a.months_min}–{a.months_max} months · {a.duration_min} min · mess{" "}
-          {a.mess_level}/3
+        <h1 className="text-3xl text-ink-deep sm:text-4xl">{curly(a.title)}</h1>
+        <p className="mt-2 text-sm text-ink-muted">
+          {a.months_min}–{a.months_max} months, {a.duration_min} min. Mess: {a.mess_level} of 3.
         </p>
-        <h1 className="mt-1 text-3xl text-ink-deep">{a.title}</h1>
-        <p className="mt-3 text-lg text-ink">{a.intention}</p>
+        <p className="mt-3 text-lg text-ink">{curly(a.intention)}</p>
       </header>
 
       {unlocked ? (
         <>
           <Card>
-            <h2 className="text-[0.9375rem] font-semibold text-amber-deep">
+            <h2 className="text-xl text-ink-deep">
               You need
             </h2>
             <ul className="mt-2 flex flex-col gap-1 text-ink">
@@ -65,9 +65,9 @@ export default async function ActivityPage({
                     •
                   </span>
                   <span>
-                    {m.item}
+                    {curly(m.item)}
                     {m.note ? (
-                      <span className="text-ink-muted"> ({m.note})</span>
+                      <span className="text-ink-muted"> ({curly(m.note)})</span>
                     ) : null}
                   </span>
                 </li>
@@ -76,35 +76,35 @@ export default async function ActivityPage({
           </Card>
 
           <Card>
-            <h2 className="text-[0.9375rem] font-semibold text-amber-deep">
+            <h2 className="text-xl text-ink-deep">
               How it goes
             </h2>
             <ol className="mt-2 flex list-decimal flex-col gap-2 pl-5 text-ink">
               {(a.steps as unknown as string[]).map((s, i) => (
-                <li key={i}>{s}</li>
+                <li key={i}>{curly(s)}</li>
               ))}
             </ol>
           </Card>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <Card className="bg-sea-glass/30">
-              <h2 className="font-semibold text-ink-deep">Make it easier</h2>
-              <p className="mt-1 text-sm text-ink">{a.adapt_down}</p>
+              <h2 className="text-lg text-ink-deep">Make it easier</h2>
+              <p className="mt-1 text-sm text-ink">{curly(a.adapt_down)}</p>
             </Card>
             <Card className="bg-sea-glass/30">
-              <h2 className="font-semibold text-ink-deep">Make it harder</h2>
-              <p className="mt-1 text-sm text-ink">{a.adapt_up}</p>
+              <h2 className="text-lg text-ink-deep">Make it harder</h2>
+              <p className="mt-1 text-sm text-ink">{curly(a.adapt_up)}</p>
             </Card>
           </div>
 
           {a.safety_notes && (
             <p className="rounded-xl bg-rung-glow/60 px-4 py-3 text-sm text-ink-deep">
               <span className="font-semibold">Keep it safe:</span>{" "}
-              {a.safety_notes}
+              {curly(a.safety_notes)}
             </p>
           )}
 
-          <p className="text-sm text-ink-muted">{a.evidence_note}</p>
+          <p className="text-sm text-ink-muted">{curly(a.evidence_note)}</p>
 
           <div className="print:hidden">
             <PrintButton />
@@ -112,7 +112,7 @@ export default async function ActivityPage({
         </>
       ) : (
         <Card className="bg-sea-glass/30 print:hidden">
-          <h2 className="font-semibold text-ink-deep">
+          <h2 className="text-xl text-ink-deep">
             The full steps are part of membership
           </h2>
           <p className="mt-2 text-sm text-ink">

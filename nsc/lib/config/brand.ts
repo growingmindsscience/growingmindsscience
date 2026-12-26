@@ -18,7 +18,7 @@ export const brand = {
   // conditionally triggered or alarmed.
   enrichmentFooter:
     "This is an enrichment tool, not a medical or developmental screening. " +
-    "For questions about your child's development, talk with your pediatrician.",
+    "For questions about your child’s development, talk with your pediatrician.",
 } as const;
 
 /**

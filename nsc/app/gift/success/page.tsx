@@ -16,7 +16,7 @@ export default async function GiftSuccessPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-8 px-6 py-16 text-center">
       <div>
-        <h1 className="text-3xl text-ink-deep">
+        <h1 className="text-3xl text-ink-deep sm:text-4xl">
           Thank you. The gift is ready.
         </h1>
       </div>
@@ -24,7 +24,7 @@ export default async function GiftSuccessPage({
       {code ? (
         <Card>
           <p className="text-sm text-ink-muted">The code to give</p>
-          <p className="mt-2 font-mono text-3xl font-bold tracking-widest text-teal">
+          <p className="mt-2 whitespace-nowrap font-mono text-2xl font-bold tracking-widest text-teal sm:text-3xl">
             {code}
           </p>
           <p className="mt-4 text-ink">
@@ -32,13 +32,13 @@ export default async function GiftSuccessPage({
             just pass along the code. The family redeems it whenever
             they&rsquo;re ready.
           </p>
-          <div className="mt-5 flex flex-wrap justify-center gap-3">
-            <LinkButton href={`/gift/card?code=${code}`}>
+          <div className="mt-5 flex flex-col items-center justify-center gap-x-5 gap-y-2 sm:flex-row">
+            <LinkButton href={`/gift/card?code=${code}`} className="w-full sm:w-auto">
               Print a gift card
             </LinkButton>
             <Link
               href="/redeem"
-              className="inline-flex items-center justify-center rounded-control px-6 py-3 text-base font-semibold text-teal underline"
+              className="inline-flex min-h-11 items-center underline"
             >
               Where they redeem it
             </Link>

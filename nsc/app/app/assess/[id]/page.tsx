@@ -10,6 +10,8 @@ import type { PSState } from "@/lib/pointandseek";
 import { TrialRunner } from "./trial-runner";
 import { PointSeekRunner } from "./point-seek-runner";
 
+export const metadata = { title: "Check-in | Tallykin" };
+
 export default async function AssessPage({
   params,
 }: {
