@@ -6,6 +6,7 @@ import { brand } from "@/lib/config/brand";
 import { PrintFolds } from "@/components/print-folds";
 import { TimeZoneSync } from "@/components/timezone-sync";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { COUNTER_SCRIPT } from "@/lib/counter";
 import { SITE_CARD, siteOrigin } from "@/lib/site";
 
 // Brand fonts, matching the parent site: Lora for display, DM Sans for
@@ -49,6 +50,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#ffffff" suppressHydrationWarning />
         {/* Apply the saved or system theme before paint using the main site's key. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: COUNTER_SCRIPT }} />
       </head>
       <body className="flex min-h-screen flex-col antialiased">
         {/* Skip link, matching the parent static site (every page there has one).

@@ -14,10 +14,11 @@ const forget = () => { typed = {}; sentFrom = ""; dropped = false; };
 // Back can return to an old error after the form went through. Nothing typed since belongs in it.
 if (typeof window !== "undefined") window.addEventListener("popstate", forget, true);
 
-/** Said by an error screen that stands in for a form whose answer never came. True if there is something to put back. */
-export function holdTyped(): boolean {
+/** Said by an error screen that stands in for a form whose answer never came. What there is to put back: all of it, only the email (a password beside it is never kept), or nothing. */
+export function holdTyped(): "all" | "email" | "" {
   dropped = typeof window !== "undefined" && sentFrom === window.location.pathname && Object.values(typed).some(Boolean);
-  return dropped;
+  if (!dropped) return "";
+  return Object.keys(typed).join() === "email" ? "email" : "all";
 }
 
 function putBack(name: string) {

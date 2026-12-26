@@ -9,6 +9,17 @@
   var bar = document.querySelector('meta[name="theme-color"]');
   if (bar) bar.setAttribute('content', getComputedStyle(document.body).backgroundColor);
 
+  // The visit counter is told the page alone, never which answer was opened. Same rule as chrome.js, which this page
+  // does not load.
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.va("beforeSend", function (report) {
+    try {
+      var url = new URL(report.url), tags = new URLSearchParams();
+      url.searchParams.forEach(function (value, key) { if (key.indexOf("utm_") === 0) tags.append(key, value); });
+      return Object.assign({}, report, { url: url.origin + url.pathname + (tags.toString() ? "?" + tags : "") });
+    } catch (e) { return null; }
+  });
+
   var DATA = JSON.parse(document.getElementById('router-data').textContent);
   var NOTES = {};
   try { NOTES = JSON.parse(document.getElementById('router-notes').textContent) || {}; } catch (_) {}
@@ -354,7 +365,8 @@
 
   // Keep the existing shareable hashes, saved-shelf links, and phone Back flow.
   function go(id) {
-    try { history.pushState({ rn: id }, '', '#' + id); } catch (_) {}
+    // The path is spelled out because the visit counter takes a bare "#id" for a new page, and counts a visit.
+    try { history.pushState({ rn: id }, '', location.pathname + location.search + '#' + id); } catch (_) {}
     renderAnswer(id);
   }
   function goBack() {

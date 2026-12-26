@@ -155,7 +155,7 @@ export default async function TodaysThreePage({
         <Card>
           <h2 className="text-xl text-ink-deep">Add a child</h2>
           <p className="mt-1 text-sm text-ink-muted">
-            Just a nickname and a birth month. We keep nothing else.
+            Just a nickname and a birth month. We keep those with your account, along with the activities you mark &ldquo;We did this.&rdquo;
           </p>
           <form action={createLibraryChild} className="mt-4 flex flex-col gap-4">
             <FormError message={at && error} field={at === "month" ? "bm1-m" : "nickname"} keep="nickname birth_month_m birth_month_y" />
@@ -215,7 +215,7 @@ export default async function TodaysThreePage({
                         <p className="mt-1 text-sm text-ink">{curly(a.intention)}</p>
                         <p className="mt-2 text-xs text-ink-muted">
                           {a.domains.map((d) => DOMAIN_LABEL[d] ?? d).join(", ")}, {a.duration_min} min. Mess: {a.mess_level} of 3.
-                          {!unlocked && " Full steps with membership."}
+                          {!unlocked && " The steps for this one aren’t open yet."}
                         </p>
                       </div>
                       {a.is_free && (

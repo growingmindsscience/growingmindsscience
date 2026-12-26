@@ -12,11 +12,12 @@ import { brand } from "@/lib/config/brand";
 export const metadata = { title: "Unlock Tallykin | From Little Onward" };
 
 /** What the purchase unlocks (the check-in, re-check-ins, one weekly game
- * and today's prompt are free for everyone). */
+ * and today's prompt are free for everyone, and so is the age comparison on
+ * a check-in's last screen; the plan keeps it on the progress page). */
 const INCLUDED = [
-  "Every game matched to your child’s exact rung, fresh each week",
+  "All three games each week, matched to your child’s rung",
   "The whole week of number-talk prompts, to read ahead",
-  "Where they sit in the typical range for their age, and how it moves",
+  "From about 2½ to 5, where they sit in the typical range for their age, kept on their progress page",
   "The printable pack: board game, dot cards, ladder poster, prompt cards",
 ];
 
@@ -82,6 +83,12 @@ export default async function UpgradePage({
         Buying it for someone else?{" "}
         <Link href="/gift" className="inline-flex min-h-11 items-center underline">
           Give it as a gift
+        </Link>
+      </p>
+      <p className="text-sm text-ink-muted sm:text-center">
+        Have a gift code?{" "}
+        <Link href="/redeem" className="inline-flex min-h-11 items-center underline">
+          Redeem it here
         </Link>
       </p>
     </main>

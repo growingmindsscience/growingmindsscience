@@ -81,6 +81,8 @@ export default async function AccountPage({
     typeof sp.code === "string" ? `code=${sp.code}` : null,
     typeof sp.billing === "string" ? `billing=${sp.billing}` : null,
   ].find(Boolean) as string | undefined;
+  // With Ask the research already on the account there is no code box for a message to sit beside.
+  const codeNotNeeded = summary.unlimitedAi && typeof sp.code === "string" && sp.code !== "ok";
 
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-6 py-10">
@@ -97,7 +99,13 @@ export default async function AccountPage({
         </form>
       </header>
 
-      {notice && <Notice kind={notice} />}
+      {codeNotNeeded ? (
+        <p role="status" className="rounded-card bg-tint px-5 py-4 text-ink">
+          This account already has Ask the research, so you don&rsquo;t need a code.
+        </p>
+      ) : (
+        notice && <Notice kind={notice} />
+      )}
 
       {/* What you have */}
       <Card>
@@ -113,7 +121,7 @@ export default async function AccountPage({
           </ul>
         ) : (
           <p className="mt-3 text-sm text-ink-muted">
-            You&rsquo;re on the free tier. The counting check-in, one matched game a week, and five
+            You&rsquo;re on the free tier. The counting <span className="whitespace-nowrap">check-in</span>, one matched game a week, and five
             questions a day in Ask the research are yours with no purchase.
           </p>
         )}
@@ -146,7 +154,7 @@ export default async function AccountPage({
         <p className="mt-2 text-sm text-ink">
           {summary.numberPath
             ? "Full access. Games, weekly plans, and the number-talk prompts are unlocked."
-            : "Free check-in. Run the counting check-in free, then unlock games and weekly plans."}
+            : "The check-in, one matched game a week, and a daily number-talk prompt are free. The full plan opens all three games each week and the whole week of prompts."}
         </p>
         <LinkButton href="/app" variant="peer" size="sm" className="mt-4 w-full sm:w-auto">
           Open Tallykin
@@ -169,7 +177,7 @@ export default async function AccountPage({
             </p>
             <form action={redeemAccessCode} className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
               <div className="empty:hidden sm:basis-full">
-                <FormError message={typeof sp.code === "string" ? CODE_ERRORS[sp.code] : null} field="code" />
+                <FormError message={typeof sp.code === "string" && Object.hasOwn(CODE_ERRORS, sp.code) ? CODE_ERRORS[sp.code] : null} field="code" />
               </div>
               <Field label="Access code" htmlFor="code">
                 <Input id="code" name="code" autoComplete="off" placeholder="Your access code" />

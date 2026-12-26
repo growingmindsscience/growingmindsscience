@@ -54,6 +54,11 @@ const GROUPS: { prefix: string[]; title: string; blurb: string }[] = [
   },
 ];
 
+/** A plainer heading than the certified record's own working title. */
+const HEADING: Record<string, string> = {
+  "ev.exclusion.ans": "The idea we left out: number-sense training",
+};
+
 function groupOf(c: Citation): number {
   return GROUPS.findIndex((g) => g.prefix.some((p) => c.tag_id.startsWith(p)));
 }
@@ -105,6 +110,12 @@ export default async function EvidencePage() {
           &ldquo;research-based.&rdquo; We&rsquo;d rather you see which kind of
           research, per game.
         </p>
+        <p className="text-ink">
+          A few short forms come up in the notes below. RCT means a randomized
+          controlled trial. CP is the cardinal principle: knowing that the last
+          number you count is how many there are. 2AFC is a task where the
+          child picks one of two.
+        </p>
       </section>
 
       {/* The engine */}
@@ -142,7 +153,7 @@ export default async function EvidencePage() {
             <div className="flex flex-col gap-3">
               {rows.map((c) => (
                 <Card key={c.tag_id}>
-                  <p className="font-semibold text-ink-deep">{curly(c.anchor)}</p>
+                  <p className="font-semibold text-ink-deep">{HEADING[c.tag_id] ?? curly(c.anchor)}</p>
                   <p className="mt-1 text-sm leading-relaxed text-ink">
                     {curly(c.claim_scope)}
                   </p>

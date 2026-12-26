@@ -110,7 +110,7 @@ html[data-theme="dark"] :is(.cl-stage,.pl-row):target::before{border-image-sourc
   :is(.lens__conn-list,.lp-explore__ages) a::after{content:"";position:absolute;inset:0}
   :root .hb-next__row::after{top:21px;margin-top:0}   /* beside the name */
   :root body :is(.hb-next__title,.lp-explore__title){font:400 1.75rem/1.14 var(--font-display);letter-spacing:-.02em}
-  :root body .hb-next__name{font-size:1.3125rem;line-height:1.2}
+  :root body .hb-next__name{font-size:min(1.3125rem,10vw);line-height:1.2}
   :root body .hb-next__line{font-size:1rem;line-height:1.5}
   :root body .hb-next__meta{margin-top:1px;font-size:0.9375rem}
 }
@@ -150,9 +150,9 @@ html[data-theme="dark"] :is(.cl-stage,.pl-row):target::before{border-image-sourc
 /* A word longer than its line breaks. 17em is 272px at the usual size, so only a phone whose browser is set to
    very large text gets the second part: words break with a hyphen and buttons may take two lines. */
 :root body{overflow-wrap:break-word}
-@media(max-width:18rem){:root body :is(h1,h2,h3){hyphens:auto}}   /* a phone with the text set very large: a long word breaks at a syllable */
+@media(max-width:18rem){:root body :is(h1,h2,h3){-webkit-hyphens:auto;hyphens:auto}}   /* a phone with the text set very large: a long word breaks at a syllable */
 @media(max-width:17em){
-  :root body{hyphens:auto;hyphenate-limit-chars:13 5 5}   /* long words only */
+  :root body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:13 5 5;-webkit-hyphenate-limit-before:5;-webkit-hyphenate-limit-after:5}   /* long words only; Safari knows only the last two */
   :root body .nb{white-space:normal}
   :root body :is(.btn,.hb-btn){white-space:normal;text-align:center;padding-block:.6em}
   :root body .ex-start__list li{grid-template-columns:minmax(0,1fr)}
@@ -395,6 +395,10 @@ html.far .night{background-image:none}
   main :is(figure,blockquote,tr,li,.cs-item,.btn,.hb-btn,.pl-row,.row,.principles > div,.ex-row,.ex-topics,.hard-door,:has(> a[href^="tel:"])){break-inside:avoid}
   .on-hill > .ex-strip{margin-bottom:0}   /* the drawing only hangs down where there is a hill under it */
   :root body main .topic{padding-top:20pt}
+  /* The legal pages: screen-sized gaps, and the padding of a box that isn't drawn, pushed one last line onto a sheet of its own. */
+  :root body .pg-legal h2:not(:first-child){margin-top:20pt}
+  :root body .pg-legal h3{margin-top:16pt}
+  :root body .pg-legal-short{margin:0;padding:0}
   main :is(.cl-scale,.hub-claim__scale){-webkit-print-color-adjust:exact;print-color-adjust:exact}   /* the marked step has to show */
   :root body.fg :is(.decoder-btn,.pattern-btn,.scenario-btn,.stage-btn){border-radius:0}
   :root body .hard-door{gap:2pt;margin:12pt 0 0;padding:9pt 12pt;border:1px solid var(--ink);background:none;color:var(--ink)}   /* the night door, in ink */
