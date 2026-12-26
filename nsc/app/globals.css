@@ -154,7 +154,7 @@ html[data-theme="dark"] body:not(:has(.light-only)) {
   --color-field-line: #7d9c90;
   --color-danger: #f0907e;
   --color-coral-deep: #f0907e;
-  --color-rung-glow: #223b35;
+  --color-rung-glow: #36584e;
   background: var(--color-ground);
 }
 

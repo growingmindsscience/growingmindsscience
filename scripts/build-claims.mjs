@@ -255,12 +255,12 @@ ${extraHead}
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=368252dfdf" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=aa8ecb1cd7" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=316c3e42ea" />
-  <link rel="stylesheet" href="/assets/css/claims.css?v=94c3a1c9ce" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=ee442e5861" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=07d630c95b" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=9b24569760" />
+  <link rel="stylesheet" href="/assets/css/claims.css?v=e019a05142" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=47eb415fd2" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=5f91e4829d" />
 </head>
 <body class="fg fg--page hub claims">
   <!-- header:start -->
@@ -375,7 +375,7 @@ ${body}
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=a0a87bd85f"></script>
+  <script src="/assets/js/chrome.js?v=887bfee7a9"></script>
 
   <script src="/assets/js/main.js?v=eb1605be76" defer></script>
   <script src="/assets/js/home.js?v=67e6d389fc" defer></script>

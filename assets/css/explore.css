@@ -12,14 +12,14 @@
 
 /* ---------- Title block ---------- */
 .ex-title { padding-block: clamp(40px, 6vw, 96px) 0; }
-.ex-title__head h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem); line-height: 1.1; letter-spacing: -0.025em; }
+.ex-title__head h1 { font-size: min(clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem), 12vw); line-height: 1.1; letter-spacing: -0.025em; }
 .ex-title__head .hb-lead { margin-top: 22px; color: var(--ink-soft); max-width: 50ch; }
 
 /* ---------- The age line: the door on the gate, the way between periods on a period's page ---------- */
 .ex-line { margin-top: clamp(32px, 4vw, 56px); padding-block: clamp(24px, 3vw, 40px); background: var(--sage); color: var(--on-sage); }
 /* The axis sits under the periods, as a scale: each period is 12 months, so the year marks fall
    on the rules between the columns. */
-.ex-line__track { position: relative; height: 34px; margin-top: 14px; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--on-sage); border-top: 1px solid rgba(18, 63, 59, 0.28); }
+.ex-line__track { position: relative; height: 34px; margin-top: 14px; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--on-sage); border-top: 1px solid rgba(18, 63, 59, 0.28); }
 .ex-line__track span { position: absolute; top: 10px; transform: translateX(-50%); }
 .ex-line__track span::before { content: ""; position: absolute; left: 50%; top: -10px; width: 1px; height: 6px; background: currentColor; opacity: 0.5; }
 .ex-line__track span:nth-child(1) { left: 0; transform: none; }
@@ -35,9 +35,9 @@
 .ex-line__stage:first-child { border-left: 0; }
 /* Ink stays ink on the sage-deep hover (forest on sage-deep is 3:1). */
 .explore .ex-line__stage:hover { background: var(--sage-deep); color: var(--ink); }
-.ex-line__years { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ex-line__years { font-size: 0.875rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .ex-line__stage strong { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); line-height: 1.08; letter-spacing: -0.015em; }
-.ex-line__sum { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--on-sage); }
+.ex-line__sum { margin-top: 6px; font-size: 0.9375rem; line-height: 1.5; color: var(--on-sage); }
 .ex-line :focus-visible { outline-color: var(--ink); }
 /* On a period's page the line is compact navigation; the current period is marked. */
 .ex-line--nav { margin-top: 0; padding-block: 14px 8px; }
@@ -83,17 +83,17 @@
 .ex-beats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1100px; margin: 6px auto 0; font: 400 clamp(1.5rem, 2.2vw, 1.875rem)/1.1 Caveat, cursive; text-align: center; color: var(--ink); }
 @media (max-width: 640px) { .ex-strip img { max-width: 300px; } .ex-beats { display: none; } }
 [data-theme="dark"] .ex-strip img { filter: brightness(0.88) saturate(1.05); }
-.ex-stage-head h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem); line-height: 1.1; letter-spacing: -0.025em; }
+.ex-stage-head h1 { font-size: min(clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem), 12vw); line-height: 1.1; letter-spacing: -0.025em; }
 /* The years are meta, not an action: ink-muted Inter 500. */
-.explore .ex-stage-head__years { margin-top: 12px; font-size: 16px; font-weight: 500; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.explore .ex-stage-head__years { margin-top: 12px; font-size: 1rem; font-weight: 500; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .ex-stage-head .hb-lead { margin-top: 18px; color: var(--ink-soft); max-width: 46ch; }
 /* Start here: the Lens page's Read / Try / Learn notation, as one index list. */
 .ex-start { padding-top: 14px; border-top: 2px solid var(--ink); }
-.explore .ex-start__title { font-family: var(--font-body); font-size: 15px; font-weight: 600; letter-spacing: 0; line-height: 1.4; color: var(--ink); }
+.explore .ex-start__title { font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; color: var(--ink); }
 .explore .ex-start__list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; }
 .ex-start__list li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: baseline; border-top: 1px solid var(--border-soft); }
 .ex-start__list li:first-child { border-top: 0; }
-.ex-start__k { font-size: 15px; color: var(--ink-muted); }
+.ex-start__k { font-size: 0.9375rem; color: var(--ink-muted); }
 .explore .ex-start__link { display: flex; align-items: center; min-height: 52px; padding-block: 8px; color: var(--ink); text-decoration: none; font-family: var(--font-display); font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem); line-height: 1.2; letter-spacing: -0.01em; }
 .explore .ex-start__link:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 0.16em; }
 @media (max-width: 860px) { .ex-stage-head { grid-template-columns: minmax(0, 1fr); align-items: start; } }
@@ -105,18 +105,18 @@
 .ex-lens__plate img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* One of the Lens's own Observe labels, set on the plate as the Lens sets it (fixed light
    colors: it sits on a photograph). */
-.ex-lens__label { position: absolute; left: 12%; top: 60%; max-width: 22ch; margin: 0; padding: 10px 12px; border-radius: var(--radius); background: #FFFFFF; color: #123F3B; font-size: 14px; line-height: 1.35; }
+.ex-lens__label { position: absolute; left: 12%; top: 60%; max-width: 22ch; margin: 0; padding: 10px 12px; border-radius: var(--radius); background: #FFFFFF; color: #123F3B; font-size: 0.875rem; line-height: 1.35; }
 .ex-lens__label b { display: block; font-weight: 600; margin-bottom: 2px; }
 .ex-lens__label::before { content: ""; position: absolute; left: -18px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: #E3A036; box-shadow: 0 0 0 2px #FFFFFF; }
 .ex-lens__body { display: grid; gap: 14px; justify-items: start; padding: clamp(8px, 2vw, 24px) clamp(4px, 1.5vw, 20px); }
 .ex-lens__title { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem); line-height: 1.02; letter-spacing: -0.02em; }
-.explore .ex-lens__meta { margin-top: -4px; font-size: 15px; color: var(--ink-muted); }
+.explore .ex-lens__meta { margin-top: -4px; font-size: 0.9375rem; color: var(--ink-muted); }
 .explore .ex-lens__lead { color: var(--ink-soft); max-width: 52ch; }
 @media (min-width: 641px) { .ex-lens__also { display: none; } }   /* the four steps under it say the same thing */
 .explore .ex-lens__steps { list-style: none; margin: 6px 0 4px; padding: 0; display: grid; width: 100%; }
 .ex-lens__steps li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding-block: 12px; border-top: 1px solid var(--sage-mist-2); }
 .ex-lens__steps li:first-child { border-top: 0; }
-.ex-lens__step { font-size: 15px; font-weight: 600; color: var(--ink); }
+.ex-lens__step { font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
 .ex-lens__q { font-family: var(--font-display); font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem); line-height: 1.25; color: var(--ink); }
 .ex-lens .hb-actions { margin-top: 6px; }
 @media (max-width: 860px) {
@@ -146,7 +146,7 @@
 .ex-sec > .hb-container.ex-row { border-top: 0; padding-block: 0; }
 .ex-row__head h2 { font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem); line-height: 1.05; }
 :is(.ex-stage__head, .ex-row__head) h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); line-height: 1.08; letter-spacing: -0.015em; }
-.explore .ex-stage__years { margin-top: 4px; font-size: 15px; font-weight: 500; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.explore .ex-stage__years { margin-top: 4px; font-size: 0.9375rem; font-weight: 500; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .explore :is(.ex-stage__head, .ex-row__head) > p:not(.ex-stage__years):not(.ex-stage__class) { margin-top: 10px; color: var(--ink-soft); max-width: 40ch; }
 .explore .ex-stage__class { margin-top: 12px; }
 .ex-stage__class a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -157,9 +157,9 @@
 /* Each row's name in Newsreader (The Two Hands Rule), its type in Inter. */
 .explore .ex-list a { display: flex; align-items: center; min-height: 52px; padding-block: 10px; color: var(--ink); text-decoration: none; font-family: var(--font-display); font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); line-height: 1.22; letter-spacing: -0.01em; text-wrap: pretty; }
 .explore .ex-list a:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 0.16em; }
-.ex-type { font-size: 14px; color: var(--ink-muted); white-space: nowrap; }
+.ex-type { font-size: 0.875rem; color: var(--ink-muted); white-space: nowrap; }
 /* A graded claim: its grade and verdict, verbatim from the claims library, under the claim. */
-.explore .ex-verdict { flex: 0 0 100%; margin: -4px 0 0; padding-bottom: 14px; font-size: 15px; line-height: 1.5; color: var(--ink-soft); max-width: 62ch; }
+.explore .ex-verdict { flex: 0 0 100%; margin: -4px 0 0; padding-bottom: 14px; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); max-width: 62ch; }
 .ex-grade { font-weight: 600; }
 .ex-grade--solid { color: var(--ink); }
 .ex-grade--contra { color: var(--ink); }
@@ -167,13 +167,13 @@
 /* A stage page's moments: the same rows, set closer, so seven situations read as one index. */
 .ex-row--tight { padding-block: clamp(14px, 1.5vw, 20px); }
 .ex-row--tight .ex-row__head h3 { font-size: clamp(1.3125rem, 1.15rem + 0.6vw, 1.625rem); line-height: 1.12; padding-top: 9px; }
-.explore .ex-row--tight .ex-row__head > p { margin-top: 6px; font-size: 15px; line-height: 1.5; }
+.explore .ex-row--tight .ex-row__head > p { margin-top: 6px; font-size: 0.9375rem; line-height: 1.5; }
 .explore .ex-row--tight .ex-list a { min-height: 44px; padding-block: 8px; }
 .explore .ex-row--tight .ex-verdict { padding-bottom: 10px; }
 /* A stage page's topics: a back-of-the-book index in columns, not a second run of rows. */
 .ex-topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 32px clamp(28px, 4vw, 56px); margin-top: clamp(28px, 4vw, 48px); padding-top: clamp(20px, 2.4vw, 28px); border-top: 2px solid var(--ink); }
 .ex-topic { scroll-margin-top: calc(var(--header-h, 72px) + 16px); }
-.ex-topic h3 { font-family: var(--font-body); font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.ex-topic h3 { font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--ink); }
 .explore .ex-links { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
 .ex-links li { display: grid; gap: 2px; }
 .explore .ex-links a { color: var(--ink); text-decoration: none; font-family: var(--font-display); font-size: 1.125rem; line-height: 1.25; letter-spacing: -0.005em; text-wrap: pretty; padding-block: 4px; }

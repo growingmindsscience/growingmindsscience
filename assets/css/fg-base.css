@@ -19,14 +19,16 @@
 
 /* Type: Newsreader for display, the text face for everything else. */
 .hb-display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; line-height: 1.02; text-wrap: balance; }
-.hb-display--l { font-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.75rem); }
+.hb-display--l { font-size: min(clamp(2.125rem, 1.4rem + 2.8vw, 3.75rem), 12vw); }
 .hb-display--m { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1.1; }
 .hb-lead { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); line-height: 1.45; max-width: 44ch; text-wrap: pretty; }
 /* Words that stay on one line together: a hyphenated word in a heading, a short link, a name. */
 .nb { white-space: nowrap; }
+/* A phrase that stays together while it fits, and wraps inside itself when it doesn't. */
+.nb--phrase { display: inline-block; max-width: 100%; white-space: normal; }
 .hb-soft { color: var(--ink-soft); }
 .hb-muted { color: var(--ink-muted); }
-.hb-note { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+.hb-note { font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
 .hb-note--clay { color: var(--clay-text); }
 .hb-note--research { color: var(--research); }
 :is(.fg--home, .fg--page) p { max-width: none; }
@@ -87,13 +89,13 @@
 .menu__item .price { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .menu__item .price.soon { color: var(--ink-muted); font-weight: 400; }
 .menu__item p { grid-column: 1 / -1; color: var(--ink-soft); max-width: 60ch; }
-.menu__item .meta { grid-column: 1 / -1; font-size: 14px; color: var(--ink-muted); }
+.menu__item .meta { grid-column: 1 / -1; font-size: 0.875rem; color: var(--ink-muted); }
 
 /* The age-range bar: where a period or a class sits across birth to five */
 .range { display: grid; gap: 6px; }
 .range__track { height: 8px; background: var(--sage-mist); border-radius: 4px; position: relative; box-shadow: inset 0 0 0 1px var(--sage-deep); } /* the hairline draws the whole span, birth to five, on paper and on mist */
 .range__track i { position: absolute; top: 0; bottom: 0; background: var(--forest); border-radius: 4px; left: var(--from); right: calc(100% - var(--to)); }
-.range small { color: var(--ink-muted); font-size: 14px; display: flex; justify-content: space-between; }
+.range small { color: var(--ink-muted); font-size: 0.875rem; display: flex; justify-content: space-between; }
 
 /* =========================================================
    Shared components. Every value is a field-guide token, so each works
@@ -116,7 +118,7 @@
 .fg .hb-next__name:focus-visible { outline: none; }
 .fg .hb-next__name:focus-visible::after { outline: 2.5px solid var(--forest); outline-offset: 2px; }
 .fg .hb-next__line { color: var(--ink-soft); max-width: 60ch; }
-.fg .hb-next__meta { font-size: 14px; color: var(--ink-muted); }
+.fg .hb-next__meta { font-size: 0.875rem; color: var(--ink-muted); }
 /* Two-up: the first row is as tall as the name and the second takes what the description needs,
    so the meta line stays under its name instead of drifting down beside a longer description. */
 @container (min-width: 620px) {
@@ -138,7 +140,7 @@
 .hb-fig__plate { padding: clamp(18px, 3vw, 32px); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; }
 .hb-fig--mist .hb-fig__plate, .hub-sec--white .hb-fig__plate { background: var(--sage-mist); }
 .hb-fig__plate > svg { display: block; width: 100%; height: auto; margin-inline: auto; overflow: visible; }
-.fg .hb-fig figcaption { font-size: 14px; line-height: 1.55; color: var(--ink-soft); max-width: 62ch; text-wrap: pretty; }
+.fg .hb-fig figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink-soft); max-width: 62ch; text-wrap: pretty; }
 .fg .hb-fig__n { margin-right: 0.4em; font-weight: 600; color: var(--research); font-variant-numeric: tabular-nums; }
 .fg .hb-fig__src { display: block; margin-top: 4px; color: var(--research); }
 .hb-fig svg text { font-family: var(--font-body); }
@@ -189,7 +191,7 @@
    The right-now anatomy: an Inter 600 label, then the line in Newsreader at statement size.
    On a mist ground or inside a mist panel it steps to soft white. */
 .fg .hb-say { display: grid; gap: 6px; margin: 0; padding: 16px 20px 18px; border-radius: var(--radius); background: var(--sage-mist); }
-.fg .hb-say__label { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink-soft); }
+.fg .hb-say__label { font-size: 0.9375rem; font-weight: 600; line-height: 1.4; color: var(--ink-soft); }
 .fg .hb-say__words { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); max-width: 46ch; text-wrap: pretty; }
 .fg :is(.hub-sec--mist, .hb-short, .pg-form) .hb-say { background: var(--surface); }
 .fg .hb-say > * + * { margin-top: 0; }
@@ -199,7 +201,7 @@
    outline; no alarm colour. Works on haze, on mist (hover steps to soft white) and on the ink
    field (outline and text turn on-ink; also .hb-crisis--ink on any other dark ground). */
 .hb-crisis { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.fg .hb-crisis__line { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px; border-radius: var(--radius); box-shadow: inset 0 0 0 1.5px var(--border); color: var(--ink); font-size: 15px; line-height: 1.3; text-decoration: none; transition: background-color var(--t-hover) ease, box-shadow var(--t-hover) ease; }
+.fg .hb-crisis__line { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px; border-radius: var(--radius); box-shadow: inset 0 0 0 1.5px var(--border); color: var(--ink); font-size: 0.9375rem; line-height: 1.3; text-decoration: none; transition: background-color var(--t-hover) ease, box-shadow var(--t-hover) ease; }
 .hb-crisis__line b { font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; white-space: nowrap; }
 /* A number is never split over two lines; in a narrow column the words after it drop below. */
 .fg .hb-crisis__line { flex-wrap: wrap; column-gap: 10px; row-gap: 0; }
@@ -217,7 +219,7 @@
    Each quote is set at reading size and the credit closes it. A 2px ink rule opens the list,
    1px rules part the rows. Ink only, flat, no boxes. */
 .pq { background: var(--paper-2); }
-.pq__intro { margin-top: 12px; max-width: 60ch; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+.pq__intro { margin-top: 12px; max-width: 60ch; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); }
 .pq__list { display: grid; grid-template-columns: minmax(0, 1fr); margin: clamp(28px, 3.5vw, 44px) 0 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
 .pq__li { padding-block: clamp(28px, 3.4vw, 44px); }
 .pq__li + .pq__li { border-top: 1px solid var(--border-soft); }
@@ -228,7 +230,7 @@
 .pq__text > p:first-child { text-indent: -0.42em; }
 .pq__text > p:first-child::before { content: "\201C"; }
 .pq__text > p:last-child::after { content: "\201D"; }
-.pq__who { margin-top: 20px; font-family: var(--font-body); font-size: 15px; line-height: 1.45; }
+.pq__who { margin-top: 20px; font-family: var(--font-body); font-size: 0.9375rem; line-height: 1.45; }
 .pq__role { display: block; color: var(--ink); font-weight: 600; }
 .pq__ctx { display: block; color: var(--ink-muted); }
 @media (min-width: 860px) {

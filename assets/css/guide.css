@@ -13,10 +13,10 @@
 /* ---------- Title block ---------- */
 .g-title { padding-block: clamp(32px, 5vw, 72px) clamp(48px, 6vw, 88px); }
 .g-title__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 5vw, 80px); align-items: center; }
-.g-title h1 { font-size: clamp(2.125rem, 1.35rem + 3vw, 3.75rem); line-height: 1.1; letter-spacing: -0.025em; max-width: 18ch; }
+.g-title h1 { font-size: min(clamp(2.125rem, 1.35rem + 3vw, 3.75rem), 12vw); line-height: 1.1; letter-spacing: -0.025em; max-width: 18ch; }
 .gpage .g-lede { margin-top: 22px; color: var(--ink-soft); max-width: 52ch; }
 .gpage .g-lede + .g-lede { margin-top: 12px; }
-.gpage .g-meta { margin-top: 16px; font-size: 15px; color: var(--ink-muted); text-wrap: balance; }
+.gpage .g-meta { margin-top: 16px; font-size: 0.9375rem; color: var(--ink-muted); text-wrap: balance; }
 .g-meta a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--ink-soft); }
 .g-title__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .g-glance { padding: clamp(24px, 3vw, 36px); border-radius: var(--radius-lg); background: var(--sage-mist); }
@@ -58,7 +58,7 @@
 .gpage .g-sec p { line-height: 1.65; }
 /* Cards and choosers use the whole column. Anything read a line at a time keeps the reading width. */
 .gpage :is(.tip-item__body, .what-block__text, .research-list, .safety-list, .sources-panel, .source-list, .summary-card ul, .hb-next) { max-width: var(--read, 42rem); }
-.gpage .small { font-size: 15px; color: var(--ink-muted); }
+.gpage .small { font-size: 0.9375rem; color: var(--ink-muted); }
 .gpage [hidden] { display: none !important; }
 
 /* ---------- Layout: the reading column beside an "On this page" rail ----------
@@ -77,9 +77,9 @@
   /* The 6px inset keeps focus rings clear of the rail's scroll edge. */
   .g-aside { display: block; grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--header-h, 72px) + 26px); max-height: calc(100vh - var(--header-h, 72px) - 52px); overflow-y: auto; overscroll-behavior: contain; margin: -6px; padding: 6px; }
 }
-.gpage .g-aside__title { font-family: var(--font-body); font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--ink); }
+.gpage .g-aside__title { font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--ink); }
 .gpage .g-toc { list-style: none; margin: 8px 0 0; padding: 0; display: grid; }
-.g-toc a { display: flex; align-items: center; min-height: 44px; padding-block: 6px; border-top: 1px solid var(--border-soft); font-size: 15px; line-height: 1.35; color: var(--ink-soft); text-decoration: none; }
+.g-toc a { display: flex; align-items: center; min-height: 44px; padding-block: 6px; border-top: 1px solid var(--border-soft); font-size: 0.9375rem; line-height: 1.35; color: var(--ink-soft); text-decoration: none; }
 .g-toc li:first-child a { border-top: 0; }
 .g-toc a:hover { color: var(--forest); text-decoration: underline; }
 .g-toc a:is([aria-current="true"], [aria-current="location"]) { color: var(--ink); font-weight: 600; }
@@ -89,7 +89,7 @@
 
 /* Labels. Standing alone they title a panel; under a heading they are its subline. */
 .gpage .tag { display: block; font-family: var(--font-display); font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.2; color: var(--ink); }
-.gpage .tag.tag--sub { margin-top: 6px; font-family: var(--font-body); font-size: 15px; font-weight: 400; line-height: 1.4; color: var(--ink); }
+.gpage .tag.tag--sub { margin-top: 6px; font-family: var(--font-body); font-size: 0.9375rem; font-weight: 400; line-height: 1.4; color: var(--ink); }
 
 /* ---------- Panels ---------- */
 .gpage .what-panel { margin-top: 24px; padding: clamp(22px, 3vw, 36px); border-radius: var(--radius-lg); background: var(--sage-mist); }
@@ -118,13 +118,13 @@
 .fg.gpage :is(.decoder-btn, .pattern-btn, .scenario-btn, .stage-btn, .tab-btn) {
   display: block; width: 100%; min-height: 48px; padding: 12px 16px; text-align: left;
   border: 0; border-radius: var(--radius); background: transparent; color: var(--ink);
-  box-shadow: inset 0 0 0 1.5px var(--border); font: inherit; font-size: 15px; line-height: 1.4; cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px var(--border); font: inherit; font-size: 0.9375rem; line-height: 1.4; cursor: pointer;
   transition: background-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
 }
 .fg.gpage :is(.decoder-btn, .pattern-btn, .scenario-btn, .stage-btn, .tab-btn):hover { background: var(--sage-mist); box-shadow: inset 0 0 0 1.5px var(--ink-muted); }
 .gpage :is(.decoder-btn, .pattern-btn, .scenario-btn, .stage-btn, .tab-btn):focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
 .gpage :is(.pattern-btn, .stage-btn) strong { display: block; font-weight: 600; }
-.gpage :is(.pattern-btn, .stage-btn) span { display: block; margin-top: 2px; font-size: 14px; opacity: 0.85; }
+.gpage :is(.pattern-btn, .stage-btn) span { display: block; margin-top: 2px; font-size: 0.875rem; opacity: 0.85; }
 .gpage .stage-btn .range__track { margin-top: 8px; opacity: 1; }
 .fg.gpage .stage-btn.is-active .range__track { background: none; box-shadow: inset 0 0 0 1px currentColor; }
 .fg.gpage .stage-btn.is-active .range__track i { background: currentColor; }
@@ -132,7 +132,7 @@
 .gpage :is(.decoder-output, .pattern-output, .scenario-output, .stage-output) p { margin-top: 10px; color: var(--ink-soft); }
 .gpage :is(.pattern-facts, .stage-facts) { display: grid; gap: 0; margin-top: 16px; }
 .gpage :is(.pattern-fact, .stage-fact) { padding: 12px 0; border: 0; border-top: 1px solid var(--border-soft); background: none; border-radius: 0; }
-.gpage :is(.pattern-fact, .stage-fact) strong { display: block; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.gpage :is(.pattern-fact, .stage-fact) strong { display: block; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; color: var(--ink); }
 .gpage :is(.pattern-fact, .stage-fact) span { display: block; margin-top: 2px; font-size: 1.0625rem; color: var(--ink-soft); line-height: 1.55; }
 @media (max-width: 760px) { .gpage :is(.decoder, .pattern-wrap, .scenario-wrap, .stage-wrap) { grid-template-columns: minmax(0, 1fr); } }
 
@@ -150,7 +150,7 @@
   font-family: var(--font-display); font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); font-weight: 400; line-height: 1.3; letter-spacing: -0.01em;
   color: var(--ink); max-width: 46ch; text-wrap: pretty;
 }
-.fg.gpage .g-say__label { display: block; margin: 0 0 6px; font-family: var(--font-body); font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--ink-soft); }
+.fg.gpage .g-say__label { display: block; margin: 0 0 6px; font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--ink-soft); }
 .fg.gpage .g-say__line::first-letter { text-transform: uppercase; }
 .fg.gpage .g-say__line { display: block; margin: 0; font-family: var(--font-display); font-size: inherit; line-height: inherit; color: var(--ink); }
 .fg.gpage :is(.g-say, .script-line, .small) a { color: var(--forest); }
@@ -170,7 +170,7 @@
 .gpage .tip-item__head { font-weight: 600; color: var(--ink); }
 .gpage .tip-item__body { margin: 0; color: var(--ink-soft); }
 .gpage .tab-tip { margin-top: 16px; padding: 16px 20px; border-radius: var(--radius); background: var(--sage-mist); border: 0; }
-.gpage .tab-tip__label { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink-soft); }
+.gpage .tab-tip__label { margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--ink-soft); }
 .gpage .tab-tip p { margin-top: 4px; color: var(--ink-soft); }
 
 /* ---------- Steps, principles, comparisons ---------- */
@@ -207,14 +207,14 @@
 .gpage .panel .sources-panel { margin-top: 16px; }
 /* Straight after an intro paragraph the rule needs room, or it reads as that paragraph's underline. */
 .gpage .section-intro + .sources-panel { margin-top: 24px; }
-.gpage .sources-panel h2 { font-family: var(--font-body); font-size: 15px; font-weight: 600; letter-spacing: 0; line-height: 1.4; color: var(--research); }
+.gpage .sources-panel h2 { font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; color: var(--research); }
 .gpage :is(.sources-panel, .source-list) ul, .gpage ul.source-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; }
-.gpage .sources-panel li { padding-block: 10px; border-top: 1px solid var(--border-soft); font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+.gpage .sources-panel li { padding-block: 10px; border-top: 1px solid var(--border-soft); font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); }
 .gpage .sources-panel li:first-child { border-top: 0; }
 /* Some guides list sources as a .source-list in a plain panel: same module.
    A .source-list without links is a checklist, not sources, and stays plain. */
 .gpage .panel:has(.source-list a):not(:has(.sources-panel)) { padding-top: 20px; border-top: 2px solid var(--research); }
-.gpage .source-list li { padding-block: 10px; border-top: 1px solid var(--border-soft); font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+.gpage .source-list li { padding-block: 10px; border-top: 1px solid var(--border-soft); font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); }
 .gpage .source-list li:first-child { border-top: 0; }
 /* Source links stay inline, so a title that wraps inside a sentence keeps its
    words in order; block padding on the inline box gives a 44px target
@@ -323,7 +323,7 @@
 .g-now__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
 .g-now__n { color: var(--clay-text); margin-right: 4px; }
 .g-now__safety { margin: clamp(24px, 3vw, 36px) 0 0; font-weight: 500; color: var(--ink); }
-.g-now__next { margin: 16px 0 0; max-width: 60ch; font-size: 15px; color: var(--ink-soft); }
+.g-now__next { margin: 16px 0 0; max-width: 60ch; font-size: 0.9375rem; color: var(--ink-soft); }
 .g-now__next a { display: inline-block; padding-block: 11px; margin-block: -11px; color: var(--forest); text-underline-offset: 3px; }
 .g-now__next a:hover { color: var(--ink); }
 .g-now__next a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }

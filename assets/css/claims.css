@@ -19,8 +19,8 @@
 .claims .cl-title { padding-block: clamp(32px, 5vw, 72px) clamp(40px, 5vw, 72px); }
 .claims .cl-title__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 5vw, 80px); align-items: start; }
 /* The opening quote hangs, so the claim's first letter sits on the meta line's edge. */
-.claims .cl-title h1 { font-size: clamp(2rem, 1.35rem + 2.6vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; max-width: 22ch; text-indent: -0.42em; }
-.claims .cl-meta { margin-top: 16px; font-size: 15px; color: var(--ink-muted); }
+.claims .cl-title h1 { font-size: min(clamp(2rem, 1.35rem + 2.6vw, 3.5rem), 12vw); line-height: 1.1; letter-spacing: -0.02em; max-width: 22ch; text-indent: -0.42em; }
+.claims .cl-meta { margin-top: 16px; font-size: 0.9375rem; color: var(--ink-muted); }
 .claims .cl-meta a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-block: -10px; color: var(--ink-soft); }
 .claims .cl-meta a:hover { color: var(--forest); }
 @media (min-width: 901px) { .claims .cl-title__grid > :first-child { padding-top: clamp(8px, 1.5vw, 24px); } }
@@ -31,8 +31,8 @@
 .claims .cl-verdict { font-family: var(--font-display); font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem); line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); text-wrap: pretty; }
 /* The label over the verdict is the system's own (DESIGN, Label; as over words to say): Inter 600
    at 15px in ink-soft, sentence case, no tracking. */
-.claims .cl-verdict-label { margin-bottom: 8px; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink-soft); }
-.claims .cl-scale__note { margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
+.claims .cl-verdict-label { margin-bottom: 8px; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; color: var(--ink-soft); }
+.claims .cl-scale__note { margin-top: 6px; font-size: 0.875rem; line-height: 1.4; color: var(--ink-soft); }
 /* One next step, on the explanatory surface: a sage-mist panel, never a side stripe (DESIGN, Shapes). */
 .claims .cl-step { margin: 40px 0 28px; padding: clamp(20px, 3vw, 28px); border-radius: var(--radius-lg); background: var(--sage-mist); }
 .claims .cl-step h2 { font-size: 1.125rem; line-height: 1.3; }
@@ -44,7 +44,7 @@
    The track is the range bar's (8px, 4px corners, a hairline drawing every step); the claim's step
    fills ink, as the current period does on the age line. On the strength scale the first step,
    evidence against, stands apart: it is not "less" evidence but evidence the other way. */
-.claims .cl-scale__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; font-size: 14px; line-height: 1.4; }
+.claims .cl-scale__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; font-size: 0.875rem; line-height: 1.4; }
 .claims .cl-scale__axis { color: var(--ink-soft); }
 .claims .cl-scale__val { font-weight: 600; color: var(--ink); }
 .claims .cl-scale__bar { display: grid; grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr)); gap: 3px; margin-top: 8px; }
@@ -52,10 +52,10 @@
 .claims .cl-scale--5 .cl-scale__seg:first-child { margin-right: 7px; }
 .claims .cl-scale__seg { position: relative; height: 8px; border-radius: var(--radius-sm); background: var(--sage-mist-2); box-shadow: inset 0 0 0 1px var(--sage-deep); }
 .claims .cl-scale__seg.is-on::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--ink); transform-origin: left center; }
-.claims .cl-scale__ends { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: 14px; line-height: 1.35; color: var(--ink-muted); }
+.claims .cl-scale__ends { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: 0.875rem; line-height: 1.35; color: var(--ink-muted); }
 .claims .cl-scale__ends span:last-child { text-align: right; }
 
-.claims .cl-grade__src { margin-top: 18px; font-size: 15px; }
+.claims .cl-grade__src { margin-top: 18px; font-size: 0.9375rem; }
 .claims .cl-grade__src a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; font-weight: 500; color: var(--research); }
 .claims .cl-grade__src a:hover { color: var(--research); text-decoration-thickness: 2px; }
 
@@ -82,19 +82,19 @@
 
 /* Sources: the research-blue module. Each one says what it shows first, then the citation. */
 .claims .cl-sources { margin-top: clamp(48px, 6vw, 72px); padding-top: 20px; border-top: 2px solid var(--research); scroll-margin-top: calc(var(--header-h, 72px) + 16px); }
-.claims .cl-sources h2 { font-family: var(--font-body); font-size: 15px; font-weight: 600; letter-spacing: 0; line-height: 1.4; color: var(--research); }
+.claims .cl-sources h2 { font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; color: var(--research); }
 .claims .cl-sources ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; }
 .claims .cl-sources li { padding-block: 14px; border-top: 1px solid var(--border-soft); }
 .claims .cl-sources li:first-child { border-top: 0; padding-top: 4px; }
-.claims .cl-src__role { font-size: 16px; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
-.claims .cl-src__cite { margin-top: 4px; font-size: 14px; line-height: 1.55; color: var(--ink-muted); overflow-wrap: anywhere; }
+.claims .cl-src__role { font-size: 1rem; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+.claims .cl-src__cite { margin-top: 4px; font-size: 0.875rem; line-height: 1.55; color: var(--ink-muted); overflow-wrap: anywhere; }
 .claims .cl-src__cite a { padding-block: .9em; color: var(--research); }
 .claims .cl-src__cite a:hover { text-decoration-thickness: 2px; }
 
 /* The method on a claim page: one closed question (hubs.css .qa). */
 .claims .cl-method-q { margin-top: clamp(40px, 5vw, 64px); }
 .claims .cl-method-q strong { color: var(--ink); font-weight: 600; }
-.claims .cl-note { margin-top: 24px; max-width: 58ch; font-size: 14px; line-height: 1.55; color: var(--ink-muted); }
+.claims .cl-note { margin-top: 24px; max-width: 58ch; font-size: 0.875rem; line-height: 1.55; color: var(--ink-muted); }
 
 /* ---------- Hub: title block index ---------- */
 .claims .cl-glance { padding: clamp(24px, 3vw, 36px); border-radius: var(--radius-lg); background: var(--sage-mist); }
@@ -105,7 +105,7 @@
 .claims .cl-glance__list a:hover { color: var(--forest); }
 .claims .cl-glance__list a:hover .cl-glance__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
 .claims .cl-glance__n { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
-.claims .cl-glance__more { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--sage-mist-2); font-size: 15px; }
+.claims .cl-glance__more { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--sage-mist-2); font-size: 0.9375rem; }
 .claims .cl-glance__more a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -6px; }
 
 /* ---------- Hub: the claims, grouped by evidence strength ---------- */
@@ -114,7 +114,7 @@
 .claims .cl-group + .cl-group { margin-top: clamp(56px, 7vw, 96px); }
 .claims .cl-group__head { padding-top: 18px; margin-bottom: 26px; border-top: 2px solid var(--ink); }
 .claims .cl-group__head h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1.1; letter-spacing: -0.02em; }
-.claims .cl-group__meta { margin-top: 6px; font-size: 15px; color: var(--ink-muted); }
+.claims .cl-group__meta { margin-top: 6px; font-size: 0.9375rem; color: var(--ink-muted); }
 
 /* ---------- Hub: the method, open, with a key to both scales ---------- */
 .claims .cl-method-sec { scroll-margin-top: var(--header-h, 72px); }
@@ -123,27 +123,27 @@
 .claims .cl-method strong { color: var(--ink); font-weight: 600; }
 .claims .cl-method > .cl-note { margin-top: 24px; }
 .claims .cl-key { display: grid; gap: 24px; margin: 28px 0; padding: clamp(18px, 3vw, 28px); border-radius: var(--radius-lg); background: var(--surface); }
-.claims .cl-key__name { font-size: 14px; font-weight: 600; color: var(--ink); }
+.claims .cl-key__name { font-size: 0.875rem; font-weight: 600; color: var(--ink); }
 .claims .cl-key__steps { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr)); gap: 3px; }
 .claims .cl-key__axis--5 .cl-key__steps { --steps: 5; }
 .claims .cl-key__axis--5 li:first-child { margin-right: 7px; }
 .claims .cl-key__steps li { display: grid; align-content: start; gap: 8px; }
 .claims .cl-key__seg { height: 8px; border-radius: var(--radius-sm); background: var(--sage-mist-2); box-shadow: inset 0 0 0 1px var(--sage-deep); }
-.claims .cl-key__label { padding-right: 8px; font-size: 14px; line-height: 1.35; color: var(--ink-soft); }
-.claims .cl-key figcaption { font-size: 14px; line-height: 1.55; color: var(--ink-soft); max-width: 62ch; }
+.claims .cl-key__label { padding-right: 8px; font-size: 0.875rem; line-height: 1.35; color: var(--ink-soft); }
+.claims .cl-key figcaption { font-size: 0.875rem; line-height: 1.55; color: var(--ink-soft); max-width: 62ch; }
 @media (max-width: 600px) {
   .claims .cl-key__steps { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .claims .cl-key__steps li { grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 12px; }
   .claims .cl-key__axis--5 li:first-child { margin: 0 0 6px; }
-  .claims .cl-key__label { padding-right: 0; font-size: 14px; }
+  .claims .cl-key__label { padding-right: 0; font-size: 0.875rem; }
 }
 
 /* On phones each scale is its name, its grade, its two ends and the line that says how to read it. */
 @media (max-width: 640px) {
   .claims .cl-scale__head { display: block; }
-  .claims .cl-scale__axis { display: block; font-size: 15px; }
+  .claims .cl-scale__axis { display: block; font-size: 0.9375rem; }
   .claims .cl-scale__val { font-size: 1.0625rem; }
-  .claims .cl-scale__ends { font-size: 14px; }
+  .claims .cl-scale__ends { font-size: 0.875rem; }
 }
 
 /* "Keep going" starts on the same edge as the text above it. */

@@ -400,4 +400,17 @@
   }
   if (document.readyState === "complete") later();
   else window.addEventListener("load", later);
+
+  // Nothing is folded on paper: open what's closed for the printer, then close it again.
+  var unfolded = [];
+  window.addEventListener("beforeprint", function () {
+    unfolded = Array.prototype.filter.call(document.querySelectorAll("main details:not([open])"), function (fold) {
+      return !fold.closest(".hb-toc");
+    });
+    unfolded.forEach(function (fold) { fold.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    unfolded.forEach(function (fold) { fold.open = false; });
+    unfolded = [];
+  });
 })();

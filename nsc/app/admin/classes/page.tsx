@@ -36,7 +36,7 @@ export default async function ClassAdminPage({ searchParams }: {
           <Link href="/admin/classes/gift-codes" className="text-teal underline">Gift codes</Link>
         </nav>
       </header>
-      {(error || params.error) && <p role="alert" className="rounded-xl bg-rung-glow p-4 text-sm text-danger">{params.error || `Class tables unavailable: ${error?.message}`}</p>}
+      {(error || params.error) && <p role="alert" className="rounded-xl bg-tint p-4 text-sm text-danger">{params.error || `Class tables unavailable: ${error?.message}`}</p>}
 
       <Card>
         <h2 className="text-lg text-ink-deep">Add a lesson</h2>

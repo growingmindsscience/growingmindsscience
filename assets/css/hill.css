@@ -112,7 +112,7 @@ html[data-theme="dark"] :is(.cl-stage,.pl-row):target::before{border-image-sourc
   :root body :is(.hb-next__title,.lp-explore__title){font:400 1.75rem/1.14 var(--font-display);letter-spacing:-.02em}
   :root body .hb-next__name{font-size:1.3125rem;line-height:1.2}
   :root body .hb-next__line{font-size:1rem;line-height:1.5}
-  :root body .hb-next__meta{margin-top:1px;font-size:15px}
+  :root body .hb-next__meta{margin-top:1px;font-size:0.9375rem}
 }
 
 /* ---------- What you picked ----------
@@ -146,9 +146,20 @@ html[data-theme="dark"] :is(.cl-stage,.pl-row):target::before{border-image-sourc
    With the menu open it holds still again, so the menu covers the page as usual. */
 @media (max-height:480px) and (orientation:landscape){.site-header:not(:has(.nav.is-open)){position:relative}}
 
+/* ---------- Large text: nothing runs off the edge ---------- */
+/* A word longer than its line breaks. 17em is 272px at the usual size, so only a phone whose browser is set to
+   very large text gets the second part: words break with a hyphen and buttons may take two lines. */
+:root body{overflow-wrap:break-word}
+@media(max-width:17em){
+  :root body{hyphens:auto;hyphenate-limit-chars:13 5 5}   /* long words only */
+  :root body .nb{white-space:normal}
+  :root body :is(.btn,.hb-btn){white-space:normal;text-align:center;padding-block:.6em}
+  :root body .ex-start__list li{grid-template-columns:minmax(0,1fr)}
+}
+
 /* ---------- Small print on phones: never under 14px ---------- */
 @media(max-width:640px){
-  :root body :is(.gms-profile__privacy,.moment__after,.words .how,.ar-card__chip){font-size:14px}
+  :root body :is(.gms-profile__privacy,.moment__after,.words .how,.ar-card__chip){font-size:0.875rem}
 }
 
 /* ---------- Sources on phones ----------
@@ -157,7 +168,7 @@ html[data-theme="dark"] :is(.cl-stage,.pl-row):target::before{border-image-sourc
 @media screen and (max-width:640px){
   :root body .sources-panel li{padding-block:14px}   /* room for a thumb between two links */
   .src-short > :nth-child(n+4):not(.src-keep){display:none!important}
-  .src-more{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--research);font:inherit;font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;cursor:pointer}
+  .src-more{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--research);font:inherit;font-size:0.9375rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;cursor:pointer}
   .src-more:focus-visible{outline:2.5px solid var(--forest);outline-offset:3px}
   [class] > li[tabindex="-1"]:focus{outline:none}
 }
@@ -359,3 +370,17 @@ html[data-theme="dark"] .horizon--bare{--wide:url(/assets/flo/world/hills-dark.w
 html.far .site-footer::before,html.far :is(.hub-close,.cl-free-section)::before{display:none!important}
 html.far .night{background-image:none}
 @media print{.site-footer,.hub-close,.cl-free-section,.dawn,.horizon,.cat-spot,.night,.wash::before,.patch::before,.stands::before,.path::before,.path__line,.site-header::after,.site-footer::before,.hub-close::before,.cl-free-section::before{display:none!important}}
+/* On paper: no menus and no "read next", a heading stays with what it heads, and buttons are drawn in ink. */
+@media print{
+  .skip-link,main :is(.hb-toc,.art-next,.cl-next,.src-more,.age-prompt,.lens__nav,.lens__tabs){display:none!important}
+  main{padding-bottom:0!important}
+  body:not(.gpage) main section{padding-block:12pt!important}
+  body:not(.gpage) main :has(> h2:first-child){display:block}   /* a grid would let the heading part from its text */
+  main .pg-form{display:none!important}
+  main :is(h1,h2,h3,h4,summary,:has(> h2:last-child),:has(> h2 + p:last-child)){break-after:avoid}
+  main :is(figure,blockquote,tr,li,.btn,.hb-btn,.pl-row,:has(> a[href^="tel:"])){break-inside:avoid}
+  main :is(.cl-scale,.hub-claim__scale){-webkit-print-color-adjust:exact;print-color-adjust:exact}   /* the marked step has to show */
+  :root body.fg :is(.decoder-btn,.pattern-btn,.scenario-btn,.stage-btn){border-radius:0}
+  main p{orphans:3;widows:3}
+  :root body main :is(.btn,.hb-btn,.primary){background:none!important;border:1px solid var(--ink)!important;box-shadow:none!important;color:var(--ink)!important}
+}

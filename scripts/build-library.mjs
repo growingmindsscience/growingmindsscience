@@ -32,10 +32,10 @@ const MODE = args.includes("--publish") ? "publish" : args.includes("--preview")
 const CARD = new Map(KNOWLEDGE.map((c) => [c.id, c]));
 const KID_SET = new Set(KNOWLEDGE.map((c) => c.id));
 const CLASS_META = {
-  "birth-to-12-months": { href: "/classes/birth-to-12-months", title: "Birth to 12 Months", tag: "Available now" },
-  toddlerhood: { href: "/classes/toddlerhood", title: "Toddler Years", tag: "Available now" },
-  preschool: { href: "/classes/preschool", title: "Preschool Years", tag: "Available now" },
-  "family-systems": { href: "/classes/family-systems", title: "Family Systems & Stress", tag: "Available now" },
+  "birth-to-12-months": { href: "/classes/birth-to-12-months", title: "Birth to 12 months", tag: "Available now" },
+  toddlerhood: { href: "/classes/toddlerhood", title: "Toddler years", tag: "Available now" },
+  preschool: { href: "/classes/preschool", title: "Preschool years", tag: "Available now" },
+  "family-systems": { href: "/classes/family-systems", title: "The whole family", tag: "Available now" },
 };
 const ARTICLE_TITLE = {
   "serve-and-return": "What “serve and return” means",
@@ -139,10 +139,10 @@ ${extraHead}
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=368252dfdf" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=aa8ecb1cd7" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=316c3e42ea" />
-  <link rel="stylesheet" href="/assets/css/article.css?v=9a69f1895b" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=ee442e5861" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=07d630c95b" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=9b24569760" />
+  <link rel="stylesheet" href="/assets/css/article.css?v=cd9a70c408" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
 </head>
 <body class="fg fg--page hub art">
@@ -154,7 +154,7 @@ ${body}
 
   ${footer}
 
-  <script src="/assets/js/chrome.js?v=a0a87bd85f"></script>
+  <script src="/assets/js/chrome.js?v=887bfee7a9"></script>
   <script src="/assets/js/main.js?v=eb1605be76" defer></script>
   <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
