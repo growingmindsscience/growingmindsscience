@@ -161,6 +161,13 @@
   .rn-help, .rn-guide__header button, .rn-guide__nav, .rn-copy, .rn-actions, .rn-back, .rn-save-status, .rn-next { display: none !important; }
   .rn-body .rn-seq li[hidden] { display: grid !important; }
   .rn-guide.is-guided .rn-seq { min-height: 0; }
+  .fg .rn-main { padding-block: 12pt 0; }
+  .rn-step { display: block; }
+  .rn-choices { margin-top: 12pt; }
+  .fg .rn-choice { padding: 9pt 0; }
+  .fg .rn-choice .rn-choice__arrow { display: none; }
+  .fg .rn-safety { margin-top: 12pt; padding-block: 10pt 0; }
+  .rn-body details.rn-why:not([open]), .rn-body .rn-why details:not([open]) { display: none; }
 }
 
 /* Retain the existing safety information under every answer, its numbers tappable. */

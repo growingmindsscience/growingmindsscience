@@ -323,12 +323,12 @@
   body.printing-rp > :not(#rp-deck) { display: none !important; }
   body.printing-rp #rp-deck { display: block; color: #000; font: 10pt/1.4 Georgia, serif; }
   #rp-deck .deck-head { font: 700 13pt/1.2 "Helvetica Neue", sans-serif; margin: 0 0 .5rem; }
-  #rp-deck .deck-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .35in; }
-  #rp-deck .deck-card { border: 1px dashed #999; border-radius: 8px; padding: .3in; break-inside: avoid; }
-  #rp-deck .deck-card .t { font: 700 9pt/1.2 "Helvetica Neue", sans-serif;  margin: 0 0 .15in; }
+  #rp-deck .deck-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .16in .35in; padding-right: 2px; }   /* the last cut line stays on the paper */
+  #rp-deck .deck-card { border: 1px dashed #999; border-radius: 8px; padding: .2in .3in; break-inside: avoid; }
+  #rp-deck .deck-card .t { font: 700 9pt/1.2 "Helvetica Neue", sans-serif; margin: 0 0 .1in; }
   #rp-deck .deck-card .p { font-style: italic; font-size: 11pt; margin: 0 0 .12in; }
   #rp-deck .deck-card .f { font-size: 8.5pt; color: #444; margin: 0; }
-  #rp-deck .deck-foot { margin-top: .3in; font-size: 8pt; color: #444; }
+  #rp-deck .deck-foot { margin-top: .15in; font-size: 8pt; color: #444; }
 
   body.printing-nv > :not(#nv-sheet) { display: none !important; }
   body.printing-nv #nv-sheet { display: block; color: #000; font: 12pt/1.5 Georgia, serif; padding: 1rem; }

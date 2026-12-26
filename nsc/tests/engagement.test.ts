@@ -135,6 +135,20 @@ describe("email copy (N13: Point and Seek is never named as a rung)", () => {
     }
   });
 
+  it("says who is writing, what Tallykin is not, and how to stop", () => {
+    const kid = { nickname: "Mia" };
+    for (const m of [
+      weeklyEmail([{ ...kid, rung: null }], links),
+      checkinEmail(kid, { completedAt: "2026-08-01T10:00:00Z", rung: "one-knower" }, links),
+    ]) {
+      expect(m.html).toContain("This is an enrichment tool, not a medical or developmental screening.");
+      expect(m.html).toContain(">From Little Onward</a>");
+      expect(m.html).toContain(`href="${links.unsubUrl}"`);
+      // "check-in" never splits at the end of a line on a phone.
+      expect(m.html.replace(/<span style="white-space:nowrap">[^<]*<\/span>/g, "")).not.toContain("check-in");
+    }
+  });
+
   it("joins names naturally", () => {
     expect(joinNames(["Mia"])).toBe("Mia");
     expect(joinNames(["Mia", "Leo"])).toBe("Mia and Leo");

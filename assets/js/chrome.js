@@ -402,10 +402,11 @@
   else window.addEventListener("load", later);
 
   // Nothing is folded on paper: open what's closed for the printer, then close it again.
+  // The activity list stays a list, because each activity has its own card to print.
   var unfolded = [];
   window.addEventListener("beforeprint", function () {
     unfolded = Array.prototype.filter.call(document.querySelectorAll("main details:not([open])"), function (fold) {
-      return !fold.closest(".hb-toc");
+      return !fold.closest(".hb-toc, .al-row");
     });
     unfolded.forEach(function (fold) { fold.open = true; });
   });

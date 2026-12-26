@@ -52,8 +52,6 @@
 
   /* Form errors. */
   --color-danger: #a6371f;
-  /* Legacy name for the error text color. */
-  --color-coral-deep: #a6371f;
 
   /* Tallykin only: the Counting Ladder's current-rung field (child-facing
      game UI), in sage mist. Class pages do not use it. */
@@ -153,7 +151,6 @@ html[data-theme="dark"] body:not(:has(.light-only)) {
   --color-line-soft: #31493f;
   --color-field-line: #7d9c90;
   --color-danger: #f0907e;
-  --color-coral-deep: #f0907e;
   --color-rung-glow: #36584e;
   background: var(--color-ground);
 }

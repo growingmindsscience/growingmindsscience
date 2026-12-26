@@ -81,7 +81,7 @@
    The 404 and thank-you lists are <ul class="rows pg-rows"> of whole-row links (.row--link). */
 .pg-row { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
 @media (min-width: 761px) { .pg-programs .pg-row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }   /* both lists start their text at one edge */
-.pg-row .row__name a { min-width: 44px; }
+.pg-row .row__name a { min-width: 44px; padding-block: 10px; }
 .fg .pg-rows { margin: 0; }
 @media (max-width: 760px) { .pg-row { grid-template-columns: minmax(0, 1fr); } }
 

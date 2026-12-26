@@ -1,5 +1,6 @@
 import { shortDate } from "@/lib/checkin";
 import { curly } from "@/lib/curly";
+import { emailShell, MAIL_FROM_WHOM, mailButton, mailParagraph } from "@/lib/email-shell";
 
 /**
  * Engagement-email building blocks (the daily cron in
@@ -92,26 +93,11 @@ export function renderEmail(opts: {
   unsubUrl: string;
 }): RenderedEmail {
   const [subject, heading, ctaLabel, ...paragraphs] = [opts.subject, opts.heading, opts.ctaLabel, ...opts.paragraphs].map(curly);
-  const ps = paragraphs
-    .map(
-      (p) =>
-        `<p style="margin:0 0 14px;color:#123F3B;font-size:16px;line-height:1.55">${escapeHtml(p)}</p>`,
-    )
-    .join("");
-  const html = `<!doctype html><html><body style="margin:0;padding:0;background:#EFF6F5;font-family:Georgia,'Times New Roman',serif">
-  <div style="max-width:520px;margin:0 auto;padding:32px 20px">
-    <p style="margin:0 0 20px;color:#154E48;font-size:15px;font-family:Helvetica,Arial,sans-serif">Tallykin</p>
-    <div style="background:#FFFFFF;border:1px solid #CBDCD9;border-radius:16px;padding:28px 24px">
-      <h1 style="margin:0 0 16px;color:#123F3B;font-size:22px;line-height:1.3">${escapeHtml(heading)}</h1>
-      ${ps}
-      <a href="${escapeHtml(opts.ctaUrl)}" style="display:inline-block;margin-top:6px;background:#154E48;color:#FFFFFF;text-decoration:none;font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:bold;padding:12px 24px;border-radius:999px">${escapeHtml(ctaLabel)}</a>
-    </div>
-    <p style="margin:20px 0 0;color:#4F665F;font-size:14px;line-height:1.5;font-family:Helvetica,Arial,sans-serif">
-      This is an enrichment tool, not a medical or developmental screening.
-      <a href="${escapeHtml(opts.unsubUrl)}" style="color:#154E48">Stop these emails</a>
-    </p>
-  </div>
-</body></html>`;
+  const html = emailShell({
+    heading: escapeHtml(heading),
+    body: paragraphs.map((p) => mailParagraph(escapeHtml(p))).join("") + mailButton(escapeHtml(opts.ctaUrl), escapeHtml(ctaLabel)),
+    foot: `This is an enrichment tool, not a medical or developmental screening. ${MAIL_FROM_WHOM} <a href="${escapeHtml(opts.unsubUrl)}" style="color:#154E48">Stop these emails</a>`,
+  });
   const text =
     `${heading}\n\n` +
     paragraphs.join("\n\n") +

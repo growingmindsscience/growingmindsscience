@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase/server";
+import { sitePath } from "@/lib/site";
 
 /**
  * Unsubscribe. The token is an unguessable per-account uuid from
@@ -14,12 +15,36 @@ import { createServiceClient } from "@/lib/supabase/server";
 
 const TOKEN_SHAPE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-function page(body: string, status: number): NextResponse {
+/**
+ * One small page of its own, dressed like the site. The logo and fonts are the
+ * site's files, so they need the public address; without them the page still
+ * reads, in Georgia and Arial.
+ */
+function page(title: string, body: string, status: number): NextResponse {
   return new NextResponse(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Tallykin emails</title></head>
-<body style="margin:0;background:#EFF6F5;font-family:Georgia,serif;color:#123F3B;line-height:1.6">
-<main style="max-width:480px;margin:15vh auto 0;padding:0 20px;text-align:center">${body}</main>
-</body></html>`,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${title} | Tallykin</title>
+<link rel="icon" href="/assets/flo/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Lora;src:url(/assets/flo/Lora_400Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:DM;src:url(/assets/flo/DMSans_400Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:DM;src:url(/assets/flo/DMSans_700Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+body{margin:0;background:#fff;color:#405951;font:1.0625rem/1.6 DM,Arial,sans-serif}
+main{max-width:30rem;margin:0 auto;padding:1.5rem 1.5rem 4rem}
+.logo{display:inline-block;padding:.5rem 0;color:#123f3b}
+.logo img{display:block;width:220px;height:auto}
+h1{margin:clamp(2.5rem,12vh,6rem) 0 .75rem;color:#123f3b;font:400 2.25rem/1.15 Lora,Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+form,.on{margin-top:1.75rem}
+button{min-height:48px;padding:.75rem 1.75rem;border:0;border-radius:999px;background:#154e48;color:#fff;font:700 1rem/1.4 DM,Arial,sans-serif;cursor:pointer}
+button:hover{background:#316e59}
+a{color:#123f3b;text-underline-offset:.2em}
+.on a{display:inline-block;padding:.5rem 0}
+:focus-visible{outline:3px solid #154e48;outline-offset:3px}
+</style></head>
+<body><main><a class="logo" href="${sitePath("/")}"><img src="/assets/flo/signature-color.svg" alt="From Little Onward" width="294" height="46"></a>
+<h1>${title}</h1>
+${body}
+</main></body></html>`,
     {
       status,
       headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
@@ -27,10 +52,13 @@ function page(body: string, status: number): NextResponse {
   );
 }
 
+const BACK = `<p class="on"><a href="/nsc/app">Go to Tallykin</a></p>`;
+
 /** A fresh Response per request (a body can only be read once). */
 const badLink = () =>
   page(
-    "<h1>That link didn&rsquo;t work.</h1><p>The unsubscribe link may be incomplete. Try copying the whole link from the email.</p>",
+    "This link didn’t work",
+    `<p>It may be incomplete. Try copying the whole link from the email.</p>`,
     400,
   );
 
@@ -43,11 +71,10 @@ export async function GET(req: Request) {
   if (!TOKEN_SHAPE.test(token)) return badLink();
   // No action attribute: the form posts back to this exact URL, token included.
   return page(
-    `<h1>Stop Tallykin emails?</h1>
-<p>You&rsquo;ll stop getting the Monday plan note and the check-in reminders. Your plan keeps refreshing in the app either way.</p>
-<form method="post" style="margin-top:24px">
-  <button type="submit" style="min-height:48px;padding:12px 28px;border:0;border-radius:999px;background:#154E48;color:#fff;font:600 16px Helvetica,Arial,sans-serif;cursor:pointer">Stop the emails</button>
-</form>`,
+    "Stop Tallykin emails?",
+    `<p>You’ll stop getting the Monday plan note and the check-in reminders. Your plan keeps refreshing in the app either way.</p>
+<form method="post"><button type="submit">Stop the emails</button></form>
+${BACK}`,
     200,
   );
 }
@@ -69,13 +96,16 @@ export async function POST(req: Request) {
 
   if (error) {
     return page(
-      "<h1>That didn&rsquo;t go through.</h1><p>Something went wrong on our side. Please try the link again in a moment.</p>",
+      "That didn’t go through",
+      `<p>Something went wrong on our side. Please try the link again in a moment.</p>`,
       500,
     );
   }
   if (!data || data.length === 0) return badLink();
   return page(
-    "<h1>Done.</h1><p>No more emails from Tallykin. The weekly plan keeps refreshing in the app either way.</p>",
+    "No more Tallykin emails",
+    `<p>The Monday plan note and the check-in reminders are off. Your plan keeps refreshing in the app either way.</p>
+${BACK}`,
     200,
   );
 }

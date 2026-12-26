@@ -27,6 +27,9 @@
 .pl-list { display: grid; }
 .pl-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "body price" "act act"; gap: 16px 24px; padding-block: 24px; border-top: 1px solid var(--border-soft); align-items: start; }
 .pl-row:first-child { border-top: 0; padding-top: 0; }
+/* The price list opens with the ink rule the site's other lists open with, clear of the notes above it. */
+.hub-split--stack .pl-list { margin-top: 12px; border-top: 2px solid var(--ink); }
+.hub-split--stack .pl-row:first-child { padding-top: 24px; }
 .pl-row__body { grid-area: body; min-width: 0; }
 .pl-row__body .row__desc { margin-top: 6px; }
 .pl-facts { display: grid; gap: 4px; margin-top: 10px; font-size: 0.875rem; line-height: 1.45; color: var(--ink-muted); }

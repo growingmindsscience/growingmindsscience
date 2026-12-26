@@ -67,9 +67,6 @@
   .ah-fig__n { font-size: 1.1875rem; }
 }
 @media (max-width: 639px) {
-  .chips { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(-1 * var(--hb-gutter, 16px)); padding-inline: var(--hb-gutter, 16px); scroll-padding-inline: var(--hb-gutter, 16px); scrollbar-width: none; width: calc(100% + 2 * var(--hb-gutter, 16px)); }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip { flex: none; scroll-snap-align: start; }
   .feature__go { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .chip, .ask__q svg { transition: none; } .ask__q:hover svg { transform: none; } }

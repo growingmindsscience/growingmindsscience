@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=368252dfdf" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=07d630c95b" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=49f829303c" />
 
   <style>
     /* ── Tokens: the page's own names, the field guide's values (tokens-field-guide.css) ── */
@@ -399,7 +399,7 @@
       display: flex; align-items: flex-end; gap: .75rem;
       background: var(--surface); border: 1px solid var(--line);
       border-radius: var(--radius-lg); padding: .5rem .5rem .5rem .875rem;
-      transition: border-color .2s, box-shadow .2s;
+      transition: border-color .2s, box-shadow .2s; cursor: text;
     }
     /* The textarea keeps a transparent outline (it shows in forced-colors
        mode); the visible ring is the frame turning a 2px teal edge, 7:1
@@ -576,7 +576,7 @@
   </style>
   <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=5f91e4829d" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=84cf3fd047" />
 </head>
 <body class="fg fg--page gm-ai">
 
@@ -835,7 +835,7 @@
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=887bfee7a9"></script>
+  <script src="/assets/js/chrome.js?v=dadfb5a63b"></script>
 
   <script>
   (function () {
@@ -1509,6 +1509,8 @@
 
     /* ── Input behavior ──────────────────────────────── */
     inputEl.addEventListener('input', autoResize);
+    // The whole frame is the question box: a tap beside the thin text line starts typing too.
+    inputEl.parentElement.addEventListener('click', (e) => { if (e.target === e.currentTarget) inputEl.focus(); });
 
     inputEl.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {

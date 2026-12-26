@@ -1,5 +1,6 @@
 import type Stripe from "stripe";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { emailShell, mailButton, mailParagraph } from "@/lib/email-shell";
 import { applyGrants } from "@/lib/entitlement-writes";
 import { classOfferForProduct } from "@/lib/classes";
 import {
@@ -120,19 +121,15 @@ export function planCheckout(session: CheckoutSessionLike): CheckoutPlan {
 export function giftEmail(code: string, site: string): { subject: string; html: string; text: string } {
   const cardUrl = `${site}/nsc/gift/card?code=${encodeURIComponent(code)}`;
   const redeemUrl = `${site}/nsc/redeem`;
-  const html = `<!doctype html><html><body style="margin:0;background:#EFF6F5;font-family:Georgia,serif">
-  <div style="max-width:520px;margin:0 auto;padding:32px 20px">
-    <p style="margin:0 0 20px;color:#154E48;font-size:15px;font-family:Helvetica,Arial,sans-serif">Tallykin</p>
-    <div style="background:#fff;border:1px solid #CBDCD9;border-radius:16px;padding:28px 24px">
-      <h1 style="margin:0 0 16px;color:#123F3B;font-size:22px">Your gift is ready</h1>
-      <p style="margin:0 0 14px;color:#123F3B;font-size:16px;line-height:1.55">Here&rsquo;s the code to give:</p>
-      <p style="margin:0 0 18px;font-family:Helvetica,Arial,sans-serif;font-size:26px;font-weight:bold;letter-spacing:3px;color:#154E48">${code}</p>
-      <p style="margin:0 0 20px;color:#123F3B;font-size:16px;line-height:1.55">The family redeems it whenever they&rsquo;re ready, and it&rsquo;s theirs for good. No subscription, nothing to cancel.</p>
-      <a href="${cardUrl}" style="display:inline-block;background:#154E48;color:#fff;text-decoration:none;font-family:Helvetica,Arial,sans-serif;font-weight:bold;padding:12px 24px;border-radius:999px">Print a gift card</a>
-      <p style="margin:16px 0 0;color:#4F665F;font-size:14px;font-family:Helvetica,Arial,sans-serif">Or send them straight to <a href="${redeemUrl}" style="color:#154E48">${redeemUrl}</a></p>
-    </div>
-  </div>
-</body></html>`;
+  const html = emailShell({
+    heading: "Your gift is ready",
+    body:
+      mailParagraph("Here’s the code to give:") +
+      `<p style="margin:0 0 18px;color:#154E48;font-size:26px;font-weight:bold;letter-spacing:3px">${code}</p>` +
+      mailParagraph("The family redeems it whenever they’re ready, and it’s theirs for good. No subscription, nothing to cancel.") +
+      mailButton(cardUrl, "Print a gift card") +
+      `<p style="margin:16px 0 0;color:#4F665F;font-size:15px;line-height:1.5">Or send them straight to <a href="${redeemUrl}" style="color:#154E48;word-break:break-word">${redeemUrl.replace(/^https?:\/\/(www\.)?/, "")}</a></p>`,
+  });
   const text = `Your Tallykin gift is ready.\n\nCode to give: ${code}\n\nThe family redeems it at ${redeemUrl} whenever they’re ready. It’s theirs for good, no subscription.\n\nPrintable card: ${cardUrl}\n`;
   return { subject: "Your Tallykin gift code", html, text };
 }

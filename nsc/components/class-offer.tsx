@@ -23,8 +23,8 @@ export function ClassOffer({ courseSlug, lessons, salesOpen, error, checkout }: 
   return (
     <Card>
       <h2 className="text-2xl text-ink-deep">Get lifetime access</h2>
-      {error === "not-open" && <p role="alert" className="mt-2 text-sm text-coral-deep">Enrollment is not open for this account yet.</p>}
-      {error === "checkout-unavailable" && <p role="alert" className="mt-2 text-sm text-coral-deep">Checkout is unavailable right now. Please try again later.</p>}
+      {error === "not-open" && <p role="alert" className="mt-4 rounded-card bg-tint px-5 py-4 text-danger">Enrollment is not open for this account yet.</p>}
+      {error === "checkout-unavailable" && <p role="alert" className="mt-4 rounded-card bg-tint px-5 py-4 text-danger">Checkout is unavailable right now. Please try again later.</p>}
       <p className="mt-2 text-ink-soft">
         <span className="font-display text-2xl text-ink-deep">{course.priceDisplay}</span> one payment, nothing renews
       </p>

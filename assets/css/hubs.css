@@ -367,8 +367,8 @@
 @container (max-width: 540px) {
   .model__plate { grid-template-columns: minmax(0, 1fr); }
   .model__photo img { aspect-ratio: 4 / 3; object-position: 50% 40%; }
-  .hub-split .model__plate.patch { margin-top: 20px; }
 }
+@media (max-width: 860px) { .hub-split .model__plate.patch { margin-top: 20px; } }   /* stacked: the paper keeps clear of the button above it */
 
 /* ---------- Contact: who reads it, the form, and the places the answer may already be ----------
    Wide: who and the routes on the left, the form on the right. Phone: who, the form, then the

@@ -30,7 +30,7 @@ export function BirthMonthField({
             className={SELECT}
           >
             <option value="" disabled>
-              Choose a month
+              Pick a month
             </option>
             {MONTH_NAMES.map((name, i) => (
               <option key={name} value={String(i + 1)}>
@@ -49,7 +49,7 @@ export function BirthMonthField({
             className={SELECT}
           >
             <option value="" disabled>
-              Choose a year
+              Pick a year
             </option>
             {birthYearOptions(todayISO).map((y) => (
               <option key={y} value={String(y)}>
