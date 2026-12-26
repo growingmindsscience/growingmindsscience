@@ -324,6 +324,18 @@ try {
   await page.goto(`${BASE}/tools/activity-library.html#age=24-36`, { waitUntil: 'networkidle' });
   await page.locator('.al-chip[aria-pressed="true"]', { hasText: '2–3 yr' }).waitFor({ timeout: 5000 }).catch(() => {});
   ok(await page.locator('.al-chip[aria-pressed="true"]', { hasText: '2–3 yr' }).count() === 1, 'activities: a link opened over the page brings its own filters');
+  // The page's own links take the place after the #: the filters go back there, and an open activity stays open.
+  const how = page.locator('#al-grid .al-row details').first();
+  await how.locator('summary').click();
+  await page.locator('a[href="#al-browse"]').click();
+  await page.waitForTimeout(200);
+  ok(/#age=24-36$/.test(page.url()), 'activities: Browse activities keeps the chosen age in the address');
+  await page.goBack();
+  await page.waitForTimeout(200);
+  ok(/#age=24-36$/.test(page.url()) && await how.evaluate(d => d.open), 'activities: Back keeps the open activity');
+  await page.goBack();
+  await page.waitForTimeout(200);
+  ok(/#age=12-18$/.test(page.url()) && await page.locator('.al-chip[aria-pressed="true"]', { hasText: '12–18 mo' }).count() === 1, 'activities: Back to another choice shows it');
 
   // --- Reading prompt cards: filters compose ---
   await page.goto(`${BASE}/tools/reading-prompt-cards.html`, { waitUntil: 'networkidle' });

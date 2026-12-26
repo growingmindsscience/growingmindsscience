@@ -156,7 +156,7 @@
 /* A phone with the text set very large: the bar takes two lines, and a long word breaks at a syllable. */
 @media (max-width: 18rem) {
   .fg .rn-bar { flex-wrap: wrap; }
-  .fg.rn-body :is(h1, h2, h3) { hyphens: auto; overflow-wrap: anywhere; }
+  .fg.rn-body :is(h1, h2, h3) { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rn-choice__arrow, .rn-why summary .rn-icon, .fg .rn-choice, .fg.rn-body .btn { transition: none; }

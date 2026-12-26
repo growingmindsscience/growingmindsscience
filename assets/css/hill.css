@@ -150,9 +150,9 @@ html[data-theme="dark"] :is(.cl-stage,.pl-row):target::before{border-image-sourc
 /* A word longer than its line breaks. 17em is 272px at the usual size, so only a phone whose browser is set to
    very large text gets the second part: words break with a hyphen and buttons may take two lines. */
 :root body{overflow-wrap:break-word}
-@media(max-width:18rem){:root body :is(h1,h2,h3){hyphens:auto}}   /* a phone with the text set very large: a long word breaks at a syllable */
+@media(max-width:18rem){:root body :is(h1,h2,h3){-webkit-hyphens:auto;hyphens:auto}}   /* a phone with the text set very large: a long word breaks at a syllable */
 @media(max-width:17em){
-  :root body{hyphens:auto;hyphenate-limit-chars:13 5 5}   /* long words only */
+  :root body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:13 5 5;-webkit-hyphenate-limit-before:5;-webkit-hyphenate-limit-after:5}   /* long words only; Safari knows only the last two */
   :root body .nb{white-space:normal}
   :root body :is(.btn,.hb-btn){white-space:normal;text-align:center;padding-block:.6em}
   :root body .ex-start__list li{grid-template-columns:minmax(0,1fr)}

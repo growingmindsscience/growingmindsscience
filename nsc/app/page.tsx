@@ -31,7 +31,7 @@ const STEPS = [
 const FAQ = [
   {
     q: "What ages is this for?",
-    a: "Roughly 2 to 5, from first number words to counting any pile. Under about 30 months the check-in automatically switches to Point and Seek, a two-minute watching game with no asking at all.",
+    a: "Roughly 2 to 5, from first number words to counting any pile. Under about 30 months the check-in automatically switches to Point and Seek, a two-minute game where you read a question (“Which card has two?”) and tap the card your child points to. It picks the games to start with, but it doesn’t name a rung or compare with age.",
   },
   {
     q: "What if the game falls apart halfway?",
@@ -43,7 +43,7 @@ const FAQ = [
   },
   {
     q: "What do I get free?",
-    a: `The whole check-in (and every re-check-in), your child’s place on the ladder and in the typical range for their age, one matched game each week, and a daily number-talk prompt, all free. One payment of ${PRICE} unlocks every game, the whole week of prompts to read ahead, the for-their-age view on the progress page, and the printable pack. Yours for good, no subscription.`,
+    a: `The whole check-in (and every re-check-in), one matched game each week, and a daily number-talk prompt, all free. From about 2½, you also see your child’s place on the ladder, and until about 5, where that sits in the typical range for their age. One payment of ${PRICE} unlocks all three games each week, the whole week of prompts to read ahead, the for-their-age view on the progress page, and the printable pack. Yours for good, no subscription.`,
   },
 ];
 
@@ -140,8 +140,8 @@ export default async function Home() {
           helped depended on where the child stood: small numbers for most,
           bigger ones once a child was further along the climb. Generic
           counting apps send every family the same drills. Tallykin
-          routes every game and every prompt to the rung your child is on, and
-          re-routes as they climb.
+          matches every game to the rung your child is on, uses that rung to
+          pick the daily prompts, and changes both as they climb.
         </p>
         <Card className="bg-sea-glass/30">
           <p className="text-ink sm:text-sm">
@@ -208,12 +208,12 @@ export default async function Home() {
           <h3 className="text-lg text-ink-deep">Free</h3>
           <p className="mt-1 text-ink">
             The full Feed-the-Bear check-in, your child&rsquo;s place on the
-            ladder, one matched game, and a number-talk prompt.
+            ladder, one matched game each week, and a daily number-talk prompt.
           </p>
           <div className="my-5 h-px bg-line sm:mx-auto sm:w-24" />
           <h3 className="text-lg text-ink-deep">The full plan, {PRICE} once</h3>
           <p className="mt-1 text-ink">
-            Every game matched to the exact rung, the whole week of prompts
+            All three matched games each week, the whole week of prompts
             to read ahead, the for-their-age view on the progress page, and
             the printable pack. Yours for good.
           </p>

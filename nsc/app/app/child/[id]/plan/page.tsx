@@ -11,6 +11,8 @@ import { Ladder } from "@/components/ladder";
 import { GameCard } from "@/components/game-card";
 import { brand } from "@/lib/config/brand";
 import { RUNG_LABEL } from "@/lib/labels";
+import { ageInMonths } from "@/lib/age";
+import { hasNormsForAge } from "@/lib/norms";
 import { nextCheckin, shortDate } from "@/lib/checkin";
 import { getAudioManifest } from "@/lib/audio.server";
 import { gameAudioIds } from "@/lib/audio";
@@ -52,6 +54,11 @@ export default async function PlanPage({
   // Point and Seek is a soft signal: it routes the games but never names a
   // rung (amendment A5).
   const pointAndSeek = ctx.instrument === "point_and_seek";
+  // What the progress page can compare with age: a bear-game read inside the
+  // ages the published ranges cover. The offer below promises it only then.
+  const agePlace =
+    !pointAndSeek &&
+    hasNormsForAge(ageInMonths(String(ctx.child.birth_month).slice(0, 7), new Date(ctx.assessedAt ?? now)));
   const rung = RUNG_LABEL(ctx.placement, ctx.nearCP);
   const checkin = nextCheckin(ctx.assessedAt, now, ctx.confidence);
   const { games: gameClips } = await getAudioManifest();
@@ -161,10 +168,14 @@ export default async function PlanPage({
         <Card className="ink-band bg-ink-800 text-center text-on-dark">
           <h2 className="text-2xl text-on-dark">Unlock the full plan</h2>
           <p className="mx-auto mt-2 max-w-[32rem] text-sm text-balance text-on-dark-soft">
-            Every game each week, the whole week of prompts to read ahead,
-            {ctx.child.nickname}&rsquo;s place in the typical range for their
-            age on the progress page, and the printable pack. One payment,
-            yours for good.
+            All three games each week, the whole week of prompts to read ahead,{" "}
+            {agePlace && (
+              <>
+                {ctx.child.nickname}&rsquo;s place in the typical range for
+                their age on the progress page,{" "}
+              </>
+            )}
+            and the printable pack. One payment, yours for good.
           </p>
           <LinkButton href="/app/upgrade" variant="amber" className="mt-4">
             See the price

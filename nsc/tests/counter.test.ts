@@ -54,6 +54,17 @@ describe.each(rules)("what the visit counter is told by %s", (_, rule) => {
   });
 });
 
+it("a request from our pages names the site it came from, never the page's whole address", () => {
+  const { headers } = JSON.parse(readFileSync(join(__dirname, "../../vercel.json"), "utf8")) as {
+    headers: { source: string; headers: { key: string; value: string }[] }[];
+  };
+  const policies = headers.flatMap((rule) =>
+    rule.headers.filter((h) => h.key === "Referrer-Policy").map((h) => [rule.source, h.value]),
+  );
+  // strict-origin-when-cross-origin sends the whole address with the counter's own request, ?age= and all.
+  expect(policies).toEqual([["/((?!nsc).*)", "strict-origin"], ["/nsc(.*)", "strict-origin"]]);
+});
+
 it("the right-now page moves to an answer by its whole address, so the counter does not count a visit", () => {
   expect(site("rightnow.js")).toContain("'', location.pathname + location.search + '#' + id");
 });

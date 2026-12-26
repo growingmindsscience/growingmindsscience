@@ -87,7 +87,7 @@ export default async function AppHome({
 
       {redeemed && (
         <p role="status" className="rounded-xl bg-sea-glass/40 px-4 py-3 text-sm text-ink">
-          The gift is unlocked. Every game and the printable pack are yours for good.
+          The gift is unlocked. All three games each week, the whole week of prompts and the printable pack are yours for good.
         </p>
       )}
       {error && (

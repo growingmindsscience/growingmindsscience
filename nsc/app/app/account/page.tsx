@@ -121,7 +121,7 @@ export default async function AccountPage({
           </ul>
         ) : (
           <p className="mt-3 text-sm text-ink-muted">
-            You&rsquo;re on the free tier. The counting check-in, one matched game a week, and five
+            You&rsquo;re on the free tier. The counting <span className="whitespace-nowrap">check-in</span>, one matched game a week, and five
             questions a day in Ask the research are yours with no purchase.
           </p>
         )}
@@ -154,7 +154,7 @@ export default async function AccountPage({
         <p className="mt-2 text-sm text-ink">
           {summary.numberPath
             ? "Full access. Games, weekly plans, and the number-talk prompts are unlocked."
-            : "The check-in, one matched game a week, and a daily number-talk prompt are free. The full plan opens every game and the whole week of prompts."}
+            : "The check-in, one matched game a week, and a daily number-talk prompt are free. The full plan opens all three games each week and the whole week of prompts."}
         </p>
         <LinkButton href="/app" variant="peer" size="sm" className="mt-4 w-full sm:w-auto">
           Open Tallykin
