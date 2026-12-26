@@ -205,8 +205,8 @@ export default async function TodaysThreePage({
                 const unlocked = a.is_free || member;
                 return (
                   <Card key={a.id}>
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
+                    <div className="flex items-start justify-between gap-3 max-[18rem]:flex-wrap">
+                      <div className="min-w-0">
                         <h3 className="text-lg text-ink-deep">
                           <Link href={`/activities/${a.slug}`} className="hover:underline">
                             {curly(a.title)}

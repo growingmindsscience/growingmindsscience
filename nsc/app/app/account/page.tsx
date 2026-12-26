@@ -84,8 +84,8 @@ export default async function AccountPage({
 
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-6 py-10">
-      <header className="flex items-start justify-between gap-4">
-        <div>
+      <header className="flex items-start justify-between gap-4 max-[18rem]:flex-wrap">
+        <div className="min-w-0">
           <h1 className="text-3xl text-ink-deep sm:text-4xl">Your account</h1>
           <p className="mt-1 text-ink-soft">{brand.productName}</p>
           <p className="mt-1 text-sm text-ink-muted [overflow-wrap:anywhere]">{user.email}</p>

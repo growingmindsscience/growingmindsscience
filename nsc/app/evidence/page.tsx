@@ -62,7 +62,7 @@ function groupOf(c: Citation): number {
 function Cite({ text }: { text: string }) {
   return text.split(/(https:\/\/doi\.org\/\S*[^\s.,;)])/).map((part, i) =>
     part.startsWith("https://doi.org/") ? (
-      <a key={i} href={part} className="text-research underline" target="_blank" rel="noopener">
+      <a key={i} href={part} className="text-research underline [overflow-wrap:anywhere]" target="_blank" rel="noopener">
         {part.replace("https://", "")}
       </a>
     ) : part,
@@ -160,7 +160,7 @@ export default async function EvidencePage() {
 
       <section className="flex flex-col gap-3" id="for-their-age">
         <h2 className="text-2xl text-ink-deep">
-          Where the <span className="whitespace-nowrap">for-their-age</span> ranges come from
+          Where the <span className="whitespace-nowrap max-[18rem]:whitespace-normal">for-their-age</span> ranges come from
         </h2>
         <p className="text-sm text-ink-muted">
           The typical ranges lean on the knower-level studies above (Wynn; Le

@@ -1022,7 +1022,7 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   .fg .ar-card__chip + .ar-card__play { margin-top: 0; }
 }
 .ar-card__play span { font-weight: 400; }
-.ar-card__play.is-loading { cursor: progress; }
+.fg .ar-card__play.is-loading { justify-content: flex-start; gap: 0; font-size: 0; cursor: progress; }   /* only "Loading…" shows, at any text size */
 .ar-card__play.is-loading span { display: none; }
 .ar-card__play.is-loading::after { content: "Loading\2026"; font-weight: 400; font-size: 0.875rem; }
 .ar-card .gms-arcade-load-error { margin-top: 12px; font-size: 0.875rem; color: var(--ink); }
@@ -1047,11 +1047,12 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
   .fg .ar-card h3 { font-size: 1.25rem; }
   .fg .ar-card p { margin-top: 4px; font-size: 0.875rem; }
   .fg .ar-card p.ar-card__chip { margin-top: 8px; margin-bottom: 0; }
-  .fg .ar-card p.ar-card__idea { margin-top: 6px; font-size: 0.875rem; }
+  .fg .ar-card p.ar-card__idea { order: 1; margin-top: 8px; font-size: 0.875rem; }   /* at the foot, so the middle of a card always plays */
   .fg .ar-card__body .ar-card__play {
     position: absolute; inset: 0; z-index: 1; width: auto; min-height: 0; margin: 0; padding: 0;
-    border-radius: inherit; background: transparent; box-shadow: none; color: transparent;
+    background: transparent; box-shadow: none; color: transparent;
   }
+  .fg .ar-card .ar-card__body .ar-card__play { border-radius: var(--radius-lg, 10px); }   /* the card's own corners, or a tap there misses */
   .fg .ar-card:hover .ar-card__play { background: transparent; }
   .ar-card__play::before { content: none; }
   .fg .ar-card__play:focus-visible { outline-offset: -3px; }
@@ -1062,7 +1063,18 @@ body.gms-arcade-fixed { position: fixed; left: 0; right: 0; width: 100%; overflo
             mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15M13.5 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
   }
   .ar-card:hover::after { background: var(--forest); }
-  /* A slow load still says so, at the row's foot. */
+  /* A slow load says so at the row's foot, in place of the score line. */
+  .ar-card:has(.is-loading) :is(.ar-card__chip, .ar-card__idea) { visibility: hidden; }
   .fg .ar-card__body .ar-card__play.is-loading { color: var(--ink); align-items: flex-end; justify-content: flex-end; padding: 0 44px 10px 0; }
   .fg.arcade-page .hub-title__actions > .hb-btn { flex: 1 1 0; width: auto; padding-inline: 0.75rem; }
+}
+
+/* On paper: three whole cards to a row, so every game's name fits. A phone's cards have no button of their own to show. */
+@media print and (max-width: 620px) { .ar-card__play { display: none !important; } }
+@media print and (min-width: 621px) {
+  .ar-daily-grid, .ar-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ar-daily-grid > .ar-card:nth-child(n) { grid-column: auto; }
+  .ar-grid > .ar-card { display: flex; }
+  .ar-grid .ar-card__art { aspect-ratio: 3 / 2; min-height: 0; }
+  .ar-card { break-inside: avoid; }
 }

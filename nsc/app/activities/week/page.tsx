@@ -114,7 +114,7 @@ export default async function WeeklyPlanPage({
       </h1>
 
       <form method="get" className="flex flex-wrap items-end gap-3 print:hidden">
-        <div className="flex flex-col gap-1">
+        <div className="flex max-w-full flex-col gap-1">
           <label htmlFor="mess" className="text-xs font-medium text-ink-muted">
             Mess budget
           </label>
@@ -122,14 +122,14 @@ export default async function WeeklyPlanPage({
             id="mess"
             name="mess"
             defaultValue={sp.mess ?? ""}
-            className="min-h-12 rounded-control border border-field-line bg-ground px-3 py-2 text-base text-ink"
+            className="min-h-12 w-full rounded-control border border-field-line bg-ground px-3 py-2 text-base text-ink"
           >
             <option value="">Any mess</option>
             <option value="1">Tidy only</option>
             <option value="2">A little mess</option>
           </select>
         </div>
-        <div className="flex flex-col gap-1">
+        <div className="flex max-w-full flex-col gap-1">
           <label htmlFor="time" className="text-xs font-medium text-ink-muted">
             Time budget
           </label>
@@ -137,7 +137,7 @@ export default async function WeeklyPlanPage({
             id="time"
             name="time"
             defaultValue={sp.time ?? ""}
-            className="min-h-12 rounded-control border border-field-line bg-ground px-3 py-2 text-base text-ink"
+            className="min-h-12 w-full rounded-control border border-field-line bg-ground px-3 py-2 text-base text-ink"
           >
             <option value="">Any length</option>
             <option value="5">5 minutes a day</option>

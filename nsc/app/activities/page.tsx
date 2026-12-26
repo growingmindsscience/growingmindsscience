@@ -63,7 +63,7 @@ export default async function ActivitiesPage({
         </p>
       </header>
 
-      <form method="get" className="grid grid-cols-2 items-end gap-3 sm:grid-cols-3">
+      <form method="get" className="grid grid-cols-2 items-end gap-3 max-[18rem]:grid-cols-1 sm:grid-cols-3">
         <div className="flex min-w-0 flex-col gap-1">
           <label htmlFor="band" className="text-xs font-medium text-ink-muted">
             Age
@@ -172,9 +172,9 @@ export default async function ActivitiesPage({
               <li key={a.id} className="border-t border-line-soft first:border-t-0">
                 <Link
                   href={`/activities/${a.slug}`}
-                  className="group flex items-start justify-between gap-4 py-[22px] no-underline"
+                  className="group flex items-start justify-between gap-4 py-[22px] no-underline max-[18rem]:flex-wrap"
                 >
-                  <div>
+                  <div className="min-w-0">
                     <h2 className="font-display text-[clamp(1.25rem,1.05rem+0.7vw,1.625rem)] font-medium leading-[1.15] tracking-[-0.01em] text-ink-deep underline decoration-transparent underline-offset-[0.16em] group-hover:text-teal group-hover:decoration-current">
                       {curly(a.title)}
                     </h2>

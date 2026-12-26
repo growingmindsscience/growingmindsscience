@@ -39,7 +39,7 @@ function DotCard({
       disabled={disabled}
       onClick={() => onPick(side)}
       aria-label={`${side === "left" ? "Left" : "Right"} card, ${count} ${count === 1 ? "dot" : "dots"}`}
-      className="flex min-h-40 flex-1 flex-wrap content-center items-center justify-center gap-3 rounded-2xl border-2 border-line bg-white p-6 shadow-sm transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-ground disabled:opacity-50"
+      className="flex min-h-40 flex-1 flex-wrap content-center items-center justify-center gap-3 rounded-2xl border-2 border-line bg-white p-6 max-[18rem]:px-3 shadow-sm transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-ground disabled:opacity-50"
     >
       {Array.from({ length: count }, (_, i) => (
         <span

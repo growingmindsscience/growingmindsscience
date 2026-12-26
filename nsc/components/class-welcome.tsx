@@ -82,7 +82,7 @@ function NotReady({ state, subject, plural }: {
  */
 export function FounderNote({ className = "" }: { className?: string }) {
   return (
-    <section aria-labelledby="founder-note" className={`flex gap-4 text-left ${className}`}>
+    <section aria-labelledby="founder-note" className={`flex gap-4 text-left max-[18rem]:flex-col ${className}`}>
       {/* Served by the parent site, which proxies this app under /nsc. */}
       <img
         src="/assets/img/matthew-photo-400.jpg" alt="" width={56} height={70}

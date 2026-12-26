@@ -41,7 +41,7 @@ export default async function PromptsSheet({
           Cut these out and drop them by the table, the tub, the door. One a day
           is plenty.
         </p>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 print:gap-2">
+        <div className="grid grid-cols-2 gap-3 max-[18rem]:grid-cols-1 sm:grid-cols-3 print:gap-2">
           {prompts.map((p, i) => (
             <div
               key={i}

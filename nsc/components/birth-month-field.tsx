@@ -17,9 +17,9 @@ export function BirthMonthField({
 }) {
   const hintId = `${idPrefix}-hint`;
   return (
-    <fieldset className="flex flex-col gap-1.5" aria-describedby={hintId}>
+    <fieldset className="flex min-w-0 flex-col gap-1.5" aria-describedby={hintId}>
       <legend className="mb-1.5 text-sm font-medium text-ink">Birth month</legend>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(9.5rem,100%),1fr))] gap-3">
         <label className="flex min-w-0 flex-col gap-1 text-xs text-ink" htmlFor={`${idPrefix}-m`}>
           Month
           <select

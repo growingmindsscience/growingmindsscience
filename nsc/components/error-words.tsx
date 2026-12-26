@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { holdTyped } from "@/components/form-error";
 
-// What a browser calls a request that never got an answer: Chrome, then Safari's five ways, then Firefox.
-const DROPPED = /failed to fetch|load failed|connection was lost|appears to be offline|not connect to the server|hostname could not be found|networkerror/i;
+// What a browser calls a request that never got an answer, or lost it part way: Chrome's two ways, then Safari's five, then Firefox.
+const DROPPED = /failed to fetch|load failed|connection was lost|appears to be offline|not connect to the server|hostname could not be found|network ?error/i;
 
 /** What an error screen says. A dropped connection isn't our side, so it gets its own words. */
 export function ErrorWords({ error, children }: { error: Error & { digest?: string }; children: ReactNode }) {

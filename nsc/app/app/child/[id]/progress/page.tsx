@@ -194,7 +194,7 @@ export default async function ProgressPage({
           </Card>
         ))}
 
-      <section className="grid grid-cols-2 gap-4">
+      <section className="grid grid-cols-2 gap-4 max-[18rem]:grid-cols-1">
         <Card className="text-center">
           <p className="font-display text-3xl text-ink-deep">{history?.length ?? 0}</p>
           <p className="text-sm text-ink-muted">check-ins</p>
@@ -254,8 +254,8 @@ export default async function ProgressPage({
               : null;
           return (
             <Card key={i}>
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-medium text-ink">
+              <div className="flex items-center justify-between gap-3 max-[18rem]:flex-wrap">
+                <span className="min-w-0 font-medium text-ink">
                   {rungRead
                     ? RUNG_LABEL(h.placement as string, h.near_cp ?? false)
                     : "Point and Seek played"}

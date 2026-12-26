@@ -131,7 +131,7 @@ export default async function MyClassesPage({ searchParams }: {
                   {total > 0 && (
                     <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
                       <LessonMarks complete={complete} total={total} label={`${course.shortTitle} progress`} />
-                      <p className="shrink-0 text-sm text-ink-muted">{complete} of {total} {rowNoun(lessons)} done</p>
+                      <p className="text-sm text-ink-muted">{complete} of {total} {rowNoun(lessons)} done</p>
                     </div>
                   )}
                   <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5">

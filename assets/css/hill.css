@@ -150,6 +150,7 @@ html[data-theme="dark"] :is(.cl-stage,.pl-row):target::before{border-image-sourc
 /* A word longer than its line breaks. 17em is 272px at the usual size, so only a phone whose browser is set to
    very large text gets the second part: words break with a hyphen and buttons may take two lines. */
 :root body{overflow-wrap:break-word}
+@media(max-width:18rem){:root body :is(h1,h2,h3){hyphens:auto}}   /* a phone with the text set very large: a long word breaks at a syllable */
 @media(max-width:17em){
   :root body{hyphens:auto;hyphenate-limit-chars:13 5 5}   /* long words only */
   :root body .nb{white-space:normal}
@@ -379,6 +380,9 @@ html.far .night{background-image:none}
   :root body{overflow-wrap:normal}
   body:not(.gpage) main section{padding-block:12pt 0!important}   /* nothing below the last line, or it makes a blank sheet */
   main .art-body{padding-bottom:0!important}
+  main .signup__form,main .signup__form > :last-child span{padding-bottom:0!important}
+  main .qa > details:last-child{border-bottom:0!important}
+  main .qa > details:last-child > :last-child,main .rows > .row:last-child,main :is(.art-sources,.source-list,.sources-panel) li:last-child,main .g-sec:is(:has(+ .hub-close),:has(.sources-panel)){padding-bottom:0!important}
   body:not(.gpage) main :has(> h2:first-child):not([hidden],[hidden] *,dialog,.reading-mode){display:block}   /* a grid would let the heading part from its text */
   body:not(.gpage) main :has(> h2:first-child):not([hidden],[hidden] *,dialog,.reading-mode) > h2:first-child{margin-bottom:8pt!important}   /* the air the grid gave it */
   main :is(.pg-form,section:has(.inline-signup),.ct__crisis .hb-crisis,.acts,button.act,.signup__back,.al-chip:not(.is-active)){display:none!important}   /* nothing to fill in or press; Contact's sentence has the numbers */
@@ -397,4 +401,11 @@ html.far .night{background-image:none}
   :root body .hard-door > span{color:var(--ink)}
   :root body .hard-door > span::before{display:none}
   :root body main :is(.btn,.hb-btn,.primary){background:none!important;border:1px solid var(--ink)!important;box-shadow:none!important;color:var(--ink)!important}
+}
+/* The same for pages that set two columns side by side: one under the other on paper. */
+@media print and (min-width:861px){
+  main :is(.bio,.bio__text,.ct,.sampler,.opening,.row,.hub-split,.hub-title__grid,.pg-contact,.pl-terms){display:block!important}
+  main .bio > img{width:140px;margin-bottom:12pt}
+  main .bio__text > * + *{margin-top:8pt}
+  main .topic-jump{display:none!important}
 }

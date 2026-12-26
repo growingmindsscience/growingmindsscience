@@ -22,7 +22,7 @@ export function ClassHeader({ showNumberPath }: { showNumberPath: boolean }) {
     <div className="class-bar border-b border-line bg-ground print:hidden">
       <nav aria-label="Classes" className="site-edges flex flex-wrap items-center justify-between gap-x-4 py-1">
         <ClassBarLink href="/app/classes" className={NAV_BASE}>My classes</ClassBarLink>
-        <div className="-mr-3 flex flex-wrap items-center">
+        <div className="mr-[max(-0.75rem,-16px)] flex flex-wrap items-center">
           <ClassBarLink href="/app/classes/account" className={`${NAV_BASE} px-3`}>Account</ClassBarLink>
           {showNumberPath && <Link href="/app" className={NAV_LINK}>Tallykin</Link>}
           <form action={signoutClasses}>

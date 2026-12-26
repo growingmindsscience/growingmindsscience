@@ -178,6 +178,26 @@ html[data-theme="dark"] body:not(:has(.light-only)) {
     text-wrap: pretty;
   }
 
+  /* A word too long for its line (bigger text on a phone) breaks there
+     instead of pushing the page sideways, as on the site. */
+  body {
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 18rem) {
+    h1,
+    h2,
+    h3,
+    h4 {
+      hyphens: auto;
+    }
+  }
+
   /* One focus ring everywhere: forest on light grounds (amber-deep now holds
      forest), sage on ink bands. Components that draw their own ring say
      focus-visible:outline-none. */

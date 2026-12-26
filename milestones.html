@@ -294,7 +294,7 @@
   /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/swing'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
   <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=7985dcc248" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=177cd4f417" />
 </head>
 <body class="fg fg--page hub ms">
   <!-- header:start -->
@@ -684,11 +684,12 @@ function buildReport(){var box=el('milestoneReport');var byId={};DATA.milestones
   box.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
   var rt=box.querySelector('.rh-title');if(rt)rt.focus({preventScroll:true});
 }
-/* gms-tools.js picks out the part to print. Until it has loaded, the flag is set here and goes at the next touch. */
+/* gms-tools.js picks out the part to print. Until it has loaded, the flag is set here and goes when the print window closes, or on a phone at the next touch or key. */
 function printOnly(flag){
   if(window.GMS&&GMS.printOnly)return GMS.printOnly(flag);
   var on=document.body.classList;on.add(flag);
-  window.addEventListener('pointerdown',function(){on.remove(flag)},{once:true,capture:true});
+  var back=['pointerdown','keydown'];if(window.matchMedia('(hover: hover) and (pointer: fine)').matches)back.push('afterprint');
+  back.forEach(function(e){window.addEventListener(e,function(){on.remove(flag)},{once:true,capture:true})});
   window.print();
 }
 function printReport(){printOnly('printing-report')}

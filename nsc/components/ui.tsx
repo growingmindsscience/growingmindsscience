@@ -82,7 +82,7 @@ export function Card({
   return (
     <div
       className={cx(
-        "rounded-card border border-line p-6 shadow-sm",
+        "rounded-card border border-line p-6 shadow-sm max-[18rem]:px-4",
         !hasBgOverride && "bg-surface",
         className,
       )}

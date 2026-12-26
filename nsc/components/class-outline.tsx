@@ -32,7 +32,7 @@ export function ClassResume({ lessons, progress, courseSlug, modules }: {
   const progressLine = (
     <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
       <LessonMarks complete={complete} total={total} label="Class progress" />
-      <p className="shrink-0 text-sm text-ink-muted">{complete} of {total} {rowNoun(lessons)} done</p>
+      <p className="text-sm text-ink-muted">{complete} of {total} {rowNoun(lessons)} done</p>
     </div>
   );
   if (!next) {

@@ -53,8 +53,8 @@ export function GameCard({
 
   return (
     <Card className="print:break-inside-avoid">
-      <div className="flex items-start justify-between gap-3">
-        <div>
+      <div className="flex items-start justify-between gap-3 max-[18rem]:flex-wrap">
+        <div className="min-w-0">
           <h3 className="text-lg text-ink-deep">{curly(game.title)}</h3>
           <p className="mt-1 text-sm text-ink-muted">
             {game.duration_min} min, {game.frequency_rx}
