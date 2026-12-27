@@ -117,14 +117,19 @@ html[data-theme="dark"] :is(.cl-stage,.pl-row):target::before{border-image-sourc
 
 /* ---------- What you picked ----------
    Dark green is kept for the next step. A choice that is already made is pale sage with a green edge, at
-   every size. This is the only place that styles it; paper prints a choice like the ones around it. */
+   every size. This is the only place that styles it; paper prints a choice like the ones around it.
+   Its words look bold by a thin line drawn around each letter: a real bold is wider, and a picked button
+   that grows can push its neighbors onto another line, away from a finger about to tap them. */
 @media screen{
   :root body.fg :is(.decoder-btn,.pattern-btn,.scenario-btn,.stage-btn,.cs-chip,.nv-chip,.al-chip,.rp-chip,.nv-answer,.gms-chip,.gms-band).is-active,
   :root body.fg :is(.tab-btn,.lens__tab,.topic-tab)[aria-selected="true"],
   :root body.fg :is(.chip,.mark-btn,.age-tabs button,.gms-arcade-choice,.groups__ctl)[aria-pressed="true"],
-  :root body.fg .ex-line__stage.is-current{background:var(--sage-mist-2);color:var(--ink);box-shadow:inset 0 0 0 2px var(--forest);font-weight:700}
+  :root body.fg .ex-line__stage.is-current{background:var(--sage-mist-2);color:var(--ink);box-shadow:inset 0 0 0 2px var(--forest);-webkit-text-stroke:.04em}
+  /* A title that is bold already needs no line, and a tab's small second line stays plain. */
+  :root body.fg :is(.is-active,[aria-selected="true"],[aria-pressed="true"]) :is(strong,.topic-tab__sub){-webkit-text-stroke:0}
   :root body.fg :is(.lens__tab[aria-selected="true"],.ex-line__stage.is-current) :is(small,span,strong){color:var(--ink)}
-  :root body.fg .ex-line__stage.is-current{border-radius:12px}
+  /* The age line's name is set in the heading face, which is never bold: there, only the years are. */
+  :root body.fg .ex-line__stage.is-current{border-radius:12px;-webkit-text-stroke:0}
   :root body.fg .ex-line__stage.is-current .ex-line__years{font-weight:700}
   :root body.fg :is(.gms-chip,.gms-band,.topic-tab,.gms-arcade-choice,.groups__ctl):is(.is-active,[aria-selected="true"],[aria-pressed="true"]){border-color:transparent}
   :root body.fg .mark-btn[aria-pressed="true"] .mark-tick{box-shadow:inset 0 0 0 1.5px var(--forest)}
@@ -357,7 +362,7 @@ html[data-theme="dark"] .horizon--bare{--wide:url(/assets/flo/world/hills-dark.w
 :root body .site-footer .footer-bottom{margin:0;padding:0;border:0}
 @media(max-width:640px){
   /* Two even columns: About sits under Classes, and nothing in the small print is under 14px. */
-  :root body .site-footer .site-footer__nav{grid-template-columns:repeat(auto-fit,minmax(max(7.6rem,50% - 12px),1fr));grid-template-rows:auto auto 1fr;gap:20px 24px}
+  :root body .site-footer .site-footer__nav{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7.6rem,50% - 12px)),1fr));grid-template-rows:auto auto 1fr;gap:20px 24px}
   :root body .site-footer .site-footer__nav > div:is(:nth-child(2),:nth-child(3)){grid-row:span 2}
   :root body .site-footer .footer-list a{line-height:1.25;padding-block:6px}
   :root body .site-footer :is(.footer-bottom,.footer-bottom p,.footer-legal,.footer-legal a,.footer-legal button){font-size:.875rem}

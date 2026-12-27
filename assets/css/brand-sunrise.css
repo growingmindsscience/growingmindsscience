@@ -58,12 +58,13 @@ body{font-synthesis-weight:none}
 /* Header */
 :root .site-header,:root .site-header.is-scrolled{background:var(--paper);border-bottom:1px solid var(--border)}
 :root .site-header .brand{width:clamp(196px,18vw,236px);flex:none}
+@media(max-width:420px){:root .site-header .brand{flex:0 1 auto;min-width:0}}   /* a phone zoomed in: the logo gives way, not the menu button */
 .brand img{display:block;width:100%;height:auto}
 :root .sunrise-inverse{display:none}
 :root[data-theme="dark"] .sunrise{display:none}
 :root[data-theme="dark"] .sunrise-inverse{display:block}
 @media print{:root[data-theme] .sunrise{display:block}:root[data-theme] .sunrise-inverse{display:none}}
-:root .rn-bar .brand{width:clamp(184px,22vw,236px);flex:none}
+:root .rn-bar .brand{width:clamp(184px,22vw,236px);max-width:100%;flex:none}
 :root .site-header .theme-toggle{border-radius:50%}
 :root .site-header .theme-toggle:not(:hover){background:transparent;border:1px solid var(--leaf)}
 

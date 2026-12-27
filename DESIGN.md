@@ -476,7 +476,7 @@ One shape, flat, calm corners, feedback on press.
 Calm outlined buttons, pale sage with a forest outline when chosen. Used by the guides' decoder, pattern, scenario and stage pickers, the Before / During / After tabs, and the tool apps' chips and filters.
 - **Rest:** transparent, 1.5px inset `border` outline, ink text, 6px corners, 15px Inter; decoder options are full-width left-aligned blocks (48px), chips are inline (44px, `8px 14px`) in an 8px-gap wrap.
 - **Hover:** sage-mist wash, outline darkens to `ink-muted`.
-- **Chosen:** pale sage, a verdigris outline and bold words. The answer appears beside the choices on a soft-white 10px panel.
+- **Chosen:** pale sage, a verdigris outline and bold words. The bold is a thin line drawn around each letter (`-webkit-text-stroke:.04em`), so a picked button keeps its size and nothing beside it moves. A title in it that is bold already gets no line. The answer appears beside the choices on a soft-white 10px panel.
 - **Right now:** the hard-moment router's situations are full-width rows instead (Newsreader, 1px rules above and below, sage-mist hover), so a parent in a hurry reads a list, not a grid of buttons.
 
 ### Rows with quiet rules

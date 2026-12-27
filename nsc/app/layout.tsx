@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   ...SITE_CARD,
   title: `${brand.productName} | ${brand.parentSite}`,
   description:
-    "A parent-run early-math check-in that places your child on the counting ladder, then gives you household games and daily number talk to match.",
+    "A parent-run early-math check-in, with household games and daily number talk to match. From about age 2½, it shows your child’s place on the counting ladder.",
 };
 
 export const viewport: Viewport = { colorScheme: "light dark" };

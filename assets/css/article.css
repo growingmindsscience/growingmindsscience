@@ -18,6 +18,7 @@
 /* One meta line: the section link opens it. The link reaches 44px with a negative block
    margin, so a wrapped line keeps the same pitch as the first. */
 .art .art-meta { margin-top: 16px; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
+.art-meta time { white-space: nowrap; }   /* the month stays with its year */
 .art-meta a { display: inline-block; padding-block: 11px; margin-block: -11px; line-height: 22px; color: var(--ink-soft); }
 .fg .art-meta a:hover { color: var(--forest); }
 .art-short { padding: clamp(24px, 3vw, 36px); border-radius: var(--radius-lg); background: var(--sage-mist); }

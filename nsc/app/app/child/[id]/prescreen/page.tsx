@@ -56,8 +56,8 @@ export default async function PrescreenPage({
             it all up.
           </p>
           <p className="mt-3 text-ink">
-            The Feed-the-Bear check-in opens at two. We&rsquo;ll be ready when
-            {" "}{child.nickname} is, and the counting words you share now are
+            The check-in opens at two. We&rsquo;ll be ready when{" "}
+            {child.nickname} is, and the counting words you share now are
             exactly what the ladder is built on.
           </p>
         </Card>
@@ -147,7 +147,7 @@ export default async function PrescreenPage({
                 {q.options.map((o, i) => (
                   <label
                     key={o.value}
-                    className="inline-flex min-h-11 cursor-pointer items-center rounded-control border border-line px-4 py-2 text-sm text-ink has-[:checked]:border-teal has-[:checked]:bg-rung-glow has-[:checked]:font-semibold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-ground"
+                    className="inline-flex min-h-11 cursor-pointer items-center rounded-control border border-line px-4 py-2 text-sm text-ink has-[:checked]:border-teal has-[:checked]:bg-rung-glow has-[:checked]:[-webkit-text-stroke:.03em] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-ground"
                   >
                     <input
                       type="radio"

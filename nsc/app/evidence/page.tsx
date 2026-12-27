@@ -10,7 +10,7 @@ import { curly } from "@/lib/curly";
 export const metadata = {
   title: "The evidence | Tallykin",
   description:
-    "Every study behind Tallykin: the counting-ladder research, the trials behind each game, and what we deliberately left out.",
+    "The studies behind Tallykin: the counting-ladder research, the evidence behind each game, and what we deliberately left out.",
   alternates: { canonical: `${DEFAULT_SITE_ORIGIN}/nsc/evidence` },
 };
 
@@ -131,11 +131,12 @@ export default async function EvidencePage() {
             acceptance tiers it runs against 31,500 simulated children across
             every rung and three levels of toddler-style noise, and thousands
             more sessions of stress tests on top. It must finish within 18
-            questions (typically about a dozen), and when noise does push it
-            off the true rung, its errors are required to land <em>low</em>{" "}
-            more often than high. An over-placed toddler gets frustrating games
-            for a week; an under-placed one gets slightly easy ones. We tuned
-            for the second, and the test suite enforces it.
+            questions, plus at most one easy one so the game ends on a win. The
+            average is seven to nine. When noise does push it off the true
+            rung, its errors are required to land <em>low</em> more often than
+            high. An over-placed toddler gets frustrating games for a week; an
+            under-placed one gets slightly easy ones. We tuned for the second,
+            and the test suite enforces it.
           </p>
         </Card>
       </section>
@@ -202,8 +203,7 @@ export default async function EvidencePage() {
           into a prodigy, and anyone promising that is selling something else.
           What the research supports is steady, level-matched number talk and
           play adding up over months, and Tallykin is set up that way: a few
-          relaxed minutes a day, and a ladder that moves every couple of
-          months.
+          relaxed minutes a day, and rungs that take months.
         </p>
       </section>
 

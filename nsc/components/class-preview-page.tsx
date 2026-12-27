@@ -131,7 +131,7 @@ export async function ClassPreviewPage({ config, parts }: { config: ClassPreview
             {lesson.summary && <p className="max-w-[60ch] text-ink-soft [text-wrap:pretty] sm:text-lg">{curly(lesson.summary)}</p>}
             <p className="text-sm text-ink-muted [text-wrap:pretty]">
               {parts.length > 1
-                ? `A full lesson from the ${course.noun}, ${totalSeconds ? `${minutes(totalSeconds)} minutes ` : ""}in two parts.`
+                ? `A full lesson from the ${course.noun}, ${totalSeconds ? `about ${minutes(totalSeconds)} minutes ` : ""}in two parts.`
                 : `From the ${course.noun}.`}{" "}
               <strong className="font-semibold text-ink-deep">Free to watch, no account needed.</strong> It&rsquo;s from Module {lesson.module_number}: {course.modules[lesson.module_number - 1]}.
             </p>

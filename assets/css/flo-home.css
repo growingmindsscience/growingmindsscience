@@ -102,6 +102,7 @@ html[data-theme="dark"] .flo main img{filter:brightness(.9) saturate(1.04)}
 .flo .site-header,.flo .site-header.is-scrolled{background:var(--paper);border-bottom:1px solid var(--line)}
 .flo .site-header{--radius:6px}
 .flo .site-header .brand{width:clamp(196px,18vw,236px);flex:none}
+@media(max-width:420px){.flo .site-header .brand{flex:0 1 auto;min-width:0}}
 .flo .brand img{display:block;width:100%;height:auto}
 .flo .brand .sunrise-inverse{display:none}
 html[data-theme="dark"] .flo .brand .sunrise{display:none}
@@ -171,7 +172,7 @@ html:not(.js) .flo .start{display:none}
 .flo .choose-years b{display:block;font:400 var(--t-sub)/1.3 var(--font-display);letter-spacing:-.014em;color:var(--title)}
 .flo .at-three{margin-bottom:26px}
 .flo .at-three > div{display:flex;flex-wrap:wrap;gap:8px}
-.flo main .at-three button{min-height:48px;padding:8px 18px;white-space:nowrap;border:1.5px solid var(--leaf);border-radius:60px;font-weight:700}
+.flo main .at-three button{min-height:48px;padding:8px 18px;border:1.5px solid var(--leaf);border-radius:60px;font-weight:700}
 .flo main .at-three button:hover{background:var(--fl-sage)}
 .flo main .at-three button[aria-pressed="true"]{background:var(--paper);border-color:transparent;box-shadow:inset 0 0 0 2px var(--button)}   /* green is kept for the next step */
 .flo .sample-result{display:grid}
@@ -247,7 +248,7 @@ html:not(.js) .flo .sample-result{gap:28px}
 .js:not(.ready) .flo .door__who img{visibility:hidden!important}
 .js:not(.ready) .flo .door__who [data-who="1"]{visibility:visible!important}
 @media(max-width:1000px){
-  .flo .sampler{display:grid;gap:22px}
+  .flo .sampler{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
   .flo .door{margin-left:calc(-1*var(--gutter))}
 }
 @media(max-width:480px){
@@ -387,7 +388,7 @@ html:not(.js) .flo .sample-result{gap:28px}
 .flo .objectlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
 .flo main .objectlist button{min-height:44px;font-size:1rem;color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:.4em}
 .flo main .objectlist button:hover{text-decoration-color:var(--leaf)}
-.flo main .objectlist button[aria-pressed="true"]{font-weight:700;color:var(--title);text-decoration-color:var(--button);text-decoration-thickness:3px}
+.flo main .objectlist button[aria-pressed="true"]{-webkit-text-stroke:.04em;color:var(--title);text-decoration-color:var(--button);text-decoration-thickness:3px}
 /* The twelve explanations share one cell, so changing the age never moves the picture. */
 .flo .observations{display:grid;align-content:start}
 .js .flo .observations article{grid-area:1/1}

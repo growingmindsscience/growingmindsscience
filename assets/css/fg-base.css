@@ -28,6 +28,8 @@
 .nb--phrase { display: inline-block; max-width: 100%; white-space: normal; }
 .hb-soft { color: var(--ink-soft); }
 .hb-muted { color: var(--ink-muted); }
+/* The hint in an empty box. A browser's own gray is too faint on the dark page. */
+::placeholder { color: var(--ink-muted); opacity: 1; }
 .hb-note { font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
 .hb-note--clay { color: var(--clay-text); }
 .hb-note--research { color: var(--research); }

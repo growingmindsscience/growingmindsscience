@@ -15,7 +15,7 @@ export const metadata = { title: "Unlock Tallykin | From Little Onward" };
  * and today's prompt are free for everyone, and so is the age comparison on
  * a check-in's last screen; the plan keeps it on the progress page). */
 const INCLUDED = [
-  "All three games each week, matched to your child’s rung",
+  "All three games each week, matched to your child",
   "The whole week of number-talk prompts, to read ahead",
   "From about 2½ to 5, where they sit in the typical range for their age, kept on their progress page",
   "The printable pack: board game, dot cards, ladder poster, prompt cards",

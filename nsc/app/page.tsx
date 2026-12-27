@@ -16,15 +16,15 @@ const PRICE = process.env.NEXT_PUBLIC_NSC_PRICE_DISPLAY ?? "$34";
 const STEPS = [
   {
     title: "Play the check-in",
-    body: "Ten minutes at the kitchen table with a bowl, ten blocks, and any stuffed animal. You read short scripted lines (“Can you feed the bear three?”) and tap what happened. The app adjusts each question to the last answer, so it never drags.",
+    body: "Ten minutes at the kitchen table with a bowl, ten blocks, and any stuffed animal. You read short scripted lines (“Can you feed the bear three?”) and tap what happened. The app adjusts each question to the last answer, so it never drags. Under about age 2½, it’s a two-minute pointing game on your screen instead.",
   },
   {
     title: "See the ladder",
-    body: "Your child lands on a rung of the counting ladder: the order most children climb between reciting number words and knowing what they mean. You’ll see the rung in plain words, and what usually comes next.",
+    body: "From about age 2½, your child lands on a rung of the counting ladder: the order most children climb between reciting number words and knowing what they mean. You’ll see the rung in plain words, and what usually comes next.",
   },
   {
     title: "Play the week",
-    body: "Household games matched to that exact rung, plus a daily ten-second number-talk prompt. One matched game each week is free, and the full plan opens all three. A fresh set arrives each week, and every six weeks you re-run the check-in to see where things stand. Rungs take months, so it’s normal to see the same one again at the next check-in.",
+    body: "Household games matched to what the check-in found, plus a daily ten-second number-talk prompt. One matched game each week is free, and the full plan opens all three. A fresh set arrives each week, and every six weeks you re-run the check-in to see where things stand. Rungs take months, so it’s normal to see the same one again at the next check-in.",
   },
 ];
 
@@ -43,7 +43,7 @@ const FAQ = [
   },
   {
     q: "What do I get free?",
-    a: `The whole check-in (and every re-check-in), one matched game each week, and a daily number-talk prompt, all free. From about 2½, you also see your child’s place on the ladder, and until about 5, where that sits in the typical range for their age. One payment of ${PRICE} unlocks all three games each week, the whole week of prompts to read ahead, the for-their-age view on the progress page, and the printable pack. Yours for good, no subscription.`,
+    a: `The whole check-in (and every re-check-in), one matched game each week, and a daily number-talk prompt, all free. From about age 2½, you also see your child’s place on the ladder, and until about 5, where that sits in the typical range for their age. One payment of ${PRICE} unlocks all three games each week, the whole week of prompts to read ahead, the for-their-age view on the progress page, and the printable pack. Yours for good, no subscription.`,
   },
 ];
 
@@ -61,9 +61,9 @@ export default async function Home() {
           {brand.productName}
         </h1>
         <p className="max-w-md text-lg text-ink">
-          {brand.tagline} A ten-minute check-in places your child on the
-          counting ladder, then gives you a week of counting games to play with
-          things around the house.
+          {brand.tagline} A ten-minute check-in picks counting games for your
+          child, to play with things around the house. From about age 2½, it
+          also shows where they are on the counting ladder.
         </p>
         <p className="text-sm text-ink-muted sm:-mt-3">A From Little Onward tool</p>
         <p className="text-sm text-ink-muted">You need a bowl, ten blocks and any stuffed animal.</p>
@@ -122,7 +122,7 @@ export default async function Home() {
           kitchen. The question engine behind it adjusts to each answer and was
           tested against tens of thousands of simulated children before it was
           allowed near a real one. It is tuned so that when a noisy day pushes
-          it off the true rung, it lands <em>low</em> far more often than
+          it off the true rung, it lands <em>low</em> more often than
           high. A rung too low means a bored week. A rung too high means a frustrated two-year-old. We chose
           bored.
         </p>
@@ -139,9 +139,9 @@ export default async function Home() {
           house. In a randomized trial of parent number talk, which numbers
           helped depended on where the child stood: small numbers for most,
           bigger ones once a child was further along the climb. Generic
-          counting apps send every family the same drills. Tallykin
-          matches every game to the rung your child is on, uses that rung to
-          pick the daily prompts, and changes both as they climb.
+          counting apps send every family the same drills. Tallykin matches
+          the games and the daily prompts to where your child is, and changes
+          both as they climb.
         </p>
         <Card className="bg-sea-glass/30">
           <p className="text-ink sm:text-sm">
@@ -187,8 +187,9 @@ export default async function Home() {
             those studies stop. If a reading lands well outside the typical
             range, we say so plainly and suggest who to ask. Words that
             alarm or label are kept out by a mechanical check on every line
-            of the check-in, game and prompt content. The readout tells you which
-            rung your child is on and what makes a good next week.
+            of the check-in, game and prompt content. The readout tells you what
+            makes a good next week and, from about age 2½, which rung your
+            child is on.
           </p>
         </Card>
         <p className="text-sm text-ink-muted">
@@ -207,8 +208,9 @@ export default async function Home() {
         <Card className="sm:text-center">
           <h3 className="text-lg text-ink-deep">Free</h3>
           <p className="mt-1 text-ink">
-            The full Feed-the-Bear check-in, your child&rsquo;s place on the
-            ladder, one matched game each week, and a daily number-talk prompt.
+            The full check-in, one matched game each week, a daily number-talk
+            prompt and, from about age 2½, your child&rsquo;s place on the
+            ladder.
           </p>
           <div className="my-5 h-px bg-line sm:mx-auto sm:w-24" />
           <h3 className="text-lg text-ink-deep">The full plan, {PRICE} once</h3>

@@ -176,8 +176,16 @@ function loadSources() {
       ? tagsMatch[1].split(",").map((t) => t.trim().toLowerCase()).filter(Boolean)
       : [];
 
-    // Strip HTML comments so directives/notes aren't ingested as content.
-    const raw = rawFile.replace(/<!--[\s\S]*?-->/g, "").trim();
+    // Strip HTML comments so directives/notes aren't ingested as content. The
+    // class scripts stay as recorded, and one lesson was recorded under the old
+    // names of Tallykin and this site: the notes use today's names, so an answer
+    // never sends a parent to a name that is gone. Two notes also say it finds
+    // every child's rung, which it does from about age 2½.
+    const raw = rawFile.replace(/<!--[\s\S]*?-->/g, "").trim()
+      .replace(/\bNumber Path\b/g, "Tallykin")
+      .replace(/\bthe Growing Minds Science site\b/g, "the From Little Onward site")
+      .replace("a short check-in that finds your child's rung and suggests games to match", "a short check-in that suggests games to match and, from about age 2½, finds your child's rung")
+      .replace("that places a child on the counting ladder with a guided give-a-number game and suggests matched household games", "that suggests matched household games and, from about age 2½, places a child on the counting ladder with a guided give-a-number game");
     const chunks = chunkText(raw);
 
     chunks.forEach((chunk, i) => {

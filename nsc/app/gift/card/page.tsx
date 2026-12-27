@@ -1,3 +1,4 @@
+import { GiftCode } from "@/components/gift-code";
 import { PrintButton } from "@/components/print-button";
 import { normalizeGiftCode } from "@/lib/gift.server";
 
@@ -8,10 +9,11 @@ export const metadata = { title: "Tallykin gift card | From Little Onward" };
 export default async function GiftCardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ code?: string }>;
+  searchParams: Promise<{ code?: string | string[] }>;
 }) {
   const { code } = await searchParams;
-  const shown = code ? normalizeGiftCode(code) : "NP-XXXX-XXXX";
+  // A damaged link can carry the code twice (a list) or as a bare space.
+  const shown = typeof code === "string" && code.trim() ? normalizeGiftCode(code) : "NP-XXXX-XXXX";
 
   return (
     <main className="light-only min-h-screen bg-white px-4 py-8 text-ink-deep sm:px-8">
@@ -34,8 +36,8 @@ export default async function GiftCardPage({
           <p className="font-semibold text-teal sm:text-lg">
             fromlittleonward.com<wbr />/nsc/redeem
           </p>
-          <p className="mt-4 whitespace-nowrap font-mono text-2xl font-bold tracking-[0.12em] text-teal sm:tracking-[0.25em]">
-            {shown}
+          <p className="mt-4 font-mono text-2xl font-bold tracking-[0.12em] text-teal max-sm:text-[min(1.5rem,13vw)] sm:tracking-[0.25em]">
+            <GiftCode code={shown} />
           </p>
         </div>
       </div>

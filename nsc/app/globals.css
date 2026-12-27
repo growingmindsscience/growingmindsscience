@@ -219,7 +219,7 @@ html[data-theme="dark"] body:not(:has(.light-only)) {
 .skip-link {
   position: absolute;
   left: 1rem;
-  top: -100px;
+  top: -200px;
   z-index: 100;
   background: #154e48;
   color: #ffffff;
@@ -382,6 +382,7 @@ html .site-footer .site-wordmark__dark {
 /* Its layout, as on the main site (assets/css/field-guide.css, chrome.css and hill.css). */
 .site-footer__inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
 }
 .site-footer__nav {
@@ -434,7 +435,7 @@ html .site-footer .site-wordmark__dark {
 /* Two even columns: About sits under Classes. */
 @media (max-width: 640px) {
   .site-footer__nav {
-    grid-template-columns: repeat(auto-fit, minmax(max(7.6rem, 50% - 12px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.6rem, 50% - 12px)), 1fr));
     grid-template-rows: auto auto 1fr;
     gap: 20px 24px;
   }

@@ -204,7 +204,7 @@ html:has(> body.fg) { scrollbar-color: var(--sage-deep) var(--paper); }
 .fg .site-footer :focus-visible { outline-color: var(--on-ink); }
 /* Below 1180px the logo sits above the columns. */
 @media (max-width: 1180px) {
-  .fg .site-footer .site-footer__inner { grid-template-columns: 1fr; gap: 2rem; }
+  .fg .site-footer .site-footer__inner { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }
 @media (max-width: 720px) {
   .fg .site-footer .site-footer__nav { display: grid; grid-template-columns: 1fr 1fr; }

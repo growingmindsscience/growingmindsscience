@@ -45,7 +45,7 @@ describe("the free lesson page", () => {
   it("shows the whole lesson: both videos, under the lesson's own name", async () => {
     const html = await render(parts);
     expect(html).toMatch(/<h1[^>]*>Inside a Tantrum<\/h1>/);
-    expect(text(html)).toContain("A full lesson from the toddler class, 13 minutes in two parts. Free to watch, no account needed.");
+    expect(text(html)).toContain("A full lesson from the toddler class, about 13 minutes in two parts. Free to watch, no account needed.");
     expect(state.players.map((p) => [p.lessonId, p.title, p.previewPart, p.posterMinutes, p.preview])).toEqual([
       ["p1", "Inside a Tantrum, Part 1", 1, 7, true],
       ["p2", "Inside a Tantrum, Part 2", 2, 6, true],

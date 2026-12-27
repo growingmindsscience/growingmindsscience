@@ -16,7 +16,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
  * right one). Plain <img>: Next does not add the basePath to it, so the path
  * carries /nsc.
  */
-export function SiteWordmark({ href, label = "From Little Onward, home", className = "w-[clamp(196px,18vw,236px)]" }: { href: string; label?: string; className?: string }) {
+export function SiteWordmark({ href, label = "From Little Onward, home", className = "w-[clamp(196px,18vw,236px)] max-[420px]:min-w-0 max-[420px]:shrink" }: { href: string; label?: string; className?: string }) {
   return (
     <a href={href} aria-label={label} className={`site-wordmark inline-flex min-h-11 shrink-0 items-center no-underline ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
