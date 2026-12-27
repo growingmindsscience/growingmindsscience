@@ -129,7 +129,7 @@ try {
   ok(new URL(page.url()).hash === '#meltdown', 'right-now: the answer has its own #hash');
   ok(await page.locator('.rn-seq li').count() === 3, 'right-now: 3-step sequence');
   const askHref = await page.locator('.rn-actions a', { hasText: 'Ask about this' }).getAttribute('href');
-  ok(/ask-the-research\?q=/.test(askHref), 'right-now: Ask link seeds ?q=');
+  ok(/ask-the-research#q=/.test(askHref), 'right-now: Ask link carries the question after the #, which is never sent');
   await page.locator('.rn-actions button', { hasText: 'Save this' }).click();
   ok(await page.locator('.rn-actions button', { hasText: /^Saved$/ }).getAttribute('aria-pressed') === 'true', 'right-now: Save confirms its pressed state');
   ok(await page.locator('.rn-actions button[aria-pressed="true"]').count() === 1, 'right-now: Save carries aria-pressed');
@@ -244,7 +244,7 @@ try {
   ok(await page.locator('.cs-flag', { hasText: 'concern about your child’s hearing' }).count() === 0, 'snapshot: a "No" to the hearing question adds no hearing flag');
   ok(await page.locator('.cs-report .btn--primary', { hasText: 'Print notes' }).count() > 0, 'snapshot: print visit notes offered');
   const csAsk = await page.locator('.cs-report a', { hasText: 'Ask the research' }).getAttribute('href');
-  ok(decodeURIComponent(csAsk.split('?q=')[1]).length <= 500 && /while%20we%20wait/.test(csAsk), 'snapshot: AI question fits the 500-character prefill and keeps its ask');
+  ok(decodeURIComponent(csAsk.split('#q=')[1]).length <= 500 && /while%20we%20wait/.test(csAsk), 'snapshot: AI question fits the 500-character prefill and keeps its ask');
 
   ok(await page.locator('.cs-now').count() === 0, 'snapshot: the emergency sentence is not shown where nothing calls for it');
   // The same answers with lost skills: the parent is told when that can't wait.
@@ -295,6 +295,9 @@ try {
   ok(/bring it up with your pediatrician anyway/i.test(await page.locator('.nv-result').innerText()), 'navigator: typical result carries the standing invitation');
 
   // --- Activity library: profile-aware filters + Today's 3 ---
+  const sentAge = [];
+  const watchAge = r => { if (/age=/.test(`${r.url().split('#')[0]} ${r.headers().referer || ''}`)) sentAge.push(r.url()); };
+  page.on('request', watchAge);
   await page.goto(`${BASE}/tools/activity-library.html`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(300);
   ok(await page.locator('#al-grid .al-row').count() >= 8, 'activities: age-filtered grid renders');
@@ -304,6 +307,35 @@ try {
   ok(await page.evaluate(() => (document.activeElement.textContent || '').trim() === 'All ages'), 'activities: focus stays on the chosen filter');
   await page.locator('#al-today .al-done').first().click();
   ok(await page.locator('#al-today .al-done.is-done').count() === 1, 'activities: mark-done toggles');
+  // The chosen age stands after the #, where no request carries it, and the visit counter is told the page alone.
+  await page.locator('.al-chip', { hasText: '12–18 mo' }).click();
+  await page.reload({ waitUntil: 'networkidle' });
+  ok(/activity-library\.html#age=12-18$/.test(page.url()) && await page.locator('.al-chip[aria-pressed="true"]', { hasText: '12–18 mo' }).count() === 1, 'activities: the chosen age is kept after the #');
+  ok(!sentAge.length, 'activities: no request carries the age');
+  const told = await page.evaluate(() => {
+    const rule = Array.from(window.vaq || []).map(a => Array.from(a)).find(a => a[0] === 'beforeSend');
+    return rule && [location.href, `${location.origin}/tools/?utm_source=instagram&age=2#x`].map(url => rule[1]({ type: 'pageview', url }).url.replace(location.origin, ''));
+  });
+  ok(JSON.stringify(told) === '["/tools/activity-library.html","/tools/?utm_source=instagram"]', `activities: the visit counter is told the page alone (${JSON.stringify(told)})`);
+  page.off('request', watchAge);
+  await page.goto('about:blank');
+  await page.goto(`${BASE}/tools/activity-library.html?age=12-18`, { waitUntil: 'networkidle' });
+  ok(/activity-library\.html#age=12-18$/.test(page.url()), 'activities: an older link keeps its age, moved after the #');
+  await page.goto(`${BASE}/tools/activity-library.html#age=24-36`, { waitUntil: 'networkidle' });
+  await page.locator('.al-chip[aria-pressed="true"]', { hasText: '2–3 yr' }).waitFor({ timeout: 5000 }).catch(() => {});
+  ok(await page.locator('.al-chip[aria-pressed="true"]', { hasText: '2–3 yr' }).count() === 1, 'activities: a link opened over the page brings its own filters');
+  // The page's own links take the place after the #: the filters go back there, and an open activity stays open.
+  const how = page.locator('#al-grid .al-row details').first();
+  await how.locator('summary').click();
+  await page.locator('a[href="#al-browse"]').click();
+  await page.waitForTimeout(200);
+  ok(/#age=24-36$/.test(page.url()), 'activities: Browse activities keeps the chosen age in the address');
+  await page.goBack();
+  await page.waitForTimeout(200);
+  ok(/#age=24-36$/.test(page.url()) && await how.evaluate(d => d.open), 'activities: Back keeps the open activity');
+  await page.goBack();
+  await page.waitForTimeout(200);
+  ok(/#age=12-18$/.test(page.url()) && await page.locator('.al-chip[aria-pressed="true"]', { hasText: '12–18 mo' }).count() === 1, 'activities: Back to another choice shows it');
 
   // --- Reading prompt cards: filters compose ---
   await page.goto(`${BASE}/tools/reading-prompt-cards.html`, { waitUntil: 'networkidle' });
@@ -328,6 +360,18 @@ try {
   ok((await page.locator('#chatInput').inputValue()).includes('melt down'), 'ai: ?q= prefills the textarea');
   ok(await page.locator('.msg--user').count() === 0, 'ai: prefill does not auto-send');
   ok(!/[?]q=/.test(page.url()), 'ai: URL cleaned after prefill');
+
+  // From a tool the question comes after the #: it fills the same box, and no request carries it.
+  const carried = [];
+  const watch = r => { if (/melt(%20|\+| )down/i.test(`${r.url().split('#')[0]} ${r.postData() || ''} ${r.headers().referer || ''}`)) carried.push(r.url()); };
+  await page.goto('about:blank');
+  page.on('request', watch);
+  await page.goto(`${BASE}/tools/ask-the-research.html#q=For%20my%2020-month-old%3A%20why%20did%20she%20melt%20down%3F`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(150);
+  page.off('request', watch);
+  ok(await page.locator('#chatInput').inputValue() === 'For my 20-month-old: why did she melt down?', 'ai: #q= prefills the textarea');
+  ok(await page.locator('.msg--user').count() === 0 && !carried.length, 'ai: a question from a tool is not sent anywhere until the parent sends it');
+  ok(!/#/.test(page.url()), 'ai: the question leaves the address too');
 
   // --- Storage blocked: Save says it lasts only for this visit ---
   const blocked = await browser.newContext();

@@ -169,6 +169,15 @@
   "use strict";
   // The insights script loads deferred; queue calls made before it arrives.
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  // It reports a page's whole address, and some pages keep a chosen age or answer in theirs. It gets the page
+  // alone, plus the campaign tags (utm_…) an Instagram link carries. If that fails, nothing is reported.
+  window.va("beforeSend", function (report) {
+    try {
+      var url = new URL(report.url), tags = new URLSearchParams();
+      url.searchParams.forEach(function (value, key) { if (key.indexOf("utm_") === 0) tags.append(key, value); });
+      return Object.assign({}, report, { url: url.origin + url.pathname + (tags.toString() ? "?" + tags : "") });
+    } catch (e) { return null; }
+  });
   window.floTrack = function (name, data) {
     try {
       var payload = { from: location.pathname, origin: document.cookie.includes("flo-origin=homepage-age-picker") ? "homepage-age-picker" : "other" };

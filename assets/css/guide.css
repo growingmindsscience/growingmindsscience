@@ -208,7 +208,7 @@
 /* Straight after an intro paragraph the rule needs room, or it reads as that paragraph's underline. */
 .gpage .section-intro + .sources-panel { margin-top: 24px; }
 .gpage .sources-panel h2 { font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; color: var(--research); }
-.gpage :is(.sources-panel, .source-list) ul, .gpage ul.source-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; }
+.gpage :is(.sources-panel, .source-list) ul, .gpage ul.source-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
 .gpage .sources-panel li { padding-block: 10px; border-top: 1px solid var(--border-soft); font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); }
 .gpage .sources-panel li:first-child { border-top: 0; }
 /* Some guides list sources as a .source-list in a plain panel: same module.

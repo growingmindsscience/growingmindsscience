@@ -397,7 +397,6 @@
       more.appendChild(link(o.getAttribute("href"), "Explore " + yrs.toLowerCase(), "agepick-explore"));
       note.appendChild(more);
       note.hidden = false;
-      if (window.floTrack) window.floTrack("Age Picked", { age: yrs });
     };
     opts.forEach(function (o) {
       o.addEventListener("click", function (ev) { ev.preventDefault(); choose(o); });

@@ -2,7 +2,7 @@
   "artifact": "activity_sampler",
   "version": "1.0.0",
   "status": "drafted_pending_matthew_verification",
-  "semantics": "The free Activity Library sampler (portfolio plan Layer 1: 20+ sample activities spanning every age band). Every activity is fresh authorship per D1: the DML manual's method (theme organization, intention lines, up/down adaptations) is reused; no manual content is ported. The activities grader (keel/graders/activities.mjs) hard-fails on missing fields, safety-lexicon violations for the age range, intentions that name no mechanism from the controlled vocabulary, non-household materials without a flag, and water steps without an arms-reach supervision note. Ages are integer months; activities surface for a child when their age falls inside [months_min, months_max].",
+  "semantics": "The free Activity Library sampler (portfolio plan Layer 1: 20+ sample activities spanning every age band). Every activity is fresh authorship per D1: the DML manual's method (theme organization, intention lines, up/down adaptations) is reused; no manual content is ported. The activities grader (keel/graders/activities.mjs) hard-fails on missing fields, safety-lexicon violations for the age range, intentions that name no mechanism from the controlled vocabulary, non-household materials without a flag, and water steps without an arms-reach supervision note. Ages are integer months; activities surface for a child from months_min until months_max begins; at 36, the last month of the library, activities that end at 36 still surface.",
   "mechanism_vocabulary": [
     "serve_and_return", "joint_attention", "labeling", "parallel_talk", "expansion",
     "object_permanence", "cause_effect", "imitation", "turn_taking", "gesture_modeling",

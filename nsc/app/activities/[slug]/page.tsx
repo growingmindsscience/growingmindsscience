@@ -114,16 +114,15 @@ export default async function ActivityPage({
       ) : (
         <Card className="bg-sea-glass/30 print:hidden">
           <h2 className="text-xl text-ink-deep">
-            The full steps are part of membership
+            The steps for this one aren&rsquo;t open yet
           </h2>
           <p className="mt-2 text-sm text-ink">
             Every activity comes with step-by-step wording, easier and harder
-            versions, and the science behind it in one plain sentence. Some
-            activities are free for everyone; this one is part of the full
-            library.
+            versions, and the science behind it in one plain sentence. The
+            ones marked Free are open to everyone now.
           </p>
           <LinkButton href="/activities?band=&domain=" className="mt-4">
-            See the free activities
+            See which ones are free
           </LinkButton>
         </Card>
       )}

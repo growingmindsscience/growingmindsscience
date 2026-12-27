@@ -30,14 +30,14 @@
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=2937c4316e" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=49f829303c" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=3deabe9da9" />
   <link rel="stylesheet" href="/assets/css/tools.css?v=adf8890ad3" />
   <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
-  <link rel="stylesheet" href="/assets/css/guide.css?v=ac0d902419" />
+  <link rel="stylesheet" href="/assets/css/guide.css?v=620b27f8a9" />
   <link rel="stylesheet" href="/assets/css/toolapp.css?v=37555fe8e8" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=177cd4f417" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=2f6e26ec28" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
   /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/swing'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
@@ -107,7 +107,7 @@
             <li>It organizes what you’ve noticed so it’s easier to talk over with your pediatrician.</li>
             <li>Its core red lines come from published research, and an automated check stops any update from loosening them.</li>
             <li>It is not a screening or diagnostic instrument, and it never labels your child.</li>
-            <li>Everything stays on this device. Your answers are never sent to us.</li>
+            <li>Everything stays on this device, unless you choose to send a question about it in Ask the research.</li>
           </ul>
         </aside>
       </div>
@@ -118,7 +118,7 @@
     <section class="g-sec" id="snapshot" aria-label="Communication snapshot">
       <div class="hb-container g-narrow cs-app">
         <div class="cs-card" id="cs-root">
-          <noscript><p>The communication snapshot needs JavaScript to run. Everything happens on your device; nothing is sent to us.</p></noscript>
+          <noscript><p>The communication snapshot needs JavaScript to run. Everything stays on this device, unless you choose to send a question about it in Ask the research.</p></noscript>
         </div>
         <p class="cs-note">This tool offers educational information, not medical advice, diagnosis, or screening. It cannot see your child; it can only organize what you report. Decisions about your child&rsquo;s health belong with you and your child&rsquo;s clinician.</p>
       </div>
@@ -230,10 +230,10 @@
 <!-- footer:end -->
 
 
-  <script src="/assets/js/chrome.js?v=dadfb5a63b"></script>
+  <script src="/assets/js/chrome.js?v=5f3c40687c"></script>
 
   <script src="../assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="../assets/js/gms-tools.js?v=549a3b10e2" defer></script>
+  <script src="../assets/js/gms-tools.js?v=624f0285fb" defer></script>
   <script type="module">
     import { compile, askedItems, correctedAge } from "/keel/lib/lmc.mjs";
 
@@ -770,7 +770,7 @@
 
     renderChild({ initial: true });
   </script>
-  <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
+  <script src="/assets/js/home.js?v=a6b13d1096" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

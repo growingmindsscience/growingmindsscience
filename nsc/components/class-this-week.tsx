@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import Link from "next/link";
 import type { ClassCourseSlug } from "@/lib/classes";
 import { curly } from "@/lib/curly";
 import { helpLineParts } from "@/lib/help-lines";
@@ -142,6 +143,12 @@ export function ClassLessonText({
                 typeof part === "string" ? part : <a key={n} href={part.href} className="whitespace-nowrap py-2.5 underline">{part.shown}</a>
               ))}
             </p>
+            {/* Recorded before the check-in and the site took these names. */}
+            {paragraph.includes("Number Path") && (
+              <p className="-mt-2 text-sm text-ink-soft">
+                That check-in is now called <Link href="/" className="underline">Tallykin</Link>. It&rsquo;s free, here on From Little Onward.
+              </p>
+            )}
           </Fragment>
         ))}
       </div>

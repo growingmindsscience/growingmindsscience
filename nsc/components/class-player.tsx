@@ -43,7 +43,7 @@ function LessonPoster({ label, title, unit, note, minutes, resume, loading, onPl
     <div className="ink-band ink-grid absolute inset-0 flex flex-col justify-between gap-3 bg-ink-800 p-4 text-on-dark max-sm:items-center max-sm:justify-center sm:p-8">
       {/* On a phone the page's own title is right above, so the still is only the Play button. */}
       <div className="min-w-0 max-sm:hidden">
-        <p className="line-clamp-3 max-w-[26ch] font-display text-[clamp(1.375rem,0.9rem+2.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.005em] text-on-dark [text-wrap:balance]">
+        <p className="-mb-[0.18em] line-clamp-3 max-w-[26ch] pb-[0.18em] font-display text-[clamp(1.375rem,0.9rem+2.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.005em] text-on-dark [text-wrap:balance]">
           {curly(title)}
         </p>
         {label && <p className="mt-1.5 text-[0.9375rem] font-semibold leading-snug text-amber sm:mt-3">{label}</p>}

@@ -11,7 +11,7 @@ import { PRICE_DISPLAY } from "@/lib/stripe";
 export const metadata = {
   title: "Give Tallykin as a gift | From Little Onward",
   description:
-    "Give a screen-free way to share early math at home. One payment, no subscription: a code the family redeems whenever they’re ready.",
+    "Give a hands-on way to share early math at home. One payment, no subscription: a code the family redeems whenever they’re ready.",
 };
 
 export default async function GiftPage({
@@ -27,7 +27,7 @@ export default async function GiftPage({
           Give Tallykin
         </h1>
         <p className="max-w-md text-lg text-ink">
-          A screen-free way to share numbers with a two-to-five-year-old. It
+          A <span className="whitespace-nowrap">hands-on</span> way to share numbers with a two-to-five-year-old. It
           takes ten minutes, a bowl, ten blocks and any stuffed animal. One
           payment, no subscription to cancel.
         </p>

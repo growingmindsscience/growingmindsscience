@@ -22,7 +22,7 @@ export function ErrorWords({ error, children }: { error: Error & { digest?: stri
         {dropped ? "The connection dropped" : <>This page didn&rsquo;t load</>}
       </h1>
       <p className="mt-3 text-ink">
-        {dropped ? <>Check your internet, then try again.{kept && <> What you typed is still here.</>}</> : children}
+        {dropped ? <>Check your internet, then try again.{kept && <> {kept === "email" ? "Your email" : "What you typed"} is still here.</>}</> : children}
       </p>
     </>
   );

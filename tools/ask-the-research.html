@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=2937c4316e" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=49f829303c" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=3deabe9da9" />
 
   <style>
     /* ── Tokens: the page's own names, the field guide's values (tokens-field-guide.css) ── */
@@ -162,6 +162,7 @@
       margin-top: 1rem; font-size: .9375rem; line-height: 1.5; color: var(--ink-muted);
     }
     .ai-tier-badge { white-space: nowrap; }
+    @media (max-width: 18rem) { .ai-tier-badge { white-space: normal; } }
     /* A 44px-tall tap area that keeps the line height. */
     .ai-meta a {
       display: inline-block; padding: 12px 0; margin: -12px 0; color: var(--ink-soft);
@@ -576,7 +577,7 @@
   </style>
   <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=177cd4f417" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=2f6e26ec28" />
 </head>
 <body class="fg fg--page gm-ai">
 
@@ -835,7 +836,7 @@
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=dadfb5a63b"></script>
+  <script src="/assets/js/chrome.js?v=5f3c40687c"></script>
 
   <script>
   (function () {
@@ -1944,12 +1945,13 @@
       else subEmailInput.focus();
     }
 
-    // Seed a question from ?q= (e.g. an "Ask about this" link from a tool or the
-    // right-now guide). Prefill only, never auto-send, so the free-question
-    // limit is respected and the parent can edit before asking.
+    // Seed a question from #q= (an "Ask about this" link in a tool or the
+    // right-now guide, after the # so the server never sees it) or from ?q=
+    // (a claim page's own public question). Prefill only, never auto-send, so
+    // the free-question limit is respected and the parent can edit before asking.
     // The homepage hands a typed question over in sessionStorage instead, so
     // it never appears in a URL, the browser history, or a server log.
-    let seededQuestion = urlParams.get('q');
+    let seededQuestion = urlParams.get('q') || new URLSearchParams(window.location.hash.slice(1)).get('q');
     if (seededQuestion) window.history.replaceState(null, '', window.location.pathname);
     else {
       seededQuestion = session.get('gms-ai-question');

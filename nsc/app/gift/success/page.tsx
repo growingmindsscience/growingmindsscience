@@ -3,7 +3,7 @@ import { giftCodeForSession } from "@/lib/gift.server";
 import { Card, EnrichmentFooter, LinkButton } from "@/components/ui";
 import { brand } from "@/lib/config/brand";
 
-export const metadata = { title: "Your gift is ready | Tallykin" };
+export const metadata = { title: "Your gift | Tallykin" };
 
 export default async function GiftSuccessPage({
   searchParams,
@@ -17,7 +17,7 @@ export default async function GiftSuccessPage({
     <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-8 px-6 py-16 text-center">
       <div>
         <h1 className="text-3xl text-ink-deep sm:text-4xl">
-          Thank you. The gift is ready.
+          {code ? "Thank you. The gift is ready." : "Thank you. Your gift code is on its way."}
         </h1>
       </div>
 

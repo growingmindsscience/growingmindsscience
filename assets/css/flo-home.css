@@ -370,7 +370,7 @@ html:not(.js) .flo .sample-result{gap:28px}
 .flo .room .lede{max-width:58ch}
 .flo .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.25rem),1fr));border-bottom:1px solid var(--line)}
 .flo main .stages button{position:relative;min-height:52px;padding:10px 4px 12px;text-align:left;color:var(--text)}
-.flo .stages b{display:block;font:400 1.1875rem/1.3 var(--font-display);overflow-wrap:anywhere;hyphens:auto}
+.flo .stages b{display:block;font:400 1.1875rem/1.3 var(--font-display);overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
 .flo .stages small{display:none;font-size:var(--t-meta);line-height:1.35}
 .flo main .stages button::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;border-radius:3px;background:transparent}
 .flo main .stages button[aria-pressed="true"]{color:var(--title)}
@@ -493,6 +493,7 @@ html.far body.flo .path::before{background:none;-webkit-mask:none;mask:none}
 .flo #stories .ink text{font-size:26px}
 html:not(.js) .flo :is(#stories,#another){display:none}
 html:not(.js) .flo .today article[hidden]{display:none!important}
+@media(max-width:18rem){.flo .today .spread{grid-template-columns:minmax(0,1fr)}}   /* very large text: the picture sits above the words */
 @media(min-width:801px){
   .flo .today{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
   .flo #another{margin-top:0}

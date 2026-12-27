@@ -139,7 +139,7 @@ ${extraHead}
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=2937c4316e" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=49f829303c" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=3deabe9da9" />
   <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
   <link rel="stylesheet" href="/assets/css/article.css?v=6d467f4817" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
@@ -154,9 +154,9 @@ ${body}
 
   ${footer}
 
-  <script src="/assets/js/chrome.js?v=dadfb5a63b"></script>
+  <script src="/assets/js/chrome.js?v=5f3c40687c"></script>
   <script src="/assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
+  <script src="/assets/js/home.js?v=a6b13d1096" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

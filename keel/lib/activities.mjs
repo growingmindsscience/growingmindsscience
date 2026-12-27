@@ -2,9 +2,12 @@
    browser page and the CI grader. Implements the plan's Today's 3 contract:
    same child + same date + same completion history → same three picks. */
 
+/* An activity ends when its last month starts: a child of exactly 6 months is past a 0–6 month one, as in the filters
+   on /tools/activity-library. The library itself ends at 36 months, so its last activities keep that month. */
+const LAST_MONTH = 36;
 export function activitiesForAge(artifact, months) {
   return artifact.activities.filter(
-    (a) => months >= a.months_min && months <= a.months_max
+    (a) => months >= a.months_min && (months < a.months_max || (months === LAST_MONTH && a.months_max === LAST_MONTH))
   );
 }
 

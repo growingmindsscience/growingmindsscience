@@ -163,9 +163,12 @@ export function gradeActivities(artifact) {
      three done daily (the youngest bands hold only a few activities, so the
      engine must refill from the ones done longest ago). */
   for (let m = 0; m <= 36; m++) {
-    const n = todaysThree(a, m, [], "child-z", "2026-07-19").length;
+    const picks = todaysThree(a, m, [], "child-z", "2026-07-19");
     rep.coverage.cases_evaluated++;
-    if (n !== 3) fail("todays_three_count", `${m}m, no history`, `${n} picks`, "3 picks");
+    if (picks.length !== 3) fail("todays_three_count", `${m}m, no history`, `${picks.length} picks`, "3 picks");
+    /* A child whose age has reached an activity's last month is past it. */
+    const past = picks.filter((p) => m < 36 && p.months_max <= m).map((p) => p.slug);
+    if (past.length) fail("todays_three_age", `${m}m, no history`, past.join(", "), "no pick whose age range has ended");
   }
   for (const m of [0, 7, 13]) {
     let log = [];

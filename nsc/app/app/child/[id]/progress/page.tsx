@@ -181,9 +181,9 @@ export default async function ProgressPage({
               Where does this sit for {child.nickname}&rsquo;s age?
             </h2>
             <p className="mt-1 text-sm text-ink">
-              Unlock the full plan to see {child.nickname} against the typical
-              range for their age (drawn from the same published studies as
-              the check-in) and watch it move as they climb.
+              The last screen of each check-in shows where {child.nickname} sits
+              in the typical range for their age, drawn from published studies.
+              The full plan keeps that here, updated at every check-in.
             </p>
             <Link
               href="/app/upgrade"

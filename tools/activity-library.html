@@ -30,14 +30,14 @@
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
   <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
   <link rel="stylesheet" href="/assets/css/field-guide.css?v=2937c4316e" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=49f829303c" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=3deabe9da9" />
   <link rel="stylesheet" href="/assets/css/tools.css?v=adf8890ad3" />
   <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
-  <link rel="stylesheet" href="/assets/css/guide.css?v=ac0d902419" />
+  <link rel="stylesheet" href="/assets/css/guide.css?v=620b27f8a9" />
   <link rel="stylesheet" href="/assets/css/toolapp.css?v=37555fe8e8" />
   <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=177cd4f417" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=2f6e26ec28" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
   /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/swing'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
@@ -242,10 +242,10 @@
 <!-- footer:end -->
 
 
-  <script src="/assets/js/chrome.js?v=dadfb5a63b"></script>
+  <script src="/assets/js/chrome.js?v=5f3c40687c"></script>
 
   <script src="../assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="../assets/js/gms-tools.js?v=549a3b10e2" defer></script>
+  <script src="../assets/js/gms-tools.js?v=624f0285fb" defer></script>
   <script type="module">
     import { activitiesForAge, todaysThree } from "/keel/lib/activities.mjs";
 
@@ -284,7 +284,8 @@
     const MESS_WORD = { 1: "No mess", 2: "Some mess", 3: "Messy" };
     const TIME = [{ v: 0, label: "Any length" }, { v: 10, label: "10 min or less" }, { v: 15, label: "15 min or less" }];
 
-    const state = { band: "all", domain: "all", mess: 0, time: 0 };
+    const NO_FILTERS = { band: "all", domain: "all", mess: 0, time: 0 };
+    const state = { ...NO_FILTERS };
 
     /* Mechanism tags read as words, not code: "cause_effect" -> "cause-and-effect". */
     const TAG_WORDS = {
@@ -324,10 +325,13 @@
       return band ? band.key : null;
     }
 
-    /* Filters live in the address bar too, so a reload or a shared link keeps them. */
+    /* Filters live in the address too, so a reload or a shared link keeps them. They stand after the #, which a browser
+       never sends: the age can come from the saved child, and the page promises that stays here. Older links have them
+       after a ?, so those are still read, then moved. */
+    const FILTERS = ["age", "area", "mess", "time"];
     function readURL() {
-      let q;
-      try { q = new URLSearchParams(location.search); } catch (e) { return false; }
+      const q = new URLSearchParams(location.search);
+      new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (FILTERS.includes(k)) q.set(k, v); });
       let any = false;
       const age = q.get("age");
       if (age && BANDS.some((b) => b.key === age)) { state.band = age; any = true; }
@@ -341,20 +345,29 @@
     }
     function writeURL() {
       try {
-        const q = new URLSearchParams(location.search);
-        const set = (k, v, dflt) => { if (v === dflt) q.delete(k); else q.set(k, String(v)); };
+        const q = new URLSearchParams(location.search), h = new URLSearchParams();
+        FILTERS.forEach((k) => q.delete(k));
+        const set = (k, v, dflt) => { if (v !== dflt) h.set(k, String(v)); };
         set("age", state.band, "all"); set("area", state.domain, "all");
         set("mess", state.mess, 0); set("time", state.time, 0);
-        const qs = q.toString();
-        history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+        const kept = q.toString(), filters = h.toString();
+        history.replaceState(history.state, "", location.pathname + (kept ? "?" + kept : "") + (filters ? "#" + filters : ""));
       } catch (e) {}
     }
 
     /* A link with filters wins; otherwise preselect the band from the shared child profile. */
-    if (!readURL()) {
+    if (readURL()) writeURL();
+    else {
       const k = bandForMonths(profileMonths());
       if (k) state.band = k;
     }
+    /* What stands after the # can change while the page is open. Another link to this page, or Back, brings its own
+       filters: show those. The page's own links (Browse activities, the skip link) take the filters' place: put them back. */
+    window.addEventListener("hashchange", (e) => {
+      const has = (url) => FILTERS.some((k) => new URLSearchParams(new URL(url).hash.slice(1)).has(k));
+      if (has(e.newURL)) { Object.assign(state, NO_FILTERS); readURL(); render(); }
+      else if (has(e.oldURL)) writeURL();
+    });
 
     function el(tag, attrs, kids) {
       const n = document.createElement(tag);
@@ -409,7 +422,7 @@
 
     function matches(a) {
       const band = BANDS.find((b) => b.key === state.band);
-      if (band.key !== "all" && (a.months_max < band.min || a.months_min >= band.end)) return false;
+      if (band.key !== "all" && (a.months_max <= band.min || a.months_min >= band.end)) return false;
       if (state.domain !== "all" && !a.domains.includes(state.domain)) return false;
       if (state.mess && a.mess_level > state.mess) return false;
       if (state.time && a.duration_min > state.time) return false;
@@ -480,7 +493,7 @@
       grid.appendChild(el("div", { class: "al-none" }, [
         el("p", { text: "Nothing matches all of those. Try another area, or allow more time or mess." }),
         el("button", { type: "button", class: "gms-link", text: "Reset filters", onclick: () => {
-          Object.assign(state, { band: "all", domain: "all", mess: 0, time: 0 });
+          Object.assign(state, NO_FILTERS);
           writeURL(); render();
           const all = filtersEl.querySelector(".al-chip");
           if (all) all.focus();
@@ -682,7 +695,7 @@
       }
     } catch (e) {}
   </script>
-  <script src="/assets/js/home.js?v=67e6d389fc" defer></script>
+  <script src="/assets/js/home.js?v=a6b13d1096" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
