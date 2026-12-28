@@ -2,7 +2,7 @@
   "artifact": "lmc_interpretation",
   "version": "1.0.0",
   "status": "drafted_pending_matthew_verification",
-  "semantics": "Compiles a Communication Snapshot into a report. Severity = the maximum severity across all matched rules (none < watch < discuss < priority_discuss), evaluated at corrected age where the corrected-age policy applies. Every non-policy floor in floors.v1.json appears here as a rule with an identical condition, age window, and severity, so floor compliance holds by construction; additional rules may only flag earlier or harder than the floors, never later or softer. The floors grader verifies this against a generated case grid in CI. ‘sometimes’ never satisfies an absence condition. No rule condition may reference the languages a family speaks (bilingual_no_discount policy floor; the lexicon grader also scans all copy for softening frames). Where an item matches a CDC 2022 milestone whose age has passed, a ‘not yet’ is at least watch, and from 12 months on it is discuss, matching CDC’s advice to talk with the doctor when a child misses any milestone (rules revised 2026-11-02; see keel/REVIEW.md).",
+  "semantics": "Compiles a Communication Snapshot into a report. Severity = the maximum severity across all matched rules (none < watch < discuss < priority_discuss), evaluated at corrected age where the corrected-age policy applies. Every non-policy floor in floors.v1.json appears here as a rule with an identical condition, age window, and severity, so floor compliance holds by construction; additional rules may only flag earlier or harder than the floors, never later or softer. The floors grader verifies this against a generated case grid in CI. ‘sometimes’ never satisfies an absence condition. No rule condition may reference the languages a family speaks (bilingual_no_discount policy floor; the lexicon grader also scans all copy for softening frames). Where an item matches a CDC 2022 milestone whose age has passed, a ‘not yet’ is discuss, matching CDC’s advice to talk with the doctor when a child misses any milestone, and so that the snapshot and the milestone tracker give the same advice. One exception: strings of sounds at 9 months stay watch until 10 months (rules revised 2026-11-02 and 2026-12-28; see keel/REVIEW.md).",
   "corrected_age": { "weeks_early_gt": 3, "applies_under_months": 24 },
   "required_copy": {
     "parent_gut_invitation": "If something still feels off to you, bring it up with your pediatrician anyway. Your sense of your child is real information, and raising it is never a waste of anyone’s time.",
@@ -126,12 +126,12 @@
     {
       "id": "watch_babble_9m",
       "age_months_gte": 9,
-      "age_months_lt": 12,
+      "age_months_lt": 10,
       "condition": { "all": [{ "behavior": "babbles_consonants", "op": "eq", "value": "not_yet" }] },
       "severity": "watch",
       "tags": ["expressive", "hearing"],
       "title": "Not yet babbling in strings of sounds",
-      "body": "Strings of sounds like ‘mamamama’ and ‘babababa’ are on the CDC’s milestone list for 9 months. Listen for them over the next few weeks, mention it at your next visit, and ask about a hearing check. If you don’t hear them by 12 months, or if you’re worried before that, ask your pediatrician.",
+      "body": "Strings of sounds like ‘mamamama’ and ‘babababa’ are on the CDC’s milestone list for 9 months. Listen for them over the next few weeks, and mention it if you have a visit in that time. If you still don’t hear them at 10 months, or if you’re worried before that, call your pediatrician instead of waiting for the next visit, and ask about a hearing check.",
       "sources": ["cdc_ltsae", "zubler2022", "jcih2019"]
     },
     {
@@ -144,17 +144,6 @@
       "title": "First words haven’t arrived yet",
       "body": "Most children say a first word between 10 and 15 months, and there is real range in that. The CDC’s 15-month list includes trying one or two words besides ‘mama’ or ‘dada’ (or your own words for mom and dad), so watch closely now, and ask your pediatrician if none have come by 15 months.",
       "sources": ["filipek1999", "cdc_ltsae"]
-    },
-    {
-      "id": "watch_gestures_9m",
-      "age_months_gte": 9,
-      "age_months_lt": 12,
-      "condition": { "all": [{ "behavior": "waves_gestures", "op": "eq", "value": "not_yet" }] },
-      "severity": "watch",
-      "tags": ["social_communication"],
-      "title": "Gestures haven’t arrived yet",
-      "body": "Lifting arms up to be picked up is on the CDC’s milestone list for 9 months, and waving and pointing follow over the next few months. Babies pick up gestures quickly when they see you use them in games and routines, so wave and point often, and mention it at your next visit. If there are still no gestures at 12 months, or if you’re worried before that, ask your pediatrician.",
-      "sources": ["cdc_ltsae", "filipek1999"]
     },
     {
       "id": "watch_pointing_12m",
@@ -208,17 +197,6 @@
       "title": "Not yet trying to copy sounds or words",
       "body": "Imitation is how a lot of early language gets practiced. When a child isn’t yet trying to copy sounds by this age, it’s worth watching alongside the other items here and mentioning at your next visit.",
       "sources": ["zubler2022"]
-    },
-    {
-      "id": "watch_turns_6m",
-      "age_months_gte": 6,
-      "age_months_lt": 12,
-      "condition": { "all": [{ "behavior": "takes_turns_vocalizing", "op": "eq", "value": "not_yet" }] },
-      "severity": "watch",
-      "tags": ["social_communication"],
-      "title": "Back-and-forth exchanges are still rare",
-      "body": "Taking turns making sounds with you is on the CDC’s milestone list for 6 months, and early language grows from it. Practice it this month: answer your child’s sounds, then wait for the next one. Mention it at your next visit.",
-      "sources": ["cdc_ltsae", "zubler2022"]
     },
     {
       "id": "no_turns_12m",
@@ -335,17 +313,6 @@
       "sources": ["cdc_ltsae", "zubler2022"]
     },
     {
-      "id": "watch_name_9m",
-      "age_months_gte": 9,
-      "age_months_lt": 12,
-      "condition": { "all": [{ "behavior": "responds_to_name", "op": "eq", "value": "not_yet" }] },
-      "severity": "watch",
-      "tags": ["hearing", "social_communication"],
-      "title": "Not yet turning to their name",
-      "body": "Most babies look when they hear their name by about 9 months, and it becomes reliable by 12. Test hearing gently at home (a voice from another room, a quiet sound behind them) and mention it at the next visit. If it isn’t there by 12 months, or if you’re worried before that, ask your pediatrician.",
-      "sources": ["cdc_ltsae", "zubler2022", "jcih2019"]
-    },
-    {
       "id": "early_communication_cluster_9m",
       "age_months_gte": 9,
       "age_months_lt": 12,
@@ -355,6 +322,50 @@
       "title": "Several early communication skills haven’t arrived yet",
       "body": "Turning to their name, babbling, back-and-forth sounds, and reaching up to be picked up are things most babies do by 9 months. When several are missing together, ask your pediatrician now. Don’t wait. A hearing check is a sensible first thing to ask for.",
       "sources": ["cdc_ltsae", "zubler2022", "jcih2019"]
+    },
+    {
+      "id": "no_name_9m",
+      "age_months_gte": 9,
+      "age_months_lt": 12,
+      "condition": { "all": [{ "behavior": "responds_to_name", "op": "eq", "value": "not_yet" }] },
+      "severity": "discuss",
+      "tags": ["hearing", "social_communication"],
+      "title": "Not yet turning to their name",
+      "body": "Most babies look when they hear their name by 9 months, and it’s on the CDC’s milestone list for that age. If your baby doesn’t yet, ask your pediatrician now rather than waiting to see, and ask about a hearing check. Until the visit, notice whether they turn to other sounds, like a voice from another room, and write down what you see.",
+      "sources": ["cdc_ltsae", "zubler2022", "jcih2019"]
+    },
+    {
+      "id": "no_babble_10m",
+      "age_months_gte": 10,
+      "age_months_lt": 12,
+      "condition": { "all": [{ "behavior": "babbles_consonants", "op": "eq", "value": "not_yet" }] },
+      "severity": "discuss",
+      "tags": ["expressive", "hearing"],
+      "title": "Not yet babbling in strings of sounds",
+      "body": "Most babies make strings of sounds like ‘mamamama’ and ‘babababa’ by 9 months, and they’re on the CDC’s milestone list for that age. If you haven’t heard them yet, ask your pediatrician now rather than waiting to see, and ask about a hearing check. Until the visit, answer the sounds your baby does make, then wait for the next one.",
+      "sources": ["cdc_ltsae", "zubler2022", "jcih2019"]
+    },
+    {
+      "id": "no_gestures_9m",
+      "age_months_gte": 9,
+      "age_months_lt": 12,
+      "condition": { "all": [{ "behavior": "waves_gestures", "op": "eq", "value": "not_yet" }] },
+      "severity": "discuss",
+      "tags": ["social_communication"],
+      "title": "Not yet using gestures",
+      "body": "Most babies lift their arms to be picked up by 9 months, and it’s on the CDC’s milestone list for that age. Waving and pointing follow over the next few months. If your baby doesn’t use gestures yet, ask your pediatrician now rather than waiting to see. Babies pick up gestures quickly when they see you use them in games and routines, so wave and point often at home.",
+      "sources": ["cdc_ltsae", "filipek1999"]
+    },
+    {
+      "id": "no_turns_6m",
+      "age_months_gte": 6,
+      "age_months_lt": 12,
+      "condition": { "all": [{ "behavior": "takes_turns_vocalizing", "op": "eq", "value": "not_yet" }] },
+      "severity": "discuss",
+      "tags": ["social_communication"],
+      "title": "Back-and-forth exchanges haven’t started yet",
+      "body": "Most babies take turns making sounds with a grown-up by 6 months, and it’s on the CDC’s milestone list for that age. If that isn’t happening yet, ask your pediatrician now rather than waiting to see. Early language grows from this back-and-forth, so keep practicing it at home: answer your baby’s sounds, then wait for the next one.",
+      "sources": ["cdc_ltsae", "zubler2022"]
     },
     {
       "id": "no_everyday_gestures_12m",
