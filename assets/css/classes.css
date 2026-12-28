@@ -67,8 +67,7 @@
 .cl-stage__free { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-block: 10px; color: var(--ink-soft); font-size: 0.9375rem; text-align: center; text-wrap: balance; text-decoration: underline; text-underline-offset: 0.2em; }
 .cl-stage__free:hover { color: var(--forest); }
 .cl-tiebreak { max-width: 62ch; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); }
-.cl-tiebreak:has(+ .cl-tiebreak) { margin-bottom: 0; }
-.cl-tiebreak + .cl-tiebreak { margin-top: 10px; }
+.cl-tiebreak + .cl-tiebreak { margin-top: 0; }
 .cl-tiebreak strong { color: var(--ink); font-weight: 600; }
 .cp-try__cta, .cp-try__cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .cl-stage__act { display: grid; gap: 4px; align-content: start; }
