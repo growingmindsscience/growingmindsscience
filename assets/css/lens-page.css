@@ -26,25 +26,6 @@
   .lp .lens__plate { max-height: calc(100svh - var(--header-h, 72px) - 32px); }
 }
 
-/* ---------- The re-labelling: the page's one authored moment ----------
-   A step change takes the old labels off at once and sets the new ones down on the same photograph: each fades
-   and rises 6px, its ochre mark landing first, one after another (--i in reading order). Reflect's
-   desaturation is home.css's. Without html.anim (reduced motion, no script) the labels simply appear. */
-@media (prefers-reduced-motion: no-preference) {
-  html.anim .lp .lens__plate .label {
-    transition: opacity 440ms cubic-bezier(0.16, 1, 0.3, 1), transform 440ms cubic-bezier(0.16, 1, 0.3, 1);
-    transition-delay: calc(var(--i, 0) * 90ms + 60ms);
-  }
-  html.anim .lp .lens__plate .label::before {
-    transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
-    transition-delay: calc(var(--i, 0) * 90ms);
-  }
-  @starting-style {
-    html.anim .lp .lens__plate .label[data-active="true"] { opacity: 0; transform: translateY(6px); }
-    html.anim .lp .lens__plate .label[data-active="true"]::before { transform: scale(0); }
-  }
-}
-
 /* ---------- Panels: the full Lens content inside the homepage's frame ---------- */
 .lp .lens__panel { gap: 18px; }
 .lens__heading { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); line-height: 1.12; letter-spacing: -0.015em; }

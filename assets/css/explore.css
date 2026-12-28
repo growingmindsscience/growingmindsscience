@@ -1,226 +1,164 @@
 /* =========================================================
-   Growing Minds Science: explore.css
-   The Explore hub (body.explore), built by scripts/build-explore.mjs from
-   assets/data/explore.json. Age is the first gate: /explore/ shows the five
-   periods on the age line, and each period's page opens on where to start
-   (and, on its ages, the Lens), then gathers its pages by moment and by
-   topic, each page once, and closes on the period's class. Primitives from fg-base.css, sections from hubs.css.
-   The age line on a sage field, quiet rules between rows, names in
-   Newsreader, each page's type as a small label.
-   Tokens from tokens-field-guide.css.
+   From Little Onward: explore.css
+   The pages by age (body.explore), built by scripts/build-explore.mjs from
+   assets/data/explore.json. /explore/ asks how old your child is. Each age's
+   page is about a child that age, one thing at a time and in this order: what
+   you might see, what's developing, what to try, what most children do by the
+   next birthday, a room to play in, the hard moments, the questions parents
+   ask, and last the class.
+   Primitives from fg-base.css, sections from hubs.css, paint from hill.css.
    ========================================================= */
 
-/* ---------- Title block ---------- */
-.ex-title { padding-block: clamp(40px, 6vw, 96px) 0; }
-.ex-title__head h1 { font-size: min(clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem), 12vw); line-height: 1.1; letter-spacing: -0.025em; }
-.ex-title__head .hb-lead { margin-top: 22px; color: var(--ink-soft); max-width: 50ch; }
+.explore .ex-h2 { font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem); line-height: 1.12; }
+.explore :is(.ex-look, .ex-sec) h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.3125rem, 1.15rem + 0.6vw, 1.5rem); line-height: 1.22; letter-spacing: -0.01em; color: var(--ink); }
+.explore :is(.ex-look, .ex-sec) :is(p, li) { max-width: 56ch; }
+.ex-sec { padding-block: clamp(52px, 7vw, 104px); scroll-margin-top: var(--header-h, 72px); }
+.explore .ex-h2 + p { margin-top: 12px; color: var(--ink-soft); }
+.explore .ex-ready p { margin-top: 12px; color: var(--ink-soft); }
+.explore .ex-ready .try-this { color: var(--ink); }
+.explore .ex-more { margin-top: 18px; }
+.explore .ex-more a { display: inline-flex; align-items: center; min-height: 44px; }
 
-/* ---------- The age line: the door on the gate, the way between periods on a period's page ---------- */
-.ex-line { margin-top: clamp(32px, 4vw, 56px); padding-block: clamp(24px, 3vw, 40px); background: var(--sage); color: var(--on-sage); }
-/* The axis sits under the periods, as a scale: each period is 12 months, so the year marks fall
-   on the rules between the columns. */
-.ex-line__track { position: relative; height: 34px; margin-top: 14px; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--on-sage); border-top: 1px solid rgba(18, 63, 59, 0.28); }
-.ex-line__track span { position: absolute; top: 10px; transform: translateX(-50%); }
-.ex-line__track span::before { content: ""; position: absolute; left: 50%; top: -10px; width: 1px; height: 6px; background: currentColor; opacity: 0.5; }
-.ex-line__track span:nth-child(1) { left: 0; transform: none; }
-.ex-line__track span:nth-child(1)::before { left: 0; }
-.ex-line__track span:nth-child(2) { left: 20%; }
-.ex-line__track span:nth-child(3) { left: 40%; }
-.ex-line__track span:nth-child(4) { left: 60%; }
-.ex-line__track span:nth-child(5) { left: 80%; }
-.ex-line__track span:last-child { left: auto; right: 0; transform: none; }
-.ex-line__track span:last-child::before { left: auto; right: 0; }
-.ex-line__stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
-.ex-line__stage { display: grid; align-content: start; gap: 6px; padding: 14px 16px 18px; border-left: 1px solid rgba(18, 63, 59, 0.28); color: var(--ink); text-decoration: none; transition: background-color 160ms ease; }
+/* ---------- Titles ---------- */
+.ex-title { padding-block: clamp(36px, 5vw, 80px) 0; }
+.ex-title--stage { padding-top: 0; }
+.ex-title--gate { padding-bottom: clamp(56px, 6vw, 88px); }
+:is(.ex-title__head, .ex-stage-head) h1 { max-width: 20ch; font-size: min(clamp(2.125rem, 1.4rem + 3vw, 3.75rem), 12vw); line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
+:is(.ex-title__head, .ex-stage-head) .hb-lead { margin-top: 18px; color: var(--ink-soft); max-width: 50ch; }
+/* The name goes to its own line, whole, when it doesn't fit beside the age. */
+.ex-stage-head h1 { max-width: none; }
+.ex-stage-head h1 span { display: inline-block; max-width: 100%; text-wrap: balance; }
+.ex-stage-head { padding-block: clamp(32px, 4.5vw, 64px) clamp(16px, 2.4vw, 32px); }
+
+/* ---------- The way between ages ---------- */
+.ex-line { padding-block: 14px 8px; color: var(--ink); }
+.ex-line__stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.ex-line__stage { display: grid; align-content: start; gap: 4px; padding: 8px 14px 12px; border-left: 1px solid rgba(18, 63, 59, 0.28); color: var(--ink); text-decoration: none; transition: background-color 160ms ease; }
 .ex-line__stage:first-child { border-left: 0; }
-/* Ink stays ink on the sage-deep hover (forest on sage-deep is 3:1). */
 .explore .ex-line__stage:hover { background: var(--sage-deep); color: var(--ink); }
-.ex-line__years { font-size: 0.875rem; font-weight: 500; font-variant-numeric: tabular-nums; }
-.ex-line__stage strong { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); line-height: 1.08; letter-spacing: -0.015em; }
-.ex-line__sum { margin-top: 6px; font-size: 0.9375rem; line-height: 1.5; color: var(--on-sage); }
+.ex-line__years { font-size: 0.9375rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ex-line__stage strong { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.1875rem); line-height: 1.16; letter-spacing: -0.01em; text-wrap: balance; }
 .ex-line :focus-visible { outline-color: var(--ink); }
-/* On a period's page the line is compact navigation; the current period is marked. */
-.ex-line--nav { margin-top: 0; padding-block: 14px 8px; }
-.ex-line--nav .ex-line__track { display: none; }
-.ex-line--nav .ex-line__stages { border-top: 0; }
-.ex-line--nav .ex-line__stage { padding: 8px 14px 12px; }
-.ex-line--nav .ex-line__stage strong { font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem); }
 /* No rules touching the picked age, so its edge stays clean. */
-.ex-line--nav :is(.is-current, .is-current + .ex-line__stage) { border-left-color: transparent; }
+.ex-line :is(.is-current, .is-current + .ex-line__stage) { border-left-color: transparent; }
 [data-theme="dark"] .ex-line__stage { border-left-color: rgba(255, 251, 243, 0.2); color: var(--on-sage); }
 [data-theme="dark"] .explore .ex-line__stage:hover { color: var(--on-sage); }
-[data-theme="dark"] .ex-line__track { border-top-color: rgba(255, 251, 243, 0.2); }
 @media (max-width: 900px) {
-  .ex-line__stages { grid-template-columns: minmax(0, 1fr); }
-  .ex-line__stage { padding: 14px 0; border-left: 0; border-top: 1px solid rgba(18, 63, 59, 0.28); }
-  .ex-line__stage:first-child { border-top: 0; }
-  [data-theme="dark"] .ex-line__stage { border-top-color: rgba(255, 251, 243, 0.2); }
-  /* Stacked, the periods are a list of doors: each carries the rows' trailing arrow, and the
-     scale (which only reads across) steps aside. */
-  .ex-line:not(.ex-line--nav) .ex-line__stage { position: relative; padding-right: 40px; }
-  .ex-line:not(.ex-line--nav) .ex-line__stage::after {
-    content: ""; position: absolute; right: 4px; top: 50%; width: 22px; height: 22px; margin-top: -11px; background: currentColor;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15M13.5 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15M13.5 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
-  }
-  .ex-line:not(.ex-line--nav) .ex-line__stage:hover { margin-inline: calc(-1 * var(--hb-gutter, 16px)); padding-inline: var(--hb-gutter, 16px) calc(40px + var(--hb-gutter, 16px)); }
-  .ex-line:not(.ex-line--nav) .ex-line__stage:hover::after { right: calc(4px + var(--hb-gutter, 16px)); }
-  .ex-line__track { display: none; }
-  .ex-line--nav .ex-line__stages { grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr)); }   /* "Birth to 1" is the long one */
-  .ex-line--nav .ex-line__stage { border-top: 0; border-left: 1px solid rgba(18, 63, 59, 0.28); min-height: 44px; padding: 8px 6px 10px; align-content: center; text-align: center; }
-  .ex-line--nav .ex-line__stage:first-child { border-left: 0; }
-  .ex-line--nav .ex-line__stage strong { display: none; }
-  .ex-line--nav .ex-line__years { line-height: 1.25; }
+  .ex-line__stages { grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr)); }   /* "Birth to 1" is the long one */
+  .ex-line__stage { min-height: 44px; padding: 8px 6px 10px; align-content: center; text-align: center; }
+  .ex-line__stage strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ex-line__years { line-height: 1.25; }
 }
 
-/* ---------- A period's page: its name, summary and where to start ---------- */
-.ex-title--stage { padding-top: 0; }
-.ex-stage-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px clamp(32px, 5vw, 80px); align-items: end; padding-block: clamp(40px, 6vw, 88px) clamp(40px, 5vw, 72px); }
-.ex-stage-head:has(+ .ex-strip) { padding-bottom: clamp(20px, 3vw, 36px); }
-.ex-strip { padding-bottom: clamp(32px, 5vw, 72px); }
+/* ---------- The painting, standing on the hill ---------- */
+.ex-strip { padding-bottom: 32px; }
 .ex-strip img { display: block; width: 100%; height: auto; max-width: 1100px; margin-inline: auto; }
-/* A pencil note on the grass under each of the three moments. */
-.ex-beats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1100px; margin: 6px auto 0; font: 400 clamp(1.5rem, 2.2vw, 1.875rem)/1.1 Caveat, cursive; text-align: center; color: var(--ink); }
-@media (max-width: 640px) { .ex-strip img { max-width: 300px; } .ex-beats { display: none; } }
+.ex-strip--one img { width: min(340px, 78%); }
 [data-theme="dark"] .ex-strip img { filter: brightness(0.88) saturate(1.05); }
-.ex-stage-head h1 { font-size: min(clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem), 12vw); line-height: 1.1; letter-spacing: -0.025em; }
-/* The years are meta, not an action: ink-muted Inter 500. */
-.explore .ex-stage-head__years { margin-top: 12px; font-size: 1rem; font-weight: 500; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-.ex-stage-head .hb-lead { margin-top: 18px; color: var(--ink-soft); max-width: 46ch; }
-/* Start here: the Lens page's Read / Try / Learn notation, as one index list. */
-.ex-start { padding-top: 14px; border-top: 2px solid var(--ink); }
-.explore .ex-start__title { font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; color: var(--ink); }
-.explore .ex-start__list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; }
-.ex-start__list li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: baseline; border-top: 1px solid var(--border-soft); }
-.ex-start__list li:first-child { border-top: 0; }
-.ex-start__k { font-size: 0.9375rem; color: var(--ink-muted); }
-.explore .ex-start__link { display: flex; align-items: center; min-height: 52px; padding-block: 8px; color: var(--ink); text-decoration: none; font-family: var(--font-display); font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem); line-height: 1.2; letter-spacing: -0.01em; }
-.explore .ex-start__link:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 0.16em; }
-@media (max-width: 860px) { .ex-stage-head { grid-template-columns: minmax(0, 1fr); align-items: start; } }
+@media (max-width: 640px) { .ex-strip:not(.ex-strip--one) img { max-width: 272px; } .ex-strip--one img { width: 272px; } }
 
-/* ---------- The Lens door, on the ages the Lens is written for ---------- */
-.ex-lens-sec { padding-bottom: clamp(48px, 6vw, 88px); }
-.ex-lens { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(28px, 4vw, 64px); align-items: center; padding: clamp(16px, 2vw, 24px); background: var(--sage-mist); border-radius: var(--radius-lg); }
-.ex-lens__plate { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--sage-mist-2); aspect-ratio: 4 / 5; }
-.ex-lens__plate img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* One of the Lens's own Observe labels, set on the plate as the Lens sets it (fixed light
-   colors: it sits on a photograph). */
-.ex-lens__label { position: absolute; left: 12%; top: 60%; max-width: 22ch; margin: 0; padding: 10px 12px; border-radius: var(--radius); background: #FFFFFF; color: #123F3B; font-size: 0.875rem; line-height: 1.35; }
-.ex-lens__label b { display: block; font-weight: 600; margin-bottom: 2px; }
-.ex-lens__label::before { content: ""; position: absolute; left: -18px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: #E3A036; box-shadow: 0 0 0 2px #FFFFFF; }
-.ex-lens__body { display: grid; gap: 14px; justify-items: start; padding: clamp(8px, 2vw, 24px) clamp(4px, 1.5vw, 20px); }
-.ex-lens__title { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem); line-height: 1.02; letter-spacing: -0.02em; }
-.explore .ex-lens__meta { margin-top: -4px; font-size: 0.9375rem; color: var(--ink-muted); }
-.explore .ex-lens__lead { color: var(--ink-soft); max-width: 52ch; }
-@media (min-width: 641px) { .ex-lens__also { display: none; } }   /* the four steps under it say the same thing */
-.explore .ex-lens__steps { list-style: none; margin: 6px 0 4px; padding: 0; display: grid; width: 100%; }
-.ex-lens__steps li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding-block: 12px; border-top: 1px solid var(--sage-mist-2); }
-.ex-lens__steps li:first-child { border-top: 0; }
-.ex-lens__step { font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
-.ex-lens__q { font-family: var(--font-display); font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem); line-height: 1.25; color: var(--ink); }
-.ex-lens .hb-actions { margin-top: 6px; }
-@media (max-width: 860px) {
-  .ex-lens { grid-template-columns: minmax(0, 1fr); }
-  /* On a phone the words come first and the photograph follows, cropped so it never fills the screen. */
-  .ex-lens__plate { order: 2; aspect-ratio: 4 / 3; }
-  .ex-lens__plate img { object-position: 50% 62%; }
-  .ex-lens__label { left: 12px; top: auto; bottom: 12px; max-width: calc(100% - 24px); padding-left: 30px; }
-  .ex-lens__label::before { left: 12px; top: 14px; }
+/* ---------- What you might see, what's developing, what to try ---------- */
+.ex-look { padding-block: clamp(20px, 3vw, 44px) clamp(56px, 7vw, 104px); }
+.explore .ex-beats { list-style: none; margin: clamp(16px, 2vw, 24px) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px clamp(24px, 3.4vw, 48px); }
+.ex-beats img { display: none; }
+.ex-beats h3 + p { margin-top: 6px; }
+@media (min-width: 641px) {
+  .ex-beats:not(.ex-beats--one) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 520px) {
-  .ex-lens__steps li { grid-template-columns: minmax(0, 1fr); }
-}
-/* The page's one authored moment: as the door arrives, its label is set on the plate. */
-@media (prefers-reduced-motion: no-preference) {
-  html.anim .ex-lens.is-in .ex-lens__label { animation: ex-label 520ms var(--ease-out) 620ms both; }
-}
-@keyframes ex-label { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@media print { .ex-lens .ex-lens__label { animation: none !important; } }
-
-/* ---------- Moments and topics, as rows ---------- */
-.ex-sec__title { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem); line-height: 1.02; }
-.ex-sec__head .ex-sec__lede { margin-top: 12px; }
-.explore .ex-sec__lede { margin-top: 12px; color: var(--ink-soft); max-width: 52ch; }
-.ex-sec { scroll-margin-top: var(--header-h, 72px); }
-:is(.ex-stage, .ex-row) { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px clamp(32px, 5vw, 80px); align-items: start; padding-block: clamp(22px, 2.6vw, 34px); border-top: 1px solid var(--border-soft); scroll-margin-top: calc(var(--header-h, 72px) + 16px); }
-.ex-sec .hb-container > :is(.ex-stage, .ex-row):first-of-type { margin-top: clamp(28px, 4vw, 48px); border-top: 2px solid var(--ink); }
-.ex-sec > .hb-container.ex-row { border-top: 0; padding-block: 0; }
-.ex-row__head h2 { font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem); line-height: 1.05; }
-:is(.ex-stage__head, .ex-row__head) h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); line-height: 1.08; letter-spacing: -0.015em; }
-.explore .ex-stage__years { margin-top: 4px; font-size: 0.9375rem; font-weight: 500; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-.explore :is(.ex-stage__head, .ex-row__head) > p:not(.ex-stage__years):not(.ex-stage__class) { margin-top: 10px; color: var(--ink-soft); max-width: 40ch; }
-.explore .ex-stage__class { margin-top: 12px; }
-.ex-stage__class a { display: inline-flex; align-items: center; min-height: 44px; }
-.explore .ex-list { list-style: none; margin: 0; padding: 0; display: grid; }
-/* The type sits right after the name it describes, not across the row from it. */
-.ex-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; border-top: 1px solid var(--border-soft); }
-.ex-list li:first-child { border-top: 0; }
-/* Each row's name in Newsreader (The Two Hands Rule), its type in Inter. */
-.explore .ex-list a { display: flex; align-items: center; min-height: 52px; padding-block: 10px; color: var(--ink); text-decoration: none; font-family: var(--font-display); font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); line-height: 1.22; letter-spacing: -0.01em; text-wrap: pretty; }
-.explore .ex-list a:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 0.16em; }
-.ex-type { font-size: 0.875rem; color: var(--ink-muted); white-space: nowrap; }
-/* A graded claim: its grade and verdict, verbatim from the claims library, under the claim. */
-.explore .ex-verdict { flex: 0 0 100%; margin: -4px 0 0; padding-bottom: 14px; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); max-width: 62ch; }
-.ex-grade { font-weight: 600; }
-.ex-grade--solid { color: var(--ink); }
-.ex-grade--contra { color: var(--ink); }
-.ex-grade--thin { color: var(--ink-muted); }
-/* A stage page's moments: the same rows, set closer, so seven situations read as one index. */
-.ex-row--tight { padding-block: clamp(14px, 1.5vw, 20px); }
-.ex-row--tight .ex-row__head h3 { font-size: clamp(1.3125rem, 1.15rem + 0.6vw, 1.625rem); line-height: 1.12; padding-top: 9px; }
-.explore .ex-row--tight .ex-row__head > p { margin-top: 6px; font-size: 0.9375rem; line-height: 1.5; }
-.explore .ex-row--tight .ex-list a { min-height: 44px; padding-block: 8px; }
-.explore .ex-row--tight .ex-verdict { padding-bottom: 10px; }
-/* A stage page's topics: a back-of-the-book index in columns, not a second run of rows. */
-.ex-topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 32px clamp(28px, 4vw, 56px); margin-top: clamp(28px, 4vw, 48px); padding-top: clamp(20px, 2.4vw, 28px); border-top: 2px solid var(--ink); }
-.ex-topic { scroll-margin-top: calc(var(--header-h, 72px) + 16px); }
-.ex-topic h3 { font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--ink); }
-.explore .ex-links { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
-.ex-links li { display: grid; gap: 2px; }
-.explore .ex-links a { color: var(--ink); text-decoration: none; font-family: var(--font-display); font-size: 1.125rem; line-height: 1.25; letter-spacing: -0.005em; text-wrap: pretty; padding-block: 4px; }
-.explore .ex-links a:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 0.16em; }
-.ex-links .ex-type { white-space: normal; }
-@media (max-width: 860px) {
-  :is(.ex-stage, .ex-row) { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* ---------- On phones ---------- */
 @media (max-width: 640px) {
-  /* The question is an age, so the ages are what you see: all five on one screen. A period's name sits
-     under its age, and its summary opens its own page. */
-  .ex-line:not(.ex-line--nav) .ex-line__stage { gap: 1px; padding-block: 13px 14px; }
-  .ex-line:not(.ex-line--nav) .ex-line__years { font: 400 1.5rem/1.25 var(--font-display); letter-spacing: -0.01em; }
-  .ex-line:not(.ex-line--nav) .ex-line__stage strong { font: 400 1rem/1.4 var(--font-body); letter-spacing: 0; color: var(--ink-soft); }
-  .ex-line:not(.ex-line--nav) .ex-line__sum { display: none; }
-
-  .ex-lens__title, .ex-sec__title { font-size: 1.75rem; line-height: 1.14; }
-
-  /* The Lens in one sentence, one button and its picture. The four steps are the page behind the button. */
-  .explore .ex-lens__steps { display: none; }
-
-  /* The hill above has just shown a painting, often of these same two people. */
-  .ex-lens__plate { display: none; }
-
-  /* The moment or the topic is the heading. The pages under it are set in the reading face with an arrow,
-     so the two are never mistaken for each other. The whole row opens the page. */
-  :is(.ex-list, .ex-links, .ex-start__list) li { position: relative; padding-right: 34px; }
-  :is(.ex-list, .ex-links, .ex-start__list) li::after { content: ""; position: absolute; right: 2px; top: 13px; width: 20px; height: 20px; pointer-events: none; background: var(--leaf); -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; }
-  :is(.ex-list, .ex-links, .ex-start__list) a::after { content: ""; position: absolute; inset: 0; }
-  .ex-start__list li::after { top: 16px; }
-  .explore .ex-row--tight .ex-row__head h3, .explore .ex-topic h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.375rem; line-height: 1.2; }
-  .explore :is(.ex-row--tight .ex-list, .ex-links) a { display: flex; align-items: center; min-height: 46px; padding-block: 8px; font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35; letter-spacing: 0; color: var(--forest); }
-  .explore .ex-links { gap: 0; margin-top: 4px; }
-  .ex-links li { gap: 0; border-top: 1px solid var(--border-soft); }
-  .ex-links li:first-child { border-top: 0; }
-  /* "Guide" or "Article" beside every name is a second thing to read. A claim keeps its grade. */
-  .ex-type:not(:has(.ex-grade)) { display: none; }
-  .ex-links .ex-type { padding-bottom: 10px; }
+  .ex-beats li:has(img) { display: grid; grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr); gap: 0 18px; align-items: center; }
+  .ex-beats img { display: block; width: 100%; height: auto; }
+  [data-theme="dark"] .ex-beats img { filter: brightness(0.88) saturate(1.05); }
 }
+.ex-why { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px clamp(32px, 6vw, 96px); margin-top: clamp(36px, 4.4vw, 64px); }
+@media (min-width: 861px) { .ex-why { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.explore .ex-why :is(.try-this, .ex-h2 + p) { margin-top: 12px; }
+.explore .ex-why .try-this { font-size: 1.1875rem; line-height: 1.5; color: var(--ink); }
+.ex-study { margin-top: 12px; }
+.ex-study summary { display: list-item; list-style-position: outside; width: fit-content; margin-left: 1.1em; min-height: 44px; padding-block: 10px; color: var(--leaf); cursor: pointer; }
+.ex-study summary:hover { color: var(--ink); }
+.explore .ex-study p { margin-top: 10px; font-size: 1rem; color: var(--ink-soft); }
+.ex-study p a { display: inline-flex; align-items: center; min-height: 44px; }
 
-/* ---------- Laptops: an age's name keeps its words together, and five topics share one row ---------- */
+/* ---------- What most children do by then ---------- */
+.ex-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px clamp(40px, 7vw, 112px); align-items: start; }
+@media (min-width: 861px) { .ex-two { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.explore .ex-can { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.ex-can li { position: relative; padding: 12px 0 12px 26px; border-top: 1px solid var(--border-soft); font-size: 1.125rem; line-height: 1.45; color: var(--ink); }
+.ex-can li:first-child { border-top: 0; }
+.ex-can li::before { content: ""; position: absolute; left: 4px; top: calc(12px + 0.725em - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--leaf); }
+.explore .ex-steps { margin-top: 14px; color: var(--ink-soft); }
+/* Talking, on the way to that birthday: the age, then what most children do by it. */
+.explore .ex-way__head { margin-top: 32px; }
+.ex-way { margin: 14px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.ex-way div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 2px 16px; }
+.ex-way dt { font-weight: 700; color: var(--ink); }
+.ex-way dd { grid-column: 2; margin: 0; max-width: 52ch; color: var(--ink); }
+.explore .ex-way + p { margin-top: 18px; }
+.ex-steps a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 14px; white-space: nowrap; }
+@media (max-width: 18rem) { .ex-way div { grid-template-columns: minmax(0, 1fr); } .ex-way dd { grid-column: 1; } .ex-steps a { white-space: normal; } }
+.ex-ask { padding: clamp(20px, 2.4vw, 32px) clamp(18px, 2.2vw, 30px); }
+.explore .ex-ask p { margin-top: 12px; }
+
+/* ---------- The room ---------- */
+.explore .ex-room__how { margin-top: 10px; }
+.ex-room:not(.has-picks) .ex-room__how { display: none; }
+.ex-room__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px clamp(28px, 4vw, 56px); margin-top: 20px; }
+@media (min-width: 861px) { .ex-room__in { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+.ex-map { position: relative; }
+.ex-map img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: var(--radius-lg); }
+[data-theme="dark"] .ex-map img { filter: brightness(0.84); }
+.ex-pins button { position: absolute; width: 44px; height: 44px; translate: -50% -50%; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+/* Fixed colors: they sit on a painting. */
+.ex-pins button::before { content: ""; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(#154e48, #154e48) 50% / 11px 2.4px no-repeat, linear-gradient(#154e48, #154e48) 50% / 2.4px 11px no-repeat, #fff; border: 2.5px solid #154e48; box-shadow: 0 1px 4px #123f3b59; forced-color-adjust: none; }
+.ex-pins button:hover::before { background-color: #d8ebe4; }
+.ex-pins button.is-on::before { border: 3px solid #fff; background: radial-gradient(circle, #fff 0 4px, #154e48 4.6px); }
+.ex-things { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 8px; }
+.ex-things[hidden], .ex-pins[hidden] { display: none; }
+.ex-things button { min-height: 48px; padding: 0 2px; border: 0; background: none; font: inherit; font-size: 1.0625rem; color: var(--ink); cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 28%, transparent); text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+.ex-things button:hover { text-decoration-color: var(--leaf); }
+.ex-things button[aria-pressed="true"] { -webkit-text-stroke: .04em; text-decoration-color: var(--forest); text-decoration-thickness: 3px; }
+.ex-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px clamp(28px, 4vw, 56px); align-content: start; }
+.explore .ex-cards :is(h3 + p, p + p) { margin-top: 10px; }
+/* The four share one cell, so picking another never moves the page. */
+.has-picks .ex-cards article { grid-area: 1 / 1; }
+.has-picks .ex-cards article[hidden] { display: block; visibility: hidden; }
+.ex-room > .hb-container > .ex-study { margin-top: 20px; }
+
+/* ---------- Rows: the parent's words, then what opens ---------- */
+.explore .ex-rows { list-style: none; margin: clamp(20px, 2.6vw, 32px) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: clamp(32px, 5vw, 80px); }
+@media (min-width: 861px) { .explore .ex-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.explore .ex-rows li { max-width: none; border-top: 1px solid var(--border-soft); }
+.explore .ex-rows a { position: relative; display: block; height: 100%; padding: 16px 44px 18px 0; color: var(--ink); text-decoration: none; }
+.ex-rows b { display: block; font: 400 clamp(1.25rem, 1.12rem + 0.5vw, 1.4375rem)/1.25 var(--font-display); letter-spacing: -0.01em; text-wrap: pretty; }
+.ex-rows span { display: block; margin-top: 4px; font-size: 1rem; line-height: 1.45; color: var(--ink-soft); }
+.ex-rows a::after { content: ""; position: absolute; right: 4px; top: 21px; width: 20px; height: 20px; background: var(--leaf); -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; }
+.ex-rows a:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
+.ex-hard__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 32px; }
+@media (max-width: 640px) { .ex-hard__head .hb-btn { width: 100%; justify-content: center; } }
+
+/* ---------- /explore/: pick an age ---------- */
+.explore .ex-ages, .pg-ages .ex-ages { list-style: none; margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.ex-ages a { position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 18px; min-height: 96px; padding: 10px 40px 10px 0; color: var(--ink); text-decoration: none; border-top: 1px solid var(--border-soft); }
+.ex-ages li:first-child a { border-top: 0; }
+.ex-ages__who { grid-row: 1 / -1; display: grid; place-items: center; }
+.ex-ages img { width: 100%; height: 76px; object-fit: contain; }
+[data-theme="dark"] .ex-ages img { filter: brightness(0.88) saturate(1.05); }
+.ex-ages b { grid-row: 2; font: 400 1.5rem/1.2 var(--font-display); letter-spacing: -0.01em; }
+.ex-ages__name { grid-row: 3; font-size: 1rem; line-height: 1.4; color: var(--ink-soft); text-wrap: balance; }
+.ex-ages a::after { content: ""; position: absolute; right: 4px; top: 50%; width: 20px; height: 20px; margin-top: -10px; background: var(--leaf); -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; }
+.ex-ages a:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.18em; }
 @media (min-width: 901px) {
-  .ex-line:not(.ex-line--nav) .ex-line__stage strong { font-size: clamp(1.375rem, 1.1rem + 0.55vw, 1.625rem); text-wrap: balance; }
+  /* Side by side, everyone stands on the same ground. */
+  .explore .ex-ages, .pg-ages .ex-ages { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 36px); }
+  .ex-ages a { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; row-gap: 4px; padding: 0 0 28px; border-top: 0; }
+  .ex-ages__who { grid-row: 1; place-items: end start; height: 190px; margin-bottom: 14px; }
+  .ex-ages img { width: 100%; height: 100%; max-height: 190px; object-position: 0 100%; }
+  .ex-ages a::after { display: none; }
 }
-@media (min-width: 1100px) {
-  .ex-topics:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(24px, 2.6vw, 40px); }
+
+@media print {
+  .ex-pins, .ex-things, .ex-room__how { display: none !important; }
+  .has-picks .ex-cards article, .has-picks .ex-cards article[hidden] { grid-area: auto; visibility: visible; }
+  .ex-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

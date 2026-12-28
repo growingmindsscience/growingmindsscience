@@ -129,7 +129,7 @@
         else openNav();
       });
       list.addEventListener("click", function (e) {
-        if (e.target.closest("a")) closeNav(false);
+        if (e.target.closest("a")) { closeNav(false); closeMenus(); }   // a link to this same page mustn't leave the list lying over it
       });
       nav.addEventListener("focusout", function (e) {
         if (e.relatedTarget && !nav.contains(e.relatedTarget)) closeNav(false);
@@ -196,8 +196,8 @@
   document.addEventListener("click", function (e) {
     var target = e.target;
     if (!target || !target.closest) return;
-    // Only an explicit lesson age selection qualifies, never a page view or room suggestion.
-    if (target.closest("#lessons button[data-year-choice]")) {
+    // Only picking an age on the homepage's doorframe qualifies, never a page view. Which age is not kept.
+    if (target.closest("#age button[data-mark]")) {
       try {
         document.cookie = "flo-origin=homepage-age-picker; Path=/; Max-Age=2592000; SameSite=Lax";
       } catch (e) { /* Cookie restrictions must not interrupt the picker. */ }
@@ -209,7 +209,7 @@
     var link = target.closest("a[href]");
     if (!link) return;
     var href = link.getAttribute("href");
-    if (link.closest(".nav__cta")) window.floTrack("CTA Click", { cta: "header-enroll" });
+    if (link.closest(".nav__cta")) window.floTrack("CTA Click", { cta: "header-classes" });
     else if (/\/nsc\/class-signup|\/app\/classes\/[\w-]+\/enroll/.test(href)) window.floTrack("Enroll Click", { class: classFrom(href) });
     else if (/\/nsc\/classes\/[\w-]+\/preview/.test(href)) window.floTrack("Preview Click", { class: classFrom(href) });
   }, true);
@@ -353,7 +353,7 @@
     note = document.querySelector(".site-footer__cat");
     if (!note || !document.querySelector("main")) return;
     // Where a picture already has a cat in it, the hidden one is a second.
-    if (document.querySelector('.painting, .horizon__cat, main img[src*="/cat-"], main img[src*="/look."], main img[src*="/point."], main img[src*="/strip-1-to-2"]')) note.textContent = note.textContent.replace("a cat", "one more cat");
+    if (document.querySelector('.painting, .horizon__cat, main img[src*="/cat-"], main img[src*="/look."], main img[src*="/point."], main img[src*="/strip-1-to-2"], .ex-map')) note.textContent = note.textContent.replace("a cat", "one more cat");
     build();
     note.hidden = !hide();
     widthThen = window.innerWidth;

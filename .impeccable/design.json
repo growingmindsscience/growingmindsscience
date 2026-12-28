@@ -612,8 +612,8 @@
       },
       {
         "name": "rise",
-        "value": "opacity and translateY(18px), 640 to 800ms, stagger 70 to 90ms by --i",
-        "purpose": "data-rise entrances, gated by html.anim; reduced motion and no script show everything."
+        "value": "none",
+        "purpose": "Retired in December 2026. Words, pictures and buttons are simply there; only drawings that explain something (data-draw) draw once."
       },
       {
         "name": "press",
@@ -820,10 +820,10 @@
       "**Do** put sources in the research-blue module: a 2px research-blue rule, an Inter 600 heading, research-blue links.",
       "**Do** set names, headings and statements in Newsreader and everything a parent reads, taps or fills in, in Inter (The Two Hands Rule).",
       "**Do** use the three button shapes only: forest, paper, and quiet with a 1.5px inset outline; 48px tall, 6px corners.",
-      "**Do** draw choices as calm outlined buttons that fill forest when chosen.",
+      "**Do** draw choices as calm outlined buttons that turn pale sage with a green outline when chosen.",
       "**Do** close each inner page with one statement and one action on the ink field, flowing into the footer.",
       "**Do** use real, observational photographs at 10px corners, or none.",
-      "**Do** keep entrances gated by `html.anim`, honour reduced motion, and keep every panel visible without script.",
+      "**Do** let pages be simply there, keep motion for drawings that explain something (`data-draw`), honor reduced motion, and keep every panel visible without script.",
       "**Do** write copy without em dashes; use commas, colons or a new sentence."
     ],
     "donts": [

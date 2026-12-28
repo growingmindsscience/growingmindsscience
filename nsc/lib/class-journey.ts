@@ -27,6 +27,8 @@ export interface ClassJourney<L extends JourneyLesson = JourneyLesson> {
   watchedSeconds: number;
   /** Rounded minutes left in `next`, or its full length when unwatched. */
   minutesLeft: number | null;
+  /** Minutes left in the whole class, or null when a lesson's length isn't known. */
+  classMinutesLeft: number | null;
   /** Newest progress save in this class, for ordering courses by recency. */
   lastActivity: number;
 }
@@ -50,7 +52,7 @@ function roundedMinutes(seconds: number): number {
  */
 export function classJourney<L extends JourneyLesson>(lessons: readonly L[], progress: readonly JourneyProgressRow[]): ClassJourney<L> {
   const total = lessons.length;
-  const empty = { total, complete: 0, next: null, watchedSeconds: 0, minutesLeft: null, lastActivity: Number.NEGATIVE_INFINITY };
+  const empty = { total, complete: 0, next: null, watchedSeconds: 0, minutesLeft: null, classMinutesLeft: null, lastActivity: Number.NEGATIVE_INFINITY };
   if (!total) return { status: "empty", ...empty };
 
   const ids = new Set(lessons.map((lesson) => lesson.id));
@@ -77,11 +79,24 @@ export function classJourney<L extends JourneyLesson>(lessons: readonly L[], pro
   const seconds = watched(next);
   const duration = next.duration_seconds ?? 0;
   const minutesLeft = duration > 0 ? roundedMinutes(seconds > 0 ? Math.max(60, duration - seconds) : duration) : null;
+  const unfinished = lessons.filter((lesson) => !done(lesson));
+  const classMinutesLeft = unfinished.every((lesson) => lesson.duration_seconds)
+    ? roundedMinutes(unfinished.reduce((sum, lesson) => sum + Math.max(0, (lesson.duration_seconds ?? 0) - watched(lesson)), 0))
+    : null;
   const started = complete > 0 || [...byLesson.values()].some((row) => row.completed_at || (row.position_seconds ?? 0) > 0);
   return {
     status: started ? "in-progress" : "not-started",
-    total, complete, next, watchedSeconds: seconds, minutesLeft, lastActivity,
+    total, complete, next, watchedSeconds: seconds, minutesLeft, classMinutesLeft, lastActivity,
   };
+}
+
+/** "35 minutes", "1 hour", "2 hours 10 minutes": a long time to the nearest five minutes. */
+export function timeWords(minutes: number): string {
+  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  if (minutes < 60) return plural(minutes, "minute");
+  const near = Math.round(minutes / 5) * 5;
+  const rest = near % 60;
+  return `${plural(Math.floor(near / 60), "hour")}${rest ? ` ${plural(rest, "minute")}` : ""}`;
 }
 
 /** The button label for a journey's one next step, shared by every surface. */

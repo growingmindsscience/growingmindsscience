@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Activity library | From Little Onward</title>
-  <meta name="description" content="Free activities for ages 0 to 3 using things you already have at home. Each says what it helps with and how to adapt it. Filter by age, area, mess and time." />
+  <meta name="description" content="Free things to do together, birth to 3 years, with what you already have at home. Each one says what it’s good for and how to make it easier or harder." />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />
 
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="From Little Onward" />
   <meta property="og:url" content="https://www.fromlittleonward.com/tools/activity-library" />
   <meta property="og:title" content="Activity library | From Little Onward" />
-  <meta property="og:description" content="Free activities for ages 0 to 3 using things you already have at home. Each says what it helps with and how to adapt it. Filter by age, area, mess and time." />
+  <meta property="og:description" content="Free things to do together, birth to 3 years, with what you already have at home. Each one says what it’s good for and how to make it easier or harder." />
   <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/activity-library.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -28,16 +28,16 @@
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
-  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=679a530b0a" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=2e84240e1c" />
-  <link rel="stylesheet" href="/assets/css/tools.css?v=f65b23c689" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
-  <link rel="stylesheet" href="/assets/css/guide.css?v=620b27f8a9" />
-  <link rel="stylesheet" href="/assets/css/toolapp.css?v=847546c43b" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=4b6a4f5fa4" />
+  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=00d549c91f" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=c5ee6bbc86" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=823c099dd2" />
+  <link rel="stylesheet" href="/assets/css/tools.css?v=dcf4d003dd" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=dd2258d9d1" />
+  <link rel="stylesheet" href="/assets/css/guide.css?v=f158d1a717" />
+  <link rel="stylesheet" href="/assets/css/toolapp.css?v=cfbfa6db27" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=9087a9a044" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=e300681e8e" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=376acfc049" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=8f651e10b4" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
   /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/swing'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
@@ -58,27 +58,45 @@
 
         <ul class="nav__list" id="primary-nav-list">
           <li class="nav__now"><a class="nav__link" href="/tools/right-now">It&rsquo;s hard right now</a></li>
-          <li><a class="nav__link" href="/classes/">Classes</a></li>
+          <li class="nav__ages"><a class="nav__link" href="/explore/">Free help by age</a>
+            <ul class="nav__years">
+              <li><a href="/explore/birth-to-1">Birth to 1</a></li>
+              <li><a href="/explore/1-to-2">1 to 2</a></li>
+              <li><a href="/explore/2-to-3">2 to 3</a></li>
+              <li><a href="/explore/3-to-4">3 to 4</a></li>
+              <li><a href="/explore/4-to-5">4 to 5</a></li>
+            </ul>
+          </li>
           <li class="nav__item">
             <details class="nav__details">
-              <summary class="nav__link nav__summary is-current">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+              <summary class="nav__link nav__summary is-current"><span>Free <span class="nav__roomy">guides and </span>tools</span> <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
-                <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A free ten-minute counting check-in.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/explore/"><span class="nav__submenu-title">Explore by age</span><span class="nav__submenu-desc">Guides, tools and articles for each age, birth to five.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Developmental science in plain language.</span></a></li>
-                </ul>
-                <a class="nav__menu-all" href="/tools/">All free tools and guides <span aria-hidden="true">&rarr;</span></a>
+                <div class="nav__group nav__group--read">
+                  <p class="nav__group-name" id="nav-read">Things to read</p>
+                  <ul class="nav__submenu" aria-labelledby="nav-read">
+                    <li><a class="nav__submenu-link" href="/tools/#guides"><span class="nav__submenu-title">Guides</span><span class="nav__submenu-desc">What to do and say in one situation, like a meltdown or bedtime.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Longer reads on one subject, with the studies listed.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Parenting claims</span><span class="nav__submenu-desc">Things parents hear a lot, checked against the research.</span></a></li>
+                  </ul>
+                </div>
+                <div class="nav__group nav__group--use">
+                  <p class="nav__group-name" id="nav-use">Things to use</p>
+                  <ul class="nav__submenu" aria-labelledby="nav-use">
+                    <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Type a question. An AI answers from our research library.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/activity-library" aria-current="page"><span class="nav__submenu-title">Activity library</span><span class="nav__submenu-desc">Play ideas with things you have at home, birth to three.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/reading-prompt-cards"><span class="nav__submenu-title">Reading prompt cards</span><span class="nav__submenu-desc">Questions to ask while you read, 18 months to 5.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A counting check-in, ages 2 to 5. It needs a free account.</span></a></li>
+                  </ul>
+                </div>
+                <a class="nav__menu-all" href="/tools/">All free guides and tools <span aria-hidden="true">&rarr;</span></a>
               </div>
             </details>
           </li>
           <li><a class="nav__link" href="/about/">About</a></li>
           <li class="nav__item nav__auth"><a class="nav__link" href="/nsc/class-login">My classes</a></li>
-          <li class="nav__cta"><a class="btn btn--primary" href="/classes/">Enroll, from $49</a></li>
+          <li class="nav__cta"><a class="btn" href="/classes/">Classes, $49 each</a></li>
         </ul>
 
         <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
@@ -92,51 +110,45 @@
   <main id="main" tabindex="-1">
     <section class="g-title on-hill">
       <div class="hb-container g-title__grid">
-        <div data-rise>
+        <div>
           <h1 class="hb-display">Activity library</h1>
-          <p class="hb-lead g-lede">Activities you can do with things you already have at home. Each one says what it&rsquo;s good for and how to make it easier or harder. Filter by your child&rsquo;s age and how much mess you can put up with.</p>
-          <p class="g-meta">Free, for birth to 3 years. No account needed. See <a href="/tools/">all tools</a>.</p>
-          <div class="g-title__actions">
-            <a class="hb-btn" href="#al-browse">Browse activities</a>
-            <a class="hb-btn hb-btn--quiet" href="#al-method">How these are built</a>
+          <p class="hb-lead g-lede">Things to do together with what you already have at home. Each one says what it&rsquo;s good for and how to make it easier or harder.</p>
+          <p class="g-meta">Free, birth to 3 years. No account needed. See <a href="/tools/">all free guides and tools</a>.</p>
+          <div class="g-title__actions al-open">
+            <a class="hb-btn" href="#al-browse">Pick your child&rsquo;s age</a>
           </div>
         </div>
-        <aside class="g-glance patch" aria-labelledby="al-at-a-glance" data-rise style="--i:1">
-          <h2 id="al-at-a-glance">What makes these different</h2>
-          <ul>
-            <li>Every activity says what it helps your child develop.</li>
-            <li>Household materials only. Nothing to buy, print, or laminate.</li>
-            <li>Each one adapts down for a younger child and up for an older one.</li>
-            <li>Every activity&rsquo;s materials and steps are screened against a list of common choking, strangulation, and suffocation hazards for under-3s.</li>
-          </ul>
-        </aside>
       </div>
       <div class="horizon horizon--swing" aria-hidden="true"><span class="horizon__who" style="--tall:145px"><img src="/assets/flo/hill/blocks.webp" alt="" width="363" height="290" decoding="async"></span></div>
     </section>
 
     <section class="g-sec" id="library">
       <div class="hb-container g-narrow al-wrap">
-        <div class="al-panel" id="al-today-panel" aria-labelledby="al-today-title" hidden>
-          <h2 id="al-today-title">Today&rsquo;s 3</h2>
-          <p class="al-sub" id="al-today-sub">Three picks for today, rotated across areas of development. Mark one done and tomorrow&rsquo;s picks adjust.</p>
-          <div class="al-today" id="al-today"></div>
-          <div class="al-profile" id="al-profile" data-gms-profile data-gms-lede="Add a birthday or pick a stage. Optional."></div>
-        </div>
-
         <div class="al-panel" id="al-browse" aria-labelledby="al-browse-title">
-          <h2 id="al-browse-title">Browse the library</h2>
-          <p class="al-sub">Set the age and anything else you care about. Everything else is optional.</p>
+          <h2 id="al-browse-title">How old is your child?</h2>
           <div class="al-browse">
             <div class="al-rail">
               <div class="al-filters" id="al-filters"></div>
+              <p class="al-older" id="al-older">For ages 3 to 5, try the <a href="/tools/reading-prompt-cards">reading prompt cards</a>, or see free help for <a href="/explore/3-to-4">ages 3 to 4</a> and <a href="/explore/4-to-5">ages 4 to 5</a>.</p>
               <p class="al-count" id="al-count" role="status"></p>
             </div>
             <noscript><p class="al-count">The library needs JavaScript to show its activities. Please turn it on and reload the page.</p></noscript>
-            <div class="al-index" id="al-grid"></div>
+            <div>
+              <div class="al-index" id="al-grid"></div>
+              <p class="al-next"><a id="al-next" href="/explore/">Free help by age, birth to five</a></p>
+            </div>
           </div>
         </div>
 
         <p class="al-note">These activities are educational suggestions, not therapy or medical advice. You know your child; skip anything that doesn&rsquo;t fit their abilities today, and stay close for anything involving water, climbing, or food. Ages are guides, not rules. For a possible poisoning, call Poison Control at <a href="tel:18002221222">1-800-222-1222</a>.</p>
+
+        <!-- Under the list while no child is saved. With one saved, the script puts it first, with the day's three activities. -->
+        <div class="al-panel" id="al-today-panel" aria-labelledby="al-today-title" hidden>
+          <h2 id="al-today-title">Three ideas a day</h2>
+          <p class="al-sub" id="al-today-sub">Add your child&rsquo;s birthday or stage, and this page picks three activities a day for that age.</p>
+          <div class="al-today" id="al-today"></div>
+          <div class="al-profile" id="al-profile" data-gms-profile data-gms-lede="This is optional. The list works without it."></div>
+        </div>
       </div>
     </section>
 
@@ -165,11 +177,11 @@
     <!-- Go deeper: one class for the child's age (gms-tools.js personalizes it from the saved child profile). -->
     <section class="hub-sec hub-close" aria-labelledby="close-heading" data-gms-next>
       <div class="hb-container">
-        <div data-rise>
+        <div>
           <h2 class="hb-display" id="close-heading">There&rsquo;s a class for each stage, birth to five</h2>
           <p data-gms-next-line>They&rsquo;re self-paced and built from peer-reviewed research. Each one is $49 once, with lifetime access.</p>
         </div>
-        <div class="hub-close__act" data-rise style="--i:1">
+        <div class="hub-close__act">
           <a class="hb-btn hb-btn--paper" href="/classes/" data-gms-next-btn data-track-cta="tool-next">Find your child&rsquo;s class</a>
         </div>
       </div>
@@ -190,42 +202,31 @@
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
-          <h2 class="site-footer__heading">Classes</h2>
+          <h2 class="site-footer__heading">Guides and tools</h2>
           <ul class="footer-list">
-            <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
-            <li><a href="/classes/toddlerhood">Toddler years</a></li>
-            <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">The whole family</a></li>
-            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/explore/">Free help by age</a></li>
+            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
+            <li><a href="/tools/ask-the-research">Ask the research</a></li>
+            <li><a href="/articles/">Articles</a></li>
+            <li><a href="/tools/">All free guides and tools</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="site-footer__heading">Tools</h2>
+          <h2 class="site-footer__heading">Classes</h2>
           <ul class="footer-list">
-            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
-            <li><a href="/tools/ask-the-research">Ask the research</a></li>
-            <li><a href="/milestones">Milestone tracker</a></li>
-            <li><a href="/claims/">Claims library</a></li>
-            <li><a href="/tools/communication-snapshot">Communication snapshot</a></li>
-            <li><a href="/nsc">Tallykin, for counting</a></li>
-            <li><a href="/tools/">All tools and guides</a></li>
+            <li><a href="/classes/">Online classes</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/nsc/class-login">My classes</a></li>
+            <li><a href="/programs/">For libraries and programs</a></li>
           </ul>
         </div>
         <div>
           <h2 class="site-footer__heading">About</h2>
           <ul class="footer-list">
-            <li><a href="/about/">Our approach</a></li>
-            <li><a href="/articles/">Articles</a></li>
-            <li><a href="/faq/">FAQ</a></li>
-            <li><a href="/programs/">For programs</a></li>
+            <li><a href="/about/">About Matthew</a></li>
+            <li><a href="/faq/">Common questions</a></li>
             <li><a href="/contact/">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="site-footer__heading">Elsewhere</h2>
-          <ul class="footer-list">
             <li><a href="https://www.instagram.com/fromlittleonward/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
@@ -242,15 +243,16 @@
 <!-- footer:end -->
 
 
-  <script src="/assets/js/chrome.js?v=5f3c40687c"></script>
+  <script src="/assets/js/chrome.js?v=52092166e9"></script>
 
-  <script src="../assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="../assets/js/gms-tools.js?v=624f0285fb" defer></script>
+  <script src="../assets/js/main.js?v=0dc943e791" defer></script>
+  <script src="../assets/js/gms-tools.js?v=4905b07e3f" defer></script>
   <script type="module">
     import { activitiesForAge, todaysThree } from "/keel/lib/activities.mjs";
 
     const grid = document.getElementById("al-grid");
     const countEl = document.getElementById("al-count");
+    const nextEl = document.getElementById("al-next");
     const filtersEl = document.getElementById("al-filters");
     const pocket = document.getElementById("al-pocket");
 
@@ -266,20 +268,28 @@
     }
 
     const DOMAIN_LABEL = {
-      language: "Language", fine_motor: "Fine motor", gross_motor: "Gross motor",
-      cognitive: "Thinking", social_emotional: "Social-emotional", sensory: "Sensory",
+      language: "Talking", fine_motor: "Hands and fingers", gross_motor: "Big movements",
+      cognitive: "Thinking", social_emotional: "Feelings and people", sensory: "Senses",
     };
     /* Age bands are half-open [min, end): a child who is exactly 6 months is
        in 6–12, not in two bands. The top band ends at 37 so 36-month
-       activities and 36-month-olds stay in 2–3 yr. */
+       activities and 36-month-olds stay in 2–3 years. */
     const BANDS = [
       { key: "all", label: "All ages", min: 0, end: 61 },
-      { key: "0-6", label: "0–6 mo", min: 0, end: 6 },
-      { key: "6-12", label: "6–12 mo", min: 6, end: 12 },
-      { key: "12-18", label: "12–18 mo", min: 12, end: 18 },
-      { key: "18-24", label: "18–24 mo", min: 18, end: 24 },
-      { key: "24-36", label: "2–3 yr", min: 24, end: 37 },
+      { key: "0-6", label: "0–6 months", min: 0, end: 6 },
+      { key: "6-12", label: "6–12 months", min: 6, end: 12 },
+      { key: "12-18", label: "12–18 months", min: 12, end: 18 },
+      { key: "18-24", label: "18–24 months", min: 18, end: 24 },
+      { key: "24-36", label: "2–3 years", min: 24, end: 37 },
     ];
+    /* The free page for the picked age, offered once the list ends. */
+    const FIRST_YEAR = { text: "Everything free for the first year, on one page", href: "/explore/birth-to-1" };
+    const ONE_TO_TWO = { text: "Everything free for ages 1 to 2, on one page", href: "/explore/1-to-2" };
+    const AGE_PAGE = {
+      "all": { text: "Free help by age, birth to five", href: "/explore/" },
+      "0-6": FIRST_YEAR, "6-12": FIRST_YEAR, "12-18": ONE_TO_TWO, "18-24": ONE_TO_TWO,
+      "24-36": { text: "Everything free for ages 2 to 3, on one page", href: "/explore/2-to-3" },
+    };
     const MESS = [{ v: 0, label: "Any mess" }, { v: 1, label: "No mess" }, { v: 2, label: "Some mess at most" }];
     const MESS_WORD = { 1: "No mess", 2: "Some mess", 3: "Messy" };
     const TIME = [{ v: 0, label: "Any length" }, { v: 10, label: "10 min or less" }, { v: 15, label: "15 min or less" }];
@@ -356,13 +366,14 @@
     }
 
     /* A link with filters wins; otherwise preselect the band from the shared child profile. */
-    if (readURL()) writeURL();
+    const fromLink = readURL();
+    if (fromLink) writeURL();
     else {
       const k = bandForMonths(profileMonths());
       if (k) state.band = k;
     }
     /* What stands after the # can change while the page is open. Another link to this page, or Back, brings its own
-       filters: show those. The page's own links (Browse activities, the skip link) take the filters' place: put them back. */
+       filters: show those. The page's own links (Pick your child's age, the skip link) take the filters' place: put them back. */
     window.addEventListener("hashchange", (e) => {
       const has = (url) => FILTERS.some((k) => new URLSearchParams(new URL(url).hash.slice(1)).has(k));
       if (has(e.newURL)) { Object.assign(state, NO_FILTERS); readURL(); render(); }
@@ -381,9 +392,10 @@
       return n;
     }
 
-    function chipRow(labelText, options, current, onPick) {
-      const row = el("div", { class: "al-filter-row", role: "group", "aria-label": labelText });
-      row.appendChild(el("span", { class: "al-filter-label", text: labelText }));
+    /* bare: the heading above already asks the question, so only screen readers hear the row's name. */
+    function chipRow(labelText, options, current, onPick, bare) {
+      const row = el("div", { class: "al-filter-row" + (bare ? " al-filter-row--bare" : ""), role: "group", "aria-label": labelText });
+      if (!bare) row.appendChild(el("span", { class: "al-filter-label", text: labelText }));
       options.forEach((o) => {
         row.appendChild(el("button", {
           type: "button",
@@ -409,10 +421,12 @@
       return [more];
     }
 
+    const older = document.getElementById("al-older"); // for a child past the last age: right under the ages
     function renderFilters() {
       filtersEl.innerHTML = "";
       const pick = (k) => (v) => { state[k] = v; writeURL(); render(); };
-      filtersEl.appendChild(chipRow("Age", BANDS.map((b) => ({ value: b.key, label: b.label })), state.band, pick("band")));
+      filtersEl.appendChild(chipRow("Age", BANDS.map((b) => ({ value: b.key, label: b.label })), state.band, pick("band"), true));
+      filtersEl.appendChild(older);
       rest([
         chipRow("Area", [{ value: "all", label: "All areas" }, ...data.domains.map((d) => ({ value: d, label: DOMAIN_LABEL[d] || pretty(d) }))], state.domain, pick("domain")),
         chipRow("Mess", MESS.map((m) => ({ value: m.v, label: m.label })), state.mess, pick("mess")),
@@ -451,7 +465,7 @@
         safety.innerHTML = safety.innerHTML.replace("1-800-222-1222", '<a href="tel:18002221222">$&</a>');
         tuning.appendChild(safety);
       }
-      tuning.appendChild(el(h, { text: "The research angle" }));
+      tuning.appendChild(el(h, { text: "What the research says" }));
       tuning.appendChild(el("p", { text: typo(a.evidence_note) }));
       return el("div", { class: "al-detail" }, [doing, tuning]);
     }
@@ -572,6 +586,8 @@
       const list = data.activities.filter(matches);
       countEl.textContent = `${list.length} ${list.length === 1 ? "activity" : "activities"}`;
       if (list.length) renderIndex(list); else renderNone();
+      nextEl.textContent = AGE_PAGE[state.band].text;
+      nextEl.href = AGE_PAGE[state.band].href;
     }
 
     /* ---- Today's 3 (needs a child with an age) ---- */
@@ -588,6 +604,16 @@
     const todaySub = document.getElementById("al-today-sub");
     const todayHost = document.getElementById("al-today");
     const NUM = ["No picks", "One pick", "Two picks", "Three picks"];
+    const browsePanel = document.getElementById("al-browse");
+    const browseTitle = document.getElementById("al-browse-title");
+
+    /* With no child saved there is nothing to show yet, so the list comes first and the offer waits under it. With one
+       saved, the day's activities lead. Decided on arrival and when the form here saves a child, never while someone reads. */
+    function placeToday() {
+      if (!profileChild() || todayPanel.nextElementSibling === browsePanel) return false;
+      browsePanel.parentNode.insertBefore(todayPanel, browsePanel);
+      return true;
+    }
 
     function renderToday() {
       // Without the shared profile there is nowhere to add a child, so the panel stays hidden.
@@ -598,13 +624,15 @@
       const child = profileChild();
       const months = profileMonths();
       const name = child && child.name ? child.name : "";
+      // The box above the list has just said how old a saved child is, so the list doesn't ask again.
+      browseTitle.textContent = months == null ? "How old is your child?" : "Browse the library";
       if (months == null) {
-        todaySub.textContent = (name ? `Add ${name}’s birthday or age stage` : "Add your child’s birthday or age stage") +
-          " and the library picks three activities a day, matched to their age.";
+        todayTitle.textContent = "Three ideas a day";
+        todaySub.textContent = `Add ${name || "your child"}’s birthday or stage, and this page picks three activities a day for that age.`;
         return;
       }
       if (months > 36) {
-        todaySub.textContent = `The library runs from birth to 3, so there are no daily picks for ${name || "your child"}’s age yet. Everything below is still open to browse.`;
+        todaySub.textContent = `The library runs from birth to 3, so there are no daily picks for ${name || "your child"}’s age yet. The whole list is still open to browse.`;
         return;
       }
       const childKey = child ? child.id : "anon";
@@ -630,7 +658,7 @@
       const n = picks.length;
       todayTitle.textContent = n === 3 ? "Today’s 3" : "Today’s picks";
       if (!n) {
-        todaySub.textContent = "There are no activities for this age yet. Everything below is still open to browse.";
+        todaySub.textContent = "There are no activities for this age yet. The whole list is still open to browse.";
         return;
       }
       // In some of the first months only three activities fit, so nothing can rotate.
@@ -675,7 +703,15 @@
     }
 
     render();
+    placeToday();
     renderToday();
+
+    /* A link that names an age, an area, mess or time is a link to the list, so the page opens there. Only on arrival: Back
+       and reload return to where the parent was, and nobody who has started to scroll is moved. */
+    const arrival = performance.getEntriesByType("navigation")[0];
+    if (fromLink && (!arrival || arrival.type === "navigate") && window.scrollY < 8) {
+      browsePanel.scrollIntoView({ block: "start", behavior: "instant" });
+    }
 
     /* The child profile card lives in the Today panel; a new or changed child
        re-picks the age band and today's activities. */
@@ -688,18 +724,19 @@
           if (k && k !== state.band) { state.band = k; writeURL(); render(); }
           renderToday();
         });
-        // The form sits under the picks, so adding a child brings them into view.
+        // The form sits under the picks, and under the whole list the first time: bring what it changed into view.
         host.addEventListener("gms:child-saved", () => {
-          if (!todayHost.children.length) return;
+          const moved = placeToday();
+          if (!moved && !todayHost.children.length) return;
           todayTitle.setAttribute("tabindex", "-1");
           todayTitle.focus({ preventScroll: true });
-          const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          todayTitle.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+          const still = moved || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          todayTitle.scrollIntoView({ behavior: still ? "instant" : "smooth", block: "start" });
         });
       }
     } catch (e) {}
   </script>
-  <script src="/assets/js/home.js?v=a6b13d1096" defer></script>
+  <script src="/assets/js/home.js?v=1aaec91220" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

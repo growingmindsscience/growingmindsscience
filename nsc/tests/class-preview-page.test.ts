@@ -2,6 +2,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { FreePreviewLesson } from "@/lib/class-preview";
+import type { ClassCourseSlug } from "@/lib/classes";
+import { FREE_LESSONS, storedParagraphs } from "./lesson-transcripts";
 
 // The page reads who is signed in and what is on sale; the player has its own logic.
 const state = vi.hoisted(() => ({ owner: false, salesOpen: true, players: [] as Record<string, unknown>[] }));
@@ -35,6 +37,15 @@ const parts = [
   part({ id: "p2", position: 2, slug: "inside-a-tantrum-2", title: "Inside a Tantrum, Part 2", duration_seconds: 330, mux_playback_id: "v2",
     transcript: "So here is the short list of when to call.\n\nTantrums are typical and short." }),
 ];
+/** A class's free lesson with its real text, cut in two like the published one. */
+const lessonParts = (course: ClassCourseSlug) => {
+  const paragraphs = storedParagraphs(course, FREE_LESSONS[course]);
+  const half = Math.ceil(paragraphs.length / 2);
+  return parts.map((p, index) => ({
+    ...p, slug: index ? `${FREE_LESSONS[course]}-part-2` : FREE_LESSONS[course],
+    transcript: paragraphs.slice(index * half, (index + 1) * half).join("\n\n"),
+  }));
+};
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
 const render = async (list: FreePreviewLesson[], config = CLASS_PREVIEW_CONFIGS.toddlerhood) =>
   renderToStaticMarkup(await ClassPreviewPage({ config, parts: list }));
@@ -45,7 +56,7 @@ describe("the free lesson page", () => {
   it("shows the whole lesson: both videos, under the lesson's own name", async () => {
     const html = await render(parts);
     expect(html).toMatch(/<h1[^>]*>Inside a Tantrum<\/h1>/);
-    expect(text(html)).toContain("A full lesson from the toddler class, about 13 minutes in two parts. Free to watch, no account needed.");
+    expect(text(html)).toContain("A full lesson from the toddler class: narrated slides, about 13 minutes in two parts, or about 1 minute to read. Free, no account needed.");
     expect(state.players.map((p) => [p.lessonId, p.title, p.previewPart, p.posterMinutes, p.preview])).toEqual([
       ["p1", "Inside a Tantrum, Part 1", 1, 7, true],
       ["p2", "Inside a Tantrum, Part 2", 2, 6, true],
@@ -69,10 +80,10 @@ describe("the free lesson page", () => {
 
   it("counts lessons the way the class page sells them", async () => {
     const t = text(await render(parts));
-    expect(t).toContain("This is lesson 10 of 13");
+    expect(t).toContain("This is one of 13 lessons");
     expect(t).toContain("lifetime access to all 13 lessons");
     expect(t).toContain("4 lessons (8 parts) or fewer");
-    expect(state.players[0].posterLabel).toBe("Free lesson: Module 4, lesson 10 of 13");
+    expect(state.players[0].posterLabel).toBe("Lesson 4.1, free to watch");
     expect(state.players[1].posterLabel).toBe(state.players[0].posterLabel);
   });
 
@@ -86,7 +97,7 @@ describe("the free lesson page", () => {
     // Only the last video leads on to the offer, and what it points at is on the page.
     expect(state.players.map((p) => p.revealOnEnd)).toEqual([undefined, "class-offer-action"]);
     const lead = html.slice(html.indexOf('id="class-offer-action"'), html.indexOf("4 lessons (8 parts) or fewer"));
-    expect(text(lead)).toContain("This is lesson 10 of 13 The full class is $49 once");
+    expect(text(lead)).toContain("This is one of 13 lessons The full class is $49 once");
     expect(lead).toContain("Enroll, $49");
   });
 
@@ -110,9 +121,45 @@ describe("the free lesson page", () => {
     for (const id of [...html.matchAll(/href="#(lesson-text-\d+)"/g)].map((match) => match[1])) expect(html).toContain(`id="${id}"`);
   });
 
+  it("says how long each lesson takes to read, worked out from its own text", async () => {
+    const said = async (course: ClassCourseSlug) => text(await render(lessonParts(course), CLASS_PREVIEW_CONFIGS[course])).match(/about \d+ minutes? in two parts, or about \d+ minutes? to read/)?.[0];
+    expect(await said("infant")).toBe("about 13 minutes in two parts, or about 11 minutes to read");
+    expect(await said("toddlerhood")).toBe("about 13 minutes in two parts, or about 9 minutes to read");
+    expect(await said("preschool")).toBe("about 13 minutes in two parts, or about 8 minutes to read");
+    expect(await said("family")).toBe("about 13 minutes in two parts, or about 7 minutes to read");
+    // A length that isn't known is left out.
+    const unread = text(await render(parts.map((p) => ({ ...p, transcript: "", duration_seconds: null }))));
+    expect(unread).toContain("A full lesson from the toddler class: narrated slides, in two parts. Free, no account needed.");
+  });
+
+  it.each(Object.keys(FREE_LESSONS) as ClassCourseSlug[])("links the top and the end of the %s lesson to headings that are on the page", async (course) => {
+    const html = await render(lessonParts(course), CLASS_PREVIEW_CONFIGS[course]);
+    const nav = (label: string) => html.match(new RegExp(`<nav aria-label="${label}".*?</nav>`))?.[0] ?? "";
+    const practical = course === "toddlerhood" ? "Try this week" : "What to do";
+    expect(nav("On this page")).toContain(`>${practical}</a>`);
+    expect(nav("After this lesson")).toContain(`>${practical}</a>`);
+    expect(nav("On this page").includes("If you don’t feel safe")).toBe(course === "family");
+    const [, target] = nav("After this lesson").match(new RegExp(`href="#([^"]+)"[^>]*>${practical}</a>`)) ?? [];
+    expect(html).toMatch(new RegExp(`<h[34] id="${target}"[^>]*>${practical}`));
+    for (const id of [...html.matchAll(/href="#([\w-]+)"/g)].map((match) => match[1])) expect(html).toContain(`id="${id}"`);
+    expect(nav("On this page")).not.toContain("Practice");
+  });
+
+  it("leads anyone who doesn't feel safe to a hotline they can tap, before the next heading", async () => {
+    const html = await render(lessonParts("family"), CLASS_PREVIEW_CONFIGS.family);
+    const [, target] = html.match(/href="#(lesson-text-\d+)"[^>]*>If you don’t feel safe<\/a>/) ?? [];
+    // Above the first video, so it is seen before anything plays.
+    expect(html.indexOf(`href="#${target}"`)).toBeLessThan(html.indexOf('data-player="p1"'));
+    const from = html.indexOf(`<h4 id="${target}"`);
+    const passage = html.slice(from, html.indexOf("<h4", from + 1));
+    expect(text(passage)).toMatch(/^ If there is fear, threats or harm There is a line worth saying plainly, once\./);
+    expect(text(passage)).toContain("National Domestic Violence Hotline is 1-800-799-7233");
+    expect(passage).toContain('href="tel:+18007997233"');
+  });
+
   it("does not promise a full lesson while only one part is published", async () => {
     const t = text(await render(parts.slice(0, 1)));
-    expect(t).toContain("Inside a Tantrum, Part 1 From the toddler class. Free to watch");
+    expect(t).toContain("Inside a Tantrum, Part 1 From the toddler class. Free, no account needed.");
     expect(t).not.toMatch(/full lesson|two parts/);
     expect(t).not.toContain("Read this lesson Part 1");
     expect(classPreviewMetadata(CLASS_PREVIEW_CONFIGS.toddlerhood, parts.slice(0, 1)).description).toContain("part of a lesson");

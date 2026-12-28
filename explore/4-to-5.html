@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
-  /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/swing'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
-  <title>Learning self-control, 4 to 5 | Explore | From Little Onward</title>
-  <meta name="description" content="Working memory, flexible thinking and impulse control are still being built, and the normal range is wide. Guides, tools and articles for this age." />
+  /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/hills'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
+  <title>Age 4 to 5: learning to wait | From Little Onward</title>
+  <meta name="description" content="What you might see from 4 to 5, what most children do by their fifth birthday, things to try together, and help with the hard parts." />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />
 
@@ -19,27 +19,27 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="From Little Onward" />
   <meta property="og:url" content="https://www.fromlittleonward.com/explore/4-to-5" />
-  <meta property="og:title" content="Learning self-control, 4 to 5 | From Little Onward" />
-  <meta property="og:description" content="Working memory, flexible thinking and impulse control are still being built, and the normal range is wide. Guides, tools and articles for this age." />
+  <meta property="og:title" content="Age 4 to 5: learning to wait | From Little Onward" />
+  <meta property="og:description" content="What you might see from 4 to 5, what most children do by their fifth birthday, things to try together, and help with the hard parts." />
   <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/explore-4-to-5.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Learning self-control, 4 to 5. A painted hill with a family on it." />
+  <meta property="og:image:alt" content="Age 4 to 5: learning to wait. A painted hill with a family on it." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/og/explore-4-to-5.jpg" />
 
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
-  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=679a530b0a" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=2e84240e1c" />
-  <link rel="stylesheet" href="/assets/css/tools.css?v=f65b23c689" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
-  <link rel="stylesheet" href="/assets/css/explore.css?v=ca8c8eeb4f" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=4b6a4f5fa4" />
+  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=00d549c91f" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=c5ee6bbc86" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=823c099dd2" />
+  <link rel="stylesheet" href="/assets/css/tools.css?v=dcf4d003dd" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=dd2258d9d1" />
+  <link rel="stylesheet" href="/assets/css/explore.css?v=ef930cce6d" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=9087a9a044" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=e300681e8e" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=376acfc049" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=8f651e10b4" />
 </head>
 <body class="fg fg--page hub explore">
   <!-- header:start -->
@@ -56,27 +56,45 @@
 
         <ul class="nav__list" id="primary-nav-list">
           <li class="nav__now"><a class="nav__link" href="/tools/right-now">It&rsquo;s hard right now</a></li>
-          <li><a class="nav__link" href="/classes/">Classes</a></li>
+          <li class="nav__ages"><a class="nav__link" href="/explore/" aria-current="page">Free help by age</a>
+            <ul class="nav__years">
+              <li><a href="/explore/birth-to-1">Birth to 1</a></li>
+              <li><a href="/explore/1-to-2">1 to 2</a></li>
+              <li><a href="/explore/2-to-3">2 to 3</a></li>
+              <li><a href="/explore/3-to-4">3 to 4</a></li>
+              <li><a href="/explore/4-to-5">4 to 5</a></li>
+            </ul>
+          </li>
           <li class="nav__item">
             <details class="nav__details">
-              <summary class="nav__link nav__summary is-current">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+              <summary class="nav__link nav__summary"><span>Free <span class="nav__roomy">guides and </span>tools</span> <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
-                <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A free ten-minute counting check-in.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/explore/" aria-current="true"><span class="nav__submenu-title">Explore by age</span><span class="nav__submenu-desc">Guides, tools and articles for each age, birth to five.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Developmental science in plain language.</span></a></li>
-                </ul>
-                <a class="nav__menu-all" href="/tools/">All free tools and guides <span aria-hidden="true">&rarr;</span></a>
+                <div class="nav__group nav__group--read">
+                  <p class="nav__group-name" id="nav-read">Things to read</p>
+                  <ul class="nav__submenu" aria-labelledby="nav-read">
+                    <li><a class="nav__submenu-link" href="/tools/#guides"><span class="nav__submenu-title">Guides</span><span class="nav__submenu-desc">What to do and say in one situation, like a meltdown or bedtime.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Longer reads on one subject, with the studies listed.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Parenting claims</span><span class="nav__submenu-desc">Things parents hear a lot, checked against the research.</span></a></li>
+                  </ul>
+                </div>
+                <div class="nav__group nav__group--use">
+                  <p class="nav__group-name" id="nav-use">Things to use</p>
+                  <ul class="nav__submenu" aria-labelledby="nav-use">
+                    <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Type a question. An AI answers from our research library.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/activity-library"><span class="nav__submenu-title">Activity library</span><span class="nav__submenu-desc">Play ideas with things you have at home, birth to three.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/reading-prompt-cards"><span class="nav__submenu-title">Reading prompt cards</span><span class="nav__submenu-desc">Questions to ask while you read, 18 months to 5.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A counting check-in, ages 2 to 5. It needs a free account.</span></a></li>
+                  </ul>
+                </div>
+                <a class="nav__menu-all" href="/tools/">All free guides and tools <span aria-hidden="true">&rarr;</span></a>
               </div>
             </details>
           </li>
           <li><a class="nav__link" href="/about/">About</a></li>
           <li class="nav__item nav__auth"><a class="nav__link" href="/nsc/class-login">My classes</a></li>
-          <li class="nav__cta"><a class="btn btn--primary" href="/classes/">Enroll, from $49</a></li>
+          <li class="nav__cta"><a class="btn" href="/classes/">Classes, $49 each</a></li>
         </ul>
 
         <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
@@ -93,145 +111,156 @@
       <div class="ex-line ex-line--nav wash wash--ground">
         <div class="hb-container">
           <nav class="ex-line__stages" aria-label="Ages">
-          <a class="ex-line__stage" href="/explore/birth-to-1">
-            <span class="ex-line__years">Birth to 1</span>
-            <strong>Foundations</strong>
-          </a>
-          <a class="ex-line__stage" href="/explore/1-to-2">
-            <span class="ex-line__years">1 to 2</span>
-            <strong>First words, first steps</strong>
-          </a>
-          <a class="ex-line__stage" href="/explore/2-to-3">
-            <span class="ex-line__years">2 to 3</span>
-            <strong>Autonomy and big feelings</strong>
-          </a>
-          <a class="ex-line__stage" href="/explore/3-to-4">
-            <span class="ex-line__years">3 to 4</span>
-            <strong>The imagination years</strong>
-          </a>
-          <a class="ex-line__stage is-current" href="/explore/4-to-5" aria-current="page">
-            <span class="ex-line__years">4 to 5</span>
-            <strong>Learning self-control</strong>
-          </a>
+            <a class="ex-line__stage" href="/explore/birth-to-1"><span class="ex-line__years">Birth to 1</span> <strong>Faces, sounds and taking turns</strong></a>
+            <a class="ex-line__stage" href="/explore/1-to-2"><span class="ex-line__years">1 to 2</span> <strong>First words, first steps</strong></a>
+            <a class="ex-line__stage" href="/explore/2-to-3"><span class="ex-line__years">2 to 3</span> <strong>Big feelings and wanting a say</strong></a>
+            <a class="ex-line__stage" href="/explore/3-to-4"><span class="ex-line__years">3 to 4</span> <strong>Pretend play and made-up stories</strong></a>
+            <a class="ex-line__stage is-current" href="/explore/4-to-5" aria-current="page"><span class="ex-line__years">4 to 5</span> <strong>Learning to wait</strong></a>
           </nav>
         </div>
       </div>
       <div class="hb-container ex-stage-head">
-        <div data-rise>
-          <h1 class="hb-display">Learning self-control</h1>
-          <p class="ex-stage-head__years">4 to 5</p>
-          <p class="hb-lead">Working memory, flexible thinking and impulse control are still being built, and the normal range is wide.</p>
-        </div>
-        <div class="ex-start" data-rise style="--i:1">
-          <h2 class="ex-start__title" id="start-heading">Start here</h2>
-          <ul class="ex-start__list" aria-labelledby="start-heading">
-            <li><span class="ex-start__k">Read</span><a class="ex-start__link" href="/articles/self-regulation">Self-regulation, briefly</a></li>
-            <li><span class="ex-start__k">Try</span><a class="ex-start__link" href="/nsc">Tallykin</a></li>
-            <li><span class="ex-start__k">Learn</span><a class="ex-start__link" href="/classes/preschool">Preschool years</a></li>
-          </ul>
+        <h1 class="hb-display">4 to 5: <span>learning to wait</span></h1>
+        <p class="hb-lead">Remembering the plan, switching gears and holding back are all still being built, and the normal range is wide.</p>
+      </div>
+      <div class="hb-container ex-strip ex-strip--one">
+        <img src="/assets/flo/people/wc-listen.webp" width="440" height="404" alt="" decoding="async" />
+      </div>
+      <div class="horizon horizon--on horizon--bare" aria-hidden="true"></div>
+    </section>
+    <section class="ex-look wash wash--ground" aria-labelledby="see-heading">
+      <div class="hb-container">
+        <h2 class="hb-display ex-h2" id="see-heading">What you might see</h2>
+        <div class="ex-beats ex-beats--one"><div><h3>They burst in with the whole story</h3><p>You’re in the middle of a page.</p></div></div>
+        <div class="ex-why">
+          <div>
+            <h2 class="hb-display ex-h2">What&rsquo;s developing</h2>
+            <p>Waiting takes memory and impulse control. Both are still developing at this age, and the normal range is wide.</p>
+            <details class="ex-study"><summary>The research behind this</summary><p>The ability to hold back or stop an action relies partly on prefrontal brain systems that grow fastest in the preschool years and keep developing long after. Strong feelings and fast reactions are there from early on. The ability to hold them back comes later.</p><p><a href="https://doi.org/10.1146/annurev-psych-113011-143750" target="_blank" rel="noopener">Diamond (2013)</a></p></details>
+          </div>
+          <div>
+            <h2 class="hb-display ex-h2">What to try</h2>
+            <p class="try-this">Give the wait a shape. “Let me finish this page, then I want to hear it.” Then turn back and ask.</p>
+          </div>
         </div>
       </div>
-      <div class="horizon horizon--on horizon--swing" aria-hidden="true"><span class="horizon__who" style="--tall:145px"><img src="/assets/flo/hill/listen.webp" alt="" width="315" height="290" decoding="async"></span></div>
     </section>
-    <section class="hub-sec hub-sec--white ex-sec wash wash--ground" id="moments" aria-labelledby="moments-heading">
-      <div class="hb-container">
-        <div class="ex-sec__head" data-rise>
-          <h2 class="hb-display ex-sec__title" id="moments-heading">Moments at this age</h2>
-          <p class="ex-sec__lede">Situations you&rsquo;ll probably recognize, and pages that help with them. If you&rsquo;re in the middle of one now, <a href="/tools/right-now">It&rsquo;s hard right now</a> gives you a next step in two minutes.</p>
+    <section class="ex-sec ex-usual" id="usual" aria-labelledby="usual-heading">
+      <div class="hb-container ex-two">
+        <div>
+          <h2 class="hb-display ex-h2" id="usual-heading">What most children do by their fifth birthday</h2>
+          <p>A few lines from the CDC&rsquo;s checklist, which covers what most children (75% or more) can do by each age.</p>
+          <ul class="ex-can">
+            <li>Follows rules or takes turns when playing games with other children</li>
+            <li>Keeps a conversation going with more than three back-and-forth exchanges</li>
+            <li>Counts to 10</li>
+            <li>Names some letters when you point to them</li>
+            <li>Hops on one foot</li>
+          </ul>
+          <p class="ex-steps"> <a href="https://www.cdc.gov/act-early/milestones/5-years.html" target="_blank" rel="noopener">The CDC’s whole list</a></p>
         </div>
-        <article class="ex-row ex-row--tight" id="m-limit">
-          <div class="ex-row__head">
-            <h3>A limit set off big feelings</h3>
-            <p>Pushing a “no,” refusing, melting down over a boundary.</p>
-          </div>
-          <ul class="ex-list">
-            <li><a href="/tools/limits-without-escalation">Limits without escalation</a><span class="ex-type">Guide</span></li>
-          </ul>
-        </article>
-        <article class="ex-row ex-row--tight" id="m-patience">
-          <div class="ex-row__head">
-            <h3>I’m losing my patience</h3>
-            <p>You’re the one running hot.</p>
-          </div>
-          <ul class="ex-list">
-            <li><a href="/tools/regulating-yourself-first">Regulating yourself first</a><span class="ex-type">Guide</span></li>
-            <li><a href="/articles/parents-nervous-system">Your child borrows your calm</a><span class="ex-type">Article</span></li>
-          </ul>
-        </article>
-        <article class="ex-row ex-row--tight" id="m-repair">
-          <div class="ex-row__head">
-            <h3>Something went sideways between us</h3>
-            <p>You want to reconnect.</p>
-          </div>
-          <ul class="ex-list">
-            <li><a href="/tools/repair-after-the-hard-moment">Repair after the hard moment</a><span class="ex-type">Guide</span></li>
-          </ul>
-        </article>
-        <article class="ex-row ex-row--tight" id="m-worry">
-          <div class="ex-row__head">
-            <h3>Wondering if something is typical</h3>
-            <p>Talking, moving, a milestone that hasn’t come.</p>
-          </div>
-          <ul class="ex-list">
-            <li><a href="/tools/checkup-prep">Before your child’s checkup</a><span class="ex-type">Tool</span></li>
-          </ul>
-        </article>
-        <article class="ex-row ex-row--tight" id="m-screens">
-          <div class="ex-row__head">
-            <h3>Deciding about screens</h3>
-            <p>How much, what kind, and what it replaces.</p>
-          </div>
-          <ul class="ex-list">
-            <li><a href="/tools/screens-language-attention">Screens, language, and attention</a><span class="ex-type">Guide</span></li>
-            <li><a href="/tools/beyond-less-is-better">Beyond “less is better”</a><span class="ex-type">Guide</span></li>
-            <li><a href="/articles/screen-time">What the research says about screen time</a><span class="ex-type">Article</span></li>
-          </ul>
-        </article>
+        <div class="ex-ask patch">
+          <h3>When not to wait</h3>
+          <p>If your child has lost a skill they had, even a few words, call their doctor now and ask to be seen soon.</p>
+          <p>The list is for the fifth birthday, so a younger child may still be working on some of it. Once your child reaches that birthday, talk to their doctor about anything they don&rsquo;t do yet, rather than waiting to see.</p>
+          <p>If something worries you before then, call now. You don&rsquo;t need to wait for a birthday or a checkup.</p>
+          <p>You can also ask for a free evaluation yourself, through your local public school district. You don&rsquo;t need a referral. <a href="https://www.cdc.gov/act-early/families/concerned.html" target="_blank" rel="noopener">How to ask, on the CDC&rsquo;s site</a></p>
+          <p>Before a checkup, you can <a href="/tools/checkup-prep">write down what you&rsquo;ve noticed</a> and print one page to bring.</p>
+        </div>
       </div>
     </section>
-    <section class="hub-sec ex-sec" id="topics" aria-labelledby="topics-heading">
+    <section class="ex-sec ex-ready" id="kindergarten" aria-labelledby="ready-heading">
+      <div class="hb-container ex-two">
+        <div>
+          <h2 class="hb-display ex-h2" id="ready-heading">Getting ready for kindergarten</h2>
+          <p>Letters and numbers are part of it. When more than 3,000 kindergarten teachers were asked what ready means, their answers leaned toward the social side of learning.</p>
+          <p>In six studies that followed children for years, the skills that best predicted later schoolwork were early math, early reading and paying attention. You don’t need drills for any of it.</p>
+          <p class="ex-steps"><a href="https://doi.org/10.1016/S0885-2006(03)00028-0" target="_blank" rel="noopener">Lin et al. (2003)</a> <a href="https://doi.org/10.1037/0012-1649.43.6.1428" target="_blank" rel="noopener">Duncan et al. (2007)</a></p>
+        </div>
+        <div>
+          <h3>What to try</h3>
+          <p class="try-this">Count three of anything together. Then ask, “How many?” and wait. Crackers and stairs both work.</p>
+        </div>
+      </div>
+    </section>
+    <section class="ex-sec ex-room wash wash--dawn" id="together" aria-labelledby="together-heading" data-room>
       <div class="hb-container">
-        <div class="ex-sec__head" data-rise>
-          <h2 class="hb-display ex-sec__title" id="topics-heading">More by topic</h2>
-          <p class="ex-sec__lede">Everything else for this age.</p>
+        <h2 class="hb-display ex-h2" id="together-heading">Something to do together</h2>
+        <p class="ex-room__how">Pick something in the room.</p>
+        <div class="ex-room__in">
+          <div>
+            <div class="ex-map"><img src="/assets/flo/room-bare.webp" width="1020" height="680" alt="A painted living room: a tabby sleeps on the couch near a low bookshelf, a tower of blocks and a basket of laundry." loading="lazy" decoding="async" />
+              <div class="ex-pins" hidden><button type="button" data-thing="0" style="left:15%;top:51%" aria-label="The bookshelf" tabindex="-1"></button><button type="button" data-thing="1" style="left:46%;top:64%" aria-label="The blocks" tabindex="-1"></button><button type="button" data-thing="2" style="left:86%;top:62%" aria-label="The laundry basket" tabindex="-1"></button><button type="button" data-thing="3" style="left:67%;top:39%" aria-label="The sleeping cat" tabindex="-1"></button></div>
+            </div>
+            <div class="ex-things" role="group" aria-label="Things in the room" hidden><button type="button" data-thing="0" aria-pressed="false">Books</button><button type="button" data-thing="1" aria-pressed="false">Blocks</button><button type="button" data-thing="2" aria-pressed="false">Laundry</button><button type="button" data-thing="3" aria-pressed="false">Cat</button></div>
+          </div>
+          <div class="ex-cards" aria-live="polite">
+            <article data-card="0">
+              <h3>Making up a story</h3>
+              <p>There’s a rabbit on one cover and a fox on another. Your child decides they’re neighbors, and now there’s a new story before either book is open.</p>
+              <p>This is narrative thinking. Two characters who have never met give your child a story to work out.</p>
+              <p class="try-this">Put two favorite books side by side. Who might come over for dinner?</p>
+            </article>
+            <article data-card="1">
+              <h3>A bridge for the bus</h3>
+              <p>The bus is too tall for the bridge. Should the bridge get taller? Could the bus go around? With blocks, they can try both.</p>
+              <p>This is problem-solving. The bus gives the bridge a job, so your child can test an idea by driving it underneath.</p>
+              <p class="try-this">Set a toy beside the blocks. What do they build around it?</p>
+            </article>
+            <article data-card="2">
+              <h3>The basket is a boat</h3>
+              <p>The towel is a sail and the rug is the ocean. For the next few minutes, you might need permission to come aboard.</p>
+              <p>This is symbolic play. The towel can be a sail because your child gets to decide what it stands for. When you climb in, you’re following their idea.</p>
+              <p class="try-this">Lay a towel on the floor beside the empty basket. Ask where the two of you are headed.</p>
+            </article>
+            <article data-card="3">
+              <h3>What is the cat dreaming about?</h3>
+              <p>You both see the cat’s whiskers twitch. Your child thinks she’s chasing butterflies. You think she’s dreaming about breakfast.</p>
+              <p>This is perspective-taking. You’re looking at the same whiskers and imagining two different dreams. Ask each other what gave you the idea.</p>
+              <p class="try-this">Trade guesses from across the room. How many can the two of you come up with?</p>
+            </article>
+          </div>
         </div>
-        <div class="ex-topics">
-          <div class="ex-topic" id="t-communication">
-            <h3>Communication</h3>
-            <ul class="ex-links">
-              <li><a href="/tools/reading-prompt-cards">Reading prompt cards</a><span class="ex-type">Tool</span></li>
-              <li><a href="/claims/shared-reading">“Reading to my toddler actually changes their language development”</a><span class="ex-type">Graded claim: <span class="ex-grade ex-grade--solid">strong evidence</span></span></li>
-            </ul>
+      </div>
+    </section>
+    <section class="ex-sec" id="hard" aria-labelledby="hard-heading">
+      <div class="hb-container">
+        <div class="ex-hard__head">
+          <div>
+            <h2 class="hb-display ex-h2" id="hard-heading">When it&rsquo;s hard</h2>
+            <p>If you&rsquo;re in the middle of it, start here.</p>
           </div>
-          <div class="ex-topic" id="t-learning">
-            <h3>Learning</h3>
-            <ul class="ex-links">
-              <li><a href="/nsc">Tallykin</a><span class="ex-type">Tool</span></li>
-              <li><a href="/articles/counting-ladder">The counting ladder</a><span class="ex-type">Article</span></li>
-            </ul>
-          </div>
-          <div class="ex-topic" id="t-regulation">
-            <h3>Regulation</h3>
-            <ul class="ex-links">
-              <li><a href="/articles/self-regulation">Self-regulation, briefly</a><span class="ex-type">Article</span></li>
-            </ul>
-          </div>
-          <div class="ex-topic" id="also">
-            <h3>Also for this age</h3>
-            <ul class="ex-links">
-              <li><a href="/tools/ask-the-research">Ask the research</a><span class="ex-type">Tool</span></li>
-            </ul>
-          </div>
+          <a class="hb-btn" href="/tools/right-now">Get three steps</a>
         </div>
+        <ul class="ex-rows">
+          <li><a href="/tools/right-now#meltdown"><b>Meltdown or tantrum</b><span>Two-minute guide: what to do right now</span></a></li>
+          <li><a href="/tools/limits-without-escalation"><b>Testing a limit</b><span>Guide: Limits without escalation</span></a></li>
+          <li><a href="/tools/right-now#sleep"><b>Won’t sleep</b><span>Two-minute guide: what to do right now</span></a></li>
+          <li><a href="/tools/regulating-yourself-first"><b>I’m losing my patience</b><span>Guide: Regulating yourself first</span></a></li>
+          <li><a href="/tools/repair-after-the-hard-moment"><b>Something happened between us</b><span>Guide: Repair after the hard moment</span></a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="ex-sec wash wash--dusk" id="questions" aria-labelledby="questions-heading">
+      <div class="hb-container">
+        <h2 class="hb-display ex-h2" id="questions-heading">Questions parents ask at this age</h2>
+        <ul class="ex-rows">
+          <li><a href="/articles/counting-ladder"><b>My kid counts to ten. Are they really counting?</b><span>Article, 6 min: The counting ladder</span></a></li>
+          <li><a href="/nsc"><b>What does my child know about counting?</b><span>Tallykin: a free counting check-in you do at home, then games to match</span></a></li>
+          <li><a href="/articles/self-regulation"><b>Why can’t they calm down on their own yet?</b><span>Article, 8 min: Self-regulation, briefly</span></a></li>
+          <li><a href="/tools/reading-prompt-cards"><b>How do I turn a book into a conversation?</b><span>Reading prompt cards: questions to ask while you read, from 18 months</span></a></li>
+          <li><a href="/articles/screen-time"><b>How much screen time is okay?</b><span>Article, 6 min: What the research says about screen time</span></a></li>
+          <li><a href="/tools/ask-the-research"><b>Something else?</b><span>Ask the research: an AI tool that answers from our research library, free for 5 questions a day</span></a></li>
+        </ul>
       </div>
     </section>
     <section class="hub-sec hub-close" aria-labelledby="close-heading">
       <div class="hb-container">
-        <div data-rise>
+        <div>
           <h2 class="hb-display" id="close-heading">If you want to go deeper</h2>
-          <p>The class for this age, Preschool years, explains why children do what they do, in short, self-paced lessons based on the research. It&rsquo;s $49 once, with lifetime access.</p>
+          <p>Everything on this page is free. The preschool class, for ages 3 to 5, is 15 short lessons of narrated slides on why children do what they do, and what being ready for kindergarten means. That&rsquo;s about 2.5 hours, to watch or to read. It&rsquo;s $49, paid once, with lifetime access, and one lesson is free.</p>
         </div>
-        <div class="hub-close__act"><a class="hb-btn hb-btn--paper" href="/classes/preschool">See the class</a><a class="hb-btn hb-btn--quiet" href="/tools/right-now">It&rsquo;s hard right now</a></div>
+        <div class="hub-close__act"><a class="hb-btn hb-btn--paper" href="/nsc/classes/preschool/preview">Watch the free lesson</a><a class="hb-btn hb-btn--quiet" href="/classes/preschool">See the class</a></div>
       </div>
     </section>
 <!-- explore:end -->
@@ -249,42 +278,31 @@
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
-          <h2 class="site-footer__heading">Classes</h2>
+          <h2 class="site-footer__heading">Guides and tools</h2>
           <ul class="footer-list">
-            <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
-            <li><a href="/classes/toddlerhood">Toddler years</a></li>
-            <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">The whole family</a></li>
-            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/explore/" aria-current="page">Free help by age</a></li>
+            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
+            <li><a href="/tools/ask-the-research">Ask the research</a></li>
+            <li><a href="/articles/">Articles</a></li>
+            <li><a href="/tools/">All free guides and tools</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="site-footer__heading">Tools</h2>
+          <h2 class="site-footer__heading">Classes</h2>
           <ul class="footer-list">
-            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
-            <li><a href="/tools/ask-the-research">Ask the research</a></li>
-            <li><a href="/milestones">Milestone tracker</a></li>
-            <li><a href="/claims/">Claims library</a></li>
-            <li><a href="/tools/communication-snapshot">Communication snapshot</a></li>
-            <li><a href="/nsc">Tallykin, for counting</a></li>
-            <li><a href="/tools/">All tools and guides</a></li>
+            <li><a href="/classes/">Online classes</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/nsc/class-login">My classes</a></li>
+            <li><a href="/programs/">For libraries and programs</a></li>
           </ul>
         </div>
         <div>
           <h2 class="site-footer__heading">About</h2>
           <ul class="footer-list">
-            <li><a href="/about/">Our approach</a></li>
-            <li><a href="/articles/">Articles</a></li>
-            <li><a href="/faq/">FAQ</a></li>
-            <li><a href="/programs/">For programs</a></li>
+            <li><a href="/about/">About Matthew</a></li>
+            <li><a href="/faq/">Common questions</a></li>
             <li><a href="/contact/">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="site-footer__heading">Elsewhere</h2>
-          <ul class="footer-list">
             <li><a href="https://www.instagram.com/fromlittleonward/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
@@ -300,10 +318,11 @@
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=5f3c40687c"></script>
+  <script src="/assets/js/chrome.js?v=52092166e9"></script>
 
-  <script src="../assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="/assets/js/home.js?v=a6b13d1096" defer></script>
+  <script src="../assets/js/main.js?v=0dc943e791" defer></script>
+  <script src="/assets/js/home.js?v=1aaec91220" defer></script>
+  <script src="/assets/js/room.js?v=c0ac5abaa4" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -33,6 +33,14 @@ describe("ClassWelcome", () => {
     expect(html).not.toContain('role="status"');
   });
 
+  it("sends a parent who has begun to the lesson they are up to, and says whose voice they'll hear", () => {
+    const html = renderToStaticMarkup(createElement(ClassWelcome, { state: "ready", courseSlug: "toddlerhood", firstLessonSlug: "after-the-storm", started: true }));
+    expect(html).toContain('href="/app/classes/toddlerhood/lessons/after-the-storm"');
+    expect(text(html)).toContain("Continue your class");
+    expect(text(html)).not.toContain("Start the first lesson");
+    expect(text(html)).toContain("an AI model of his own voice reads it");
+  });
+
   it("falls back to the classroom when no lesson is published", () => {
     const html = renderToStaticMarkup(createElement(ClassWelcome, { state: "ready", courseSlug: "preschool" }));
     expect(text(html)).toContain("Open class");

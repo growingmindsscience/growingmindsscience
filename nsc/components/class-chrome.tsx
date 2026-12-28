@@ -2,6 +2,7 @@ import Link from "next/link";
 import { type ReactNode } from "react";
 import { signoutClasses } from "@/app/auth/actions";
 import { ClassBarLink } from "@/components/class-bar-link";
+import { PurchaseTerms } from "@/components/purchase-terms";
 import { classNoun } from "@/lib/classes";
 import { sitePath } from "@/lib/site";
 import { CLASS_REFUND_POLICY } from "@/lib/refund-policy";
@@ -13,8 +14,8 @@ const NAV_LINK = `${NAV_BASE} px-3 font-medium text-ink-soft`;
 /**
  * The classes area's own navigation for someone signed in, a quiet bar under
  * the site header and on the same edges. Classes and Tallykin share an account
- * and nothing else, so no Tallykin link appears here unless the account owns
- * both (`showNumberPath`). `class-bar` tells globals.css that "My classes" is
+ * and nothing else, so no Tallykin link appears here unless the account uses
+ * Tallykin (`showNumberPath`). `class-bar` tells globals.css that "My classes" is
  * already on the page.
  */
 export function ClassHeader({ showNumberPath }: { showNumberPath: boolean }) {
@@ -57,10 +58,10 @@ export function ClassAuthFrame({ title, lede, children, footer, context, back }:
   footer: ReactNode;
   /** Shown above the form, e.g. what the parent is on the way to buying. */
   context?: ReactNode;
-  /** The quiet way back out: the class catalog unless the parent is enrolling (see enrollBack). */
+  /** The quiet way back out: the online classes page unless the parent is enrolling (see enrollBack). */
   back?: { href: string; label: string };
 }) {
-  const way = back ?? { href: sitePath("/classes/"), label: "Back to the class catalog" };
+  const way = back ?? { href: sitePath("/classes/"), label: "Back to online classes" };
   return (
     <ClassShell>
     <main className={`mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 ${back ? "gap-5 py-6 sm:gap-7 sm:py-12" : "gap-7 py-12"}`}>
@@ -114,11 +115,14 @@ export function EnrollContext({ course, step }: {
       <p className="mt-1 text-ink [text-wrap:pretty]">
         {step === "confirm"
           ? "Open the link on this device to continue to checkout."
-          : "After this step, continue to secure payment."}
+          : step === "sign-up"
+            ? "Next, we email you a link. Open it on this device and it takes you to checkout."
+            : "After this step, continue to secure payment."}
       </p>
       <p className="mt-3 border-t border-line pt-3 text-sm text-ink-soft [text-wrap:pretty]">
         Lifetime access, no subscription. {CLASS_REFUND_POLICY}
       </p>
+      <PurchaseTerms narration className="mt-2" />
     </section>
   );
 }

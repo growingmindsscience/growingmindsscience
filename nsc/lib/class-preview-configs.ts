@@ -13,7 +13,7 @@ export const CLASS_PREVIEW_CONFIGS: Record<ClassCourseSlug, ClassPreviewConfig> 
     modulesSentence: "the newborn brain, reading your baby\u2019s cues, attachment, and language, movement, and play.",
     leadIns: {
       "serve-and-return":
-        "You are joining at lesson 3. Lessons 1 and 2 showed that babies arrive built to connect with the people around them, and that the brain wires itself from ordinary family life; this lesson names the pattern inside that everyday life.",
+        "You are joining at Lesson 1.3, the third lesson of Module 1. It mentions the lesson before it in passing, but it stands on its own. Part 1 starts with a two-month-old. Part 2 is about talking with a baby who can\u2019t talk yet, and why answering babble counts.",
     },
   },
   toddlerhood: {
@@ -24,7 +24,7 @@ export const CLASS_PREVIEW_CONFIGS: Record<ClassCourseSlug, ClassPreviewConfig> 
     modulesSentence: "the toddler brain, everyday language, autonomy and \u201cno,\u201d and big feelings, transitions, and repair.",
     leadIns: {
       "inside-a-tantrum":
-        "You are joining at lesson 10, the start of Module 4. It leans on one idea from Module 1: in a toddler, the alarm that sets off big feelings is fast, and the brakes that calm it are still slow to develop. When it mentions earlier lessons, that is the thread they share.",
+        "You are joining at Lesson 4.1, the first lesson of Module 4. It leans on one idea from Module 1: in a toddler, the alarm that sets off big feelings is fast, and the brakes that calm it are still slow to develop. When it mentions earlier lessons, that is the thread they share.",
     },
   },
   preschool: {
@@ -35,7 +35,7 @@ export const CLASS_PREVIEW_CONFIGS: Record<ClassCourseSlug, ClassPreviewConfig> 
     modulesSentence: "how preschoolers think, play as their work, friends and feelings, and getting ready for school.",
     leadIns: {
       "sharing-fairness-and-helping":
-        "You are joining at lesson 10, the second lesson in Module 3, on friends and feelings. It mentions earlier lessons in passing, but it stands on its own.",
+        "You are joining at Lesson 3.2, the second lesson of Module 3, on friends and feelings. It mentions earlier lessons in passing, but it stands on its own.",
     },
   },
   family: {
@@ -46,7 +46,7 @@ export const CLASS_PREVIEW_CONFIGS: Record<ClassCourseSlug, ClassPreviewConfig> 
     modulesSentence: "the family as a system, the adults, siblings, and stress, work, and recovery.",
     leadIns: {
       "when-parents-argue":
-        "You are joining at lesson 4, the start of Module 2. Module 1 looked at the family as a system, where stress passes from one person to the next; this module turns to the adults at its center.",
+        "You are joining at Lesson 2.1, the first lesson of Module 2. Module 1 looked at the family as a system, where stress passes from one person to the next; this module turns to the adults at its center.",
     },
   },
 };

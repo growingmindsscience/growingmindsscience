@@ -3,7 +3,7 @@ import { requireAuth } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getEntitlementSummary } from "@/lib/entitlements.server";
 import { brand } from "@/lib/config/brand";
-import { CLASS_COURSES, classNoun } from "@/lib/classes";
+import { CLASS_COURSES } from "@/lib/classes";
 import { sitePath } from "@/lib/site";
 import { Card, Field, Input, LinkButton, buttonClasses } from "@/components/ui";
 import { FormError } from "@/components/form-error";
@@ -18,7 +18,7 @@ const SCOPE_LABELS: Record<string, string> = {
   membership: "Membership, everything including Tallykin",
   numberpath_full: "Tallykin, full access",
   "ai:unlimited": "Ask the research, included with your class",
-  ...Object.fromEntries(Object.values(CLASS_COURSES).map((course) => [course.scope, `${classNoun(course)}, lifetime access`])),
+  ...Object.fromEntries(Object.values(CLASS_COURSES).map((course) => [course.scope, `${course.shortTitle}, lifetime access`])),
 };
 
 function scopeLabel(scope: string): string {

@@ -41,9 +41,15 @@
 .claims .cl-scale__note { margin-top: 6px; font-size: 0.875rem; line-height: 1.4; color: var(--ink-soft); }
 /* One next step, on the explanatory surface: a sage-mist panel, never a side stripe (DESIGN, Shapes). */
 .claims .cl-step { margin: 40px 0 28px; padding: clamp(20px, 3vw, 28px); border-radius: var(--radius-lg); background: var(--sage-mist); }
+.claims .cl-step h2 { scroll-margin-top: calc(var(--header-h, 72px) + 24px); }
+.claims .cl-verdict__more { margin: 12px 0 0; font-size: 1rem; line-height: 1.5; }
 .claims .cl-step h2 { font-size: 1.125rem; line-height: 1.3; }
 .claims .cl-step p { margin-top: 6px; }
-.claims .cl-step a { color: var(--research); text-decoration: underline; text-underline-offset: 3px; }
+.claims .cl-step ul { margin: 6px 0 0; padding-left: 1.2rem; display: grid; gap: 4px; }
+.claims .cl-step ul + p { margin-top: 12px; }
+.claims .cl-step p.cl-step__from { margin-top: 10px; font-size: 0.9375rem; color: var(--ink-soft); }
+.claims .cl-step .hb-actions { margin-top: 16px; }
+.claims .cl-step a:not(.hb-btn) { color: var(--research); text-decoration: underline; text-underline-offset: 3px; }
 .claims .cl-scales { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--sage-mist-2); }
 
 /* A scale: the axis and the claim's step on one line, the track, its two ends under it.
@@ -65,14 +71,14 @@
 .claims .cl-grade__src a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; font-weight: 500; color: var(--research); }
 .claims .cl-grade__src a:hover { color: var(--research); text-decoration-thickness: 2px; }
 
-/* The one authored moment: as the grade panel arrives, the claim's step on each scale draws in
-   from the left. At rest (no script, reduced motion, print) the step is simply filled. */
-@media (prefers-reduced-motion: no-preference) {
-  html.anim .claims .cl-grade.is-in .cl-scale__seg.is-on::after { animation: cl-step 640ms cubic-bezier(0.16, 1, 0.3, 1) 620ms both; }
-  html.anim .claims .cl-grade.is-in .cl-scale + .cl-scale .cl-scale__seg.is-on::after { animation-delay: 760ms; }
+/* The one authored moment: as the grade panel comes into view, the claim's step on each scale draws
+   in from the left. At rest (no script, reduced motion, print) the step is simply filled. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.anim .claims .cl-grade.is-waiting .cl-scale__seg.is-on::after { transform: scaleX(0); }
+  html.anim .claims .cl-grade.is-in .cl-scale__seg.is-on::after { animation: cl-step 640ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both; }
+  html.anim .claims .cl-grade.is-in .cl-scale + .cl-scale .cl-scale__seg.is-on::after { animation-delay: 320ms; }
 }
 @keyframes cl-step { from { transform: scaleX(0); } to { transform: none; } }
-@media print { .claims .cl-scale__seg.is-on::after { animation: none !important; } }
 
 /* ---------- One reading column ---------- */
 .claims .cl-body { padding-block: 0; }
@@ -113,6 +119,13 @@
 .claims .cl-glance__n { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
 .claims .cl-glance__more { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--sage-mist-2); font-size: 0.9375rem; }
 .claims .cl-glance__more a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -6px; }
+
+/* On a phone the claims come before the count of each grade: the box goes, and its link joins the line under the lead. */
+.claims .cl-how { display: none; }
+@media (max-width: 640px) {
+  .claims .cl-glance { display: none; }
+  .claims .cl-how { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
+}
 
 /* ---------- Hub: the claims, grouped by evidence strength ---------- */
 .claims .cl-body--hub { padding-block: clamp(8px, 2vw, 24px) clamp(72px, 9vw, 128px); }

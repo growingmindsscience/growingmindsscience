@@ -2,7 +2,7 @@ import Link from "next/link";
 import { type ReactNode } from "react";
 import { requireClassAuth } from "@/lib/auth";
 import { classSalesOpen, ownedClassSlugs, progressForUser, publishedLessons } from "@/lib/classes.server";
-import { CLASS_AI_FAIR_USE_PER_DAY, CLASS_BUNDLE, CLASS_BUNDLE_FOUR, CLASS_COURSES, lessonPath, type ClassBundle, type ClassCourseSlug } from "@/lib/classes";
+import { CLASS_AI_FAIR_USE_PER_DAY, CLASS_BUNDLE, CLASS_BUNDLE_FOUR, CLASS_COURSES, FREE_AI_QUESTIONS_PER_DAY, lessonPath, type ClassBundle, type ClassCourseSlug } from "@/lib/classes";
 import { getEntitlementSummary } from "@/lib/entitlements.server";
 import { sitePath } from "@/lib/site";
 import { Card, LinkButton, buttonClasses } from "@/components/ui";
@@ -26,8 +26,6 @@ const CHECKOUT = {
   infant: startInfantClassCheckout, toddlerhood: startClassCheckout, preschool: startPreschoolClassCheckout,
   family: startFamilyClassCheckout,
 } as const;
-/** Mirrors FREE_DAILY_LIMIT in the static site's api/_ai-chat.js. */
-const FREE_AI_QUESTIONS_PER_DAY = 5;
 
 /** Several classes in one enrollment: what is in it, what it costs, and one button. */
 function BundleCard({ bundle, checkout, children }: {
@@ -39,7 +37,7 @@ function BundleCard({ bundle, checkout, children }: {
     <Card className="row-on-phones flex flex-col">
       <h4 className="font-display text-xl text-ink-deep">{bundle.title}</h4>
       <p className="mt-1 text-sm text-ink-soft">
-        {children} Ask the research is included, with a fair-use limit of {CLASS_AI_FAIR_USE_PER_DAY} questions a day.
+        {children} The bundle also raises Ask the research, the AI question tool, from {FREE_AI_QUESTIONS_PER_DAY} free questions a day to {CLASS_AI_FAIR_USE_PER_DAY}.
       </p>
       <p className="mt-3 text-sm text-ink-muted">
         <span className="font-display text-2xl text-ink-deep">{bundle.priceDisplay}</span> once, instead of {bundle.separateDisplay}. You save {bundle.savingsDisplay}.
@@ -112,7 +110,7 @@ export default async function MyClassesPage({ searchParams }: {
               return (
                 <Card key={slug} className="flex flex-col">
                   <h3 className="text-xl text-ink-deep">{course.shortTitle}</h3>
-                  <p className="mt-1 text-sm text-ink-muted">{course.ages !== course.shortTitle && `${course.ages}. `}Lifetime access.</p>
+                  <p className="mt-1 text-sm text-ink-muted">{course.ages}. Lifetime access.</p>
                   {next ? (
                     <p className="mt-3 text-ink">
                       <span className="block text-sm text-ink-muted">{lead}</span>
@@ -168,6 +166,7 @@ export default async function MyClassesPage({ searchParams }: {
           </h2>
           {otherCourses.some((slug) => salesOpen[slug]) && (
             <p className="-mt-2 max-w-[60ch] text-[0.9375rem] text-ink-soft">
+              {!ownedCourses.length && <>Every class has one full lesson you can watch free. You&rsquo;ll find it under &ldquo;See what&rsquo;s inside.&rdquo;{" "}</>}
               Each enrollment is one payment with lifetime access. {CLASS_REFUND_POLICY}
             </p>
           )}
@@ -177,7 +176,7 @@ export default async function MyClassesPage({ searchParams }: {
               return (
                 <Card key={slug} className="row-on-phones flex flex-col">
                   <h3 className="text-xl text-ink-deep">{course.shortTitle}</h3>
-                  <p className="mt-1 text-sm text-ink-soft">{course.ages !== course.shortTitle && `${course.ages}. `}{course.blurb}</p>
+                  <p className="mt-1 text-sm text-ink-soft">{course.ages}. {course.blurb}</p>
                   <p className="mt-3 text-sm text-ink-muted"><span className="font-display text-2xl text-ink-deep">{course.priceDisplay}</span> once</p>
                   <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5">
                     {salesOpen[slug] ? (
@@ -202,7 +201,7 @@ export default async function MyClassesPage({ searchParams }: {
               <div className={`grid sm:gap-4 ${bundleOpen && allFourOpen ? "sm:grid-cols-2" : ""}`}>
                 {bundleOpen && (
                   <BundleCard bundle={CLASS_BUNDLE} checkout={startBundleCheckout}>
-                    Birth to 12 months, Toddler years, and Preschool years, ready as your child grows. The family class isn&rsquo;t included.
+                    The baby, toddler, and preschool classes, ready as your child grows. The family class isn&rsquo;t included.
                   </BundleCard>
                 )}
                 {allFourOpen && (
@@ -223,8 +222,8 @@ export default async function MyClassesPage({ searchParams }: {
             <h3 className="text-lg text-ink-deep">Ask the research</h3>
             <p className="mt-1 text-sm text-ink-soft">
               {summary.unlimitedAi
-                ? `Ask the research, the AI tool, is included with your class, with a fair-use limit of ${CLASS_AI_FAIR_USE_PER_DAY} questions a day. Stay signed in to use it.`
-                : `You get ${FREE_AI_QUESTIONS_PER_DAY} free questions a day. Ask about your child’s development any time. The free allowance resets each day.`}
+                ? `Type a question and an AI writes the answer from published research. Your class raises the limit to ${CLASS_AI_FAIR_USE_PER_DAY} questions a day while you’re signed in.`
+                : `Type a question and an AI writes the answer from published research. You get ${FREE_AI_QUESTIONS_PER_DAY} free questions a day.`}
             </p>
             <div className="mt-auto pt-5">
               <a href={sitePath("/tools/ask-the-research")} className={buttonClasses("peer", "sm")}>

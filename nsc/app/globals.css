@@ -432,15 +432,19 @@ html .site-footer .site-wordmark__dark {
     justify-content: normal;
   }
 }
-/* Two even columns: About sits under Classes. */
+/* Two even columns, with About across both. */
 @media (max-width: 640px) {
-  .site-footer__nav {
+  .site-footer__nav,
+  .site-footer__nav > :nth-child(3) ul {
+    display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.6rem, 50% - 12px)), 1fr));
-    grid-template-rows: auto auto 1fr;
-    gap: 20px 24px;
+    column-gap: 24px;
   }
-  .site-footer__nav > :is(:nth-child(2), :nth-child(3)) {
-    grid-row: span 2;
+  .site-footer__nav {
+    row-gap: 20px;
+  }
+  .site-footer__nav > :nth-child(3) {
+    grid-column: 1 / -1;
   }
   .site-footer__nav a {
     padding-block: 6px;
@@ -494,7 +498,7 @@ html .site-footer .site-wordmark__dark {
   }
   .night {
     height: 250px;
-    margin-top: -8px;
+    margin-top: 6px;
     background-image: url(/nsc/world/night-phone.webp);
     background-size: 640px 250px;
   }
@@ -615,9 +619,138 @@ html[data-theme="dark"] .theme-toggle__moon {
 html[data-theme="dark"] .theme-toggle__sun {
   display: block;
 }
-/* The classes' own bar already says "My classes" (components/class-chrome.tsx). */
-body:has(.class-bar) .site-header__mine {
+/* The classes' own bar already says "My classes" (components/class-chrome.tsx), and someone inside a class
+   doesn't need the price in the bar. Both stay in the menu. */
+body:has(.class-bar) :is(.site-header__mine, .site-header__classes) {
   display: none;
+}
+
+/* "Free guides and tools": what there is to read beside what there is to use, hung from the wide bar's
+   right edge, and a fold in the menu below 1001px. */
+@media (min-width: 1001px) and (max-width: 1379px) {
+  .site-tools__roomy {
+    display: none;
+  }
+}
+.site-tools > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding-inline: 0.75rem;
+  list-style: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.site-tools > summary::-webkit-details-marker {
+  display: none;
+}
+.site-tools > summary:hover,
+.site-tools[open] > summary {
+  color: var(--color-ink-deep);
+}
+.site-tools__chevron {
+  flex: none;
+  opacity: 0.7;
+  transition: transform 200ms;
+}
+.site-tools[open] .site-tools__chevron {
+  transform: rotate(180deg);
+}
+.site-tools__list {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(900px, 100%);
+  max-height: calc(100dvh - 88px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem;
+  border: 1px solid var(--color-line);
+  border-top: 3px solid var(--color-ink-deep);
+  background: var(--color-surface);
+  box-shadow: 0 18px 40px -24px rgba(27, 42, 58, 0.35);
+}
+.site-tools__list p {
+  padding: 0.6rem 0.8rem 0.35rem;
+  color: var(--color-ink-muted);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+@media (min-width: 1001px) {
+  .site-tools__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .site-tools__list > div:nth-child(2) {
+    margin-left: 0.5rem;
+    padding-left: 0.5rem;
+    border-left: 1px solid var(--color-line);
+  }
+  .site-tools__list > div:nth-child(2) ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .site-tools__list .site-tools__all {
+    grid-column: 1 / -1;
+  }
+}
+.site-tools__list li a {
+  display: grid;
+  gap: 2px;
+  padding: 0.65rem 0.8rem;
+  color: var(--color-ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.site-tools__list li a:hover {
+  background: var(--color-tint);
+}
+.site-tools__list li span:first-child {
+  color: var(--color-ink-deep);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.site-tools__all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-top: 0.35rem;
+  padding: 0.5rem 0.8rem;
+  background: var(--color-tint);
+  color: var(--color-ink-deep);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+@media (min-width: 1001px) and (max-width: 1080px) {
+  .site-tools > summary {
+    padding-inline: 0.4rem;
+  }
+}
+@media (max-width: 1000px) {
+  .site-tools > summary {
+    display: flex;
+    justify-content: space-between;
+    min-height: 54px;
+    padding-inline: 0.25rem;
+    color: var(--color-ink-soft);
+    font-size: 1.0625rem;
+  }
+  /* The whole menu is the one thing that scrolls. A list that scrolled inside it would hold the finger
+     and keep everything below the list out of reach. */
+  .site-tools__list {
+    position: static;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 0 0 0.75rem;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
 }
 
 /* The menu below 1001px: the main site's full sheet of paper, not a small box over the page. */
@@ -658,7 +791,7 @@ body:has(.class-bar) .site-header__mine {
   padding: 0.5rem clamp(16px, 4vw, 56px) calc(72px + 1.5rem + env(safe-area-inset-bottom));
   background: var(--color-ground);
 }
-.site-menu__sheet > a,
+.site-menu__sheet > a:not(.rounded-control),
 .site-menu__theme {
   display: flex;
   align-items: center;
@@ -669,10 +802,33 @@ body:has(.class-bar) .site-header__mine {
   font-weight: 500;
   line-height: 1.2;
 }
-.site-menu__sheet > a:hover {
+.site-menu__sheet > a:not(.rounded-control):hover {
   color: var(--color-ink-deep);
 }
-.site-menu__sheet > .site-menu__now {
+.site-menu__ages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 1rem;
+}
+.site-menu__ages li {
+  flex: 1 1 auto;
+}
+.site-menu__ages a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.4rem 0.5rem;
+  border: 1.5px solid var(--color-line);
+  border-radius: 999px;
+  color: var(--color-ink-deep);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.site-menu__sheet > a.site-menu__now {
   margin-bottom: 0.25rem;
   padding-inline: 0.85rem;
   border-radius: 6px;
@@ -731,8 +887,7 @@ summary:hover .fold-mark {
   padding-right: 36px;
 }
 .try-this::before,
-.place-to-go::after,
-.module-index a::after {
+.place-to-go::after {
   content: "";
   position: absolute;
   -webkit-mask: var(--mark) center / contain no-repeat;
@@ -748,8 +903,7 @@ summary:hover .fold-mark {
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
-.place-to-go::after,
-.module-index a::after {
+.place-to-go::after {
   --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15M13.5 6l6 6-6 6'/%3E%3C/svg%3E");
   right: 2px;
   top: 50%;
@@ -757,9 +911,6 @@ summary:hover .fold-mark {
   height: 20px;
   margin-top: -10px;
   background: var(--color-teal-soft);
-}
-.module-index a::after {
-  content: none;
 }
 
 /* One line between two blocks: a lesson's section that follows a ruled block leaves its own top line out. */
@@ -838,27 +989,5 @@ main h2.text-2xl {
     border-radius: 0;
     background: none;
     box-shadow: none;
-  }
-  /* The modules as a short list with an arrow down to each one. */
-  .module-index {
-    display: block;
-    border-bottom: 1px solid var(--color-line-soft);
-  }
-  .module-index li {
-    border-top: 1px solid var(--color-line-soft);
-  }
-  .module-index a {
-    position: relative;
-    min-height: 48px;
-    padding: 9px 36px 9px 0;
-  }
-  .module-index a::after {
-    content: "";
-    rotate: 90deg;
-  }
-  .module-index__title {
-    font-size: 1.0625rem;
-    font-weight: 400;
-    text-decoration: none;
   }
 }

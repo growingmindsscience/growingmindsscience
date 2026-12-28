@@ -31,15 +31,15 @@
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
-  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=679a530b0a" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=2e84240e1c" />
-  <link rel="stylesheet" href="/assets/css/tools.css?v=f65b23c689" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
-  <link rel="stylesheet" href="/assets/css/guide.css?v=620b27f8a9" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=4b6a4f5fa4" />
+  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=00d549c91f" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=c5ee6bbc86" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=823c099dd2" />
+  <link rel="stylesheet" href="/assets/css/tools.css?v=dcf4d003dd" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=dd2258d9d1" />
+  <link rel="stylesheet" href="/assets/css/guide.css?v=f158d1a717" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=9087a9a044" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=e300681e8e" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=376acfc049" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=8f651e10b4" />
 
 </head>
 <body class="fg fg--page hub gpage">
@@ -57,27 +57,45 @@
 
         <ul class="nav__list" id="primary-nav-list">
           <li class="nav__now"><a class="nav__link" href="/tools/right-now">It&rsquo;s hard right now</a></li>
-          <li><a class="nav__link" href="/classes/">Classes</a></li>
+          <li class="nav__ages"><a class="nav__link" href="/explore/">Free help by age</a>
+            <ul class="nav__years">
+              <li><a href="/explore/birth-to-1">Birth to 1</a></li>
+              <li><a href="/explore/1-to-2">1 to 2</a></li>
+              <li><a href="/explore/2-to-3">2 to 3</a></li>
+              <li><a href="/explore/3-to-4">3 to 4</a></li>
+              <li><a href="/explore/4-to-5">4 to 5</a></li>
+            </ul>
+          </li>
           <li class="nav__item">
             <details class="nav__details">
-              <summary class="nav__link nav__summary is-current">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+              <summary class="nav__link nav__summary is-current"><span>Free <span class="nav__roomy">guides and </span>tools</span> <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
-                <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A free ten-minute counting check-in.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/explore/"><span class="nav__submenu-title">Explore by age</span><span class="nav__submenu-desc">Guides, tools and articles for each age, birth to five.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Developmental science in plain language.</span></a></li>
-                </ul>
-                <a class="nav__menu-all" href="/tools/">All free tools and guides <span aria-hidden="true">&rarr;</span></a>
+                <div class="nav__group nav__group--read">
+                  <p class="nav__group-name" id="nav-read">Things to read</p>
+                  <ul class="nav__submenu" aria-labelledby="nav-read">
+                    <li><a class="nav__submenu-link" href="/tools/#guides"><span class="nav__submenu-title">Guides</span><span class="nav__submenu-desc">What to do and say in one situation, like a meltdown or bedtime.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Longer reads on one subject, with the studies listed.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Parenting claims</span><span class="nav__submenu-desc">Things parents hear a lot, checked against the research.</span></a></li>
+                  </ul>
+                </div>
+                <div class="nav__group nav__group--use">
+                  <p class="nav__group-name" id="nav-use">Things to use</p>
+                  <ul class="nav__submenu" aria-labelledby="nav-use">
+                    <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Type a question. An AI answers from our research library.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/activity-library"><span class="nav__submenu-title">Activity library</span><span class="nav__submenu-desc">Play ideas with things you have at home, birth to three.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/reading-prompt-cards"><span class="nav__submenu-title">Reading prompt cards</span><span class="nav__submenu-desc">Questions to ask while you read, 18 months to 5.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A counting check-in, ages 2 to 5. It needs a free account.</span></a></li>
+                  </ul>
+                </div>
+                <a class="nav__menu-all" href="/tools/">All free guides and tools <span aria-hidden="true">&rarr;</span></a>
               </div>
             </details>
           </li>
           <li><a class="nav__link" href="/about/">About</a></li>
           <li class="nav__item nav__auth"><a class="nav__link" href="/nsc/class-login">My classes</a></li>
-          <li class="nav__cta"><a class="btn btn--primary" href="/classes/">Enroll, from $49</a></li>
+          <li class="nav__cta"><a class="btn" href="/classes/">Classes, $49 each</a></li>
         </ul>
 
         <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
@@ -89,95 +107,56 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="g-title on-hill">
+    <section class="g-title g-now-title on-hill">
       <div class="hb-container g-title__grid">
-        <div data-rise>
+        <div>
           <h1 class="hb-display">Regulating yourself first</h1>
-          <p class="hb-lead g-lede">How to notice a little earlier that you&rsquo;re getting worked up, and what to do about it before you react. You won&rsquo;t stay calm all the time. Nobody does. If you feel you might hurt your child, <a href="#help-right-now">here is what to do right now</a>.</p>
-          <section class="g-quick" aria-labelledby="quick-now-h">
-            <h2 class="g-quick__title" id="quick-now-h">Right now</h2>
-            <ol class="g-now-glance">
-              <li><span class="g-now-glance__n" aria-hidden="true">1</span><span><b>Notice it.</b> Say to yourself: &ldquo;I&rsquo;m activated.&rdquo;</span></li>
-              <li><span class="g-now-glance__n" aria-hidden="true">2</span><span><b>Buy a second.</b> One slow breath out, unclench your jaw, drop your shoulders.</span></li>
-              <li><span class="g-now-glance__n" aria-hidden="true">3</span><span><b>Shrink the moment.</b> Ask less of both of you for the next 60 seconds.</span></li>
-            </ol>
-          </section>
-          <p class="g-meta">Free guide for parents. See <a href="/tools/">all tools</a>.</p>
+          <p class="hb-lead g-lede" id="tool-at-a-glance">How to notice a little earlier that you&rsquo;re getting worked up, and what to do about it before you react. You won&rsquo;t stay calm all the time. Nobody does. If you feel you might hurt your child, <a href="#help-right-now">here is what to do right now</a>.</p>
+        </div>
+        <section class="g-quick" id="one-minute-summary" aria-labelledby="quick-now-h">
+          <h2 class="g-quick__title" id="quick-now-h">Right now</h2>
+          <ol class="g-now-glance" id="in-the-moment">
+            <li><span class="g-now-glance__n" aria-hidden="true">1</span><span><b>Notice it.</b> Say to yourself: &ldquo;I&rsquo;m getting worked up.&rdquo;</span></li>
+            <li><span class="g-now-glance__n" aria-hidden="true">2</span><span><b>Take a second.</b> One slow breath out, unclench your jaw, drop your shoulders.</span></li>
+            <li><span class="g-now-glance__n" aria-hidden="true">3</span><span><b>Shrink the moment.</b> Ask less of both of you for the next 60 seconds.</span></li>
+          </ol>
+        </section>
+        <div>
+          <p class="g-meta">Free guide for parents, by <a href="/about/">Matthew McArthur</a>, who has a master&rsquo;s in developmental psychology and coached more than 100 families with children under three. See <a href="/tools/#guides">all guides</a>.</p>
           <div class="g-title__actions">
-            <a class="hb-btn" href="#spike-chooser">What just spiked you?</a>
-            <a class="hb-btn hb-btn--quiet" href="#one-minute-summary">Jump to summary</a>
+            <a class="hb-btn" href="#spike-chooser">Pick what&rsquo;s happening</a>
           </div>
         </div>
-        <aside class="g-glance patch" aria-labelledby="tool-at-a-glance" data-rise style="--i:1">
-          <h2 id="tool-at-a-glance">What this guide helps with</h2>
-          <ul>
-            <li>Catching the early body signs before you raise your voice.</li>
-            <li>A few options for the moment.</li>
-            <li>Seeing your triggers as yours, without blaming the child.</li>
-            <li>Why lowering your own load helps your child.</li>
-          </ul>
-        </aside>
       </div>
       <div class="horizon" aria-hidden="true"><span class="horizon__who" style="--tall:145px"><img src="/assets/flo/hill/asking.webp" alt="" width="337" height="290" decoding="async"></span></div>
     </section>
 
     <div class="hb-container g-layout">
-      <nav class="g-aside" data-toc aria-label="On this page">
-        <p class="g-aside__title">On this page</p>
-        <ol class="g-toc">
-          <li><a href="#core-idea">The core idea</a></li>
-          <li><a href="#spike-chooser">What just spiked you?</a></li>
-          <li><a href="#help-right-now">If you feel you might hurt your child</a></li>
-          <li><a href="#in-the-moment">A simple in-the-moment sequence</a></li>
-          <li><a href="#helps-and-fuel">What helps you and what makes it worse</a></li>
-          <li><a href="#one-minute-summary">The short version</a></li>
-          <li><a href="#not-selfish">Why this isn&rsquo;t selfish</a></li>
-        </ol>
+      <nav class="g-aside" data-toc aria-label="In this guide">
+        <details class="hb-toc__fold">
+          <summary>In this guide</summary>
+          <ol class="hb-toc__list">
+            <li><a href="#spike-chooser">Pick what&rsquo;s happening</a></li>
+            <li><a href="#help-right-now">If you feel you might hurt your child</a></li>
+            <li><a href="#helps-and-fuel">What helps you and what makes it worse</a></li>
+            <li><a href="#not-selfish">Why this isn&rsquo;t selfish</a></li>
+            <li><a href="#support">A note on support</a></li>
+            <li><a href="#core-idea">What happens when you get worked up</a></li>
+          </ol>
+        </details>
         <div class="g-aside__act">
           <button type="button" class="hb-btn hb-btn--quiet" onclick="window.print()">Print this guide</button>
         </div>
       </nav>
       <div class="g-layout__main">
 
-    <section class="g-sec" id="core-idea">
-      <div class="hb-container g-narrow">
-        <h2>The core idea</h2>
-        <p class="section-intro">Kids borrow regulation from the adults around them. A parent who is flooded can&rsquo;t hand over a calm they don&rsquo;t currently have. But you can learn to feel yourself getting worked up, and work with it, the same way you learned to read your child.</p>
-
-        <div class="what-panel">
-          <span class="tag">What is happening</span>
-          <div class="what-panel__blocks">
-            <div class="what-block">
-              <p class="what-block__label">Your child reads your body first</p>
-              <p class="what-block__text">Children read the adult&rsquo;s body before they process the adult&rsquo;s words. Ed Tronick&rsquo;s still-face studies showed how quickly a baby registers a caregiver going flat or unavailable. Your steadiness, or your edge, lands on your child whether or not you say anything. That is why &ldquo;calm down&rdquo; rarely works but a slower body often does. (The companion to this is <a href="/tools/co-regulation-primer">a nervous-system primer for parents</a>, which covers why your calm matters for them.)</p>
-            </div>
-
-            <div class="what-block">
-              <p class="what-block__label">Activation shows up in the body first</p>
-              <p class="what-block__text">Your jaw tightens, your shoulders climb, and your chest or face gets hot. Your voice gets louder and faster, and you feel a pull to win the moment. These signals arrive before the yelling does, but most parents only notice them after they have already snapped. Catching them earlier is a skill, and you can practice it.</p>
-            </div>
-
-            <div class="what-block">
-              <p class="what-block__label">Your triggers are usually yours</p>
-              <p class="what-block__text">Fatigue, hunger, being rushed, noise, feeling disrespected, your own childhood history: the load was already there before the 5 p.m. witching hour started. The toddler just pulled the thread. A two-year-old refusing shoes is not trying to demote you, even when it feels like rejection.</p>
-            </div>
-
-            <div class="what-block">
-              <p class="what-block__label">You&rsquo;re trying to notice earlier</p>
-              <p class="what-block__text">You will still lose it sometimes. Everyone does. You&rsquo;re after a slightly longer gap between the spike and the reaction, so that more often you get to choose. Some days the win is just not making it worse.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="g-sec" id="spike-chooser">
       <div class="hb-container g-narrow">
-        <h2>What just spiked you?</h2>
+        <h2>Pick what&rsquo;s happening</h2>
         <p class="section-intro">Pick the closest one. Each gives you one small thing to do right then.</p>
 
         <div class="decoder">
-          <div class="decoder-buttons" role="group" aria-label="What just spiked you">
+          <div class="decoder-buttons" role="group" aria-label="Pick what&rsquo;s happening">
             <button class="decoder-btn is-active" type="button" data-pattern="yell" aria-pressed="true">I&rsquo;m about to yell.</button>
             <button class="decoder-btn" type="button" data-pattern="body" aria-pressed="false">Jaw tight, heat rising.</button>
             <button class="decoder-btn" type="button" data-pattern="disrespected" aria-pressed="false">I feel disrespected or defied.</button>
@@ -188,7 +167,7 @@
 
           <div>
             <article class="decoder-output" data-output="yell" data-ai-question="I'm about to yell at my child. What can I do in the next few seconds?">
-              <h3>Buy one beat and drop your volume</h3>
+              <h3>Take a second and lower your voice</h3>
               <p class="tag tag--sub">Right at the edge</p>
               <p>You don&rsquo;t have to fix the situation in this second. Just don&rsquo;t make it worse. Say out loud that you need a moment, then make your next sentence quieter and slower than the last one.</p>
               <p class="g-say small"><strong class="g-say__label">Try:</strong> <span class="g-say__line">&ldquo;I need a second.&rdquo; Then one long exhale before you say anything else.</span></p>
@@ -226,7 +205,7 @@
               <h3>Once you&rsquo;ve settled, go back and repair</h3>
               <p class="tag tag--sub">It already happened</p>
               <p>You yelled, or you got too harsh, and now you feel awful. That feeling means you care; it doesn&rsquo;t mean you broke anything that can&rsquo;t be mended. Once your own body settles, come back, name your part briefly, and reconnect. Repair is what protects the relationship, and your child learns from watching you do it.</p>
-              <p class="small">See the <a href="/tools/repair-after-the-hard-moment">repair tool</a> for the words. Short is better than perfect.</p>
+              <p class="small">See the <a href="/tools/repair-after-the-hard-moment">repair guide</a> for the words. Short is better than perfect.</p>
             </article>
           </div>
         </div>
@@ -240,45 +219,6 @@
             <a class="hb-crisis__line" href="tel:911"><b>911</b> Emergency</a>
           </p>
         </aside>
-      </div>
-    </section>
-
-    <section class="g-sec" id="in-the-moment">
-      <div class="hb-container g-narrow">
-        <h2>A simple <span class="nb">in-the-moment</span> sequence</h2>
-        <p class="section-intro">You&rsquo;re trying to put a few seconds between the spike and the reaction.</p>
-
-        <figure class="hb-fig" data-rise>
-          <div class="hb-fig__plate">
-            <ol class="repair-steps">
-              <li class="repair-step">
-                <div>
-                  <h3>Notice the body first</h3>
-                  <p>The jaw tightens, the shoulders climb, heat in the chest. Catch it while it is still a clenched jaw and not yet a yell.</p>
-                </div>
-              </li>
-              <li class="repair-step">
-                <div>
-                  <h3>Buy a beat before you respond</h3>
-                  <p>A slow exhale, out-breath longer than the in-breath. Drop your voice and slow your movements on purpose.</p>
-                </div>
-              </li>
-              <li class="repair-step">
-                <div>
-                  <h3>Lower your own intensity before you address theirs</h3>
-                  <p>Get your own system down first, even partway. Then offer the steadier state. Then hold the limit.</p>
-                </div>
-              </li>
-              <li class="repair-step">
-                <div>
-                  <h3>Plan for repair</h3>
-                  <p>When you snap (and you will), wait until your own system is back online. Then go back, say what happened, and be warm again.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-          <figcaption>The sequence, in order. <span class="hb-fig__src">Adapted from the article <a href="/articles/parents-nervous-system">Your child borrows your calm</a></span></figcaption>
-        </figure>
       </div>
     </section>
 
@@ -299,30 +239,13 @@
           <article class="compare-box compare-box--less">
             <h3>Makes it worse</h3>
             <ul>
-              <li>Telling yourself you should never get activated.</li>
+              <li>Telling yourself you should never get worked up.</li>
               <li>Trying to win the standoff at all costs.</li>
               <li>Reading a toddler&rsquo;s &ldquo;no&rdquo; as disrespect.</li>
               <li>Pushing through on no sleep with full demands.</li>
               <li>Spiraling into shame instead of repairing.</li>
             </ul>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="g-sec" id="one-minute-summary">
-      <div class="hb-container g-narrow">
-        <div class="summary-card">
-          <h2>When you need the short version</h2>
-          <p class="tag tag--sub">One-minute summary</p>
-          <ul>
-            <li>Your child borrows your calm.</li>
-            <li>Activation shows up in the body first. Learn to catch it earlier.</li>
-            <li>Your triggers are usually yours. The child pulled the thread.</li>
-            <li>In the moment: notice, buy a beat, lower your intensity.</li>
-            <li>On no sleep, lower the bar on purpose. That isn&rsquo;t failing.</li>
-            <li>You&rsquo;ll lose it sometimes. Repair is what protects the relationship.</li>
-          </ul>
         </div>
       </div>
     </section>
@@ -335,9 +258,9 @@
               <p class="what-block__label">Why this isn&rsquo;t selfish</p>
               <p class="what-block__text section-intro">Sleep, food, support, and how depleted you already are all affect how you parent. Sara Waters, Tessa West, and Wendy Berry Mendes found that when mothers got harsh feedback during a stressful speech task, their 1-year-olds&rsquo; heart rates rose within minutes of being reunited with them. So some of your stress does reach your child, and lowering it helps everyone in the house.</p>
             </li>
-            <li>
+            <li id="support">
               <p class="what-block__label">A note on support</p>
-              <p class="what-block__text section-intro">This tool is educational and can&rsquo;t assess your situation. If the overwhelm or anger feels constant, hard to come back from, or frightening to you, that&rsquo;s worth talking through with your doctor or a licensed mental health professional. Reaching for that kind of help is a sign of strength and care, not failure.</p>
+              <p class="what-block__text section-intro">This guide is educational and can&rsquo;t assess your situation. If the overwhelm or anger feels constant, hard to come back from, or frightening to you, that&rsquo;s worth talking through with your doctor or a licensed mental health professional. Reaching for that kind of help is a sign of strength and care, not failure.</p>
               <p class="what-block__text section-intro">If low mood, worry, or irritability lasts more than two weeks, during pregnancy or in the year after a birth, tell your doctor or your baby&rsquo;s pediatrician. Depression and anxiety around a new baby are real and treatable, and they can affect any parent, partners included. In the US, the National Maternal Mental Health Hotline is free and confidential, any time of day.</p>
               <p class="hb-crisis">
                 <a class="hb-crisis__line" href="tel:+18338526262"><b>1-833-852-6262</b> Call the hotline</a>
@@ -345,6 +268,37 @@
               </p>
             </li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="g-sec" id="core-idea">
+      <div class="hb-container g-narrow">
+        <h2>What happens when you get worked up</h2>
+        <p class="section-intro">Kids borrow regulation from the adults around them. A parent who is flooded can&rsquo;t hand over a calm they don&rsquo;t currently have. But you can learn to feel yourself getting worked up, and work with it, the same way you learned to read your child.</p>
+
+        <div class="what-panel">
+          <div class="what-panel__blocks">
+            <div class="what-block">
+              <p class="what-block__label">Your child reads your body first</p>
+              <p class="what-block__text">Children read the adult&rsquo;s body before they process the adult&rsquo;s words. Ed Tronick&rsquo;s still-face studies showed how quickly a baby registers a caregiver going flat or unavailable. Your steadiness, or your edge, lands on your child whether or not you say anything. That is why &ldquo;calm down&rdquo; rarely works but a slower body often does. (The companion to this is <a href="/tools/co-regulation-primer">a nervous-system primer for parents</a>, which covers why your calm matters for them.)</p>
+            </div>
+
+            <div class="what-block">
+              <p class="what-block__label">Getting worked up shows in your body first</p>
+              <p class="what-block__text">Your jaw tightens, your shoulders climb, and your chest or face gets hot. Your voice gets louder and faster, and you feel a pull to win the moment. These signals arrive before the yelling does, but most parents only notice them after they have already snapped. Catching them earlier is a skill, and you can practice it.</p>
+            </div>
+
+            <div class="what-block">
+              <p class="what-block__label">Your triggers are usually yours</p>
+              <p class="what-block__text">Fatigue, hunger, being rushed, noise, feeling disrespected, your own childhood history: the load was already there before the 5 p.m. witching hour started. The toddler just pulled the thread. A two-year-old refusing shoes is not trying to demote you, even when it feels like rejection.</p>
+            </div>
+
+            <div class="what-block">
+              <p class="what-block__label">You&rsquo;re trying to notice earlier</p>
+              <p class="what-block__text">You will still lose it sometimes. Everyone does. You&rsquo;re after a slightly longer gap between the spike and the reaction, so that more often you get to choose. Some days the win is just not making it worse.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -369,8 +323,8 @@
 
     <section class="g-sec" aria-labelledby="next-h">
       <div class="hb-container g-narrow">
-        <div class="hb-next" data-rise>
-          <h2 class="hb-next__title" id="next-h">Keep reading</h2>
+        <div class="hb-next">
+          <h2 class="hb-next__title" id="next-h">Keep going</h2>
           <ul class="hb-next__list">
             <li class="hb-next__row">
               <a class="hb-next__name" href="/tools/repair-after-the-hard-moment">Repair after the hard moment</a>
@@ -387,6 +341,11 @@
               <p class="hb-next__line">Children depend on your calm before they have their own, so staying steady often matters more than finding the perfect words.</p>
               <p class="hb-next__meta">Article, 8 min</p>
             </li>
+            <li class="hb-next__row">
+              <a class="hb-next__name" href="/explore/">Free help by age</a>
+              <p class="hb-next__line">Pick your child&rsquo;s age for what you might see, things to try together, and help with the hard parts.</p>
+              <p class="hb-next__meta">Birth to five</p>
+            </li>
           </ul>
         </div>
       </div>
@@ -397,13 +356,13 @@
 
     <section class="hub-sec hub-close" aria-labelledby="close-heading">
       <div class="hb-container">
-        <div data-rise>
+        <div>
           <h2 class="hb-display" id="close-heading">There&rsquo;s a class on the toddler years</h2>
           <p>It covers how your state affects your child, how to steady yourself in the hard moment, and what to do when you can&rsquo;t. It&rsquo;s $49 once, with lifetime access.</p>
         </div>
-        <div class="hub-close__act" data-rise style="--i:1">
+        <div class="hub-close__act">
           <a class="hb-btn hb-btn--paper" href="/classes/toddlerhood">See the toddler class</a>
-          <a class="hb-btn hb-btn--quiet" href="/tools/co-regulation-primer">Nervous-system primer</a>
+          <a class="hb-btn hb-btn--quiet" href="/nsc/classes/toddlerhood/preview">Watch a free lesson</a>
         </div>
       </div>
     </section>
@@ -421,42 +380,31 @@
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
-          <h2 class="site-footer__heading">Classes</h2>
+          <h2 class="site-footer__heading">Guides and tools</h2>
           <ul class="footer-list">
-            <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
-            <li><a href="/classes/toddlerhood">Toddler years</a></li>
-            <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">The whole family</a></li>
-            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/explore/">Free help by age</a></li>
+            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
+            <li><a href="/tools/ask-the-research">Ask the research</a></li>
+            <li><a href="/articles/">Articles</a></li>
+            <li><a href="/tools/">All free guides and tools</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="site-footer__heading">Tools</h2>
+          <h2 class="site-footer__heading">Classes</h2>
           <ul class="footer-list">
-            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
-            <li><a href="/tools/ask-the-research">Ask the research</a></li>
-            <li><a href="/milestones">Milestone tracker</a></li>
-            <li><a href="/claims/">Claims library</a></li>
-            <li><a href="/tools/communication-snapshot">Communication snapshot</a></li>
-            <li><a href="/nsc">Tallykin, for counting</a></li>
-            <li><a href="/tools/">All tools and guides</a></li>
+            <li><a href="/classes/">Online classes</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/nsc/class-login">My classes</a></li>
+            <li><a href="/programs/">For libraries and programs</a></li>
           </ul>
         </div>
         <div>
           <h2 class="site-footer__heading">About</h2>
           <ul class="footer-list">
-            <li><a href="/about/">Our approach</a></li>
-            <li><a href="/articles/">Articles</a></li>
-            <li><a href="/faq/">FAQ</a></li>
-            <li><a href="/programs/">For programs</a></li>
+            <li><a href="/about/">About Matthew</a></li>
+            <li><a href="/faq/">Common questions</a></li>
             <li><a href="/contact/">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="site-footer__heading">Elsewhere</h2>
-          <ul class="footer-list">
             <li><a href="https://www.instagram.com/fromlittleonward/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
@@ -473,11 +421,11 @@
 <!-- footer:end -->
 
 
-  <script src="/assets/js/chrome.js?v=5f3c40687c"></script>
+  <script src="/assets/js/chrome.js?v=52092166e9"></script>
 
-  <script src="../assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="../assets/js/gms-tools.js?v=624f0285fb" defer></script>
-  <script src="/assets/js/home.js?v=a6b13d1096" defer></script>
+  <script src="../assets/js/main.js?v=0dc943e791" defer></script>
+  <script src="../assets/js/gms-tools.js?v=4905b07e3f" defer></script>
+  <script src="/assets/js/home.js?v=1aaec91220" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

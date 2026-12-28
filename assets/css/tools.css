@@ -194,6 +194,13 @@
    ========================================================= */
 .tools-saved { display: table; margin-top: var(--space-4); color: var(--primary); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .tools-saved[hidden] { display: none; }
+/* The hub's shortcuts on a wide screen: the four topics in two columns, then the tools on a row of their own.
+   In the three columns hubs.css sets, the longest name pushes "Screen time" over the guides beside it. */
+@media (min-width: 861px) {
+  #guides .topic-jump { grid-template-columns: repeat(2, max-content); }
+  #guides .topic-jump li:last-child { grid-column: 1 / -1; }
+  #interactive + #more { padding-top: 0; }   /* two plain sections in a row share one gap */
+}
 
 /* =========================================================
    Printable pocket card

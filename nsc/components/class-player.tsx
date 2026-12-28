@@ -8,6 +8,7 @@ import { lessonPart } from "@/lib/class-parts";
 import { curly } from "@/lib/curly";
 import { sitePath } from "@/lib/site";
 import { Button, LinkButton, buttonClasses } from "@/components/ui";
+import { FINISH_LESSON, LESSON_FINISH_STATE, type LessonFinishState } from "@/components/lesson-finished";
 
 interface PlaybackInfo { playbackId: string; token: string; expiresAt: number }
 /** The preview route answers with every part of the free lesson, in order. */
@@ -64,7 +65,7 @@ function LessonPoster({ label, title, unit, note, minutes, resume, loading, onPl
                 <path d="M3.5 1.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2a.8.8 0 0 0-1.2.7Z" />
               </svg>
               {resume ? "Resume" : "Play"} {unit}
-              {minutes ? <span className="ml-2 font-normal opacity-80">({minutes} min)</span> : null}
+              {minutes ? <span className="ml-2 font-normal opacity-80">({resume ? "about " : ""}{minutes} min{resume ? " left" : ""})</span> : null}
             </>
           )}
         </button>
@@ -72,6 +73,10 @@ function LessonPoster({ label, title, unit, note, minutes, resume, loading, onPl
       </div>
     </div>
   );
+}
+
+function tell(state: LessonFinishState) {
+  window.dispatchEvent(new CustomEvent(LESSON_FINISH_STATE, { detail: state }));
 }
 
 /**
@@ -110,7 +115,7 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
   previewPart?: number;
   /** In a preview, the id of what to bring on screen when this video ends. */
   revealOnEnd?: string;
-  /** Line under the title on the poster, e.g. "Module 1, lesson 3 of 16". */
+  /** Line under the title on the poster, e.g. "Lesson 1.3". */
   posterLabel?: string;
   /** Length shown on the Play button. */
   posterMinutes?: number | null;
@@ -231,12 +236,35 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
   async function markComplete(pressed = false) {
     if (saving) return;
     setSaving(true);
+    tell("saving");
     setSaveFailed(false);
     focusCompleteCard.current = pressed;
     const saved = await save(position.current, true);
     if (!saved) focusCompleteCard.current = false;
+    tell(saved ? "done" : "failed");
     setSaving(false);
     setSaveFailed(!saved);
+  }
+
+  // The same button again at the end of the written lesson (components/lesson-finished.tsx).
+  const finish = useRef(markComplete);
+  useEffect(() => { finish.current = markComplete; });
+  useEffect(() => {
+    if (preview) return;
+    const hear = () => void finish.current();
+    window.addEventListener(FINISH_LESSON, hear);
+    return () => window.removeEventListener(FINISH_LESSON, hear);
+  }, [preview]);
+
+  // The player has given up on the video. (It also reports trouble it then recovers from, marked as not fatal.)
+  // Its own black box offers nothing to press, so the page's message takes its place. "Try again" begins with a
+  // fresh address and the Play button, from where the parent was.
+  function videoFailed(fatal: boolean | undefined) {
+    if (!fatal) return;
+    setResumeAt(position.current);
+    setStarted(false);
+    setPlayback(null);
+    setLoadError("unavailable");
   }
 
   let media;
@@ -256,7 +284,10 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
           The written lesson is below. If the video still will not load,{" "}
           <a href={sitePath("/contact/")} className="underline">contact us</a> and we will sort it out.
         </p>
-        <Button size="sm" className="mt-4" onClick={() => { setLoadError(null); setAttempt((count) => count + 1); }}>Try again</Button>
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
+          <Button size="sm" onClick={() => { setLoadError(null); setAttempt((count) => count + 1); }}>Try again</Button>
+          <a href="#read" className="inline-flex min-h-11 items-center rounded-sm text-sm underline">Read it instead</a>
+        </div>
       </div>
     );
   } else {
@@ -303,6 +334,7 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
                   void save(seconds);
                 }
               }}
+              onError={(event) => videoFailed((event as CustomEvent<{ fatal?: boolean } | null>).detail?.fatal)}
               onPause={(event) => {
                 const video = event.target as HTMLMediaElement;
                 // A video also pauses as it ends; that save belongs to onEnded.
@@ -322,8 +354,8 @@ export function ClassPlayer({ lessonId, title, startTime, completed = false, cou
             title={title}
             unit={part ? `Part ${part}` : "lesson"}
             note={laterPart ? undefined : "The written lesson is below the video."}
-            minutes={posterMinutes}
-            resume={startTime >= 5}
+            minutes={posterMinutes && resumeAt >= 5 ? Math.max(1, Math.round(posterMinutes - resumeAt / 60)) : posterMinutes}
+            resume={resumeAt >= 5}
             loading={!playback}
             onPlay={startPlaying}
           />

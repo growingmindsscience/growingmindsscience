@@ -28,8 +28,7 @@ export default async function GiftPage({
         </h1>
         <p className="max-w-md text-lg text-ink">
           A <span className="whitespace-nowrap">hands-on</span> way to share numbers with a two-to-five-year-old. It
-          takes ten minutes, a bowl, ten blocks and any stuffed animal. One
-          payment, no subscription to cancel.
+          takes ten minutes, a bowl, ten blocks and any stuffed animal.
         </p>
       </section>
 
@@ -38,10 +37,17 @@ export default async function GiftPage({
       <Card className="sm:text-center">
         <h2 className="text-xl text-ink-deep">How the gift works</h2>
         <p className="mt-2 text-ink">
-          You pay once ({PRICE_DISPLAY}) and get a redemption code to hand over
-          (on a printable card, or forwarded by email). The family redeems it
-          whenever they&rsquo;re ready, and it&rsquo;s theirs for good. Nothing
-          renews.
+          The counting check-in is free for every family. This gift is the full
+          plan: all three games each week, the whole week of small things to
+          count or say, to read ahead, and a printable pack. From about age 2½
+          to 5, it also keeps the child&rsquo;s place in the typical range for
+          their age on their progress page.
+        </p>
+        <p className="mt-3 text-ink">
+          You pay once ({PRICE_DISPLAY}) and get a code to hand over (on a
+          printable card, or forwarded by email). The family makes a free
+          account and enters the code whenever they&rsquo;re ready, and
+          it&rsquo;s theirs for good. Nothing renews.
         </p>
         <form action={startGiftCheckout}>
           <SubmitButton className="mt-5 max-sm:w-full" pendingLabel="Opening checkout…">

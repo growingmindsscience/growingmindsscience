@@ -138,16 +138,17 @@ export async function updatePassword(formData: FormData) {
   redirect(classFlow ? destination : "/app");
 }
 
+/** Signing out ends this device's session only: a partner signed in on another one stays signed in. */
 export async function signout() {
   const supabase = await createClient();
-  await supabase.auth.signOut();
+  await supabase.auth.signOut({ scope: "local" });
   revalidatePath("/", "layout");
   redirect("/");
 }
 
 export async function signoutClasses() {
   const supabase = await createClient();
-  await supabase.auth.signOut();
+  await supabase.auth.signOut({ scope: "local" });
   revalidatePath("/", "layout");
   redirect("/class-login");
 }

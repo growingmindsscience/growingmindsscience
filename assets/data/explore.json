@@ -1,79 +1,546 @@
 {
-  "about": "The content base for /explore/ and the homepage's age explorer. One record per page. Age is the first gate: /explore/ picks a period, and each period's page gathers that age's pages by moment and by topic. Editorial tags, not scientific claims: ages say who a piece is written for, topics and moments say what it is about.",
+  "about": "What /explore/ and its five age pages say (scripts/build-explore.mjs). One record per age: what a parent might see, what is developing, what to try, the story in pictures, what most children do by the end of that year, the room, the hard moments and the questions parents ask, each leading to one page. The front page's doorframe uses the same see and try lines. `usual.items` and `usual.way` (talking, on the way to that birthday) are word for word from the CDC's checklist for that age (public domain; read on 2026-12-27): change them only when the CDC's page changes.",
   "stages": [
-    { "id": "y0", "slug": "birth-to-1", "name": "Foundations", "years": "Birth to 1", "from": 0, "to": 12, "class": "/classes/birth-to-12-months", "summary": "Attachment, the senses, and lots of back-and-forth with you. You don’t need flashcards.", "home": {"read": { "href": "/articles/serve-and-return", "label": "What \u201cserve and return\u201d means" }, "try": { "href": "/milestones", "label": "Milestone tracker" }, "learn": { "href": "/nsc/classes/infant/preview", "label": "Watch a lesson free" } } },
-    { "id": "y1", "slug": "1-to-2", "name": "First words, first steps", "years": "1 to 2", "from": 12, "to": 24, "class": "/classes/toddlerhood", "summary": "Most toddlers understand more than they can say. Looking at something together is how words get attached to things.", "home": {"read": { "href": "/articles/screen-time", "label": "What the research says about screen time" }, "try": { "href": "/tools/communication-snapshot", "label": "Communication snapshot" }, "learn": { "href": "/classes/toddlerhood", "label": "Toddler years" } } },
-    { "id": "y2", "slug": "2-to-3", "name": "Autonomy and big feelings", "years": "2 to 3", "from": 24, "to": 36, "class": "/classes/toddlerhood", "summary": "Two-year-olds say “no” a lot, and that’s a milestone. Big feelings come faster than the skills to manage them.", "home": {"read": { "href": "/articles/toddler-no", "label": "The toddler \u201cno\u201d" }, "try": { "href": "/tools/right-now", "label": "It\u2019s hard right now" }, "learn": { "href": "/classes/toddlerhood", "label": "Toddler years" } } },
-    { "id": "y3", "slug": "3-to-4", "name": "The imagination years", "years": "3 to 4", "from": 36, "to": 48, "class": "/classes/preschool", "summary": "Pretend play is serious work. Your child holds two realities at once, tries out other people’s points of view, and practices social roles.", "home": {"read": { "href": "/articles/cliff-at-three", "label": "The cliff at three" }, "try": { "href": "/tools/reading-prompt-cards", "label": "Reading prompt cards" }, "learn": { "href": "/classes/preschool", "label": "Preschool years" } } },
-    { "id": "y4", "slug": "4-to-5", "name": "Learning self-control", "years": "4 to 5", "from": 48, "to": 60, "class": "/classes/preschool", "summary": "Working memory, flexible thinking and impulse control are still being built, and the normal range is wide.", "home": {"read": { "href": "/articles/self-regulation", "label": "Self-regulation, briefly" }, "try": { "href": "/nsc", "label": "Tallykin" }, "learn": { "href": "/classes/preschool", "label": "Preschool years" } } }
+    {
+      "id": "y0",
+      "slug": "birth-to-1",
+      "years": "Birth to 1",
+      "name": "Faces, sounds and taking turns",
+      "from": 0,
+      "to": 12,
+      "class": "/classes/birth-to-12-months",
+      "free": "/nsc/classes/infant/preview",
+      "summary": "Your baby learns from your face, your voice, and lots of back-and-forth with you. You don’t need flashcards.",
+      "see": "Your baby watches your face, kicks, coos, then goes quiet and waits.",
+      "developing": "Long before words, babies are taking turns. In still-face studies, most babies noticed within seconds when a parent stopped responding, and they worked to win the parent back.",
+      "try": "Copy a sound, then leave a gap. A wiggle or a long look can be their turn.",
+      "story": {
+        "strip": [1600, 460],
+        "alt": "Painted pictures of the story below: a baby on the floor, face to face with a parent.",
+        "beats": [
+          {"img": "ba-1", "w": 581, "h": 596, "title": "Your baby says “ba”", "text": "Then they go still for a second. That can be your turn."},
+          {
+            "img": "ba-2",
+            "w": 570,
+            "h": 596,
+            "title": "You say “ba-ba” back",
+            "text": "You copy the sound, stretch it out, then wait. The wait gives them room to go again."
+          },
+          {
+            "img": "ba-3",
+            "w": 603,
+            "h": 596,
+            "title": "They say it again",
+            "text": "You copied their sound, and now they’re playing with yours. A sound, a smile or a reach can all keep it going."
+          }
+        ],
+        "study": {
+          "text": [
+            "In a study with 9½-month-olds, babies whose mothers timed their replies to the babies’ sounds quickly picked up patterns from those replies.",
+            "A smile, a wiggle or a pause can be a turn too."
+          ],
+          "href": "https://pubmed.ncbi.nlm.nih.gov/18466414/",
+          "cite": "Goldstein & Schwade (2008)"
+        }
+      },
+      "usual": {
+        "title": "What most babies do by their first birthday",
+        "href": "https://www.cdc.gov/act-early/milestones/1-year.html",
+        "items": [
+          "Plays games with you, like pat-a-cake",
+          "Waves “bye-bye”",
+          "Calls a parent “mama” or “dada” or another special name",
+          "Puts something in a container, like a block in a cup",
+          "Pulls up to stand"
+        ],
+        "way": [["9 months", "Makes a lot of different sounds like “mamamama” and “bababababa”"]],
+        "early": true,
+        "bands": ["0-3 months", "4-6 months", "7-9 months", "10-12 months"]
+      },
+      "room": 0,
+      "hard": [
+        ["crying", "/tools/right-now#crying"],
+        ["sleep", "/tools/whats-typical-by-stage"],
+        ["patience", "/tools/regulating-yourself-first"],
+        ["repair", "/tools/repair-after-the-hard-moment"]
+      ],
+      "questions": [
+        ["What can we do together today?", "/tools/activity-library"],
+        ["/claims/talking-to-baby"],
+        ["/claims/tummy-time"],
+        ["/claims/baby-walkers"],
+        ["/claims/bilingual-confusion"],
+        ["/claims/teething-fever"],
+        ["What about screens?", "/tools/beyond-less-is-better"]
+      ]
+    },
+    {
+      "id": "y1",
+      "slug": "1-to-2",
+      "years": "1 to 2",
+      "name": "First words, first steps",
+      "from": 12,
+      "to": 24,
+      "class": "/classes/toddlerhood",
+      "free": "/nsc/classes/toddlerhood/preview",
+      "summary": "Most toddlers understand more than they can say. Looking at something together is how words get attached to things.",
+      "see": "You say “Where’s the big block?” They hand it to you, though they’ve never said the word.",
+      "developing": "Understanding runs ahead of speech at this age. Looking at something together is one way words get attached to things.",
+      "try": "Name what already has their attention, then pause. “Block! That’s a tall one.”",
+      "story": {
+        "strip": [1600, 469],
+        "alt": "Painted pictures of the story below: a toddler, a parent and a tabby cat.",
+        "beats": [
+          {
+            "img": "cat-1",
+            "w": 675,
+            "h": 732,
+            "title": "Your child stops playing",
+            "text": "There’s a cat at the edge of the rug. Your child has seen her. You haven’t yet."
+          },
+          {
+            "img": "cat-2",
+            "w": 726,
+            "h": 732,
+            "title": "They point, then look at you",
+            "text": "The hand tells you where to look. Then they check your face, as if to ask, “Do you see it too?”"
+          },
+          {
+            "img": "cat-3",
+            "w": 745,
+            "h": 732,
+            "title": "You both look at the cat",
+            "text": "“Oh, a kitty!” you say. They got you to look at what they were looking at, and they heard the word for it while they were interested."
+          }
+        ],
+        "study": {
+          "text": [
+            "Looking at something together is called joint attention. Researchers varied how an adult responded when a 12-month-old pointed. Babies pointed differently when the adult shared their interest. Sometimes a point can be an invitation to enjoy something together.",
+            "Watch for the ways your child brings you into something they enjoy. It might be a sound, a gesture or a device they use to communicate."
+          ],
+          "href": "https://pubmed.ncbi.nlm.nih.gov/15595371/",
+          "cite": "Liszkowski et al. (2004)"
+        }
+      },
+      "usual": {
+        "title": "What most children do by their second birthday",
+        "href": "https://www.cdc.gov/act-early/milestones/2-years.html",
+        "items": [
+          "Looks at your face to see how to react in a new situation",
+          "Says at least two words together, like “More milk.”",
+          "Points to things in a book when you ask, like “Where is the bear?”",
+          "Tries to use switches, knobs, or buttons on a toy",
+          "Kicks a ball"
+        ],
+        "way": [
+          ["15 months", "Tries to say one or two words besides “mama” or “dada,” like “ba” for ball or “da” for dog"],
+          ["18 months", "Tries to say three or more words besides “mama” or “dada”"]
+        ],
+        "words": true,
+        "early": true,
+        "bands": ["13-18 months", "19-24 months"]
+      },
+      "room": 1,
+      "walkers": true,
+      "hard": [
+        ["meltdown", "/tools/whats-underneath-the-meltdown"],
+        ["limit", "/tools/limits-without-escalation"],
+        ["sleep", "/tools/routines-transitions-night-waking"],
+        ["leaving", "/lens/leaving-the-playground"],
+        ["patience", "/tools/regulating-yourself-first"],
+        ["repair", "/tools/repair-after-the-hard-moment"]
+      ],
+      "questions": [
+        ["What can we do together today?", "/tools/activity-library"],
+        ["How do I turn a book into a conversation?", "/tools/reading-prompt-cards"],
+        ["How much screen time is okay?", "/articles/screen-time"],
+        ["/claims/bilingual-confusion"],
+        ["/claims/shared-reading"],
+        ["/claims/pacifiers-speech"]
+      ]
+    },
+    {
+      "id": "y2",
+      "slug": "2-to-3",
+      "years": "2 to 3",
+      "name": "Big feelings and wanting a say",
+      "from": 24,
+      "to": 36,
+      "class": "/classes/toddlerhood",
+      "free": "/nsc/classes/toddlerhood/preview",
+      "summary": "Two-year-olds say “no” a lot, and that’s a milestone. Big feelings come faster than the skills to manage them.",
+      "see": "“No!” to leaving the park. A minute later, a hand reaches up for yours.",
+      "developing": "Wanting a say is part of becoming a separate person. Big feelings often outrun the brakes, because the brakes are still being built.",
+      "try": "Hold the limit and stay close. Fewer words and a steady hand can help more than a long explanation.",
+      "story": {
+        "strip": [1600, 468],
+        "alt": "Painted pictures of the story below: a parent and a toddler at a slide.",
+        "beats": [
+          {"img": "park-1", "w": 496, "h": 406, "title": "You say, “Time to go”", "text": "The slide is going well, and you need to leave."},
+          {
+            "img": "park-2",
+            "w": 578,
+            "h": 391,
+            "title": "They hold on to the slide",
+            "text": "“Two more slides, then we go home for lunch.” They may still protest. Leaving something fun is hard, even with notice."
+          },
+          {"img": "park-3", "w": 450, "h": 462, "title": "You left together", "text": "Some days go smoothly and some end on the ground. Both are ordinary."}
+        ],
+        "more": {"href": "/lens/leaving-the-playground", "label": "Play this story through in about a minute"},
+        "study": {
+          "text": [
+            "In a classic card-sorting game, most three-year-olds keep sorting by the first rule even after they are told the new one. By four or five, most children switch easily. Leaving the playground asks for a similar switch, from “play” to “go,” while the first plan is still running, and in a moment that matters far more to a child than a card game."
+          ],
+          "href": "https://doi.org/10.1038/nprot.2006.46",
+          "cite": "Zelazo (2006)"
+        }
+      },
+      "usual": {
+        "title": "What most children do by their third birthday",
+        "href": "https://www.cdc.gov/act-early/milestones/3-years.html",
+        "items": [
+          "Notices other children and joins them to play",
+          "Talks with you in conversation using at least two back-and-forth exchanges",
+          "Talks well enough for others to understand, most of the time",
+          "Says first name, when asked",
+          "Uses a fork"
+        ],
+        "way": [
+          ["30 months", "Says about 50 words", "Says two or more words together, with one action word, like “Doggie run”"]
+        ],
+        "words": true,
+        "bands": ["25-36 months"]
+      },
+      "room": 1,
+      "hard": [
+        ["meltdown", "/tools/whats-underneath-the-meltdown"],
+        ["limit", "/tools/limits-without-escalation"],
+        ["leaving", "/lens/leaving-the-playground"],
+        ["sleep", "/tools/routines-transitions-night-waking"],
+        ["patience", "/tools/regulating-yourself-first"],
+        ["repair", "/tools/repair-after-the-hard-moment"]
+      ],
+      "questions": [
+        ["Why is everything a “no” right now?", "/articles/toddler-no"],
+        ["What can we do together today?", "/tools/activity-library"],
+        ["How do I turn a book into a conversation?", "/tools/reading-prompt-cards"],
+        ["How much screen time is okay?", "/articles/screen-time"],
+        ["What does my child know about counting?", "/nsc"],
+        ["Services end at three. Now what?", "/articles/cliff-at-three"]
+      ]
+    },
+    {
+      "id": "y3",
+      "slug": "3-to-4",
+      "years": "3 to 4",
+      "name": "Pretend play and made-up stories",
+      "from": 36,
+      "to": 48,
+      "class": "/classes/preschool",
+      "free": "/nsc/classes/preschool/preview",
+      "summary": "Pretend play is serious work. It’s how your child tries out being someone else.",
+      "see": "The bear gets a cup of tea. You get one too, and you’re told it’s very hot.",
+      "developing": "The soup is pretend. In pretend play a child holds two realities at once. The cup is empty, and it’s full of tea. They can also try out how other people think and act.",
+      "try": "Stop at a page they love, ask where the rabbit’s going, and wait. The next part can be theirs.",
+      "tryhome": "Ask what the bear would like next, and let them run the tea party.",
+      "story": {
+        "strip": [1600, 471],
+        "alt": "Painted pictures of the story below: a child and a parent with a picture book.",
+        "beats": [
+          {
+            "img": "book-1",
+            "w": 697,
+            "h": 724,
+            "title": "The same book again",
+            "text": "You know every word by heart. Tonight your child puts a finger on the rabbit halfway through a sentence, so you stop there."
+          },
+          {
+            "img": "book-2",
+            "w": 758,
+            "h": 724,
+            "title": "“Where’s she going?”",
+            "text": "You point at the rabbit and ask. Then you leave the page open and wait."
+          },
+          {
+            "img": "book-3",
+            "w": 717,
+            "h": 724,
+            "title": "“Home. Daddy’s making soup.”",
+            "text": "There’s no soup on this page. Your child added that part, and now they’re the one telling you the story."
+          }
+        ],
+        "study": {
+          "text": [
+            "Across 19 trials, programs that helped caregivers share picture books with young children supported language skills on average. A pause or a question is one way to invite your child into the story.",
+            "If your child wants to turn the page or hear the words as written, follow them there."
+          ],
+          "href": "https://pubmed.ncbi.nlm.nih.gov/30737957/",
+          "cite": "Dowdall et al. (2020)"
+        }
+      },
+      "usual": {
+        "title": "What most children do by their fourth birthday",
+        "href": "https://www.cdc.gov/act-early/milestones/4-years.html",
+        "items": [
+          "Pretends to be something else during play (teacher, superhero, dog)",
+          "Says sentences with four or more words",
+          "Answers simple questions like “What is a coat for?” or “What is a crayon for?”",
+          "Tells what comes next in a well-known story",
+          "Catches a large ball most of the time"
+        ]
+      },
+      "room": 2,
+      "hard": [
+        ["meltdown", "/tools/right-now#meltdown"],
+        ["limit", "/tools/limits-without-escalation"],
+        ["leaving", "/lens/leaving-the-playground"],
+        ["sleep", "/tools/right-now#sleep"],
+        ["patience", "/tools/regulating-yourself-first"],
+        ["repair", "/tools/repair-after-the-hard-moment"]
+      ],
+      "questions": [
+        ["Is my child ready for kindergarten?", "/explore/4-to-5#kindergarten", "On the page for 4 to 5: what teachers look for, and what helps"],
+        ["Why can’t they calm down on their own yet?", "/articles/self-regulation"],
+        ["How do I turn a book into a conversation?", "/tools/reading-prompt-cards"],
+        ["My kid counts to ten. Are they really counting?", "/articles/counting-ladder"],
+        ["What does my child know about counting?", "/nsc"],
+        ["How much screen time is okay?", "/articles/screen-time"]
+      ]
+    },
+    {
+      "id": "y4",
+      "slug": "4-to-5",
+      "years": "4 to 5",
+      "name": "Learning to wait",
+      "from": 48,
+      "to": 60,
+      "class": "/classes/preschool",
+      "free": "/nsc/classes/preschool/preview",
+      "summary": "Remembering the plan, switching gears and holding back are all still being built, and the normal range is wide.",
+      "see": "They burst in with the whole story while you’re in the middle of a page.",
+      "developing": "Waiting takes memory and impulse control. Both are still developing at this age, and the normal range is wide.",
+      "try": "Give the wait a shape. “Let me finish this page, then I want to hear it.” Then turn back and ask.",
+      "story": {
+        "alt": "",
+        "beats": [{"img": "wc-listen", "w": 440, "h": 404, "title": "They burst in with the whole story", "text": "You’re in the middle of a page."}],
+        "study": {
+          "text": [
+            "The ability to hold back or stop an action relies partly on prefrontal brain systems that grow fastest in the preschool years and keep developing long after. Strong feelings and fast reactions are there from early on. The ability to hold them back comes later."
+          ],
+          "href": "https://doi.org/10.1146/annurev-psych-113011-143750",
+          "cite": "Diamond (2013)"
+        }
+      },
+      "usual": {
+        "title": "What most children do by their fifth birthday",
+        "href": "https://www.cdc.gov/act-early/milestones/5-years.html",
+        "items": [
+          "Follows rules or takes turns when playing games with other children",
+          "Keeps a conversation going with more than three back-and-forth exchanges",
+          "Counts to 10",
+          "Names some letters when you point to them",
+          "Hops on one foot"
+        ]
+      },
+      "ready": {
+        "title": "Getting ready for kindergarten",
+        "text": [
+          "Letters and numbers are part of it. When more than 3,000 kindergarten teachers were asked what ready means, their answers leaned toward the social side of learning.",
+          "In six studies that followed children for years, the skills that best predicted later schoolwork were early math, early reading and paying attention. You don’t need drills for any of it."
+        ],
+        "try": "Count three of anything together. Then ask, “How many?” and wait. Crackers and stairs both work.",
+        "sources": [
+          ["Lin et al. (2003)", "https://doi.org/10.1016/S0885-2006(03)00028-0"],
+          ["Duncan et al. (2007)", "https://doi.org/10.1037/0012-1649.43.6.1428"]
+        ]
+      },
+      "room": 2,
+      "hard": [
+        ["meltdown", "/tools/right-now#meltdown"],
+        ["limit", "/tools/limits-without-escalation"],
+        ["sleep", "/tools/right-now#sleep"],
+        ["patience", "/tools/regulating-yourself-first"],
+        ["repair", "/tools/repair-after-the-hard-moment"]
+      ],
+      "questions": [
+        ["My kid counts to ten. Are they really counting?", "/articles/counting-ladder"],
+        ["What does my child know about counting?", "/nsc"],
+        ["Why can’t they calm down on their own yet?", "/articles/self-regulation"],
+        ["How do I turn a book into a conversation?", "/tools/reading-prompt-cards"],
+        ["How much screen time is okay?", "/articles/screen-time"]
+      ]
+    }
   ],
-  "moments": [
-    { "id": "meltdown", "label": "A meltdown or tantrum", "hint": "Screaming, crying, hitting, going limp." },
-    { "id": "limit", "label": "A limit set off big feelings", "hint": "Pushing a “no,” refusing, melting down over a boundary." },
-    { "id": "sleep", "label": "Bedtime or night waking", "hint": "Fighting sleep, waking in the night, stalling." },
-    { "id": "patience", "label": "I’m losing my patience", "hint": "You’re the one running hot." },
-    { "id": "repair", "label": "Something went sideways between us", "hint": "You want to reconnect." },
-    { "id": "leaving", "label": "Leaving somewhere fun", "hint": "The playground, a friend’s house, the bath." },
-    { "id": "worry", "label": "Wondering if something is typical", "hint": "Talking, moving, a milestone that hasn’t come." },
-    { "id": "screens", "label": "Deciding about screens", "hint": "How much, what kind, and what it replaces." }
-  ],
-  "topics": [
-    { "id": "communication", "name": "Communication" },
-    { "id": "learning", "name": "Learning" },
-    { "id": "play", "name": "Play" },
-    { "id": "relationships", "name": "Relationships" },
-    { "id": "sleep", "name": "Sleep" },
-    { "id": "behavior", "name": "Behavior" },
-    { "id": "regulation", "name": "Regulation" }
-  ],
-  "types": {
-    "lens": "Lens", "guide": "Guide", "tool": "Tool", "article": "Article", "claim": "Graded claim", "class": "Class"
+  "moments": {
+    "crying": "Baby won’t stop crying",
+    "meltdown": "Meltdown or tantrum",
+    "limit": "Testing a limit",
+    "sleep": "Won’t sleep",
+    "leaving": "Leaving somewhere fun",
+    "patience": "I’m losing my patience",
+    "repair": "Something happened between us"
   },
-  "items": [
-    { "type": "lens", "title": "Leaving the playground", "href": "/lens/leaving-the-playground", "ages": ["y1", "y2", "y3"], "topics": ["regulation", "behavior"], "moments": ["leaving"] },
-
-    { "type": "tool", "title": "It’s hard right now", "href": "/tools/right-now", "ages": ["y0", "y1", "y2", "y3", "y4"], "topics": ["behavior", "regulation"], "moments": ["meltdown", "limit", "sleep", "patience", "repair"] },
-    { "type": "tool", "title": "Communication snapshot", "href": "/tools/communication-snapshot", "ages": ["y0", "y1", "y2"], "topics": ["communication"], "moments": ["worry"] },
-    { "type": "tool", "title": "Milestone navigator", "href": "/tools/milestone-navigator", "ages": ["y0", "y1", "y2", "y3", "y4"], "topics": ["learning", "communication"], "moments": ["worry"] },
-    { "type": "tool", "title": "Milestone tracker", "href": "/milestones", "ages": ["y0", "y1", "y2"], "topics": ["learning"], "moments": ["worry"] },
-    { "type": "tool", "title": "Activity library", "href": "/tools/activity-library", "ages": ["y0", "y1", "y2"], "topics": ["play", "learning"], "moments": [] },
-    { "type": "tool", "title": "Reading prompt cards", "href": "/tools/reading-prompt-cards", "ages": ["y1", "y2", "y3", "y4"], "topics": ["communication", "play"], "moments": [] },
-    { "type": "tool", "title": "Tallykin", "href": "/nsc", "ages": ["y2", "y3", "y4"], "topics": ["learning"], "moments": [] },
-    { "type": "tool", "title": "Before your child’s checkup", "href": "/tools/checkup-prep", "ages": ["y0", "y1", "y2", "y3", "y4"], "topics": ["learning", "communication"], "moments": ["worry"] },
-    { "type": "tool", "title": "Ask the research", "href": "/tools/ask-the-research", "ages": ["y0", "y1", "y2", "y3", "y4"], "topics": [], "moments": [] },
-
-    { "type": "guide", "title": "What’s underneath the meltdown", "href": "/tools/whats-underneath-the-meltdown", "ages": ["y1", "y2"], "topics": ["behavior", "regulation"], "moments": ["meltdown"] },
-    { "type": "guide", "title": "Limits without escalation", "href": "/tools/limits-without-escalation", "ages": ["y1", "y2", "y3", "y4"], "topics": ["behavior"], "moments": ["limit"] },
-    { "type": "guide", "title": "Routines, transitions, and night waking", "href": "/tools/routines-transitions-night-waking", "ages": ["y1", "y2"], "topics": ["sleep", "regulation"], "moments": ["sleep", "leaving"] },
-    { "type": "guide", "title": "Regulating yourself first", "href": "/tools/regulating-yourself-first", "ages": ["y0", "y1", "y2", "y3", "y4"], "topics": ["regulation", "relationships"], "moments": ["patience"] },
-    { "type": "guide", "title": "Repair after the hard moment", "href": "/tools/repair-after-the-hard-moment", "ages": ["y0", "y1", "y2", "y3", "y4"], "topics": ["relationships"], "moments": ["repair"] },
-    { "type": "guide", "title": "A nervous-system primer for parents", "href": "/tools/co-regulation-primer", "ages": ["y1", "y2"], "topics": ["regulation", "relationships"], "moments": [] },
-    { "type": "guide", "title": "Sleep in the first year: what’s typical, by stage", "href": "/tools/whats-typical-by-stage", "ages": ["y0"], "topics": ["sleep"], "moments": ["sleep"] },
-    { "type": "guide", "title": "Screens, language, and attention", "href": "/tools/screens-language-attention", "ages": ["y1", "y2", "y3", "y4"], "topics": ["communication", "learning"], "moments": ["screens"] },
-    { "type": "guide", "title": "Beyond “less is better”", "href": "/tools/beyond-less-is-better", "ages": ["y0", "y1", "y2", "y3", "y4"], "topics": ["learning"], "moments": ["screens"] },
-
-    { "type": "article", "title": "What “serve and return” means", "href": "/articles/serve-and-return", "ages": ["y0", "y1"], "topics": ["communication", "relationships"], "moments": [] },
-    { "type": "article", "title": "Why toddlers say no to everything", "href": "/articles/toddler-no", "ages": ["y1", "y2"], "topics": ["behavior", "regulation"], "moments": ["limit"] },
-    { "type": "article", "title": "What the research says about screen time", "href": "/articles/screen-time", "ages": ["y1", "y2", "y3", "y4"], "topics": ["learning", "communication"], "moments": ["screens"] },
-    { "type": "article", "title": "Self-regulation, briefly", "href": "/articles/self-regulation", "ages": ["y2", "y3", "y4"], "topics": ["regulation"], "moments": [] },
-    { "type": "article", "title": "Your child borrows your calm", "href": "/articles/parents-nervous-system", "ages": ["y0", "y1", "y2", "y3", "y4"], "topics": ["regulation", "relationships"], "moments": ["patience"] },
-    { "type": "article", "title": "What to do with milestone worry", "href": "/articles/milestone-worry", "ages": ["y0", "y1", "y2"], "topics": ["learning", "communication"], "moments": ["worry"] },
-    { "type": "article", "title": "The cliff at three", "href": "/articles/cliff-at-three", "ages": ["y2", "y3"], "topics": ["learning", "communication"], "moments": ["worry"] },
-    { "type": "article", "title": "The counting ladder", "href": "/articles/counting-ladder", "ages": ["y2", "y3", "y4"], "topics": ["learning", "play"], "moments": [] },
-
-    { "type": "claim", "title": "Hearing two languages will confuse my baby", "href": "/claims/bilingual-confusion", "ages": ["y0", "y1", "y2"], "topics": ["communication"], "moments": ["worry"] },
-    { "type": "claim", "title": "A baby walker will help my baby walk sooner", "href": "/claims/baby-walkers", "ages": ["y0"], "topics": ["learning"], "moments": [] },
-    { "type": "claim", "title": "Tummy time actually matters", "href": "/claims/tummy-time", "ages": ["y0"], "topics": ["learning"], "moments": [] },
-    { "type": "claim", "title": "Screen time is harming my toddler’s language", "href": "/claims/screen-time-language", "ages": ["y1", "y2"], "topics": ["communication"], "moments": ["screens"] },
-    { "type": "claim", "title": "Pacifier use will delay speech", "href": "/claims/pacifiers-speech", "ages": ["y0", "y1"], "topics": ["communication"], "moments": [] },
-    { "type": "claim", "title": "Talking to my baby builds their language", "href": "/claims/talking-to-baby", "ages": ["y0"], "topics": ["communication"], "moments": [] },
-    { "type": "claim", "title": "Teething causes fevers", "href": "/claims/teething-fever", "ages": ["y0"], "topics": [], "moments": [] },
-    { "type": "claim", "title": "Baby-led weaning is better than spoon-feeding", "href": "/claims/baby-led-weaning", "ages": ["y0"], "topics": [], "moments": [] },
-    { "type": "claim", "title": "Reading to my toddler changes their language", "href": "/claims/shared-reading", "ages": ["y1", "y2", "y3", "y4"], "topics": ["communication", "learning"], "moments": [] },
-
-    { "type": "class", "title": "Birth to 12 months", "href": "/classes/birth-to-12-months", "ages": ["y0"], "topics": [], "moments": [] },
-    { "type": "class", "title": "Toddler years, 1 to 3", "href": "/classes/toddlerhood", "ages": ["y1", "y2"], "topics": [], "moments": [] },
-    { "type": "class", "title": "Preschool years, 3 to 5", "href": "/classes/preschool", "ages": ["y3", "y4"], "topics": [], "moments": [] },
-    { "type": "class", "title": "The whole family", "href": "/classes/family-systems", "ages": ["y0", "y1", "y2", "y3", "y4"], "topics": ["relationships"], "moments": [] }
-  ]
+  "pages": {
+    "/tools/activity-library": "Activity library: play ideas with things you have at home",
+    "/tools/reading-prompt-cards": "Reading prompt cards: questions to ask while you read, from 18 months",
+    "/nsc": "Tallykin: a free counting check-in you do at home, then games to match",
+    "/tools/beyond-less-is-better": "Guide: Beyond “less is better”",
+    "/tools/whats-typical-by-stage": "Guide: Sleep in the first year, by stage",
+    "/tools/whats-underneath-the-meltdown": "Guide: What’s underneath the meltdown",
+    "/tools/limits-without-escalation": "Guide: Limits without escalation",
+    "/tools/routines-transitions-night-waking": "Guide: Routines, transitions, and night waking",
+    "/tools/regulating-yourself-first": "Guide: Regulating yourself first",
+    "/tools/repair-after-the-hard-moment": "Guide: Repair after the hard moment",
+    "/lens/leaving-the-playground": "One-minute picture story: Leaving the playground",
+    "/tools/right-now#crying": "Two-minute guide: what to do right now",
+    "/tools/right-now#meltdown": "Two-minute guide: what to do right now",
+    "/tools/right-now#sleep": "Two-minute guide: what to do right now",
+    "/articles/toddler-no": "Article, 7 min: Why toddlers say no to everything",
+    "/articles/screen-time": "Article, 6 min: What the research says about screen time",
+    "/articles/cliff-at-three": "Article, 11 min: The cliff at three",
+    "/articles/self-regulation": "Article, 8 min: Self-regulation, briefly",
+    "/articles/counting-ladder": "Article, 6 min: The counting ladder"
+  },
+  "anyAge": [
+    ["What do I do in a hard moment?", "/tools/right-now", "It’s hard right now: three steps and something to say"],
+    ["How do I make up after I’ve yelled?", "/tools/repair-after-the-hard-moment", null],
+    ["Why does my calm matter so much?", "/articles/parents-nervous-system", "Article, 8 min: Your child borrows your calm"],
+    ["What should I ask at the checkup?", "/tools/checkup-prep", "Before your child’s checkup: write it down and print one page"],
+    ["Something else?", "/tools/ask-the-research", "Ask the research: an AI tool that answers from our research library, free for 5 questions a day"]
+  ],
+  "room": {
+    "img": "/assets/flo/room-bare.webp",
+    "w": 1020,
+    "h": 680,
+    "alt": "A painted living room: a tabby sleeps on the couch near a low bookshelf, a tower of blocks and a basket of laundry.",
+    "things": [
+      {"name": "Books", "pin": "The bookshelf", "x": 15, "y": 51},
+      {"name": "Blocks", "pin": "The blocks", "x": 46, "y": 64},
+      {"name": "Laundry", "pin": "The laundry basket", "x": 86, "y": 62},
+      {"name": "Cat", "pin": "The sleeping cat", "x": 67, "y": 39}
+    ],
+    "cards": [
+      [
+        {
+          "title": "Looking at a picture together",
+          "text": [
+            "You hold a picture book beside your face. A hand pats the rabbit, then reaches for your mouth as you make a sniffing sound.",
+            "This is shared attention. With your face next to the rabbit, they can look from the picture to the person making the sound."
+          ],
+          "try": "Bring one picture close and see what catches their eye."
+        },
+        {
+          "title": "Knocking the tower down",
+          "text": [
+            "You stack two big soft blocks. An arm sweeps through and they fall. You rebuild, and this time the hand is waiting.",
+            "This is cause and effect. Move the tower a few inches closer and your baby gets to be the one who knocks it down."
+          ],
+          "try": "Build within easy reach. Look for the pause just before the tumble."
+        },
+        {
+          "title": "Peekaboo with a towel",
+          "text": [
+            "You lift a towel in front of your face and drop it again. The next time, a grin might come before the towel even moves.",
+            "They’re learning to predict what comes next. The game goes the same way each time, so they get a chance to guess when your smile will come back."
+          ],
+          "try": "Repeat the game slowly. Watch for a wiggle or a sound as you lift the towel."
+        },
+        {
+          "title": "Hearing the same sound",
+          "text": [
+            "There’s a small sound from the couch, and your baby goes still. You listen too, then copy the purr.",
+            "You’re listening together. When the room is quiet, you can both hear the same small sound. Copying it is one way to say, “I heard it too.”"
+          ],
+          "try": "From a distance, listen for a sound your child has already noticed."
+        }
+      ],
+      [
+        {
+          "title": "Asking for a story without words",
+          "text": [
+            "They see a favorite cover at their height. They pull the book out, cross the room and press it into your hands.",
+            "On a high shelf, you choose when to read. Within reach, a book lets them ask for a story before they can say the words."
+          ],
+          "try": "Leave a familiar book where they can reach it. Which page do they open to?"
+        },
+        {
+          "title": "Fixing a leaning tower",
+          "text": [
+            "The tower leans. Your toddler nudges the block with one finger, then pulls their hand back to see if it stays.",
+            "They’re testing and adjusting. On a steady surface it’s easier to see what a small push changes, and waiting a second gives them a chance to find out."
+          ],
+          "try": "Give the tower a flat spot. Before you steady it, watch what they try."
+        },
+        {
+          "title": "Helping with the laundry",
+          "text": [
+            "You’re sorting laundry. They carry one washcloth across the room, drop it into the basket and go right back for another.",
+            "They’re carrying out a plan. When the basket is a few steps away, there’s an order to follow: pick it up, carry it over, let it go."
+          ],
+          "try": "Put the basket a few steps away. Let them decide what goes in next."
+        },
+        {
+          "title": "Naming what they noticed",
+          "text": [
+            "The tabby is asleep on the couch. Your child says “mmm” and tilts their head toward her. You whisper, “Look at those paws.”",
+            "Your child chose the subject. Your whisper gives them words for something they already wanted to share."
+          ],
+          "try": "Stay back and leave the cat to nap. What else does your child notice?"
+        }
+      ],
+      [
+        {
+          "title": "Making up a story",
+          "text": [
+            "There’s a rabbit on one cover and a fox on another. Your child decides they’re neighbors, and now there’s a new story before either book is open.",
+            "This is narrative thinking. Two characters who have never met give your child a story to work out."
+          ],
+          "try": "Put two favorite books side by side. Who might come over for dinner?"
+        },
+        {
+          "title": "A bridge for the bus",
+          "text": [
+            "The bus is too tall for the bridge. Should the bridge get taller? Could the bus go around? With blocks, they can try both.",
+            "This is problem-solving. The bus gives the bridge a job, so your child can test an idea by driving it underneath."
+          ],
+          "try": "Set a toy beside the blocks. What do they build around it?"
+        },
+        {
+          "title": "The basket is a boat",
+          "text": [
+            "The towel is a sail and the rug is the ocean. For the next few minutes, you might need permission to come aboard.",
+            "This is symbolic play. The towel can be a sail because your child gets to decide what it stands for. When you climb in, you’re following their idea."
+          ],
+          "try": "Lay a towel on the floor beside the empty basket. Ask where the two of you are headed."
+        },
+        {
+          "title": "What is the cat dreaming about?",
+          "text": [
+            "You both see the cat’s whiskers twitch. Your child thinks she’s chasing butterflies. You think she’s dreaming about breakfast.",
+            "This is perspective-taking. You’re looking at the same whiskers and imagining two different dreams. Ask each other what gave you the idea."
+          ],
+          "try": "Trade guesses from across the room. How many can the two of you come up with?"
+        }
+      ]
+    ],
+    "walkers": {
+      "title": "Why the room looks different once they walk",
+      "text": [
+        "Researchers used small eye trackers to see what 13-month-olds saw as they moved. Crawlers saw more floor. Walkers looked ahead at caregivers more often. Even sitting up could bring a different part of the room into view."
+      ],
+      "href": "https://doi.org/10.1111/cdev.12206",
+      "cite": "Kretch, Franchak & Adolph (2014)"
+    }
+  },
+  "claims": {
+    "bilingual-confusion": {"ages": ["y0", "y1", "y2"], "topics": ["communication"]},
+    "baby-walkers": {"ages": ["y0"], "topics": ["learning"]},
+    "tummy-time": {"ages": ["y0"], "topics": ["learning"]},
+    "screen-time-language": {"ages": ["y1", "y2"], "topics": ["communication"]},
+    "pacifiers-speech": {"ages": ["y0", "y1"], "topics": ["communication"]},
+    "talking-to-baby": {"ages": ["y0"], "topics": ["communication"]},
+    "teething-fever": {"ages": ["y0"], "topics": []},
+    "baby-led-weaning": {"ages": ["y0"], "topics": []},
+    "shared-reading": {"ages": ["y1", "y2"], "topics": ["communication", "learning"]}
+  }
 }

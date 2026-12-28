@@ -17,14 +17,19 @@ export default async function LoginPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-6 py-12">
       <div className="text-center">
-        <h1 className="text-3xl text-ink-deep sm:text-4xl">Welcome back</h1>
-        <p className="mt-2 text-ink-soft">{brand.productName}</p>
+        <h1 className="text-3xl text-ink-deep sm:text-4xl">{confirm ? "Check your email" : "Welcome back"}</h1>
+        {!confirm && <p className="mt-2 text-ink-soft">{brand.productName}</p>}
       </div>
       {confirm && (
-        <p role="status" className="rounded-xl bg-sea-glass/40 px-4 py-3 text-center text-sm text-ink">
-          Check your email for a link to confirm your account, then sign in
-          here.
-        </p>
+        <>
+          <p role="status" className="rounded-xl bg-sea-glass/40 px-4 py-3 text-center text-ink">
+            If this is a new account, we sent a link to confirm it. Open it on
+            this device and it takes you straight to {brand.productName}.
+          </p>
+          <p className="-mb-2 mt-2 text-center text-sm text-ink-soft [text-wrap:balance]">
+            Already confirmed, or had an account before? Sign in here.
+          </p>
+        </>
       )}
       <Card>
         <form action={login} className="flex flex-col gap-4">
@@ -36,7 +41,8 @@ export default async function LoginPage({
             <PasswordInput id="password" name="password" autoComplete="current-password" required />
           </Field>
           <FormError message={error} field="password" keep="email" />
-          <SubmitButton className="mt-2">Sign in</SubmitButton>
+          {/* Right after signing up, the next step is in the inbox, so this button is not the filled one. */}
+          <SubmitButton variant={confirm ? "peer" : "primary"} className="mt-2">Sign in</SubmitButton>
           <Link
             href="/reset"
             className="mx-auto inline-flex min-h-11 items-center text-sm underline"

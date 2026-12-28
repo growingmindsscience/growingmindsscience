@@ -15,13 +15,15 @@
 .art-title__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 5vw, 80px); align-items: end; }
 .art-title h1 { font-size: min(clamp(2rem, 1.35rem + 2.5vw, 3.25rem), 12vw); line-height: 1.1; letter-spacing: -0.02em; max-width: 26ch; }
 .art .art-dek { margin-top: 22px; color: var(--ink-soft); max-width: 52ch; }
-/* One meta line: the section link opens it. The link reaches 44px with a negative block
-   margin, so a wrapped line keeps the same pitch as the first. */
+/* One meta line, under the short version: who wrote it and why listen to him, then the age, the
+   minutes and the date. The links stay inline, so the comma after the name never starts a line,
+   and their padding widens the target without moving a line. */
 .art .art-meta { margin-top: 16px; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
 .art-meta time { white-space: nowrap; }   /* the month stays with its year */
-.art-meta a { display: inline-block; padding-block: 11px; margin-block: -11px; line-height: 22px; color: var(--ink-soft); }
+.art-meta a { padding-block: 12px; color: var(--ink-soft); }
 .fg .art-meta a:hover { color: var(--forest); }
 .art-short { padding: clamp(24px, 3vw, 36px); border-radius: var(--radius-lg); background: var(--sage-mist); }
+.art .art-short + .art-meta { margin: 0 0 clamp(20px, 2.4vw, 34px); }   /* the hill's sky starts right below */
 .art-short h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.15; letter-spacing: -0.01em; }
 .art .art-short p { margin-top: 10px; color: var(--ink-soft); }
 @media (max-width: 900px) { .art-title__grid { grid-template-columns: minmax(0, 1fr); } }
@@ -31,6 +33,9 @@
   .art-title__grid--long { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .art-title__grid--long .art-short { columns: 2; column-gap: clamp(32px, 5vw, 80px); }
   .art-title__grid--long .art-short > * { break-inside: avoid; }
+  .art-title__grid--long .art-short__first { break-after: avoid; }   /* the bold line stands with its list */
+  .art .art-title__grid--long .art-meta { max-width: 44rem; }
+  .art .art-title__grid--long > .art-meta { margin-top: -28px; }
 }
 
 /* ---------- Body: contents beside one reading column ----------
@@ -62,6 +67,7 @@
 .art-pair__cell { padding-top: 16px; border-top: 1.5px solid var(--ink); }
 .art .art-pair__cell h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1.2; }
 .art .art-pair__cell p { margin-top: 8px; font-size: 1rem; color: var(--ink-soft); }
+.art .art-text .art-pair__cell ul { margin-top: 8px; font-size: 1rem; color: var(--ink-soft); }
 @media (max-width: 640px) { .art .art-pair { grid-template-columns: minmax(0, 1fr); } }
 
 /* A real comparison: one row per question, so matching answers sit side by side.
@@ -144,8 +150,9 @@
 /* The figure's one authored moment: parts marked .art-beat (with --b: 0, 1, 2 ...) arrive in
    order as the figure enters (the loop goes round once; the rungs climb). Without html.anim
    (no script, reduced motion) and in print they are simply there. */
-@media (prefers-reduced-motion: no-preference) {
-  html.anim .art-figure.is-in .art-beat { animation: art-beat 520ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both; animation-delay: calc(var(--b, 0) * 260ms + 420ms); }
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.anim .art-figure.is-waiting .art-beat { opacity: 0; }
+  html.anim .art-figure.is-in .art-beat { animation: art-beat 520ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both; animation-delay: calc(var(--b, 0) * 260ms + 120ms); }
 }
 @keyframes art-beat { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 

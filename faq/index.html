@@ -6,8 +6,8 @@
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
   /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/mailbox'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
-  <title>FAQ | From Little Onward</title>
-  <meta name="description" content="Answers to common questions about the From Little Onward classes, the free tools, refunds and where the information comes from." />
+  <title>Common questions | From Little Onward</title>
+  <meta name="description" content="Answers to common questions about the From Little Onward classes, the free guides and tools, refunds and where the information comes from." />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />
 
@@ -19,8 +19,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="From Little Onward" />
   <meta property="og:url" content="https://www.fromlittleonward.com/faq/" />
-  <meta property="og:title" content="FAQ | From Little Onward" />
-  <meta property="og:description" content="Answers to common questions about the From Little Onward classes, the free tools, refunds and where the information comes from." />
+  <meta property="og:title" content="Common questions | From Little Onward" />
+  <meta property="og:description" content="Answers to common questions about the From Little Onward classes, the free guides and tools, refunds and where the information comes from." />
   <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/site-brand.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -31,15 +31,15 @@
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
-  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=679a530b0a" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=2e84240e1c" />
-  <link rel="stylesheet" href="/assets/css/tools.css?v=f65b23c689" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
-  <link rel="stylesheet" href="/assets/css/pages.css?v=115261712c" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=4b6a4f5fa4" />
+  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=00d549c91f" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=c5ee6bbc86" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=823c099dd2" />
+  <link rel="stylesheet" href="/assets/css/tools.css?v=dcf4d003dd" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=dd2258d9d1" />
+  <link rel="stylesheet" href="/assets/css/pages.css?v=6f76b6df8b" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=9087a9a044" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=e300681e8e" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=376acfc049" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=8f651e10b4" />
 
   <script type="application/ld+json">
 {
@@ -51,7 +51,7 @@
       "name": "Who are these classes for?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Parents of children from birth to 5, plus the adults who care for and support them: partners, co-parents, grandparents, and caregivers who want to understand what’s developmentally happening underneath behavior. The toddler class is built for parents of children between 12 and 36 months; the baby class is for parents of babies in the first year."
+        "text": "Parents of children from birth to 5, plus the adults who care for and support them: partners, co-parents, grandparents, and caregivers who want to understand what’s developmentally happening underneath behavior. There’s a baby class for the first year, a toddler class for ages 1 to 3, a preschool class for ages 3 to 5, and a family class for any age."
       }
     },
     {
@@ -59,7 +59,7 @@
       "name": "Which classes are available?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Four classes are open now: Birth to 12 months, the toddler years (ages 1 to 3), the preschool years (ages 3 to 5), and the family class, about family stress, for any age. Each is $49 with lifetime access. The three age classes can also be bought together for $119, which saves $28, and all four, with the family class, for $159, which saves $37. The toddler class and either bundle include Ask the research, the AI tool, with a fair-use limit of 50 questions a day."
+        "text": "Four classes are open now: the baby class (birth to 12 months), the toddler class (ages 1 to 3), the preschool class (ages 3 to 5), and the family class, about family stress, for any age. Each is $49 with lifetime access. The three age classes can also be bought together for $119, which saves $28, and all four, with the family class, for $159, which saves $37. Ask the research, the AI tool, answers five questions a day for anyone, free. The toddler class, the three age classes together, and all four together each raise the limit to 50 a day."
       }
     },
     {
@@ -67,7 +67,7 @@
       "name": "What does each class cover?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Each class has four modules: Birth to 12 months: The Newborn Brain; Reading Your Baby’s Cues; Attachment in the First Year; The Explorer: Language, Movement, and Play. Toddler years: The Toddler Brain, Briefly; Language, the Everyday Version; Autonomy and No; Big Feelings, Transitions, and Repair. Preschool years: The Thinking Preschooler; Play as the Work; Friends and Feelings; Ready for School. The whole family: The Family as a System; The Adults; Siblings; Stress, Work, and Recovery. The toddler class, for example, is built around the developmental window from 12 to 36 months: what’s happening in your child’s brain, body, and emotional life, and why it shows up as the behaviors you see every day. Topics include language development, the emergence of autonomy and identity, emotion regulation (and why co-regulation comes first), tantrums, routines and transitions, limits, and repair after a hard moment."
+        "text": "Each class has four modules: Baby class: The Newborn Brain; Reading Your Baby’s Cues; Attachment in the First Year; The Explorer: Language, Movement, and Play. Toddler class: The Toddler Brain, Briefly; Language, the Everyday Version; Autonomy and No; Big Feelings, Transitions, and Repair. Preschool class: The Thinking Preschooler; Play as the Work; Friends and Feelings; Ready for School. Family class: The Family as a System; The Adults; Siblings; Stress, Work, and Recovery. The toddler class, for example, is built around the developmental window from 12 to 36 months: what’s happening in your child’s brain, body, and emotional life, and why it shows up as the behaviors you see every day. Topics include language development, the emergence of autonomy and identity, emotion regulation (and why co-regulation comes first), tantrums, routines and transitions, limits, and repair after a hard moment."
       }
     },
     {
@@ -80,10 +80,10 @@
     },
     {
       "@type": "Question",
-      "name": "What format are the classes: video, text, or both?",
+      "name": "What is a lesson like, and can I read it instead?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Both. Lessons are short videos, about 10 minutes on average and in two parts. Every lesson has captions and a written version, so you can revisit the key ideas without re-watching if you prefer. They’re short enough to fit into nap time, or whenever you have 10 minutes."
+        "text": "Each lesson is a short video of narrated slides, about 10 minutes on average and in two parts. Matthew writes every lesson, and an AI model of his own voice reads his script word for word. Every lesson has captions and a written version, so you can read it instead."
       }
     },
     {
@@ -91,7 +91,15 @@
       "name": "Where are classes hosted and how do I access them?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Every class runs inside your From Little Onward account under My classes: enroll, pay with Stripe, and the lessons open right away on any device. All four are self-paced with lifetime access."
+        "text": "Every class runs inside your From Little Onward account under My classes: enroll, confirm your email, pay with Stripe, and the lessons open right away on any device. All four are self-paced with lifetime access."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my partner watch too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. What you buy is for you and your household. Your partner can sign in with the same email and password, on any device. It’s one account, so each lesson remembers one place for both of you."
       }
     },
     {
@@ -99,15 +107,15 @@
       "name": "What if I’m not happy with a class?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You can get a full refund within 14 days of buying, as long as you’ve watched 4 lessons or fewer: email Matthew with the address you bought with. Each lesson comes in two parts, so that is up to 8 parts, and the free lesson doesn’t count. To see the teaching before you buy, watch a full baby-class lesson free."
+        "text": "You can get a full refund within 14 days of buying, as long as you’ve watched 4 lessons or fewer: email Matthew with the address you bought with. Each lesson comes in two parts, so that is up to 8 parts, and the free lesson doesn’t count. To see the teaching before you buy, each class has a free lesson."
       }
     },
     {
       "@type": "Question",
-      "name": "What free tools are there?",
+      "name": "What’s free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "They’re all on the free tools page. The interactive ones include It’s hard right now, Ask the research, the milestone tracker, the communication snapshot, the activity library, reading prompt cards, a checkup prep page, and Tallykin, a ten-minute counting check-in. There are also short guides on behavior, sleep, screen time and regulation, sorted by topic. The claims library grades common parenting claims on the evidence, and the Articles page is for longer pieces that translate research and patterns from coaching."
+        "text": "Every guide and tool, and one whole lesson from each class. The guides and tools are all on the Free guides and tools page. The tools include It’s hard right now, Ask the research, the milestone tracker, the communication snapshot, the activity library, reading prompt cards, a page to fill in and print before your child’s checkup, and Tallykin, a ten-minute counting check-in. The check-in and one game a week are free, and the full plan of games is $34, once. The short guides cover behavior, sleep, screen time and regulation, sorted by topic. There’s also a page of parenting claims, graded on the evidence, and the Articles page is for longer pieces that translate research and patterns from coaching."
       }
     },
     {
@@ -115,7 +123,7 @@
       "name": "Are the classes based on research?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The classes draw on peer-reviewed developmental science across cognitive development, language development, environmental influences on skill development, emotion regulation, and parenting behaviors. Where the research is strong, the classes say so. Where it’s mixed or uncertain, they say that too. Take one claim parents hear often, graded in the claims library: “Tummy time actually matters for my baby’s development.” Moderate evidence, scientific consensus. Yes: awake tummy time is linked to better motor development; the head-shape evidence is mixed. See every graded claim, and how claims get graded."
+        "text": "Yes. The classes draw on peer-reviewed developmental science across cognitive development, language development, environmental influences on skill development, emotion regulation, and parenting behaviors. Where the research is strong, the classes say so. Where it’s mixed or uncertain, they say that too. Take one claim parents hear often, and its grade: “Tummy time actually matters for my baby’s development.” Yes. Awake tummy time is linked to better motor development. The evidence on head shape is mixed. Moderate evidence. Researchers agree on this answer. See all the parenting claims, and how claims get graded."
       }
     },
     {
@@ -161,27 +169,45 @@
 
         <ul class="nav__list" id="primary-nav-list">
           <li class="nav__now"><a class="nav__link" href="/tools/right-now">It&rsquo;s hard right now</a></li>
-          <li><a class="nav__link" href="/classes/">Classes</a></li>
+          <li class="nav__ages"><a class="nav__link" href="/explore/">Free help by age</a>
+            <ul class="nav__years">
+              <li><a href="/explore/birth-to-1">Birth to 1</a></li>
+              <li><a href="/explore/1-to-2">1 to 2</a></li>
+              <li><a href="/explore/2-to-3">2 to 3</a></li>
+              <li><a href="/explore/3-to-4">3 to 4</a></li>
+              <li><a href="/explore/4-to-5">4 to 5</a></li>
+            </ul>
+          </li>
           <li class="nav__item">
             <details class="nav__details">
-              <summary class="nav__link nav__summary">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+              <summary class="nav__link nav__summary"><span>Free <span class="nav__roomy">guides and </span>tools</span> <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
-                <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A free ten-minute counting check-in.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/explore/"><span class="nav__submenu-title">Explore by age</span><span class="nav__submenu-desc">Guides, tools and articles for each age, birth to five.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Developmental science in plain language.</span></a></li>
-                </ul>
-                <a class="nav__menu-all" href="/tools/">All free tools and guides <span aria-hidden="true">&rarr;</span></a>
+                <div class="nav__group nav__group--read">
+                  <p class="nav__group-name" id="nav-read">Things to read</p>
+                  <ul class="nav__submenu" aria-labelledby="nav-read">
+                    <li><a class="nav__submenu-link" href="/tools/#guides"><span class="nav__submenu-title">Guides</span><span class="nav__submenu-desc">What to do and say in one situation, like a meltdown or bedtime.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Longer reads on one subject, with the studies listed.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Parenting claims</span><span class="nav__submenu-desc">Things parents hear a lot, checked against the research.</span></a></li>
+                  </ul>
+                </div>
+                <div class="nav__group nav__group--use">
+                  <p class="nav__group-name" id="nav-use">Things to use</p>
+                  <ul class="nav__submenu" aria-labelledby="nav-use">
+                    <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Type a question. An AI answers from our research library.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/activity-library"><span class="nav__submenu-title">Activity library</span><span class="nav__submenu-desc">Play ideas with things you have at home, birth to three.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/reading-prompt-cards"><span class="nav__submenu-title">Reading prompt cards</span><span class="nav__submenu-desc">Questions to ask while you read, 18 months to 5.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A counting check-in, ages 2 to 5. It needs a free account.</span></a></li>
+                  </ul>
+                </div>
+                <a class="nav__menu-all" href="/tools/">All free guides and tools <span aria-hidden="true">&rarr;</span></a>
               </div>
             </details>
           </li>
           <li><a class="nav__link" href="/about/">About</a></li>
           <li class="nav__item nav__auth"><a class="nav__link" href="/nsc/class-login">My classes</a></li>
-          <li class="nav__cta"><a class="btn btn--primary" href="/classes/">Enroll, from $49</a></li>
+          <li class="nav__cta"><a class="btn" href="/classes/">Classes, $49 each</a></li>
         </ul>
 
         <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
@@ -197,22 +223,22 @@
       <div class="hb-container hub-title__grid">
         <div>
           <h1 class="hb-display" id="page-heading">Common questions</h1>
-          <p class="hb-lead" data-rise style="--i:1">How the classes work, refunds, and where the information comes from.</p>
-          <nav class="topic-jump" aria-label="Question groups" data-rise style="--i:2">
+          <p class="hb-lead">How the classes work, refunds, and where the information comes from.</p>
+          <nav class="topic-jump" aria-label="Question groups">
             <a href="#the-classes">The classes</a>
             <a href="#buying-and-access">Buying and access</a>
             <a href="#the-approach">The approach</a>
           </nav>
         </div>
-        <div class="hb-short patch" aria-labelledby="short-h" role="group" data-rise style="--i:2">
+        <div class="hb-short patch" aria-labelledby="short-h" role="group">
           <h2 class="hb-short__title" id="short-h">The short version</h2>
           <ul>
             <li><b>$49 a class, once,</b> with lifetime access, all three age classes for $119, or all four for $159.</li>
-            <li><b>Self-paced.</b> Video lessons of about 10 minutes, in two short parts, with a written version.</li>
+            <li><b>Self-paced.</b> Lessons of narrated slides, about 10 minutes each, in two short parts, with a written version. They&rsquo;re read by an AI model of Matthew&rsquo;s own voice.</li>
             <li><b>A full refund within 14 days</b> if you&rsquo;ve watched 4 lessons or fewer. <span class="nb"><a href="#refunds">How refunds work</a>.</span></li>
             <li><b>Education, not medical advice.</b> Your child&rsquo;s clinicians stay the people to ask about your child.</li>
           </ul>
-          <p class="hb-short__go"><a href="/nsc/classes/infant/preview">Watch a full baby-class lesson free</a></p>
+          <p class="hb-short__go">Each class has a free lesson you can watch or read: <a href="/nsc/classes/infant/preview">baby<span class="u-visually-hidden"> class: free lesson</span></a>, <a href="/nsc/classes/toddlerhood/preview">toddler<span class="u-visually-hidden"> class: free lesson</span></a>, <a href="/nsc/classes/preschool/preview">preschool<span class="u-visually-hidden"> class: free lesson</span></a>, <a href="/nsc/classes/family/preview">family<span class="u-visually-hidden"> class: free lesson</span></a>.</p>
         </div>
       </div>
       <div class="horizon horizon--on horizon--mailbox" aria-hidden="true"><span class="horizon__who" style="--tall:145px"><img src="/assets/flo/hill/point.webp" alt="" width="333" height="290" decoding="async"></span></div>
@@ -220,35 +246,38 @@
 
     <section class="hub-sec hub-sec--white hub-sec--qa wash wash--ground" id="the-classes" aria-labelledby="classes-h">
       <div class="hb-container hub-split">
-        <div class="hub-split__head" data-rise>
+        <div class="hub-split__head">
           <h2 class="hb-display" id="classes-h">The classes</h2>
           <p>What&rsquo;s in them and who they&rsquo;re for.</p>
         </div>
-        <div class="qa" data-rise style="--i:1">
+        <div class="qa">
           <details id="who-for" open>
             <summary>Who are these classes for?</summary>
             <p>
               Parents of children from birth to 5, plus the adults who care for and
               support them: partners, co-parents, grandparents, and caregivers
               who want to understand what&rsquo;s developmentally happening underneath
-              behavior. The toddler class is built for parents of children
-              between 12 and 36 months; the baby class is for parents of
-              babies in the first year.
+              behavior. There&rsquo;s a baby class for the first year, a toddler class
+              for ages 1 to 3, a preschool class for ages 3 to 5, and a family
+              class for any age.
             </p>
           </details>
 
           <details id="which-classes">
             <summary>Which classes are available?</summary>
             <p>
-              Four classes are open now: <a href="/classes/birth-to-12-months">Birth to 12 months</a>,
-              the <a href="/classes/toddlerhood">toddler years</a> (ages 1 to 3), the
-              <a href="/classes/preschool">preschool years</a> (ages 3 to 5), and the
+              Four classes are open now: the <a href="/classes/birth-to-12-months">baby class</a> (birth to 12 months),
+              the <a href="/classes/toddlerhood">toddler class</a> (ages 1 to 3), the
+              <a href="/classes/preschool">preschool class</a> (ages 3 to 5), and the
               <a href="/classes/family-systems">family class</a>, about family stress, for any age.
               Each is $49 with lifetime access. <a href="/pricing#all-three">The three age classes can also be bought together for $119</a>,
               which saves $28, and <a href="/pricing#all-four">all four, with the family class, for $159</a>,
               which saves $37.
-              The toddler class and either bundle include Ask the research, the AI tool, with a
-              fair-use limit of 50 questions a day.
+            </p>
+            <p>
+              Ask the research, the AI tool, answers five questions a day for anyone, free.
+              The toddler class, the three age classes together, and all four together each
+              raise the limit to 50 a day.
             </p>
           </details>
 
@@ -256,10 +285,10 @@
             <summary>What does each class cover?</summary>
             <p>Each class has four modules:</p>
             <ul>
-              <li><a href="/classes/birth-to-12-months#syllabus">Birth to 12 months</a>: The Newborn Brain; Reading Your Baby&rsquo;s Cues; Attachment in the First Year; The Explorer: Language, Movement, and Play.</li>
-              <li><a href="/classes/toddlerhood#syllabus">Toddler years</a>: The Toddler Brain, Briefly; Language, the Everyday Version; Autonomy and No; Big Feelings, Transitions, and Repair.</li>
-              <li><a href="/classes/preschool#syllabus">Preschool years</a>: The Thinking Preschooler; Play as the Work; Friends and Feelings; Ready for School.</li>
-              <li><a href="/classes/family-systems#syllabus">The whole family</a>: The Family as a System; The Adults; Siblings; Stress, Work, and Recovery.</li>
+              <li><a href="/classes/birth-to-12-months#syllabus">Baby class</a>: The Newborn Brain; Reading Your Baby&rsquo;s Cues; Attachment in the First Year; The Explorer: Language, Movement, and Play.</li>
+              <li><a href="/classes/toddlerhood#syllabus">Toddler class</a>: The Toddler Brain, Briefly; Language, the Everyday Version; Autonomy and No; Big Feelings, Transitions, and Repair.</li>
+              <li><a href="/classes/preschool#syllabus">Preschool class</a>: The Thinking Preschooler; Play as the Work; Friends and Feelings; Ready for School.</li>
+              <li><a href="/classes/family-systems#syllabus">Family class</a>: The Family as a System; The Adults; Siblings; Stress, Work, and Recovery.</li>
             </ul>
             <p>
               The toddler class, for example, is built around the developmental window from
@@ -282,11 +311,12 @@
           </details>
 
           <details id="format">
-            <summary>What format are the classes: video, text, or both?</summary>
+            <summary>What is a lesson like, and can I read it instead?</summary>
             <p>
-              Both. Lessons are short videos, about 10 minutes on average and in
-              two parts. Every lesson has captions and a written version, so you
-              can revisit the key ideas without re-watching if you prefer. They’re short enough to fit into nap time, or whenever you have 10 minutes.
+              Each lesson is a short video of narrated slides, about 10 minutes on
+              average and in two parts. Matthew writes every lesson, and an AI model
+              of his own voice reads his script word for word. Every lesson has
+              captions and a written version, so you can read it instead.
             </p>
           </details>
         </div>
@@ -295,17 +325,26 @@
 
     <section class="hub-sec hub-sec--qa" id="buying-and-access" aria-labelledby="buying-h">
       <div class="hb-container hub-split">
-        <div class="hub-split__head" data-rise>
+        <div class="hub-split__head">
           <h2 class="hb-display" id="buying-h">Buying and access</h2>
           <p>Every price is on the <a href="/pricing">pricing page</a>.</p>
         </div>
-        <div class="qa" data-rise style="--i:1">
+        <div class="qa">
           <details id="access">
             <summary>Where are classes hosted and how do I access them?</summary>
             <p>
               Every class runs inside your From Little Onward account under My classes:
-              enroll, pay with Stripe, and the lessons open right away on any device.
-              All four are self-paced with lifetime access.
+              enroll, confirm your email, pay with Stripe, and the lessons open right
+              away on any device. All four are self-paced with lifetime access.
+            </p>
+          </details>
+
+          <details id="partner">
+            <summary>Can my partner watch too?</summary>
+            <p>
+              Yes. What you buy is for you and your household. Your partner can sign in
+              with the same email and password, on any device. It&rsquo;s one account, so
+              each lesson remembers one place for both of you.
             </p>
           </details>
 
@@ -316,25 +355,28 @@
               watched 4 lessons or fewer: <a href="/contact/">email Matthew</a> with the
               address you bought with. Each lesson comes in two parts, so that is up to
               8 parts, and the free lesson doesn&rsquo;t count. To see the teaching before you buy,
-              <a href="/nsc/classes/infant/preview">watch a full baby-class lesson free</a>.
+              <a href="/classes/">each class has a free lesson</a>.
             </p>
           </details>
 
           <details id="free-tools">
-            <summary>What free tools are there?</summary>
+            <summary>What&rsquo;s free?</summary>
             <p>
-              They&rsquo;re all on the
-              <a href="/tools/">free tools</a> page. The interactive ones
+              Every guide and tool, and one whole lesson from each class. The guides and
+              tools are all on the <a href="/tools/">Free guides and tools</a> page. The tools
               include <a href="/tools/right-now">It&rsquo;s hard right now</a>,
               <a href="/tools/ask-the-research">Ask the research</a>, the
               <a href="/milestones">milestone tracker</a>, the
               <a href="/tools/communication-snapshot">communication snapshot</a>, the
               <a href="/tools/activity-library">activity library</a>,
               <a href="/tools/reading-prompt-cards">reading prompt cards</a>, a
-              <a href="/tools/checkup-prep">checkup prep page</a>, and
-              <a href="/nsc">Tallykin</a>, a ten-minute counting check-in.
-              There are also short guides on behavior, sleep, screen time and regulation, sorted by topic. The <a href="/claims/">claims library</a> grades
-              common parenting claims on the evidence, and the
+              <a href="/tools/checkup-prep">page to fill in and print before your child&rsquo;s checkup</a>, and
+              <a href="/nsc">Tallykin</a>, a ten-minute counting check-in. The check-in and one
+              game a week are free, and the full plan of games is $34, once.
+            </p>
+            <p>
+              The short guides cover behavior, sleep, screen time and regulation, sorted by topic.
+              There&rsquo;s also a page of <a href="/claims/">parenting claims</a>, graded on the evidence, and the
               <a href="/articles/">Articles</a> page is for longer pieces that
               translate research and patterns from coaching.
             </p>
@@ -345,11 +387,11 @@
 
     <section class="hub-sec hub-sec--white hub-sec--qa wash wash--dawn wash--night" id="the-approach" aria-labelledby="approach-h">
       <div class="hb-container hub-split">
-        <div class="hub-split__head" data-rise>
+        <div class="hub-split__head">
           <h2 class="hb-display" id="approach-h">The approach</h2>
           <p>Where the information comes from.</p>
         </div>
-        <div class="qa" data-rise style="--i:1">
+        <div class="qa">
           <details id="evidence">
             <summary>Are the classes based on research?</summary>
             <p>
@@ -358,17 +400,17 @@
               influences on skill development, emotion regulation, and parenting
               behaviors. Where the research is strong, the classes say so. Where it&rsquo;s mixed or uncertain, they say that too.
             </p>
-            <p>Take one claim parents hear often, graded in the claims library:</p>
+            <p>Take one claim parents hear often, and its grade:</p>
             <figure class="hub-claim">
               <p class="hub-claim__claim">&ldquo;Tummy time actually matters for my baby&rsquo;s development.&rdquo;</p>
+              <p class="hub-claim__verdict">Yes. Awake tummy time is linked to better motor development. The evidence on head shape is mixed.</p>
               <div class="hub-claim__grade">
                 <span class="hub-claim__scale" role="img" aria-label="Evidence strength: step 4 of 5, on a scale from Contradicted by evidence to Strong evidence"><i></i><i></i><i></i><i class="is-on"></i><i></i></span>
-                <span><b>Moderate evidence</b>, scientific consensus</span>
+                <span><b>Moderate evidence.</b> Researchers agree on this answer.</span>
               </div>
-              <figcaption class="hub-claim__verdict">Yes: awake tummy time is linked to better motor development; the head-shape evidence is mixed.</figcaption>
               <a class="hub-claim__src" href="/claims/tummy-time">Read the grade and its 4 sources</a>
             </figure>
-            <p>See <a href="/claims/">every graded claim</a>, and <a href="/claims/#how-claims-get-graded">how claims get graded</a>.</p>
+            <p>See <a href="/claims/">all the parenting claims</a>, and <a href="/claims/#how-claims-get-graded">how claims get graded</a>.</p>
           </details>
 
           <details id="only-parents">
@@ -408,11 +450,11 @@
 
     <section class="hub-sec hub-close" aria-labelledby="close-heading">
       <div class="hb-container">
-        <div data-rise>
+        <div>
           <h2 class="hb-display" id="close-heading">Have a question that isn&rsquo;t answered here?</h2>
           <p>Matthew reads every message himself.</p>
         </div>
-        <div class="hub-close__act" data-rise style="--i:1">
+        <div class="hub-close__act">
           <a class="hb-btn hb-btn--paper" href="/contact/">Ask Matthew</a>
           <a class="hb-btn hb-btn--quiet" href="/classes/">Browse the classes</a>
         </div>
@@ -432,42 +474,31 @@
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
-          <h2 class="site-footer__heading">Classes</h2>
+          <h2 class="site-footer__heading">Guides and tools</h2>
           <ul class="footer-list">
-            <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
-            <li><a href="/classes/toddlerhood">Toddler years</a></li>
-            <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">The whole family</a></li>
-            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/explore/">Free help by age</a></li>
+            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
+            <li><a href="/tools/ask-the-research">Ask the research</a></li>
+            <li><a href="/articles/">Articles</a></li>
+            <li><a href="/tools/">All free guides and tools</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="site-footer__heading">Tools</h2>
+          <h2 class="site-footer__heading">Classes</h2>
           <ul class="footer-list">
-            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
-            <li><a href="/tools/ask-the-research">Ask the research</a></li>
-            <li><a href="/milestones">Milestone tracker</a></li>
-            <li><a href="/claims/">Claims library</a></li>
-            <li><a href="/tools/communication-snapshot">Communication snapshot</a></li>
-            <li><a href="/nsc">Tallykin, for counting</a></li>
-            <li><a href="/tools/">All tools and guides</a></li>
+            <li><a href="/classes/">Online classes</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/nsc/class-login">My classes</a></li>
+            <li><a href="/programs/">For libraries and programs</a></li>
           </ul>
         </div>
         <div>
           <h2 class="site-footer__heading">About</h2>
           <ul class="footer-list">
-            <li><a href="/about/">Our approach</a></li>
-            <li><a href="/articles/">Articles</a></li>
-            <li><a href="/faq/">FAQ</a></li>
-            <li><a href="/programs/">For programs</a></li>
+            <li><a href="/about/">About Matthew</a></li>
+            <li><a href="/faq/" aria-current="page">Common questions</a></li>
             <li><a href="/contact/">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="site-footer__heading">Elsewhere</h2>
-          <ul class="footer-list">
             <li><a href="https://www.instagram.com/fromlittleonward/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
@@ -484,10 +515,10 @@
 <!-- footer:end -->
 
 
-  <script src="/assets/js/chrome.js?v=5f3c40687c"></script>
+  <script src="/assets/js/chrome.js?v=52092166e9"></script>
 
-  <script src="../assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="/assets/js/home.js?v=a6b13d1096" defer></script>
+  <script src="../assets/js/main.js?v=0dc943e791" defer></script>
+  <script src="/assets/js/home.js?v=1aaec91220" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

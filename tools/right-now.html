@@ -28,11 +28,11 @@
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
-  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=679a530b0a" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=2e84240e1c" />
-  <link rel="stylesheet" href="/assets/css/tools.css?v=f65b23c689" />
-  <link rel="stylesheet" href="/assets/css/rightnow.css?v=9f39567509" />
+  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=00d549c91f" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=c5ee6bbc86" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=823c099dd2" />
+  <link rel="stylesheet" href="/assets/css/tools.css?v=dcf4d003dd" />
+  <link rel="stylesheet" href="/assets/css/rightnow.css?v=149c730deb" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=e300681e8e" />
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');</script>
@@ -42,7 +42,7 @@
 
   <header class="rn-bar" role="banner">
     <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
-    <a href="/tools/">← All tools</a>
+    <a href="/tools/">← Free tools</a>
   </header>
 
   <!-- Tappable on every view and in the first screen, before the question. -->
@@ -70,8 +70,8 @@
         <a class="rn-choice" href="/tools/whats-underneath-the-meltdown"><span class="rn-choice__text"><span class="rn-choice__name">Meltdown or tantrum</span><span class="rn-choice__hint">Screaming, crying, hitting, going limp, or losing it.</span></span><svg class="rn-choice__arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
         <a class="rn-choice" href="/tools/limits-without-escalation"><span class="rn-choice__text"><span class="rn-choice__name">Testing a limit</span><span class="rn-choice__hint">Saying &ldquo;no,&rdquo; refusing, or pushing back on a rule.</span></span><svg class="rn-choice__arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
         <a class="rn-choice" href="/tools/routines-transitions-night-waking"><span class="rn-choice__text"><span class="rn-choice__name">Won&rsquo;t sleep</span><span class="rn-choice__hint">Fighting bedtime, waking in the night, or stalling.</span></span><svg class="rn-choice__arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
-        <a class="rn-choice" href="/tools/regulating-yourself-first"><span class="rn-choice__text"><span class="rn-choice__name">I&rsquo;m losing my patience</span><span class="rn-choice__hint">You&rsquo;re the one running hot, close to yelling.</span></span><svg class="rn-choice__arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
-        <a class="rn-choice" href="/tools/repair-after-the-hard-moment"><span class="rn-choice__text"><span class="rn-choice__name">Something happened between us</span><span class="rn-choice__hint">You yelled, it went sideways, and you want to reconnect.</span></span><svg class="rn-choice__arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
+        <a class="rn-choice" href="/tools/regulating-yourself-first"><span class="rn-choice__text"><span class="rn-choice__name">I&rsquo;m losing my patience</span><span class="rn-choice__hint">You&rsquo;re close to yelling.</span></span><svg class="rn-choice__arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
+        <a class="rn-choice" href="/tools/repair-after-the-hard-moment"><span class="rn-choice__text"><span class="rn-choice__name">Something happened between us</span><span class="rn-choice__hint">You yelled, and you want to make it right.</span></span><svg class="rn-choice__arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></a>
       </div>
     </div>
 
@@ -105,9 +105,10 @@
   <!-- Situation → short answer. Shared source of truth for this page.
        title, body, seq and tryLine are what Listen reads: a recording is named by a
        hash of that exact text (GMS.listenHash), so editing them hides its recording
-       until it is re-recorded. The five recorded situations stay exactly as recorded;
-       crying is new and has no recording yet. Interface-only safety lines live in
-       #router-notes below, outside the narration. -->
+       until it is re-recorded. All six situations are recorded, so those words stay
+       exactly as they are. What the page SHOWS may be plainer: change that under
+       "screen" in #router-notes below, never here. Interface-only safety lines live
+       there too, outside the narration. -->
   <script id="router-data" type="application/json">
   {
     "situations": [
@@ -177,7 +178,7 @@
       {
         "id": "patience",
         "choice": "I’m losing my patience",
-        "hint": "You’re the one running hot, close to yelling.",
+        "hint": "You’re close to yelling.",
         "state": "You’re the one who’s activated",
         "title": "Steady yourself first. It isn’t selfish.",
         "body": "Your child borrows calm from your body before they can make their own. Regulating yourself is the intervention, not a break from it. You don’t have to feel calm; you just have to act a notch calmer than you feel.",
@@ -193,7 +194,7 @@
       {
         "id": "repair",
         "choice": "Something happened between us",
-        "hint": "You yelled, it went sideways, and you want to reconnect.",
+        "hint": "You yelled, and you want to make it right.",
         "state": "A moment already went sideways",
         "title": "Repair the connection, not the whole day.",
         "body": "Rupture is normal; repair is what keeps the relationship and your child’s sense of safety intact. You can reconnect without pretending the limit disappeared, and repair works at any age, even after the fact.",
@@ -210,13 +211,18 @@
   }
   </script>
 
-  <!-- Interface-only safety lines, by situation id: shown on screen, on the pocket
-       card and on a saved card, never in the Listen narration. edge: a safety line
-       under the steps. when: when to call the pediatrician or 911. whenLink: a
-       further read for that line. full: where the full guide is, when it is not a
-       tool. infant: the guide for a baby under 12 months (from the saved profile).
-       sources: the guidance the safety lines rest on. next: an optional, quiet
-       link to the class lesson that goes deeper, shown after the help. -->
+  <!-- By situation id, the words Listen never reads: shown on screen, on the pocket
+       card and on a saved card.
+       screen: plainer words shown in place of the recorded ones above. title; state,
+       the line under the title (plain words, or lead + link + tail); seq, the three
+       steps; tryLine; also, a second thing to say; body, under "Why this helps". A
+       field that isn't here shows the recorded words. Listen keeps reading those, so
+       these can be edited without touching a recording.
+       edge: a safety line under the steps. when: when to call the pediatrician or 911.
+       full: where the full guide is, when it is not one of the guides under /tools/.
+       infant: the guide for a baby under 12 months (from the saved profile). sources:
+       the guidance the safety lines rest on. next: an optional, quiet link to the
+       class lesson that goes deeper, shown after the help. -->
   <script id="router-notes" type="application/json">
   {
     "crying": {
@@ -230,8 +236,16 @@
       ]
     },
     "sleep": {
+      "screen": {
+        "state": { "lead": "For a baby under 12 months, start with ", "href": "/tools/whats-typical-by-stage", "text": "Sleep in the first year", "tail": "." },
+        "seq": [
+          "Check what they need. Are they hungry, uncomfortable, too hot or cold, sick, or scared?",
+          "Stay boring. Calm voice, dim light, few words.",
+          "End the same way every time. Do the last thing you always do at bedtime, like the same song or the same words."
+        ],
+        "body": "Comfort them, check the basics, and end the way you always do. One hard night doesn’t tell you much. If it keeps happening, look for what the nights have in common. Being there, calm and quiet, is what helps."
+      },
       "when": "If your child seems sick, or has a fever, pain, or trouble breathing, call your pediatrician or nurse line, or 911 if it feels urgent. Under age 1, babies sleep on their back, on a firm, flat surface with no pillows, blankets, or toys.",
-      "whenLink": { "href": "/tools/whats-typical-by-stage", "text": "Sleep in the first year" },
       "infant": { "href": "/tools/whats-typical-by-stage", "text": "Read the first-year guide" },
       "sources": [
         { "href": "https://publications.aap.org/pediatrics/article-abstract/150/1/e2022057990/188304/Sleep-Related-Infant-Deaths-Updated-2022/", "text": "AAP 2022 safe sleep policy statement" },
@@ -239,17 +253,57 @@
       ]
     },
     "patience": {
+      "screen": {
+        "state": "Nobody stays calm all the time",
+        "seq": [
+          "Notice it. Say to yourself: “I’m getting worked up.”",
+          "Buy a second. One slow breath out, unclench your jaw, drop your shoulders.",
+          "Make it smaller. Ask less of both of you for the next 60 seconds."
+        ],
+        "body": "Young children calm down with the help of a calm adult before they can do it alone. So settling yourself is the help, and it comes first. You don’t have to feel calm. Act a little calmer than you feel."
+      },
       "edge": "If you're near your edge, put your child somewhere safe, like a crib for a baby, and step away for a few minutes.",
-      "next": { "lead": "Later, when you have a minute to yourself, the family class goes deeper on this in ", "href": "/classes/family-systems#syllabus", "text": "“Your Own Nervous System Comes First.”", "tail": "" }
+      "next": { "lead": "Later, when you have a minute to yourself, the family class goes deeper on this in ", "href": "/classes/family-systems#your-own-nervous-system", "text": "“Your Own Nervous System Comes First.”", "tail": "" }
     },
     "meltdown": {
+      "screen": {
+        "state": "It’s all too much for your child right now",
+        "title": "Help them calm down first. Talk later.",
+        "seq": [
+          "Make it safe. Block hits and kicks, move anything that could hurt or break, and ask other people to step back.",
+          "Stay close and calm. Lower your voice, move slowly, and say very little.",
+          "Talk later. Once they’re calm, say in a few words what happened and what to do next time."
+        ],
+        "body": "A meltdown usually means your child has hit their limit. They want something badly, they can’t say it yet, or there is too much going on. They aren’t planning to misbehave. Make things quieter, stay close, and wait until their body settles before you teach."
+      },
       "next": { "lead": "When things are calm, you can ", "href": "/nsc/classes/toddlerhood/preview", "text": "watch “Inside a Tantrum,” a free toddler lesson", "tail": "." }
     },
     "limit": {
-      "next": { "lead": "When things are calm, the toddler class goes deeper on this in ", "href": "/classes/toddlerhood#syllabus", "text": "“Choices and Warm Limits.”", "tail": "" }
+      "screen": {
+        "state": "Being upset doesn’t mean the rule was wrong",
+        "title": "Keep the rule. Let them be upset.",
+        "seq": [
+          "Say it once. One short sentence is enough.",
+          "Let them be upset. The feeling is okay. Anything unsafe is not.",
+          "Then follow through. Move closer, block a hit, or help them do it. For example, if they won’t put on shoes, bring the shoes to the car."
+        ],
+        "tryLine": "You really want to keep playing. We’re still leaving.",
+        "also": { "label": "If they hit:", "text": "You really wanted that. I won’t let you hit." },
+        "body": "Your child can fall apart and the rule can still be right. Keep the rule simple, say that you see the feeling, and don’t add new reasons while they’re at their most upset. Say less, and stay calm while you follow through."
+      },
+      "next": { "lead": "When things are calm, the toddler class goes deeper on this in ", "href": "/classes/toddlerhood#choices-and-warm-limits", "text": "“Choices and Warm Limits.”", "tail": "" }
     },
     "repair": {
-      "next": { "lead": "When you're ready, the toddler class goes deeper on this in ", "href": "/classes/toddlerhood#syllabus", "text": "“After the Storm: Repair.”", "tail": "" }
+      "screen": {
+        "state": "You can still repair this, even later",
+        "seq": [
+          "Settle yourself first. You can’t repair while you’re still worked up.",
+          "Say it in a few words. Keep the apology short, and keep the rule.",
+          "Get close again. Offer a hug, or just sit close."
+        ],
+        "body": "Every family has hard moments. Coming back afterward is what keeps your child feeling safe with you. You can make up and still keep the rule. It works at any age, even later."
+      },
+      "next": { "lead": "When you're ready, the toddler class goes deeper on this in ", "href": "/classes/toddlerhood#after-the-storm", "text": "“After the Storm: Repair.”", "tail": "" }
     }
   }
   </script>
@@ -257,9 +311,9 @@
   <!-- Printable pocket card (hidden on screen; shown only when printing) -->
   <div class="pocket-card" id="rn-pocket" aria-hidden="true"></div>
 
-  <script src="../assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="../assets/js/gms-tools.js?v=624f0285fb" defer></script>
-  <script src="../assets/js/rightnow.js?v=3eda539f56" defer></script>
+  <script src="../assets/js/main.js?v=0dc943e791" defer></script>
+  <script src="../assets/js/gms-tools.js?v=4905b07e3f" defer></script>
+  <script src="../assets/js/rightnow.js?v=45f2977989" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

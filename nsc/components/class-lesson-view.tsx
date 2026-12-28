@@ -2,9 +2,10 @@ import Link from "next/link";
 import { CLASS_COURSES, lessonPath, transcriptParagraphs, type ClassCourseSlug, type ClassLesson } from "@/lib/classes";
 import type { JourneyProgressRow } from "@/lib/class-journey";
 import { curly } from "@/lib/curly";
-import { lessonNumbers, sameLesson } from "@/lib/class-parts";
+import { lessonCodes, lessonPart, sameLesson } from "@/lib/class-parts";
 import { ClassPlayer } from "@/components/class-player";
 import { ClassLessonNav, ClassLessonText, ClassThisWeek } from "@/components/class-this-week";
+import { LessonFinished } from "@/components/lesson-finished";
 import { LinkButton } from "@/components/ui";
 
 /** At or past this many paragraphs, the written lesson ends with a short way on. */
@@ -36,9 +37,8 @@ export function ClassLessonView({ courseSlug, lessons, index, place }: {
   const previous = index > 0 ? lessons[index - 1] : null;
   const upcoming = index + 1 < lessons.length ? lessons[index + 1] : null;
   const paragraphs = transcriptParagraphs(lesson.transcript);
-  // Counted the way the class is sold: two parts are one lesson.
-  const numbers = lessonNumbers(lessons);
-  const position = `Lesson ${numbers[index]} of ${numbers.at(-1)}`;
+  // Numbered the way the lessons name each other out loud: "Lesson 4.3 is about what to do."
+  const position = `Lesson ${lessonCodes(lessons)[index]}`;
   const outlineHref = `/app/classes/${courseSlug}#module-${lesson.module_number}`;
   // Name the module only when a neighbour sits in a different one.
   const moduleNote = (other: ClassLesson) =>
@@ -53,7 +53,7 @@ export function ClassLessonView({ courseSlug, lessons, index, place }: {
         </Link>
         <h1 className="mt-2 text-3xl text-ink-deep sm:text-4xl">{curly(lesson.title)}</h1>
         <p className="mt-2 text-sm text-ink-muted">
-          Module {lesson.module_number}: {course.modules[lesson.module_number - 1]}. {position}.
+          {position}, in Module {lesson.module_number}: {course.modules[lesson.module_number - 1]}
         </p>
         {lesson.summary && <p className="mt-3 max-w-[60ch] text-ink [text-wrap:pretty]">{curly(lesson.summary)}</p>}
       </header>
@@ -65,7 +65,7 @@ export function ClassLessonView({ courseSlug, lessons, index, place }: {
           <ClassPlayer
             lessonId={lesson.id}
             title={lesson.title}
-            posterLabel={`Module ${lesson.module_number}, ${position.toLowerCase()}`}
+            posterLabel={position}
             posterMinutes={minutes(lesson.duration_seconds)}
             startTime={place?.completed_at ? 0 : (place?.position_seconds ?? 0)}
             completed={Boolean(place?.completed_at)}
@@ -104,6 +104,10 @@ export function ClassLessonView({ courseSlug, lessons, index, place }: {
           <h2 id="read-heading" className="text-2xl text-ink-deep">Read this lesson</h2>
           <p className="mt-3 text-ink-soft">The written version of this lesson is not ready yet. The video has captions.</p>
         </section>
+      )}
+
+      {paragraphs.length >= LONG_LESSON_PARAGRAPHS && (
+        <LessonFinished thing={lessonPart(lesson.title).part === null ? "lesson" : `Part ${lessonPart(lesson.title).part}`} completed={Boolean(place?.completed_at)} />
       )}
 
       {/* A long read ends with a short way on, so the next step never sits under a couple of thousand words. */}

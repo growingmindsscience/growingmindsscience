@@ -141,7 +141,7 @@ try {
     await page.getByRole('button', { name: 'Previous step', exact: true }).isDisabled(), 'right-now: guided mode starts with only the first step');
   await page.getByRole('button', { name: 'Next step', exact: true }).click();
   ok(/Step 2 of 3/.test(await page.locator('.rn-guide__progress').innerText()) &&
-    /Regulate first/.test(await page.locator('.rn-seq li:visible').innerText()), 'right-now: guided mode advances to the next advice');
+    /Stay close and calm/.test(await page.locator('.rn-seq li:visible').innerText()), 'right-now: guided mode advances to the next advice');
   await page.getByRole('button', { name: 'Previous step', exact: true }).click();
   ok(/Make it safe/.test(await page.locator('.rn-seq li:visible').innerText()), 'right-now: guided mode can revisit a step');
   await page.getByRole('button', { name: 'Show all steps', exact: true }).click();
@@ -204,7 +204,7 @@ try {
   ok(await page.locator('[data-gms-shelf] a[href="/tools/right-now#meltdown"]').count() > 0, 'hub: "Open tool" reopens the saved answer');
   ok(await page.locator('[data-gms-shelf-link]:not([hidden])').count() > 0, 'hub: "Saved for you" shortcut is shown');
   ok(await page.locator('[data-gms-shelf] .gms-shelf__seq li').count() === 3, 'hub: a saved right-now answer keeps its 3 steps');
-  ok(await page.locator('[data-gms-tool-list] .row__desc', { hasText: 'nervous system during a tantrum' }).count() === 1, 'hub: guide rows say what each guide does');
+  ok(await page.locator('[data-gms-tool-list] .row__desc', { hasText: 'inside your toddler during a tantrum' }).count() === 1, 'hub: guide rows say what each guide does');
   ok(await page.locator('a[href$="ask-the-research.html"]').count() === 0, 'hub: no stray .html link');
 
   // Print pocket card: the card is lifted to <body> and prints on a single page
@@ -302,15 +302,16 @@ try {
   await page.waitForTimeout(300);
   ok(await page.locator('#al-grid .al-row').count() >= 8, 'activities: age-filtered grid renders');
   ok(await page.locator('#al-today-panel:not([hidden]) .al-card').count() === 3, "activities: Today's 3 renders for the profiled child");
+  ok(await page.locator('#al-today-panel + #al-browse').count() === 1 && /^Today’s 3/.test(await page.locator('#al-today-panel').innerText()), "activities: with a child saved, Today's 3 comes before the list");
   await page.locator('.al-chip', { hasText: 'All ages' }).click();
   ok(await page.locator('#al-grid .al-row').count() === 24, 'activities: All ages shows the full sampler');
   ok(await page.evaluate(() => (document.activeElement.textContent || '').trim() === 'All ages'), 'activities: focus stays on the chosen filter');
   await page.locator('#al-today .al-done').first().click();
   ok(await page.locator('#al-today .al-done.is-done').count() === 1, 'activities: mark-done toggles');
   // The chosen age stands after the #, where no request carries it, and the visit counter is told the page alone.
-  await page.locator('.al-chip', { hasText: '12–18 mo' }).click();
+  await page.locator('.al-chip', { hasText: '12–18 months' }).click();
   await page.reload({ waitUntil: 'networkidle' });
-  ok(/activity-library\.html#age=12-18$/.test(page.url()) && await page.locator('.al-chip[aria-pressed="true"]', { hasText: '12–18 mo' }).count() === 1, 'activities: the chosen age is kept after the #');
+  ok(/activity-library\.html#age=12-18$/.test(page.url()) && await page.locator('.al-chip[aria-pressed="true"]', { hasText: '12–18 months' }).count() === 1, 'activities: the chosen age is kept after the #');
   ok(!sentAge.length, 'activities: no request carries the age');
   const told = await page.evaluate(() => {
     const rule = Array.from(window.vaq || []).map(a => Array.from(a)).find(a => a[0] === 'beforeSend');
@@ -321,29 +322,51 @@ try {
   await page.goto('about:blank');
   await page.goto(`${BASE}/tools/activity-library.html?age=12-18`, { waitUntil: 'networkidle' });
   ok(/activity-library\.html#age=12-18$/.test(page.url()), 'activities: an older link keeps its age, moved after the #');
+  const listTop = Math.round(await page.locator('#al-browse-title').evaluate(h => h.getBoundingClientRect().top));
+  ok(listTop > 0 && listTop < 160, `activities: a link that names an age opens at the list (its heading ${listTop}px down)`);
+  ok(await page.locator('#al-next').getAttribute('href') === '/explore/1-to-2', 'activities: the list ends with the free page for the age picked');
   await page.goto(`${BASE}/tools/activity-library.html#age=24-36`, { waitUntil: 'networkidle' });
-  await page.locator('.al-chip[aria-pressed="true"]', { hasText: '2–3 yr' }).waitFor({ timeout: 5000 }).catch(() => {});
-  ok(await page.locator('.al-chip[aria-pressed="true"]', { hasText: '2–3 yr' }).count() === 1, 'activities: a link opened over the page brings its own filters');
+  await page.locator('.al-chip[aria-pressed="true"]', { hasText: '2–3 years' }).waitFor({ timeout: 5000 }).catch(() => {});
+  ok(await page.locator('.al-chip[aria-pressed="true"]', { hasText: '2–3 years' }).count() === 1, 'activities: a link opened over the page brings its own filters');
   // The page's own links take the place after the #: the filters go back there, and an open activity stays open.
   const how = page.locator('#al-grid .al-row details').first();
   await how.locator('summary').click();
   await page.locator('a[href="#al-browse"]').click();
   await page.waitForTimeout(200);
-  ok(/#age=24-36$/.test(page.url()), 'activities: Browse activities keeps the chosen age in the address');
+  ok(/#age=24-36$/.test(page.url()), 'activities: the button to the ages keeps the chosen age in the address');
   await page.goBack();
   await page.waitForTimeout(200);
   ok(/#age=24-36$/.test(page.url()) && await how.evaluate(d => d.open), 'activities: Back keeps the open activity');
   await page.goBack();
   await page.waitForTimeout(200);
-  ok(/#age=12-18$/.test(page.url()) && await page.locator('.al-chip[aria-pressed="true"]', { hasText: '12–18 mo' }).count() === 1, 'activities: Back to another choice shows it');
+  ok(/#age=12-18$/.test(page.url()) && await page.locator('.al-chip[aria-pressed="true"]', { hasText: '12–18 months' }).count() === 1, 'activities: Back to another choice shows it');
+  // With no child saved, the list comes first and the daily three are offered under it. The areas have plain names and keep their codes.
+  const anon = await browser.newContext();
+  const ap = await anon.newPage();
+  await ap.goto(`${BASE}/tools/activity-library.html`, { waitUntil: 'networkidle' });
+  await ap.locator('#al-grid .al-row').first().waitFor({ timeout: 5000 }).catch(() => {});
+  ok(await ap.locator('#al-browse ~ #al-today-panel:not([hidden])').count() === 1 && /^Three ideas a day/.test(await ap.locator('#al-today-panel').innerText()) && await ap.evaluate(() => scrollY) === 0,
+    'activities: with no child saved, the page starts at the top and the list comes first');
+  await ap.locator('.al-chip', { hasText: 'Hands and fingers' }).click();
+  ok(/#area=fine_motor$/.test(ap.url()), 'activities: an area keeps its code in the address');
+  await anon.close();
 
   // --- Reading prompt cards: filters compose ---
   await page.goto(`${BASE}/tools/reading-prompt-cards.html`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(300);
   ok(await page.locator('.rp-card').count() > 0, 'prompt cards: deck renders');
-  await page.locator('.rp-chip', { hasText: 'Completion' }).click();
+  await page.locator('.rp-chip', { hasText: 'All ages' }).click(); // the child saved above presets an age
+  ok(await page.locator('.rp-card').count() === 6 && /^Showing 6 of 41 cards/.test(await page.locator('#rp-count').innerText()), 'prompt cards: starts with six of the 41 cards');
+  ok(new Set((await page.locator('.rp-card .rp-badge--type').allInnerTexts()).slice(0, 5)).size === 5, 'prompt cards: the first five are one of each kind');
+  await page.locator('#rp-show').click();
+  ok(await page.locator('.rp-card').count() === 41 && await page.locator('#rp-show').count() === 0, 'prompt cards: Show more shows the rest');
+  await page.locator('.rp-chip', { hasText: 'Finish the line' }).click();
   const typeBadges = await page.locator('.rp-card .rp-badge--type').allInnerTexts();
-  ok(typeBadges.length > 0 && typeBadges.every(t => /Completion/.test(t)), 'prompt cards: CROWD filter narrows to one type');
+  ok(typeBadges.length > 0 && typeBadges.every(t => /Finish the line/.test(t)), 'prompt cards: a kind of card narrows to that kind');
+  const matching = Number((await page.locator('#rp-count').innerText()).match(/(\d+) cards/)[1]);
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  ok(await page.locator('#rp-deck .deck-card').count() === matching, `prompt cards: printing takes every card that matches (${matching})`);
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
 
   // --- Claims Library: hub + a claim page ---
   await page.goto(`${BASE}/claims/index.html`, { waitUntil: 'networkidle' });

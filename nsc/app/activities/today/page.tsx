@@ -195,7 +195,7 @@ export default async function TodaysThreePage({
                 </p>
                 {months >= 36 && activities.length > 0 && (
                   <Link href="/" className="mt-1 inline-flex min-h-11 items-center text-sm underline">
-                    Meet Tallykin
+                    Try the counting check-in
                   </Link>
                 )}
               </Card>

@@ -24,13 +24,13 @@ export default async function PreschoolClassPage({ searchParams }: {
     <main className="mx-auto flex max-w-3xl flex-col gap-7 px-6 py-10">
       <header>
         <Link href="/app/classes" className="inline-flex min-h-11 items-center text-sm underline">← My classes</Link>
-        <h1 className="mt-2 text-3xl text-ink-deep sm:text-4xl">{PRESCHOOL_COURSE.title}</h1>
+        <h1 className="mt-2 text-3xl text-ink-deep sm:text-4xl">{PRESCHOOL_COURSE.shortTitle}</h1>
         <p className={`mt-3 text-ink${owned ? " max-sm:hidden" : ""}`}>A self-paced class for ages 3 to 5. {PRESCHOOL_COURSE.blurb}</p>
       </header>
       {!owned ? (
         <ClassOffer courseSlug="preschool" lessons={lessons} salesOpen={salesOpen} error={error} checkout={startPreschoolClassCheckout} />
       ) : (
-        <ClassResume lessons={lessons} progress={progress} courseSlug="preschool" modules={PRESCHOOL_COURSE.modules} />
+        <ClassResume lessons={lessons} progress={progress} courseSlug="preschool" />
       )}
       {!owned && lessons.length > 0 && <h2 className="-mb-3 text-2xl text-ink-deep">What&rsquo;s inside</h2>}
       {(owned || lessons.length > 0) && (

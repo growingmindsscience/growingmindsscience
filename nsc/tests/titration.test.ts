@@ -2,7 +2,11 @@
  * Deterministic unit tests for the titration FSM — spec §2.2 mechanics.
  * Property/simulation acceptance lives in titration.property.test.ts.
  */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { stepView } from "../lib/assessment";
+import type { AssessmentCopy } from "../lib/content-types";
 import {
   applyOutcome,
   createSession,
@@ -197,6 +201,21 @@ describe("end-on-success bonus (§2.2)", () => {
     // bonus never changes placement
     expect(getResult(done)!.placement).toBe("L2");
     expect(done.trials[done.trials.length - 1].isBonus).toBe(true);
+  });
+
+  it("asks for the number it shows: the parent reads the line exactly as written", () => {
+    const copy = JSON.parse(readFileSync(join(__dirname, "../content/assessment.copy.v1.json"), "utf8")) as AssessmentCopy;
+    const words = ["", "one", "two", "three", "four", "five"];
+    for (let n = 1; n <= 4; n += 1) {
+      let s = createSession();
+      while (s.phase === "trial") s = applyOutcome(s, nextRequest(s)!.n <= n ? "correct" : "incorrect");
+      const view = stepView(s, copy, { name: "Mia", objects: "blocks" });
+      expect(view).toMatchObject({ kind: "bonus", n });
+      expect(view.lines[0]).toBe("One last one for the bear!");
+      // Then the certified request for that number, which has its own recording.
+      expect(view.lines[1]).toContain(`Put ${words[n]} in the bowl.`);
+      expect(view.lines).toHaveLength(2);
+    }
   });
 
   it("skips the bonus for L0 (nothing credited to win at)", () => {

@@ -1,7 +1,6 @@
 export const TODDLER_COURSE = {
   slug: "toddlerhood",
-  title: "Toddler years: language, autonomy, and big feelings",
-  shortTitle: "Toddler years",
+  shortTitle: "Toddler class",
   noun: "toddler class",
   scope: "class:toddlerhood",
   product: "class_bundle_toddlerhood",
@@ -19,17 +18,17 @@ export const TODDLER_COURSE = {
 } as const;
 
 /**
- * The daily fair-use limit the site states for Growing Minds AI included with
- * the toddler class. Wording only: api/growing-minds-ai.js does not cap class
- * holders today (only free visitors, at FREE_DAILY_LIMIT in api/_ai-chat.js).
- * The static pages repeat this number; change them together.
+ * Questions a day in Ask the research: what any visitor gets free, and what the
+ * toddler class raises it to. The server applies the same two numbers (LIMITS in
+ * the static site's api/_ai-chat.js) and the static pages repeat them; change
+ * them together.
  */
+export const FREE_AI_QUESTIONS_PER_DAY = 5;
 export const CLASS_AI_FAIR_USE_PER_DAY = 50;
 
 export const INFANT_COURSE = {
   slug: "infant",
-  title: "Birth to 12 months: cues, attachment, and the first year",
-  shortTitle: "Birth to 12 months",
+  shortTitle: "Baby class",
   noun: "baby class",
   scope: "class:infant",
   product: "class_infant",
@@ -48,8 +47,7 @@ export const INFANT_COURSE = {
 
 export const PRESCHOOL_COURSE = {
   slug: "preschool",
-  title: "Preschool years: thinking, play, and friendships",
-  shortTitle: "Preschool years",
+  shortTitle: "Preschool class",
   noun: "preschool class",
   scope: "class:preschool",
   product: "class_preschool",
@@ -68,8 +66,7 @@ export const PRESCHOOL_COURSE = {
 
 export const FAMILY_COURSE = {
   slug: "family",
-  title: "The whole family: adults, siblings, and stress",
-  shortTitle: "The whole family",
+  shortTitle: "Family class",
   noun: "family class",
   scope: "class:family",
   product: "class_family",
@@ -96,9 +93,9 @@ export const CLASS_COURSES = {
 export type ClassCourseSlug = keyof typeof CLASS_COURSES;
 
 /**
- * A class has two names, the same two as on the public pages: `shortTitle` for a card, a row or a
- * heading ("Toddler years"), and `noun` inside a sentence ("the toddler class"). This is the noun at
- * the start of a line.
+ * A class has one name everywhere, the same as on the public pages: `shortTitle` ("Toddler class") on a
+ * card, a row or a heading, and `noun` ("the toddler class") inside a sentence. This is the noun at the
+ * start of a line.
  */
 export function classNoun(course: { noun: string }): string {
   return course.noun[0].toUpperCase() + course.noun.slice(1);

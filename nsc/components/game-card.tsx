@@ -71,7 +71,7 @@ export function GameCard({
 
       {locked ? (
         <p className="mt-4 rounded-xl bg-sea-glass/30 px-4 py-3 text-sm text-ink-muted">
-          Unlock the full plan to play this one.
+          This one comes with the full plan.
         </p>
       ) : (
         <>

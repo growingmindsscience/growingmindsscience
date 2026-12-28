@@ -2,8 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { CLASS_PREVIEW_PATHS, INFANT_PREVIEW_PATH, classLessonNumber, freePreviewPartsWith } from "../lib/class-preview";
-import { INFANT_MODULE_LESSON_COUNTS } from "../lib/classes";
+import { CLASS_PREVIEW_PATHS, INFANT_PREVIEW_PATH, freePreviewPartsWith, previewLessonCode } from "../lib/class-preview";
 import { isPublicPath } from "../lib/supabase/middleware";
 import { FakeDb, type Row } from "./fake-supabase";
 
@@ -52,11 +51,11 @@ describe("free preview lesson", () => {
     expect(warn).toHaveBeenCalledWith("[class-preview] infant preview unavailable: 42703");
   });
 
-  it("numbers a lesson across the whole class, two parts to a lesson", () => {
-    expect(classLessonNumber(INFANT_MODULE_LESSON_COUNTS, 1, 5)).toBe(3);
-    expect(classLessonNumber(INFANT_MODULE_LESSON_COUNTS, 1, 6)).toBe(3);
-    expect(classLessonNumber(INFANT_MODULE_LESSON_COUNTS, 2, 1)).toBe(6);
-    expect(classLessonNumber(INFANT_MODULE_LESSON_COUNTS, 4, 8)).toBe(16);
+  it("numbers a lesson the way the lessons name each other, two parts to a lesson", () => {
+    expect(previewLessonCode({ module_number: 1, position: 5 })).toBe("1.3");
+    expect(previewLessonCode({ module_number: 1, position: 6 })).toBe("1.3");
+    expect(previewLessonCode({ module_number: 2, position: 1 })).toBe("2.1");
+    expect(previewLessonCode({ module_number: 4, position: 8 })).toBe("4.4");
   });
 });
 

@@ -152,7 +152,7 @@ export function PointSeekRunner({
 
   if (psIsDone(state)) {
     const result = psResult(state)!;
-    const [headline, ...rest] = lines(psReadoutKey(result.signal), [
+    const readout = lines(psReadoutKey(result.signal), [
       "All done. Thank you for playing.",
     ]);
     return (
@@ -164,9 +164,9 @@ export function PointSeekRunner({
               tabIndex={-1}
               className="text-[1.5rem] leading-snug text-ink-deep focus:outline-none"
             >
-              {curly(headline)}
+              What the game could tell you today
             </h1>
-            {rest.map((l, i) => (
+            {readout.map((l, i) => (
               <p key={i} className="text-ink">
                 {curly(l)}
               </p>

@@ -158,11 +158,11 @@ html:has(> body.fg) { scrollbar-color: var(--sage-deep) var(--paper); }
   .fg .site-header .nav__list > .nav__theme .theme-toggle { border: 1.5px solid var(--ink); }
 }
 .fg .site-header .nav__link { font-family: var(--font-body); }
-.fg .site-header .nav__cta .btn { border: 0; border-radius: var(--radius); font-family: var(--font-body); font-weight: 500; }
+.fg .site-header .nav__cta .btn { border-radius: var(--radius); font-family: var(--font-body); font-weight: 500; }
 @media (min-width: 1001px) {
   .fg .site-header .nav__menu { border-top: 6px solid var(--forest); background: var(--surface); padding: 0.5rem; box-shadow: none; /* taste-skill-ignore: removes the chrome menu shadow */ }
 }
-.fg .site-header .nav__menu-all { border-top: 0; margin-top: 0.25rem; background: var(--paper-2); padding: 0.75rem 0.8rem; }
+.fg .site-header .nav__menu-all { border-top: 0; margin-top: 0.25rem; background: var(--paper-2); padding: 0.75rem 0.8rem; font-family: var(--font-body); font-size: 0.9375rem; }
 .fg .site-header .nav__submenu-title { font-family: var(--font-body); }
 .fg .site-header .nav__submenu-desc { font-family: var(--font-body); }
 .fg .site-header .brand__name,
@@ -283,15 +283,6 @@ html:has(> body.fg) { scrollbar-color: var(--sage-deep) var(--paper); }
 @media (min-width: 1000px) {
   .masthead__title { grid-template-columns: var(--axis) minmax(0, 1fr); gap: 0 var(--gutter); }
   .masthead__side { padding-right: clamp(2rem, 6vw, 7rem); padding-top: 0.6rem; }
-}
-
-/* Shutter: the one loud moment, on the plate */
-.shutter { overflow: hidden; }
-@media (prefers-reduced-motion: no-preference) {
-  .anim .shutter { clip-path: inset(0 0 100% 0); transition: clip-path 1100ms var(--ease-in-out); }
-  .anim .shutter > * { transform: scale(1.06); transform-origin: 50% 80%; transition: transform 1500ms var(--ease-soft); }
-  .anim .shutter.is-in { clip-path: inset(0); }
-  .anim .shutter.is-in > * { transform: none; }
 }
 
 /* =========================================================
@@ -534,28 +525,14 @@ html:has(> body.fg) { scrollbar-color: var(--sage-deep) var(--paper); }
 [data-theme="dark"] .close .btn { background: var(--forest); color: var(--on-forest); }
 
 /* =========================================================
-   Motion layer: entrances, once, in reading order
-   [data-rise] rises 18px and fades in (DESIGN, Motion). One keyframe, two moments:
-   - At load. With html.anim (each page's head script sets it when motion is welcome) every
-     [data-rise] plays fg-rise from page load, staggered by --i. CSS alone finishes it, so a page
-     that does not load home.js never keeps anything hidden.
-   - As it enters. home.js marks each [data-rise] that starts below the first screen with
-     .rise-wait, which holds it until the observer adds .is-in as it scrolls into view; then the
-     same keyframe plays there. Anything in the first screen keeps its load sequence.
-   Reduced motion, no script and print show everything at rest.
+   Motion layer: pages are simply there
+   Words, pictures and buttons never fade or slide in: a parent can read from the first moment.
+   What moves is a drawing that explains something. Mark it data-draw: if it starts below the
+   first screen, home.js holds its strokes (.is-waiting) and plays them once as it comes into view
+   (.is-in). Reduced motion, no script and print show every drawing finished. The parts that play
+   are .hb-draw strokes (fg-base.css), .art-beat labels (article.css) and the claim scales
+   (claims.css).
    ========================================================= */
-@media (prefers-reduced-motion: no-preference) {
-  .anim [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
-  .anim [data-reveal].is-in { opacity: 1; transform: none; }
-  html.anim [data-rise] { opacity: 0; transform: translateY(18px); animation: fg-rise var(--t-reveal) var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 90ms + 160ms); }
-  html.anim [data-rise].rise-wait { animation-delay: calc(var(--i, 0) * 80ms); }
-  html.anim [data-rise].rise-wait:not(.is-in) { animation: none; }
-  @supports (animation-timeline: view()) {
-    .anim .fg-drift img { animation: fg-drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
-  }
-}
-@keyframes fg-rise { to { opacity: 1; transform: none; } }
-@keyframes fg-drift { from { transform: translateY(-3%) scale(1.06); } to { transform: translateY(3%) scale(1.06); } }
 
 /* Inline links keep their line but reach a 44px touch target. */
 .fg .now__list a, .fg .masthead__actions .text-link, .fg .masthead__quiet a,
@@ -567,5 +544,4 @@ html:has(> body.fg) { scrollbar-color: var(--sage-deep) var(--paper); }
 /* Print: everything visible, nothing sticky */
 @media print {
   .fg .site-header, .fg .site-footer { position: static; }
-  .fg [data-reveal], .fg [data-rise] { opacity: 1 !important; transform: none !important; animation: none !important; }
 }

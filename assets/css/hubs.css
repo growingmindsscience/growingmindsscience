@@ -350,25 +350,9 @@
 .bio__text .hub-fine { margin-top: 0; }
 .fg .bio__lead { color: var(--ink); }
 
-/* ---------- About: one moment read through the Lens (a figure) ---------- */
-.fg .model { container-type: inline-size; }
-.model__plate { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(20px, 3vw, 36px); align-items: start; }
+/* ---------- About: the picture beside "I'd rather explain why" ---------- */
 .model__photo { display: block; }
 .model__photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); background: var(--sage-mist-2); }
-.fg .model__steps { display: grid; margin: 0; padding: 0; list-style: none; }
-.model__steps > li { padding-block: 14px; border-top: 1px solid var(--sage-mist-2); }
-.model__steps > li:first-child { padding-top: 0; border-top: 0; }
-.model__steps > li:last-child { padding-bottom: 0; }
-.fg .model__step { font-family: var(--font-body); font-size: 0.9375rem; font-weight: 400; line-height: 1.4; letter-spacing: 0; color: var(--ink); }
-.fg .model__steps .try-this .model__step { font-weight: 700; }
-.model__steps > .try-this::before { top: 17px; }
-.fg .model__steps p { margin-top: 4px; font-size: 1rem; line-height: 1.55; color: var(--ink-soft); max-width: 46ch; }
-.fg .model__steps .model__ev { margin-top: 6px; font-size: 0.875rem; color: var(--research); }
-@container (max-width: 540px) {
-  .model__plate { grid-template-columns: minmax(0, 1fr); }
-  .model__photo img { aspect-ratio: 4 / 3; object-position: 50% 40%; }
-}
-@media (max-width: 860px) { .hub-split .model__plate.patch { margin-top: 20px; } }   /* stacked: the paper keeps clear of the button above it */
 
 /* ---------- Contact: who reads it, the form, and the places the answer may already be ----------
    Wide: who and the routes on the left, the form on the right. Phone: who, the form, then the

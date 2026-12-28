@@ -14,9 +14,10 @@
 /* ---------- Welcome ---------- */
 .cl-welcome { padding-block: clamp(28px, 5vw, 72px) clamp(16px, 3vw, 40px); }
 .cl-welcome__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px clamp(32px, 6vw, 96px); align-items: end; }
-.cl-welcome h1 { font-size: min(clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem), 13.5vw); line-height: 1.1; max-width: 12ch; text-wrap: balance; }
+.cl-welcome h1 { font-size: min(clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem), 13.5vw); line-height: 1.1; max-width: 14ch; text-wrap: balance; }
 .cl-welcome .hb-lead { margin: 0; max-width: 40ch; color: var(--ink-soft); }
 /* The question, then its three answers. What helps you choose, and the price, come after them. */
+.cl-ask { margin-top: clamp(26px, 3vw, 40px); font-family: var(--font-display); font-weight: 400; font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem); line-height: 1.15; letter-spacing: -0.01em; }
 .cl-welcome__more { display: grid; gap: 14px clamp(32px, 6vw, 96px); margin-top: 18px; }
 .cl-terms { color: var(--ink-muted); font-size: 0.9375rem; }
 .cl-terms + .cl-terms { margin-top: 10px; }
@@ -40,13 +41,13 @@
 .cl-stage__meta { margin-top: 8px; font-size: 0.875rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .cl-stage__meta b { font-weight: inherit; }
 /* The question's three answers: sage tiles to pick from, always side by side. */
-.cl-jump { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 22px; }
+.cl-jump { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
 .cl-jump a { display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; min-height: 92px; padding: 15px 6px 13px; border: 1.5px solid var(--forest); border-radius: 14px; background: var(--sage-mist-2); color: var(--ink); text-align: center; text-decoration: none; }
 .cl-jump b { font-family: var(--font-display); font-weight: 400; font-size: 1.375rem; line-height: 1.15; letter-spacing: -0.01em; }
 .cl-jump span { font-size: 0.875rem; line-height: 1.3; color: var(--ink-soft); text-wrap: balance; }
 .cl-jump a:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.16em; }
 @media (min-width: 640px) {
-  .cl-jump { gap: 16px; margin-top: 28px; }
+  .cl-jump { gap: 16px; margin-top: 18px; }
   .cl-jump a { min-height: 0; padding: 18px 20px; }
   .cl-jump b { font-size: 1.5rem; }
   .cl-jump span { font-size: 0.9375rem; }
@@ -66,6 +67,8 @@
 .cl-stage__free { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-block: 10px; color: var(--ink-soft); font-size: 0.9375rem; text-align: center; text-wrap: balance; text-decoration: underline; text-underline-offset: 0.2em; }
 .cl-stage__free:hover { color: var(--forest); }
 .cl-tiebreak { max-width: 62ch; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); }
+.cl-tiebreak:has(+ .cl-tiebreak) { margin-bottom: 0; }
+.cl-tiebreak + .cl-tiebreak { margin-top: 10px; }
 .cl-tiebreak strong { color: var(--ink); font-weight: 600; }
 .cp-try__cta, .cp-try__cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .cl-stage__act { display: grid; gap: 4px; align-content: start; }
@@ -137,8 +140,7 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 
 /* =========================================================
    THE FOUR CLASS PAGES (body.cp)
-   Hooks kept: #enroll, #syllabus, #sample, #waitlist, .class-hero .hero__ctas
-   (the enroll bar watches it), [data-enroll-bar], the waitlist form.
+   Hooks kept: #enroll, #syllabus, #sample, #waitlist, the waitlist form.
    ========================================================= */
 .cp main .container { width: min(100% - 2 * var(--hb-gutter), 1320px); margin-inline: auto; }
 .cp main > section { padding-block: clamp(48px, 7vw, 104px); }
@@ -176,7 +178,9 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 .cp-hero__promise { margin-top: 18px; max-width: 44ch; font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); line-height: 1.5; color: var(--ink-soft); }
 .cp .hero__ctas { display: grid; gap: 12px; margin-top: 26px; }
 .cp-hero__facts { margin-top: 16px; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-soft); max-width: 58ch; }
-.cp-hero__facts + .cp-hero__facts { margin-top: 8px; }
+.cp-hero__facts + .cp-hero__facts { margin-top: 10px; }
+.cp ul.cp-hero__facts { list-style: none; padding: 0; }
+.cp-hero__facts li + li { margin-top: 4px; }
 .cp-hero__facts b { font-weight: 600; color: var(--ink); }
 .cp-hero__facts a { color: inherit; text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 .cp-hero__photo { margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--sage-mist); aspect-ratio: 16 / 10; }
@@ -213,8 +217,6 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 .cp-more .sources { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
 .cp-more .sources__title, .cp-more .sources__lede, .cp-more .sources-list { grid-column: 1; grid-row: auto; }
 .cp-more .sources-list li { grid-template-columns: minmax(0, 1fr); }
-.cp-reading { margin-top: 28px; }
-.cp-reading ul.reading { margin-top: 0; }
 
 /* ---------- Free lesson / sample ---------- */
 .cp-try__panel { display: grid; gap: 8px; justify-items: start; padding: clamp(24px, 3vw, 36px); background: var(--sage-mist); border-radius: var(--radius-lg); }
@@ -222,6 +224,9 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 .cp-try__meta { color: var(--ink-soft); font-size: 0.9375rem; margin-bottom: 12px; }
 .cp-try__panel .btn { width: 100%; }
 .cp-try__cta { margin-top: 24px; }
+.cp-try__panel .cp-try__cta { width: 100%; margin-top: 0; }
+.cp-try__more a { display: inline-block; padding-block: 11px; color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+.cp-try__more a:hover { color: var(--forest); }
 @media (min-width: 560px) { .cp-try__panel .btn { width: auto; } }
 
 /* ---------- Read part of a lesson (toddler) ---------- */
@@ -230,11 +235,6 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 .cp .lesson-sample__text p + p { margin-top: 0.9em; }
 .cp .lesson-sample .btn { width: 100%; }
 @media (min-width: 560px) { .cp .lesson-sample .btn { width: auto; } }
-
-/* ---------- Lists: outcomes with a small mark ---------- */
-.cp .check-list { display: grid; gap: 14px; list-style: none; padding: 0; }
-.cp .check-list li { display: grid; grid-template-columns: auto 1fr; gap: 14px; color: var(--ink); }
-.cp .check-list li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--note-amber); margin-top: 0.55em; }
 
 /* ---------- Syllabus: modules as rows ---------- */
 .cp .section-head { display: grid; gap: 14px; margin-bottom: clamp(24px, 3vw, 40px); }
@@ -250,6 +250,9 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 .cp .syllabus__lessons li { display: grid; grid-template-columns: 1.75rem 1fr; min-height: 32px; align-items: baseline; }
 .cp .syllabus__lessons li > span:first-child { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .cp .syllabus__lessons a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -6px; }
+/* A link to one lesson (from the right-now page) opens its module and stops with the module's name still above it. */
+.cp .syllabus__lessons li[id] { scroll-margin-top: max(calc(var(--header-h, 72px) + 24px), 42vh); }
+.cp .syllabus__lessons li:target { font-weight: 700; color: var(--ink); }
 .cp .syllabus__free { font-style: normal; font-size: 0.875rem; color: var(--clay-text); margin-left: 8px; }
 @media (min-width: 761px) { .cp .syllabus__item { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px clamp(32px, 5vw, 80px); } }
 
@@ -313,7 +316,7 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 .tl figcaption { margin-top: 14px; font-size: 0.875rem; color: var(--ink-muted); }
 .tl figcaption b { color: var(--ink); font-weight: 600; margin-right: 0.4em; }
 
-/* ---------- Who teaches it ---------- */
+/* ---------- Who writes the lessons ---------- */
 .cp .educator { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start; }
 .cp .educator__photo { width: 56px; height: 56px; border-radius: var(--radius-lg); object-fit: cover; }
 .cp .educator__body { display: grid; gap: 12px; color: var(--ink-soft); max-width: 62ch; }
@@ -321,17 +324,10 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 .cp .educator__body a { padding-block: 0.6rem; }
 @media (min-width: 561px) { .cp .educator { grid-template-columns: 72px minmax(0, 1fr); gap: 20px; } .cp .educator__photo { width: 72px; height: 72px; } }
 
-/* ---------- Free reading (inside a disclosure) ---------- */
-/* Free tools for the moments a class covers, at the end of "What this class helps with". */
-.cp .cp-free-tools { margin-top: 40px; }
-.cp .cp-free-tools__head { margin: 0 0 14px; font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem); line-height: 1.15; }
-.cp ul.reading { list-style: none; padding: 8px clamp(16px, 2.4vw, 28px); background: var(--sage-mist); border-radius: var(--radius-lg); display: grid; }
-/* Rows on the band itself, without a second box or the same label three times. */
-.cp .cp-free-tools ul.reading { padding: 0; background: none; border-radius: 0; border-block: 1px solid var(--border-soft); }
-.cp .cp-free-tools .reading li + li { border-top-color: var(--border-soft); }
-.cp .cp-free-tools .reading__kind { display: none; }
-.cp .cp-free-tools .reading a { grid-template-columns: minmax(0, 1fr) auto; padding-block: 16px; }
-.cp .reading li + li { border-top: 1px solid var(--sage-mist-2); }
+/* ---------- Free help for the same years: one open list, after the questions ---------- */
+.cp main > .cp-free { padding-top: 0; }
+.cp ul.reading { list-style: none; padding: 0; border-block: 1px solid var(--border-soft); display: grid; }
+.cp .reading li + li { border-top: 1px solid var(--border-soft); }
 .cp .reading a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding-block: 14px; min-height: 48px; text-decoration: none; }
 .cp .reading__kind { grid-column: 1 / -1; font-size: 0.875rem; color: var(--ink-muted); }
 .cp .reading__title { font-weight: 500; text-wrap: balance; }
@@ -379,15 +375,7 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
   .cp .signup__body { grid-column: 1; }
 }
 
-/* ---------- The phone enroll bar (main.js shows it once the hero buttons scroll away) ---------- */
-.cp .enroll-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--hb-gutter) calc(10px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--border-soft); transform: translateY(100%); transition: transform 220ms ease; }
-.cp .enroll-bar.is-visible { transform: none; }
-.cp .enroll-bar[hidden] { display: none; }
-.cp .enroll-bar__label { font-size: 0.875rem; color: var(--ink-soft); }
-.cp .enroll-bar__label strong { display: block; color: var(--ink); font-weight: 600; }
-.cp .enroll-bar .btn { min-height: 44px; }
-@media (min-width: 761px) { .cp .enroll-bar { display: none !important; } }
-@media (prefers-reduced-motion: reduce) { .cp .enroll-bar { transition: none; } .cp .btn, .tl__bar { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cp .btn, .tl__bar { transition: none; } }
 
 /* Tighten the first decision on the public class pages. */
 .cp .cp-hero { padding-block: clamp(28px, 5vw, 72px) clamp(24px, 4vw, 48px); }
@@ -401,7 +389,7 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
   box-shadow: inset 0 0 0 1.5px var(--ink);
 }
 .cp .cp-hero__copy .hero__ctas .hb-btn--quiet:hover { background: var(--sage-mist); }
-/* The same quiet button anywhere else on a class page (the sample's "Watch the full lesson free"):
+/* The same quiet button anywhere else on a class page (the second of the two beside a free lesson):
    .cp .btn above would otherwise fill it like the primary beside it. */
 .cp .hb-btn--quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .cp .hb-btn--quiet:hover { background: var(--sage-mist); color: var(--ink); }
@@ -412,6 +400,16 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 .cp details > summary:focus-visible, .cl-hub details > summary:focus-visible {
   outline: 2px solid var(--forest);
   outline-offset: 4px;
+}
+/* On a laptop the facts stand beside the question, over the family on the hill. Under the buttons they
+   would push the hill off the first screen. The list keeps the figure's height clear below it (hill.css:
+   .horizon--big .horizon__who), and the last row takes up any extra. */
+@media (min-width: 901px) {
+  .cp .cp-hero > .cp-hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .cp .cp-hero__copy { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: clamp(24px, 5vw, 64px); align-items: start; }
+  .cp .cp-hero__copy > * { grid-column: 1; }
+  .cp .cp-hero__copy > ul.cp-hero__facts { grid-column: 2; grid-row: 1 / span 5; margin: 12px 0 calc(min(440px, 35vw) - 186px); }
+  .cp .cp-hero__facts li + li { margin-top: 8px; }
 }
 @media (max-width: 900px) {
   .cp .cp-hero > .cp-hero__grid { grid-template-columns: minmax(0, 1fr); }
@@ -446,7 +444,7 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 
 /* ---------- A teaching moment, shared by the three class pages ----------
    Situation, what is growing, what to try. Sits just under the hero. */
-.cp main > .cp-moment { position: relative; z-index: 1; padding-block: 0 clamp(36px, 5vw, 72px); }  /* the mist at the foot of the hill stays behind these words */
+.cp main > .cp-moment { position: relative; z-index: 0; padding-block: 0 clamp(36px, 5vw, 72px); }  /* the mist at the foot of the hill stays behind these words */
 .cp .cp-moment h2 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); margin-bottom: 14px; }
 .cp-moment__steps { list-style: none; padding: 0; margin: 0; display: grid; border-top: 2px solid var(--ink); }
 .cp-moment__steps li { display: grid; align-content: start; gap: 4px; padding-block: 16px; border-top: 1px solid var(--border-soft); }
@@ -476,21 +474,20 @@ html[data-theme="dark"] .cl-lesson__play { background: #A6D5BC; color: #142522; 
 }
 
 /* ---------- Class pages on phones ----------
-   The question and who it is for, one green button, the free lesson with its one line, then the terms as a
-   short ruled list: one fact to a row, its key words in bold. The two links a parent looks for stay; the
-   rest of the page is a scroll away. */
+   The question and what the class is, one green button, the free lesson with its one line, then the facts as
+   a short ruled list: one to a row, its key words in bold. The two links a parent looks for stay; the rest
+   of the page is a scroll away. */
 @media (max-width: 640px) {
   .cp .cp-hero__title { font-size: 2rem; line-height: 1.1; }
   .cp .cp-hero__stage { margin-top: 10px; font-size: 1rem; }
   .cp .cp-hero__promise { margin-top: 12px; }
   .cp .cp-hero__copy .hero__ctas { margin-top: 20px; }
   .cp .cp-hero__facts { margin-top: 8px; }
-  .cp .cp-hero__facts + .cp-hero__facts { margin-top: 18px; font-size: 1rem; line-height: 1.4; }
-  .cp .cp-hero__facts + .cp-hero__facts + .cp-hero__facts { margin-top: 0; border-bottom: 1px solid var(--border-soft); }
-  .cp .cp-hero__facts span { display: block; padding-block: 9px; border-top: 1px solid var(--border-soft); }
+  .cp .cp-hero__facts + .cp-hero__facts { margin-top: 18px; font-size: 1rem; line-height: 1.4; border-bottom: 1px solid var(--border-soft); }
+  .cp .cp-hero__facts li { margin-top: 0; padding-block: 9px; border-top: 1px solid var(--border-soft); }
   .cp .cp-hero__facts b { font-weight: 700; }
   .cp .cp-jump { margin-top: 10px; }
-  .cp .cp-jump a:is([href="#sample"], [href="#questions"]) { display: none; }
+  .cp .cp-jump a:is([href="#sample"], [href="#educator"]) { display: none; }
   .cp .cp-moment__steps p { max-width: none; }
   .cp .signup__head { font-size: 1.75rem !important; line-height: 1.2 !important; }
 }

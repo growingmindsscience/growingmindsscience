@@ -86,14 +86,15 @@
 /* The phrase, then when to call the pediatrician or 911 under it. */
 .rn-answer__side { display: grid; gap: 20px; align-content: start; }
 .fg .rn-answer__when { margin: 0; max-width: 60ch; font-size: 0.9375rem; line-height: 1.6; color: var(--ink-soft); }
-.fg .rn-answer__when a { display: inline-block; padding-block: 11px; margin-block: -11px; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
-.fg .rn-answer__when a:hover { color: var(--ink); }
+/* A link inside a line of text (the line under the sleep title): the words stay on the line, the finger gets 44px. */
+.fg .rn-answer__state a { display: inline-block; padding-block: 11px; margin-block: -11px; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+.fg .rn-answer__state a:hover { color: var(--ink); }
 
 /* Sources for the safety lines: the research-blue module, compact. */
 .fg .rn-sources { margin-top: 32px; padding-top: 16px; border-top: 2px solid var(--research); }
 .fg .rn-sources__title { margin: 0; font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--research); }
 .fg .rn-sources ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 0; }
-.fg .rn-sources a { display: inline-flex; align-items: center; min-height: 40px; font-size: 0.875rem; line-height: 1.4; color: var(--research); text-decoration: underline; text-underline-offset: 3px; }
+.fg .rn-sources a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; line-height: 1.4; color: var(--research); text-decoration: underline; text-underline-offset: 3px; }
 .fg .rn-sources a:hover { color: var(--ink); }
 
 /* A phrase to borrow. Copy feedback reports the clipboard's actual result. */
@@ -103,6 +104,9 @@
 .fg .rn-copy { padding: 8px 0; font-size: 0.875rem; }
 .fg .rn-copy__status { min-height: 0; margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--ink-soft); }
 .fg .rn-copy__status:not(:empty) { margin-top: 8px; }
+/* A second thing to say, for when the first one isn't enough (a limit: if they hit). */
+.fg .rn-answer__also { margin: 8px 0 0; font-size: 1.0625rem; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+.fg .rn-answer__also strong { font-weight: 700; }
 .fg .rn-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border-soft); }
 .fg .rn-save-status { margin-top: 10px; font-size: 0.875rem; color: var(--ink-muted); }
 .fg .rn-save-status:empty { display: none; }

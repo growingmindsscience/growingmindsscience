@@ -61,9 +61,9 @@
   mask-size:calc(var(--bloom)*var(--w)*3.6) calc(var(--bloom)*var(--w)*3.6);
   mask-position:calc(var(--bx,50)*var(--w)/100 - var(--bloom)*var(--w)*1.8) calc(var(--by,45)*var(--w)/100 - var(--bloom)*var(--w)*1.8)}
 @keyframes bloom{from{--bloom:.02}to{--bloom:1}}
-.card.is-on .words > *,.card.is-on :is(.say,.mark,.ink){animation:arrive .5s var(--ease-out) both;animation-delay:calc(var(--i,0)*70ms + 120ms)}
-.card.is-on .words > :nth-child(2){--i:1}.card.is-on .words > :nth-child(3){--i:2}.card.is-on .words > .acts{--i:3}
-.card.is-on.is-painting :is(.say,.mark,.ink){animation-delay:620ms}
+/* the words are simply there; only the pencil notes and rings on the painting arrive */
+.card.is-on :is(.mark,.ink){animation:arrive .5s var(--ease-out) both;animation-delay:120ms}
+.card.is-on.is-painting :is(.mark,.ink){animation-delay:620ms}
 .card.is-on .mark + .mark{animation-delay:420ms}
 @keyframes arrive{from{opacity:0;filter:blur(5px);transform:translateY(6px)}}
 

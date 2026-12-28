@@ -78,12 +78,15 @@ export function stepView(
   }
 
   if (req.kind === "bonus") {
+    // The parent reads every line exactly as written, so the last question has to say its number too.
+    // "One last one for the bear!" alone asks for one, and the child who hands over one would end on a miss.
     return {
       kind: "bonus",
       n: req.n,
-      lines: lines(copy, "bonus", "One last one for the bear!").map((l) =>
-        interpolate(l, vars),
-      ),
+      lines: [
+        ...lines(copy, "bonus", "One last one for the bear!"),
+        ...lines(copy, `trial:${req.n}:1`, `Can you feed the bear ${req.n}?`),
+      ].map((l) => interpolate(l, vars)),
     };
   }
 

@@ -6,8 +6,8 @@
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
   /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/swing'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
-  <title>Free tools for parents | From Little Onward</title>
-  <meta name="description" content="Free tools for parents of children from birth to five: a milestone tracker, a counting check-in, and short guides on behavior, sleep and screen time." />
+  <title>Free guides and tools | From Little Onward</title>
+  <meta name="description" content="Free guides and tools for parents of children from birth to five: short guides on behavior, sleep and screen time, a milestone tracker, and a counting check-in." />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />
 
@@ -19,26 +19,26 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="From Little Onward" />
   <meta property="og:url" content="https://www.fromlittleonward.com/tools/" />
-  <meta property="og:title" content="Free tools for parents | From Little Onward" />
-  <meta property="og:description" content="Free tools for parents of children from birth to five: a milestone tracker, a counting check-in, and short guides on behavior, sleep and screen time." />
+  <meta property="og:title" content="Free guides and tools | From Little Onward" />
+  <meta property="og:description" content="Free guides and tools for parents of children from birth to five: short guides on behavior, sleep and screen time, a milestone tracker, and a counting check-in." />
   <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/tools.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Free tools for the first five years. A painted hill with a family on it." />
+  <meta property="og:image:alt" content="Free guides and tools. A painted hill with a family on it." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/og/tools.jpg" />
 
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
-  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=679a530b0a" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=2e84240e1c" />
-  <link rel="stylesheet" href="/assets/css/tools.css?v=f65b23c689" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=4b6a4f5fa4" />
+  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=00d549c91f" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=c5ee6bbc86" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=823c099dd2" />
+  <link rel="stylesheet" href="/assets/css/tools.css?v=dcf4d003dd" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=dd2258d9d1" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=9087a9a044" />
   <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=e300681e8e" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=376acfc049" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=8f651e10b4" />
 </head>
 <body class="fg fg--page hub">
   <!-- header:start -->
@@ -55,27 +55,45 @@
 
         <ul class="nav__list" id="primary-nav-list">
           <li class="nav__now"><a class="nav__link" href="/tools/right-now">It&rsquo;s hard right now</a></li>
-          <li><a class="nav__link" href="/classes/">Classes</a></li>
+          <li class="nav__ages"><a class="nav__link" href="/explore/">Free help by age</a>
+            <ul class="nav__years">
+              <li><a href="/explore/birth-to-1">Birth to 1</a></li>
+              <li><a href="/explore/1-to-2">1 to 2</a></li>
+              <li><a href="/explore/2-to-3">2 to 3</a></li>
+              <li><a href="/explore/3-to-4">3 to 4</a></li>
+              <li><a href="/explore/4-to-5">4 to 5</a></li>
+            </ul>
+          </li>
           <li class="nav__item">
             <details class="nav__details">
-              <summary class="nav__link nav__summary is-current">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+              <summary class="nav__link nav__summary is-current"><span>Free <span class="nav__roomy">guides and </span>tools</span> <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
-                <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A free ten-minute counting check-in.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/explore/"><span class="nav__submenu-title">Explore by age</span><span class="nav__submenu-desc">Guides, tools and articles for each age, birth to five.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Developmental science in plain language.</span></a></li>
-                </ul>
-                <a class="nav__menu-all" href="/tools/" aria-current="page">All free tools and guides <span aria-hidden="true">&rarr;</span></a>
+                <div class="nav__group nav__group--read">
+                  <p class="nav__group-name" id="nav-read">Things to read</p>
+                  <ul class="nav__submenu" aria-labelledby="nav-read">
+                    <li><a class="nav__submenu-link" href="/tools/#guides"><span class="nav__submenu-title">Guides</span><span class="nav__submenu-desc">What to do and say in one situation, like a meltdown or bedtime.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Longer reads on one subject, with the studies listed.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Parenting claims</span><span class="nav__submenu-desc">Things parents hear a lot, checked against the research.</span></a></li>
+                  </ul>
+                </div>
+                <div class="nav__group nav__group--use">
+                  <p class="nav__group-name" id="nav-use">Things to use</p>
+                  <ul class="nav__submenu" aria-labelledby="nav-use">
+                    <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Type a question. An AI answers from our research library.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/activity-library"><span class="nav__submenu-title">Activity library</span><span class="nav__submenu-desc">Play ideas with things you have at home, birth to three.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/reading-prompt-cards"><span class="nav__submenu-title">Reading prompt cards</span><span class="nav__submenu-desc">Questions to ask while you read, 18 months to 5.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A counting check-in, ages 2 to 5. It needs a free account.</span></a></li>
+                  </ul>
+                </div>
+                <a class="nav__menu-all" href="/tools/" aria-current="page">All free guides and tools <span aria-hidden="true">&rarr;</span></a>
               </div>
             </details>
           </li>
           <li><a class="nav__link" href="/about/">About</a></li>
           <li class="nav__item nav__auth"><a class="nav__link" href="/nsc/class-login">My classes</a></li>
-          <li class="nav__cta"><a class="btn btn--primary" href="/classes/">Enroll, from $49</a></li>
+          <li class="nav__cta"><a class="btn" href="/classes/">Classes, $49 each</a></li>
         </ul>
 
         <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
@@ -91,50 +109,129 @@
     <section class="hb-container hub-title on-hill" aria-labelledby="page-heading">
       <div class="hub-title__grid">
         <div>
-          <h1 class="hb-display" id="page-heading">Free tools for the first five years</h1>
-          <p class="hb-lead" data-rise style="--i:1">Some you use with your child, like the counting check-in and the reading cards. There are also short guides for the moments that come up every day.</p>
+          <h1 class="hb-display" id="page-heading">Free guides and tools</h1>
+          <p class="hb-lead">Each guide is about one thing, like meltdowns, bedtime or screens. Tools are things you use, fill in or print. For one age at a time, see <a href="/explore/">free help by age</a>.</p>
           <a class="tools-saved" href="#saved" data-gms-shelf-link hidden>Saved for you (<span data-gms-shelf-count>0</span>)</a>
         </div>
-        <a class="hard-door" href="/tools/right-now" data-rise style="--i:2"><strong>Having a hard moment right now?</strong><span>Open the two-minute guide</span></a>
+        <a class="hard-door" href="/tools/right-now"><strong>It&rsquo;s hard right now</strong><span>Pick what&rsquo;s happening. Get three steps and something to say.</span></a>
       </div>
       <div class="horizon horizon--on horizon--swing" aria-hidden="true"><span class="horizon__who" style="--tall:145px"><img src="/assets/flo/hill/blocks.webp" alt="" width="363" height="290" decoding="async"></span></div>
     </section>
 
-    <section class="hub-sec hub-sec--white wash wash--ground" id="interactive" aria-labelledby="interactive-title">
+    <section class="hub-sec hub-sec--white wash wash--ground" id="guides" aria-labelledby="guides-title">
+      <div class="hb-container hub-split">
+        <div class="hub-split__head">
+          <h2 class="hb-display" id="guides-title">Guides by topic</h2>
+          <p>Pick what you&rsquo;re seeing, and the guide tells you what the research says tends to help.</p>
+          <ul class="topic-jump" aria-label="On this page">
+            <li><a href="#behavior">Behavior</a></li>
+            <li><a href="#sleep">Sleep</a></li>
+            <li><a href="#screen-time">Screen time</a></li>
+            <li><a href="#regulation">Calming down</a></li>
+            <li><a href="#interactive">Tools to use or print</a></li>
+          </ul>
+          <div data-gms-profile data-gms-lede="Add your child to see the guides for their age first. Optional."></div>
+        </div>
+        <div>
+          <div class="topic" id="behavior">
+            <h3>Behavior</h3>
+            <div class="rows" data-gms-tool-list>
+            <article class="row row--link" data-age-min="12" data-age-max="47">
+              <div><h4 class="row__name"><a href="/tools/whats-underneath-the-meltdown">What&rsquo;s underneath the meltdown</a></h4><p class="row__meta">1 to 3 years</p></div>
+              <p class="row__desc">What&rsquo;s going on inside your toddler during a tantrum, and which responses the research supports.</p>
+            </article>
+            <article class="row row--link" data-age-min="12" data-age-max="60">
+              <div><h4 class="row__name"><a href="/tools/limits-without-escalation">Limits without escalation</a></h4><p class="row__meta">Toddlers and preschoolers</p></div>
+              <p class="row__desc">How to hold a &ldquo;no&rdquo; calmly when your child is testing it. You don&rsquo;t need the perfect words.</p>
+            </article>
+            <article class="row row--link" data-age-min="18" data-age-max="48">
+              <div><h4 class="row__name"><a href="/lens/leaving-the-playground">Leaving the playground</a></h4><p class="row__meta">One-minute picture story, 18 months to 4 years</p></div>
+              <p class="row__desc">The slide is going well, and you need to leave. Pick what to say, and see why leaving is so hard at this age.</p>
+            </article>
+            <article class="row row--link">
+              <div><h4 class="row__name"><a href="/tools/repair-after-the-hard-moment">Repair after the hard moment</a></h4><p class="row__meta">Any age</p></div>
+              <p class="row__desc">You lost your temper. What the research on repair suggests you do next, for your child and for you.</p>
+            </article>
+            </div>
+          </div>
+          <div class="topic" id="sleep">
+            <h3>Sleep</h3>
+            <div class="rows" data-gms-tool-list>
+            <article class="row row--link" data-age-min="0" data-age-max="12">
+              <div><h4 class="row__name"><a href="/tools/whats-typical-by-stage">Sleep in the first year: what&rsquo;s typical, by stage</a></h4><p class="row__meta">Birth to 12 months</p></div>
+              <p class="row__desc">What&rsquo;s typical in the first year and how much it varies from baby to baby. It also covers what the research can&rsquo;t tell us.</p>
+            </article>
+            <article class="row row--link" data-age-min="12" data-age-max="47">
+              <div><h4 class="row__name"><a href="/tools/routines-transitions-night-waking">Routines, transitions, and night waking</a></h4><p class="row__meta">1 to 3 years</p></div>
+              <p class="row__desc">Why toddler sleep changes, which routines help, and what to make of night waking.</p>
+            </article>
+            </div>
+          </div>
+          <div class="topic" id="screen-time">
+            <h3>Screen time</h3>
+            <div class="rows" data-gms-tool-list>
+            <article class="row row--link">
+              <div><h4 class="row__name"><a href="/tools/beyond-less-is-better">Beyond &ldquo;less is better&rdquo;</a></h4><p class="row__meta">Birth to 5 years</p></div>
+              <p class="row__desc">What your child is watching, and who&rsquo;s watching with them. Background TV and a show you watch together aren&rsquo;t the same thing.</p>
+            </article>
+            <article class="row row--link" data-age-min="12" data-age-max="60">
+              <div><h4 class="row__name"><a href="/tools/screens-language-attention">Screens, language, and attention</a></h4><p class="row__meta">Toddlers and preschoolers</p></div>
+              <p class="row__desc">What different kinds of screen use have to do with language and attention.</p>
+            </article>
+            </div>
+          </div>
+          <div class="topic" id="regulation">
+            <h3>Calming down</h3>
+            <div class="rows" data-gms-tool-list>
+            <article class="row row--link" data-age-min="12" data-age-max="47">
+              <div><h4 class="row__name"><a href="/tools/co-regulation-primer">A nervous-system primer for parents</a></h4><p class="row__meta">1 to 3 years</p></div>
+              <p class="row__desc">How a calm adult helps a young child calm down, and why that matters more than finding the right words.</p>
+            </article>
+            <article class="row row--link">
+              <div><h4 class="row__name"><a href="/tools/regulating-yourself-first">Regulating yourself first</a></h4><p class="row__meta">For you</p></div>
+              <p class="row__desc">How to notice when you&rsquo;re getting worked up, and why looking after that isn&rsquo;t selfish.</p>
+            </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-sec" id="interactive" aria-labelledby="interactive-title">
       <div class="hb-container hub-split hub-split--photo-last">
-        <div class="hub-split__head" data-rise>
-          <h2 class="hb-display" id="interactive-title">Interactive tools</h2>
+        <div class="hub-split__head">
+          <h2 class="hb-display" id="interactive-title">Tools to use or print</h2>
           <p>Use these with your child or on your own.</p>
           <figure class="hub-figure stands"><img src="/assets/flo/people/wc-listen.webp" alt="A child tells a story back from the pictures while a parent holds the book and listens." width="440" height="404" loading="lazy" decoding="async"></figure>
         </div>
         <div class="rows">
-          <div class="row row--link" id="growing-minds-ai" data-rise style="--i:0">
+          <div class="row row--link" id="growing-minds-ai">
             <div><h3 class="row__name"><a href="/tools/ask-the-research">Ask the research</a></h3><p class="row__meta">Any age, 5 free questions a day</p></div>
-            <p class="row__desc">Answers to your parenting questions, drawn from a curated research library. Included with the toddler class and with either bundle (the three age classes or all four), with a fair-use limit of 50 questions a day.</p>
+            <p class="row__desc">Type a question and an AI writes the answer from published research. No account needed. The $49 toddler class raises the limit to 50 a day.</p>
           </div>
-          <div class="row row--link" id="number-path" data-rise style="--i:1">
-            <div><h3 class="row__name"><a href="/nsc">Tallykin</a></h3><p class="row__meta">Ages 2 to 5, 10 minutes</p></div>
-            <p class="row__desc">A ten-minute counting check-in at home, then games matched to your child. From about age 2½, it also shows where they are on the counting ladder. The <span class="nb">check-in</span> is free. <a href="/nsc/evidence">See the evidence behind it</a>.</p>
+          <div class="row row--link" id="activity-library">
+            <div><h3 class="row__name"><a href="/tools/activity-library">Activity library</a></h3><p class="row__meta">Birth to 3 years</p></div>
+            <p class="row__desc">Things to do together with what you already have. Each one says what it&rsquo;s good for and how to make it easier or harder.</p>
           </div>
-          <div class="row row--link" id="milestone-tracker" data-rise style="--i:2">
+          <div class="row row--link" id="milestone-tracker">
             <div><h3 class="row__name"><a href="/milestones">Milestone tracker</a></h3><p class="row__meta">Birth to 36 months</p></div>
-            <p class="row__desc">What&rsquo;s typical at each age in six areas of development, drawn from ZERO TO THREE, Pathways.org and NAEYC, checked against the CDC milestone checklists. Saved in your browser, printable for checkups.</p>
+            <p class="row__desc">What&rsquo;s typical at each age, in six areas. You can mark what you&rsquo;ve seen, and print it for a checkup. It&rsquo;s drawn from ZERO TO THREE, Pathways.org and NAEYC, and checked against the CDC milestone checklists.</p>
           </div>
-          <div class="row row--link" id="activity-library" data-rise style="--i:3">
-            <div><h3 class="row__name"><a href="/tools/activity-library">Activity library</a></h3><p class="row__meta">Birth to 3 years, with things you have at home</p></div>
-            <p class="row__desc">Play ideas that tell you what each one is good for and how to make it easier or harder. Add your child&rsquo;s age, and it picks three for today.</p>
-          </div>
-          <div class="row row--link" id="reading-prompt-cards" data-rise style="--i:3">
-            <div><h3 class="row__name"><a href="/tools/reading-prompt-cards">Reading prompt cards</a></h3><p class="row__meta">18 months to 5 years, any book</p></div>
-            <p class="row__desc">Questions to ask while you read, so the book turns into a conversation. The method is called dialogic reading, and it has evidence behind it. You can print the cards as a deck.</p>
-          </div>
-          <div class="row row--link" id="communication-snapshot" data-rise style="--i:3">
+          <div class="row row--link" id="communication-snapshot">
             <div><h3 class="row__name"><a href="/tools/communication-snapshot">Communication snapshot</a></h3><p class="row__meta">6 to 36 months, 4 minutes</p></div>
-            <p class="row__desc">A few questions about words, gestures and understanding, with notes you can print if it&rsquo;s worth talking to your pediatrician. Use it when talking is the worry. The milestone tracker shows what&rsquo;s typical across all areas at an age.</p>
+            <p class="row__desc">A few questions about words, gestures and understanding, and notes you can print for your pediatrician. Use it when talking is the worry.</p>
           </div>
-          <div class="row row--link" id="checkup-prep" data-rise style="--i:3">
+          <div class="row row--link" id="reading-prompt-cards">
+            <div><h3 class="row__name"><a href="/tools/reading-prompt-cards">Reading prompt cards</a></h3><p class="row__meta">18 months to 5 years, any book</p></div>
+            <p class="row__desc">Questions to ask while you read, so the book turns into a conversation. You can print them as a deck.</p>
+          </div>
+          <div class="row row--link" id="checkup-prep">
             <div><h3 class="row__name"><a href="/tools/checkup-prep">Before your child&rsquo;s checkup</a></h3><p class="row__meta">Birth to 5 years, 5 minutes</p></div>
             <p class="row__desc">Write down what you&rsquo;ve noticed and what you want to ask, then print one page for the visit. It doesn&rsquo;t score your child.</p>
+          </div>
+          <div class="row row--link" id="number-path">
+            <div><h3 class="row__name"><a href="/nsc">Tallykin</a></h3><p class="row__meta">Ages 2 to 5, 10 minutes, free account</p></div>
+            <p class="row__desc">A counting check-in to do at home, then games matched to your child. The <span class="nb">check-in</span> and one game a week are free. The full plan of games is $34, once. <a href="/nsc/evidence">See the evidence behind it</a>.</p>
           </div>
           <!-- NAVIGATOR-LAUNCH: uncomment when the milestone navigator clears
                attorney review (DECISIONS.md D3). The page is built and live at
@@ -150,89 +247,23 @@
       </div>
     </section>
 
-    <section class="hub-sec" id="guides" aria-labelledby="guides-title">
+    <section class="hub-sec" id="more" aria-labelledby="more-title">
       <div class="hb-container hub-split">
-        <div class="hub-split__head" data-rise>
-          <h2 class="hb-display" id="guides-title">Guides by topic</h2>
-          <p>Pick what you&rsquo;re seeing, and the guide tells you what the research says tends to help.</p>
-          <ul class="topic-jump" aria-label="Guide topics">
-            <li><a href="#behavior">Behavior</a></li>
-            <li><a href="#sleep">Sleep</a></li>
-            <li><a href="#screen-time">Screen time</a></li>
-            <li><a href="#regulation">Regulation</a></li>
-            <li><a href="#common-claims">Common claims</a></li>
-          </ul>
-          <div data-gms-profile></div>
+        <div class="hub-split__head">
+          <h2 class="hb-display" id="more-title">More on this site</h2>
         </div>
-        <div>
-          <div class="topic" id="behavior">
-            <h3>Behavior</h3>
-            <div class="rows" data-gms-tool-list>
-            <article class="row row--link" data-age-min="12" data-age-max="47" data-rise style="--i:0">
-              <div><h4 class="row__name"><a href="/tools/whats-underneath-the-meltdown">What&rsquo;s underneath the meltdown</a></h4><p class="row__meta">1 to 3 years</p></div>
-              <p class="row__desc">What&rsquo;s going on in your toddler&rsquo;s nervous system during a tantrum, and which responses the research supports.</p>
-            </article>
-            <article class="row row--link" data-age-min="12" data-age-max="60" data-rise style="--i:1">
-              <div><h4 class="row__name"><a href="/tools/limits-without-escalation">Limits without escalation</a></h4><p class="row__meta">Toddlers and preschoolers</p></div>
-              <p class="row__desc">How to hold a &ldquo;no&rdquo; calmly when your child is testing it. You don&rsquo;t need the perfect words.</p>
-            </article>
-            <article class="row row--link" data-age-min="18" data-age-max="48" data-rise style="--i:2">
-              <div><h4 class="row__name"><a href="/lens/leaving-the-playground">Leaving the playground</a></h4><p class="row__meta">18 months to 4 years</p></div>
-              <p class="row__desc">Go through one hard moment step by step, from what you see to what may be developing and what you could do about it.</p>
-            </article>
-            <article class="row row--link" data-rise style="--i:3">
-              <div><h4 class="row__name"><a href="/tools/repair-after-the-hard-moment">Repair after the hard moment</a></h4><p class="row__meta">Any age</p></div>
-              <p class="row__desc">You lost your temper. What the research on repair suggests you do next, for your child and for you.</p>
-            </article>
-            </div>
+        <div class="rows">
+          <div class="row row--link">
+            <div><h3 class="row__name"><a href="/articles/">Articles</a></h3></div>
+            <p class="row__desc">Longer reading that explains why, with the studies listed.</p>
           </div>
-          <div class="topic" id="sleep">
-            <h3>Sleep</h3>
-            <div class="rows" data-gms-tool-list>
-            <article class="row row--link" data-age-min="0" data-age-max="12" data-rise style="--i:0">
-              <div><h4 class="row__name"><a href="/tools/whats-typical-by-stage">Sleep in the first year: what&rsquo;s typical, by stage</a></h4><p class="row__meta">Birth to 12 months</p></div>
-              <p class="row__desc">What&rsquo;s typical in the first year and how much it varies from baby to baby. It also covers what the research can&rsquo;t tell us.</p>
-            </article>
-            <article class="row row--link" data-age-min="12" data-age-max="47" data-rise style="--i:1">
-              <div><h4 class="row__name"><a href="/tools/routines-transitions-night-waking">Routines, transitions, and night waking</a></h4><p class="row__meta">1 to 3 years</p></div>
-              <p class="row__desc">Why toddler sleep changes, which routines help, and what to make of night waking.</p>
-            </article>
-            </div>
+          <div class="row row--link" id="common-claims">
+            <div><h3 class="row__name"><a href="/claims/">Parenting claims</a></h3><p class="row__meta">Any age</p></div>
+            <p class="row__desc">Things parents hear all the time, graded on how strong the evidence is and how much researchers agree. Every page lists its sources.</p>
           </div>
-          <div class="topic" id="screen-time">
-            <h3>Screen time</h3>
-            <div class="rows" data-gms-tool-list>
-            <article class="row row--link" data-rise style="--i:0">
-              <div><h4 class="row__name"><a href="/tools/beyond-less-is-better">Beyond &ldquo;less is better&rdquo;</a></h4><p class="row__meta">Birth to 5 years</p></div>
-              <p class="row__desc">What your child is watching, and who&rsquo;s watching with them. Background TV and a show you watch together aren&rsquo;t the same thing.</p>
-            </article>
-            <article class="row row--link" data-age-min="12" data-age-max="60" data-rise style="--i:1">
-              <div><h4 class="row__name"><a href="/tools/screens-language-attention">Screens, language, and attention</a></h4><p class="row__meta">Toddlers and preschoolers</p></div>
-              <p class="row__desc">What different kinds of screen use have to do with language and attention.</p>
-            </article>
-            </div>
-          </div>
-          <div class="topic" id="regulation">
-            <h3>Regulation</h3>
-            <div class="rows" data-gms-tool-list>
-            <article class="row row--link" data-age-min="12" data-age-max="47" data-rise style="--i:0">
-              <div><h4 class="row__name"><a href="/tools/co-regulation-primer">A nervous-system primer for parents</a></h4><p class="row__meta">1 to 3 years</p></div>
-              <p class="row__desc">What co-regulation is, and why it matters more than finding the right words.</p>
-            </article>
-            <article class="row row--link" data-rise style="--i:1">
-              <div><h4 class="row__name"><a href="/tools/regulating-yourself-first">Regulating yourself first</a></h4><p class="row__meta">For you</p></div>
-              <p class="row__desc">How to notice when you&rsquo;re getting worked up, and why looking after that isn&rsquo;t selfish.</p>
-            </article>
-            </div>
-          </div>
-          <div class="topic" id="common-claims">
-            <h3>Common claims</h3>
-            <div class="rows" data-gms-tool-list>
-            <article class="row row--link" data-rise style="--i:0">
-              <div><h4 class="row__name"><a href="/claims/">Parenting claims, graded</a></h4><p class="row__meta">Any age</p></div>
-              <p class="row__desc">Things parents hear all the time, graded on how strong the evidence is and how much researchers agree. Every page lists its sources.</p>
-            </article>
-            </div>
+          <div class="row row--link">
+            <div><h3 class="row__name"><a href="/arcade/">Arcade games</a></h3><p class="row__meta">For a child, with a parent or caregiver nearby</p></div>
+            <p class="row__desc">Five small puzzles that change every day, and ten games.</p>
           </div>
         </div>
       </div>
@@ -250,10 +281,10 @@
     </section>
 
     <section class="hub-sec hub-sec--mist wash wash--dawn wash--night" aria-labelledby="signup-heading">
-      <div class="hb-container signup" data-rise>
+      <div class="hb-container signup">
         <div>
-          <h2 class="hb-display" id="signup-heading">Get an email when there&rsquo;s a new tool</h2>
-          <p>We&rsquo;ll send a short email when we add a tool or a guide. The tools are free whether you sign up or not.</p>
+          <h2 class="hb-display" id="signup-heading">Get an email when there&rsquo;s a new guide or tool</h2>
+          <p>We&rsquo;ll send a short email when we add one. They&rsquo;re free whether you sign up or not.</p>
         </div>
         <div>
           <form
@@ -290,9 +321,9 @@
       <div class="hb-container">
         <div>
           <h2 class="hb-display" id="close-heading">If you want to go deeper</h2>
-          <p>The tools stay free. The classes spend more time on why children do what they do at each age. There&rsquo;s one for babies, one for toddlers, one for preschoolers and one for the whole family. Each is $49, with lifetime access.</p>
+          <p>The guides and tools stay free. The classes spend more time on why children do what they do at each age. There&rsquo;s one for babies, one for toddlers, one for preschoolers and one about family stress, for any age. Each is $49, with lifetime access.</p>
         </div>
-        <div class="hub-close__act"><a class="hb-btn hb-btn--paper" href="/classes/">Browse the classes</a></div>
+        <div class="hub-close__act"><a class="hb-btn hb-btn--paper" href="/classes/">See the online classes</a></div>
       </div>
     </section>
   </main>
@@ -309,42 +340,31 @@
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
-          <h2 class="site-footer__heading">Classes</h2>
+          <h2 class="site-footer__heading">Guides and tools</h2>
           <ul class="footer-list">
-            <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
-            <li><a href="/classes/toddlerhood">Toddler years</a></li>
-            <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">The whole family</a></li>
-            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/explore/">Free help by age</a></li>
+            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
+            <li><a href="/tools/ask-the-research">Ask the research</a></li>
+            <li><a href="/articles/">Articles</a></li>
+            <li><a href="/tools/" aria-current="page">All free guides and tools</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="site-footer__heading">Tools</h2>
+          <h2 class="site-footer__heading">Classes</h2>
           <ul class="footer-list">
-            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
-            <li><a href="/tools/ask-the-research">Ask the research</a></li>
-            <li><a href="/milestones">Milestone tracker</a></li>
-            <li><a href="/claims/">Claims library</a></li>
-            <li><a href="/tools/communication-snapshot">Communication snapshot</a></li>
-            <li><a href="/nsc">Tallykin, for counting</a></li>
-            <li><a href="/tools/" aria-current="page">All tools and guides</a></li>
+            <li><a href="/classes/">Online classes</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/nsc/class-login">My classes</a></li>
+            <li><a href="/programs/">For libraries and programs</a></li>
           </ul>
         </div>
         <div>
           <h2 class="site-footer__heading">About</h2>
           <ul class="footer-list">
-            <li><a href="/about/">Our approach</a></li>
-            <li><a href="/articles/">Articles</a></li>
-            <li><a href="/faq/">FAQ</a></li>
-            <li><a href="/programs/">For programs</a></li>
+            <li><a href="/about/">About Matthew</a></li>
+            <li><a href="/faq/">Common questions</a></li>
             <li><a href="/contact/">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="site-footer__heading">Elsewhere</h2>
-          <ul class="footer-list">
             <li><a href="https://www.instagram.com/fromlittleonward/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
@@ -360,11 +380,11 @@
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=5f3c40687c"></script>
+  <script src="/assets/js/chrome.js?v=52092166e9"></script>
 
-  <script src="../assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="../assets/js/gms-tools.js?v=624f0285fb" defer></script>
-  <script src="/assets/js/home.js?v=a6b13d1096" defer></script>
+  <script src="../assets/js/main.js?v=0dc943e791" defer></script>
+  <script src="../assets/js/gms-tools.js?v=4905b07e3f" defer></script>
+  <script src="/assets/js/home.js?v=1aaec91220" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

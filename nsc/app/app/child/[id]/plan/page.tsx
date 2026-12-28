@@ -10,7 +10,8 @@ import { Card, EnrichmentFooter, LinkButton } from "@/components/ui";
 import { Ladder } from "@/components/ladder";
 import { GameCard } from "@/components/game-card";
 import { brand } from "@/lib/config/brand";
-import { RUNG_LABEL } from "@/lib/labels";
+import { PRICE_DISPLAY } from "@/lib/stripe";
+import { RUNG_LABEL, rungMeaning } from "@/lib/labels";
 import { ageInMonths } from "@/lib/age";
 import { hasNormsForAge } from "@/lib/norms";
 import { nextCheckin, shortDate } from "@/lib/checkin";
@@ -80,6 +81,9 @@ export default async function PlanPage({
               ? "Starting gently, from Point and Seek"
               : `On the ladder: ${rung}`}
           </p>
+          {!pointAndSeek && ctx.confidence !== "low" && rungMeaning(ctx.placement, ctx.child.nickname) && (
+            <p className="mt-1 text-sm text-ink-soft">{rungMeaning(ctx.placement, ctx.child.nickname)}</p>
+          )}
         </header>
         <Ladder
           current={pointAndSeek ? undefined : ctx.placement}
@@ -95,7 +99,7 @@ export default async function PlanPage({
           <p className="text-lg text-ink-deep">{curly(todayPrompt)}</p>
           {!full && (
             <p className="mt-2 text-xs text-ink-muted">
-              A taste. Unlock the plan to see the whole week of prompts.
+              There&rsquo;s a new one every day. The full plan shows the whole week at once.
             </p>
           )}
         </Card>
@@ -167,7 +171,7 @@ export default async function PlanPage({
 
       {!full && (
         <Card className="ink-band bg-ink-800 text-center text-on-dark">
-          <h2 className="text-2xl text-on-dark">Unlock the full plan</h2>
+          <h2 className="text-2xl text-on-dark">The full plan, {PRICE_DISPLAY}</h2>
           <p className="mx-auto mt-2 max-w-[32rem] text-sm text-balance text-on-dark-soft">
             All three games each week, the whole week of prompts to read ahead,{" "}
             {agePlace && (
@@ -179,7 +183,7 @@ export default async function PlanPage({
             and the printable pack. One payment, yours for good.
           </p>
           <LinkButton href="/app/upgrade" variant="amber" className="mt-4">
-            See the price
+            See the full plan
           </LinkButton>
         </Card>
       )}
@@ -232,7 +236,7 @@ export default async function PlanPage({
         <Link href={`/app/child/${id}/prescreen`} className={NAV_LINK}>
           Play the check-in again
         </Link>
-        <Link href="/evidence" className={NAV_LINK}>
+        <Link href={`/evidence?child=${id}`} className={NAV_LINK}>
           The evidence
         </Link>
       </div>

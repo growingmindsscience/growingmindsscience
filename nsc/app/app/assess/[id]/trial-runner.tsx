@@ -472,10 +472,10 @@ export function TrialRunner({
               onClick={() => record("correct", true)}
               className="border border-line"
             >
-              Yes, after fixing it during the check
+              Yes, after {childName} fixed it just now
             </Button>
             <Button variant="peer" disabled={pending} onClick={() => record("incorrect")}>
-              Not quite
+              No, that&rsquo;s not {bigN}
             </Button>
             <button
               type="button"
