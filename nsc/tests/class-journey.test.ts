@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bundleOffered, classJourney, journeyActionLabel, splitCatalog } from "@/lib/class-journey";
+import { bundleOffered, classJourney, journeyActionLabel, splitCatalog, timeWords } from "@/lib/class-journey";
 import { CLASS_BUNDLE_FOUR } from "@/lib/classes";
 
 const lesson = (n: number, duration: number | null = 600) => ({
@@ -87,6 +87,14 @@ describe("class journey resume", () => {
 
   it("omits time left when the lesson length is unknown", () => {
     expect(classJourney([lesson(1, null)], [row(1, 90, null, "2026-11-01T00:00:00Z")]).minutesLeft).toBeNull();
+  });
+});
+
+describe("time in words", () => {
+  it("says minutes exactly and hours to the nearest five minutes", () => {
+    expect([1, 35, 59, 60, 61, 64, 118, 131, 158].map(timeWords)).toEqual([
+      "1 minute", "35 minutes", "59 minutes", "1 hour", "1 hour", "1 hour 5 minutes", "2 hours", "2 hours 10 minutes", "2 hours 40 minutes",
+    ]);
   });
 });
 

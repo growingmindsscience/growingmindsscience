@@ -8,8 +8,8 @@
    short version, words to say, crisis lines). Scoped to the homepage and
    to inner pages (body.fg--page). Loaded after field-guide.css, before the
    page's own stylesheet. Tokens from tokens-field-guide.css.
-   Entrances ([data-rise]) live in field-guide.css's motion layer, so they
-   behave the same on every field-guide page; home.js holds the observer.
+   Nothing fades in; drawings marked data-draw are described in
+   field-guide.css's motion layer, and home.js holds their observer.
    ========================================================= */
 
 :is(.fg--home, .fg--page) { --hb-gutter: clamp(16px, 4vw, 56px); }
@@ -28,6 +28,8 @@
 .nb--phrase { display: inline-block; max-width: 100%; white-space: normal; }
 .hb-soft { color: var(--ink-soft); }
 .hb-muted { color: var(--ink-muted); }
+/* The hint in an empty box. A browser's own gray is too faint on the dark page. */
+::placeholder { color: var(--ink-muted); opacity: 1; }
 .hb-note { font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
 .hb-note--clay { color: var(--clay-text); }
 .hb-note--research { color: var(--research); }
@@ -158,19 +160,13 @@
 .hb-fig .s-forest { stroke: var(--forest); fill: none; }
 .hb-fig .s-rule { stroke: var(--border); fill: none; }
 .hb-fig .s-mark { stroke: var(--note-warm); fill: none; }
-/* The draw-in: .hb-fig[data-draw][data-rise] draws each .hb-draw stroke (give it pathLength="1")
-   once, as the figure rises into view; --d orders the strokes. Without html.anim (no script,
-   reduced motion) and in print every stroke is simply drawn. */
-@media (prefers-reduced-motion: no-preference) {
-  html.anim .hb-fig[data-draw].is-in .hb-draw {
-    stroke-dasharray: 1;
-    animation: hb-draw 1100ms var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 90ms + 280ms + var(--d, 0) * 160ms);
-  }
-  html.anim .hb-fig[data-draw].rise-wait.is-in .hb-draw { animation-delay: calc(var(--i, 0) * 80ms + 200ms + var(--d, 0) * 160ms); }
+/* The draw-in: .hb-fig[data-draw] draws each .hb-draw stroke (give it pathLength="1") once, as the
+   figure comes into view; --d orders the strokes. See the motion layer in field-guide.css. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.anim .hb-fig.is-waiting .hb-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  html.anim .hb-fig.is-in .hb-draw { stroke-dasharray: 1; animation: hb-draw 1100ms var(--ease-out) both; animation-delay: calc(var(--d, 0) * 160ms); }
 }
 @keyframes hb-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@media print { .hb-fig .hb-draw { animation: none !important; stroke-dashoffset: 0 !important; } }
 
 /* ---------- The short version: the explanatory panel on sage mist ----------
    For FAQ, legal pages and anything that opens with a summary (the general form of the

@@ -16,6 +16,14 @@ export function RUNG_LABEL(placement: string, nearCP: boolean): string {
   return base;
 }
 
+const EXACTLY: Partial<Record<string, string>> = { L1: "one thing", L2: "two things", L3: "three things", L4: "four things" };
+
+/** What a "three-knower" is, for the first place a parent meets the name; null for the rungs whose names say it. */
+export function rungMeaning(placement: string, name: string): string | null {
+  const count = EXACTLY[placement];
+  return count ? `Ask for ${count}, and ${name} can hand you exactly that many.` : null;
+}
+
 /** The instruments a completed check-in can come from. */
 export const POINT_AND_SEEK = "point_and_seek";
 

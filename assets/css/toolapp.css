@@ -11,7 +11,7 @@
    ========================================================= */
 
 /* ---------- Shared: the tool's working surface ---------- */
-.tool-app .g-narrow.cs-app, .tool-app .g-narrow.nv-app, .tool-app .g-narrow.al-wrap, .tool-app .g-narrow.rp-wrap { display: grid; gap: 24px; }
+.tool-app .g-narrow.cs-app, .tool-app .g-narrow.nv-app, .tool-app .g-narrow.al-wrap, .tool-app .g-narrow.rp-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .tool-app :is(.cs-card, .nv-card) { padding: clamp(22px, 3.4vw, 44px); border-radius: var(--radius-lg); background: var(--surface); }
 .tool-app :is(.cs-progress, .nv-progress, .cs-flag__tier) { margin-top: 8px; font-size: 0.875rem; font-weight: 500; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 /* Nothing sits above a heading (DESIGN, The Label Below Rule). The scripts
@@ -27,6 +27,10 @@
 .tool-app :is(.cs-step-lede, .nv-lede) { margin-top: 10px; color: var(--ink-soft); max-width: 60ch; }
 .tool-app :is(.cs-step-lede, .nv-lede, .nv-help) + * { margin-top: 24px; }
 .tool-app .cs-step-title + :not(.cs-step-lede) { margin-top: 24px; }
+.tool-app .cs-step-lede + .cs-step-lede { margin-top: 10px; }
+/* A result saved earlier, said under the first step's lead. */
+.tool-app .cs-last { margin-top: 10px; }
+.tool-app .cs-last + * { margin-top: 24px; }
 .tool-app :is(.cs-note, .nv-fine, .al-note, .rp-note) { font-size: 0.9375rem; line-height: 1.55; color: var(--ink-muted); max-width: 64ch; }
 
 /* ---------- Tool beside its notes (.ta-side wraps the tool section and "How this works") ---------- */
@@ -111,7 +115,7 @@
 /* No activity fits the filters: said where the activities would be. */
 .tool-app .al-none { display: grid; justify-items: start; gap: 8px; padding-block: 8px; }
 .tool-app .al-none p { margin: 0; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.35; color: var(--ink); max-width: 30ch; text-wrap: pretty; }
-.tool-app #al-today-title { scroll-margin-top: calc(var(--header-h, 72px) + 16px); }
+.tool-app :is(#al-browse, #al-today-title) { scroll-margin-top: calc(var(--header-h, 72px) + 16px); }
 
 /* ---------- Communication snapshot ---------- */
 .tool-app .cs-item { padding-block: 20px; border-top: 1px solid var(--border-soft); }
@@ -142,6 +146,11 @@
 .tool-app .cs-recap { margin-top: 28px; padding: clamp(18px, 2.4vw, 28px); border-radius: var(--radius-lg); background: var(--sage-mist); }
 .tool-app .cs-recap h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; }
 .tool-app .cs-recap ul { margin: 10px 0 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: 0.9375rem; color: var(--ink-soft); }
+.tool-app .cs-recap .cs-nav { margin-top: 8px; gap: 0 20px; }
+/* Saved is a choice already made, so it is pale with a green edge. Dark green stays for the next step. */
+.fg.tool-app .cs-report .btn[aria-pressed="true"] { background: var(--sage-mist-2); color: var(--ink); box-shadow: inset 0 0 0 2px var(--forest); }
+.tool-app .cs-more { margin-top: 10px; }
+.tool-app .cs-more a { display: inline-block; padding-block: 10px; }
 
 /* ---------- Checkup prep ---------- */
 .tool-app .cp-section { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border-soft); }
@@ -157,6 +166,8 @@
 .tool-app .cp-section + .cp-area { margin-top: 16px; }
 .tool-app .cp-questions { margin: 16px 0 0; padding-left: 1.4rem; display: grid; gap: 10px; }
 .tool-app .cp-questions li::marker { color: var(--ink-muted); }
+.tool-app .cp-visit-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 16px; }
+.tool-app .cp-visit-more .gms-link { display: inline-flex; align-items: center; min-height: 44px; }
 .tool-app .cp-visit-note { margin-top: 12px; max-width: 62ch; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-soft); }
 .tool-app .cp-visit-note:empty { display: none; }
 .tool-app .cp-page .cp-meta { margin-top: 8px; font-size: 0.9375rem; color: var(--ink-muted); }
@@ -204,8 +215,25 @@
 .tool-app :is(.al-sub, .rp-sub) { margin-top: 10px; margin-bottom: 20px; color: var(--ink-soft); max-width: 60ch; }
 .tool-app .al-profile { margin-top: 16px; }
 .tool-app #al-today-panel { padding: clamp(22px, 3vw, 36px); border-radius: var(--radius-lg); background: var(--sage-mist); }
+/* Very large text or a strong zoom: the child form drops its card, as it does on the Tools page, so a whole birthday shows in its box. */
+@media (max-width: 18rem) {
+  .tool-app #al-today-panel { padding-inline: 14px; }
+  .tool-app #al-today-panel .gms-profile { padding: 16px 0 0; border-width: 1px 0 0; border-radius: 0; background: none; }
+  .tool-app #al-today-panel .gms-field input { padding-inline: 8px; }
+}
 @media (min-width: 641px) { .tool-app #al-today-panel:not([hidden]) + #al-browse { margin-top: 40px; } }
+/* The activities arrive a moment after the page. Without this the browser holds on to what stood below them, and Back returns a
+   parent to the end of the page instead of the activity they left. */
+:root:has(#al-browse) { overflow-anchor: none; }
+.tool-app #al-browse > h2 { margin-bottom: 20px; }
 .tool-app .al-filters { display: grid; gap: 12px; }
+/* The ages answer the heading, so that row has no label and starts at the edge. */
+.tool-app .al-filter-row--bare { padding-left: 0; }
+.tool-app .al-older { margin: 0; font-size: 0.9375rem; line-height: 1.6; color: var(--ink-soft); max-width: none; text-wrap: pretty; }
+.tool-app .al-older a { padding-block: 8px; }
+/* After the last activity: the one page with everything for that age. */
+.tool-app .al-next { margin-top: 28px; }
+.tool-app .al-next a { display: inline-flex; align-items: center; min-height: 44px; }
 .tool-app :is(.al-count, .rp-count) { margin-top: 16px; font-size: 0.9375rem; color: var(--ink-muted); }
 .tool-app :is(.al-grid, .rp-grid) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 16px; margin-top: 20px; }
 .tool-app .al-today { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 16px; margin-top: 4px; }
@@ -264,7 +292,7 @@
 }
 @media (min-width: 1100px) {
   .tool-app .al-browse { grid-template-columns: 232px minmax(0, 1fr); align-items: start; }
-  .tool-app .al-rail { position: sticky; top: 96px; max-height: calc(100vh - 112px); overflow-y: auto; }
+  .tool-app .al-rail { position: sticky; top: 96px; max-height: calc(100vh - 112px); overflow-y: auto; margin-inline: -4px; padding-inline: 4px; }   /* 4px for the focus ring, which the scrolling column would cut */
   .tool-app .al-rail .al-filters { gap: 18px; }
   .tool-app .al-rail .al-filter-row { padding-left: 0; gap: 6px; }
   .tool-app .al-rail .al-filter-label { flex: 0 0 100%; margin-left: 0; padding-right: 0; font-size: 0.875rem; }
@@ -280,6 +308,9 @@
 .tool-app .rp-card > p { margin-top: 0; }   /* the card's own gap spaces its lines */
 .tool-app .rp-card__follow { font-size: 0.9375rem; line-height: 1.6; color: var(--ink-muted); }
 .tool-app .rp-panel .cs-nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.tool-app .rp-panel .cs-nav:empty { display: none; }
+.tool-app .rp-card:focus { outline: none; }
+.tool-app .rp-peer { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--sage-mist-2); font-size: 0.9375rem; line-height: 1.55; color: var(--ink-muted); }
 .tool-app .rp-explainers { display: grid; margin-top: 28px; }
 .tool-app .rp-explainers details { border-top: 1px solid var(--border-soft); }
 .tool-app .rp-explainers details:last-child { border-bottom: 1px solid var(--border-soft); }
@@ -368,8 +399,10 @@
   /* An answer is the one thing to press on its screen, so it stands out from the panel. */
   .fg.tool-app .nv-answer:not(.is-active) { box-shadow: inset 0 0 0 1.5px var(--forest); }
   .nv-domain::after { content: ""; position: absolute; right: 18px; top: 50%; width: 20px; height: 20px; margin-top: -10px; background: var(--leaf); -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; }
-  .tool-app #al-browse { margin-top: 56px; }
-  .fg.tool-app #rp-print { width: 100%; }
+  .tool-app #al-today-panel:not([hidden]) + #al-browse { margin-top: 56px; }
+  .tool-app .al-note + #al-today-panel { margin-top: 24px; }
+  .tool-app .al-open { margin-bottom: 24px; }   /* the one button keeps clear of the painted sky under it */
+  .fg.tool-app :is(#rp-print, #rp-show) { width: 100%; }
   .tool-app .rp-panel .cs-nav { margin-top: 14px; }
 
   /* A card's type, age and book are one quiet line over the words to say. */

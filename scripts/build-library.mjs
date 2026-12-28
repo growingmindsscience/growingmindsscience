@@ -15,7 +15,7 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 
 import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { SITE_ORIGIN } from "./site.mjs";
+import { SITE_ORIGIN, siteChrome } from "./site.mjs";
 
 import { KNOWLEDGE } from "../api/_knowledge-data.js";
 import { gradeEntry, AGE_BANDS } from "../tools/library/grader.mjs";
@@ -32,10 +32,10 @@ const MODE = args.includes("--publish") ? "publish" : args.includes("--preview")
 const CARD = new Map(KNOWLEDGE.map((c) => [c.id, c]));
 const KID_SET = new Set(KNOWLEDGE.map((c) => c.id));
 const CLASS_META = {
-  "birth-to-12-months": { href: "/classes/birth-to-12-months", title: "Birth to 12 months", tag: "Available now" },
-  toddlerhood: { href: "/classes/toddlerhood", title: "Toddler years", tag: "Available now" },
-  preschool: { href: "/classes/preschool", title: "Preschool years", tag: "Available now" },
-  "family-systems": { href: "/classes/family-systems", title: "The whole family", tag: "Available now" },
+  "birth-to-12-months": { href: "/classes/birth-to-12-months", title: "Baby class", tag: "Available now" },
+  toddlerhood: { href: "/classes/toddlerhood", title: "Toddler class", tag: "Available now" },
+  preschool: { href: "/classes/preschool", title: "Preschool class", tag: "Available now" },
+  "family-systems": { href: "/classes/family-systems", title: "Family class", tag: "Available now" },
 };
 const ARTICLE_TITLE = {
   "serve-and-return": "What “serve and return” means",
@@ -93,23 +93,8 @@ function jsonLd(entry, url, published, modified) {
   return JSON.stringify([article, faq, crumbs], null, 2);
 }
 
-// ── site chrome ─────────────────────────────────────────────────────────────
-// The skip link, header and footer are copied from the articles hub when a page
-// is rendered, so an answers page always carries the site's current chrome.
-// aria-current is dropped: no nav item names these pages.
-function siteChrome() {
-  const hub = readFileSync(join(ROOT, "articles", "index.html"), "utf8");
-  const cut = (from, to, keepTo) => {
-    const a = hub.indexOf(from);
-    const b = a < 0 ? -1 : hub.indexOf(to, a);
-    if (b < 0) throw new Error(`articles/index.html has no ${from} ... ${to}; cannot copy the site chrome`);
-    return hub.slice(a, keepTo ? b + to.length : b).replace(/ aria-current="page"/g, "").trim();
-  };
-  return { header: cut("<!-- header:start -->", "<main", false), footer: cut("<!-- footer:start -->", "<!-- footer:end -->", true) };
-}
-
 function shell({ title, description, canonical, draft, body, extraHead = "" }) {
-  const { header, footer } = siteChrome();
+  const { header, footer } = siteChrome(readFileSync(join(ROOT, "articles", "index.html"), "utf8")); // no menu link names these pages
   const robots = draft ? `\n  <meta name="robots" content="noindex, nofollow" />` : "";
   return `<!doctype html>
 <html lang="en">
@@ -137,13 +122,13 @@ ${extraHead}
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
-  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=2937c4316e" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=3deabe9da9" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
-  <link rel="stylesheet" href="/assets/css/article.css?v=6d467f4817" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
+  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=00d549c91f" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=c5ee6bbc86" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=823c099dd2" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=dd2258d9d1" />
+  <link rel="stylesheet" href="/assets/css/article.css?v=54ab2eacdb" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=9087a9a044" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=e300681e8e" />
 </head>
 <body class="fg fg--page hub art">
   ${header}
@@ -154,9 +139,9 @@ ${body}
 
   ${footer}
 
-  <script src="/assets/js/chrome.js?v=5f3c40687c"></script>
-  <script src="/assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="/assets/js/home.js?v=a6b13d1096" defer></script>
+  <script src="/assets/js/chrome.js?v=52092166e9"></script>
+  <script src="/assets/js/main.js?v=0dc943e791" defer></script>
+  <script src="/assets/js/home.js?v=1aaec91220" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -204,11 +189,11 @@ function renderPage(entry, { draft }) {
 
   const body = `    <section class="art-title">
       <div class="hb-container art-title__grid">
-        <div data-rise>
+        <div>
           <h1 class="hb-display">${esc(entry.question)}</h1>
           <p class="art-meta"><a href="/answers/">Answers</a>${DOT}${esc(entry.ageBand)}${DOT}${esc(entry.domain)}</p>
         </div>
-        <aside class="art-short" aria-label="The short answer" data-rise style="--i:1">
+        <aside class="art-short" aria-label="The short answer">
           <h2>The short answer</h2>
           <p>${esc(entry.shortAnswer)}</p>
         </aside>
@@ -248,12 +233,12 @@ function renderHub(entries, { draft }) {
   const byBand = {};
   for (const e of entries) (byBand[e.entry.ageBand] = byBand[e.entry.ageBand] || []).push(e);
   const bands = AGE_BANDS.filter((b) => byBand[b]).map((band, i) => {
-    const rows = byBand[band].map(({ entry, draft: d }) => `          <article class="row" data-rise>
+    const rows = byBand[band].map(({ entry, draft: d }) => `          <article class="row">
             <div><p class="row__meta" style="margin-top:0">${esc(entry.domain)}${d ? `${DOT}Draft` : ""}</p></div>
             <div><h3 class="row__name"><a href="/answers/${entry.slug}.html">${esc(entry.question)}</a></h3><p class="row__desc" style="margin-top:8px">${esc(entry.shortAnswer)}</p></div>
           </article>`).join("\n");
     return `      <div class="hub-split"${i ? ` style="margin-top:clamp(48px, 6vw, 88px)"` : ""}>
-        <div class="hub-split__head" data-rise>
+        <div class="hub-split__head">
           <h2 class="hb-display">${esc(band)}</h2>
         </div>
         <div class="rows">
@@ -264,7 +249,7 @@ ${rows}
 
   const body = `    <section class="hb-container hub-title hub-title--solo" aria-labelledby="page-heading">
       <div class="hub-title__grid">
-        <div data-rise>
+        <div>
           <h1 class="hb-display" id="page-heading">Plain answers to common worries</h1>
           <p class="hb-lead">Answers to the questions parents of children 0–5 search for, based on the same developmental science as our classes and tools.</p>
           <p class="hub-title__fine">${NOTE}</p>

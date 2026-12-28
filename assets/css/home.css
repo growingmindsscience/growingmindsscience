@@ -161,8 +161,7 @@
 /* Typeset labels, used by the Lens plates (lens/ pages). */
 .plate__fig { margin-top: 10px; font-size: 0.875rem; color: var(--ink-muted); }
 .plate__fig b { color: var(--research); font-weight: 600; }
-.label { position: absolute; max-width: 26ch; background: #FFFFFF; color: #123F3B; border-radius: var(--radius); padding: 10px 12px; font-size: 0.875rem; line-height: 1.35; pointer-events: auto; opacity: 0; transform: translateY(6px); transition: opacity 360ms ease, transform 360ms ease; transition-delay: calc(var(--i, 0) * 140ms); }
-html:not(.anim) .label { transition: none; }
+.label { position: absolute; max-width: 26ch; background: #FFFFFF; color: #123F3B; border-radius: var(--radius); padding: 10px 12px; font-size: 0.875rem; line-height: 1.35; pointer-events: auto; opacity: 0; }
 .label b { display: block; font-weight: 600; margin-bottom: 2px; }
 .label::before { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #E3A036; box-shadow: 0 0 0 2px #FFFFFF; left: -18px; top: 12px; }
 .label--note { background: #123F3B; color: #F6FBF9; }

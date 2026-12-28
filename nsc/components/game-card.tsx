@@ -71,7 +71,7 @@ export function GameCard({
 
       {locked ? (
         <p className="mt-4 rounded-xl bg-sea-glass/30 px-4 py-3 text-sm text-ink-muted">
-          Unlock the full plan to play this one.
+          This one comes with the full plan.
         </p>
       ) : (
         <>
@@ -132,7 +132,7 @@ export function GameCard({
                 className={[
                   "inline-flex min-h-11 flex-1 items-center justify-center rounded-control border px-4 py-2 text-sm sm:flex-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal disabled:opacity-50",
                   reaction === r
-                    ? "border-teal bg-tint font-semibold text-ink-deep"
+                    ? "border-teal bg-tint text-ink-deep [-webkit-text-stroke:.03em]"
                     : "border-line text-ink hover:bg-sea-glass/30",
                 ].join(" ")}
               >

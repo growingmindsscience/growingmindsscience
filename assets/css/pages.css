@@ -86,9 +86,9 @@
 @media (max-width: 760px) { .pg-row { grid-template-columns: minmax(0, 1fr); } }
 
 /* 404: the hard-moment door fills the title's second column; the age line follows the title. */
+.pg-ages { padding-bottom: clamp(88px, 9vw, 124px); }
 .pg-ages__head h2 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); line-height: 1.05; }
 .fg .pg-ages__head p { margin-top: 14px; color: var(--ink-soft); max-width: 52ch; }
-.pg-ages .ex-line { margin-top: clamp(24px, 3vw, 40px); }
 
 /* Thank-you: the free lesson beside the title, on mist. */
 .fg .pg-lesson .hb-actions { margin-top: 20px; }

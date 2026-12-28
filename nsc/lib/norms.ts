@@ -192,7 +192,7 @@ export function standingSummary(args: {
     headline = `${name} is out ahead of the typical range for age ${ageLabel}.`;
     detail = `Most children around ${ageLabel} sit ${span}. Keep it playful. The games will keep pace as the next rung comes into view.`;
   } else if (standing === "typical") {
-    headline = `${name} is right in the typical range for age ${ageLabel}.`;
+    headline = `${name} is in the typical range for age ${ageLabel}.`;
     detail = `Most children around ${ageLabel} sit ${span}, and children step onto rungs months apart while landing in the same place.`;
   } else if (standing === "earlier") {
     headline = `${name} read a little before the typical range for age ${ageLabel}.`;

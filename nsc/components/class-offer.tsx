@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui";
 import { PurchaseTerms } from "@/components/purchase-terms";
 import { SubmitButton } from "@/components/submit-button";
-import { CLASS_AI_FAIR_USE_PER_DAY, CLASS_COURSES, type ClassCourseSlug, type ClassLesson } from "@/lib/classes";
+import { CLASS_AI_FAIR_USE_PER_DAY, CLASS_COURSES, FREE_AI_QUESTIONS_PER_DAY, type ClassCourseSlug, type ClassLesson } from "@/lib/classes";
 import { lessonCount } from "@/lib/class-parts";
 import { CLASS_REFUND_POLICY } from "@/lib/refund-policy";
 import { sitePath } from "@/lib/site";
@@ -30,7 +30,7 @@ export function ClassOffer({ courseSlug, lessons, salesOpen, error, checkout }: 
       </p>
       <p className="mt-2 text-ink">
         {lessons.length ? `All ${lessonCount(lessons)} lessons` : "Every lesson"}, with captions and a written version.
-        {courseSlug === "toddlerhood" && ` Ask the research (the AI tool) is included, with a fair-use limit of ${CLASS_AI_FAIR_USE_PER_DAY} questions a day.`}
+        {courseSlug === "toddlerhood" && ` The class also raises Ask the research, the AI question tool, from ${FREE_AI_QUESTIONS_PER_DAY} free questions a day to ${CLASS_AI_FAIR_USE_PER_DAY}.`}
       </p>
       {salesOpen ? (
         <form action={checkout} className="mt-5">

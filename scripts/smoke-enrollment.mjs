@@ -51,10 +51,10 @@ function usageError(message) {
    public class pages), pricing.html (#all-three). The class app lives under the /nsc base path. ---- */
 const NSC = '/nsc';
 const CLASSES = [
-  { name: 'Birth to 12 months', page: '/classes/birth-to-12-months', course: 'infant' },
-  { name: 'Toddler years', page: '/classes/toddlerhood', course: 'toddlerhood' },
-  { name: 'Preschool years', page: '/classes/preschool', course: 'preschool' },
-  { name: 'Family Systems', page: '/classes/family-systems', course: 'family' },
+  { name: 'Baby class', page: '/classes/birth-to-12-months', course: 'infant' },
+  { name: 'Toddler class', page: '/classes/toddlerhood', course: 'toddlerhood' },
+  { name: 'Preschool class', page: '/classes/preschool', course: 'preschool' },
+  { name: 'Family class', page: '/classes/family-systems', course: 'family' },
 ].map((c) => ({
   ...c,
   enroll: `/app/classes/${c.course}/enroll`,

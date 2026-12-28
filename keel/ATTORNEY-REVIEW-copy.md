@@ -32,13 +32,13 @@ Thin-coverage months (few questions are asked, so a clean result uses the typica
 - Flag on "not_yet" (from 4m) → **discuss** [no floor: judgment flag] — recap label: "Not yet cooing or making sounds back"
 - Recheck note (on "not_yet" before 4m): Cooing and making sounds back when you talk usually arrive by around 4 months. If they haven’t by 4 months, raise it, and ask about hearing at the same time.
 
-**Does your child babble with consonant sounds?** (tk_babble; asked 6m to 16m; answers: Yes / Sometimes / Not yet)
-- Help text: Strings like ‘ba-ba’, ‘da-da’, ‘ma-ma’, not just cooing vowel sounds.
-- Flag on "not_yet" (from 12m) → **discuss** [no floor: judgment flag] — recap label: "Not yet babbling with consonant sounds"
+**Does your child babble in strings of sounds, like ‘bababa’?** (tk_babble; asked 6m to 16m; answers: Yes / Sometimes / Not yet)
+- Help text: ‘Dadada,’ ‘mamama’ and mixes like ‘badagu’ count too. One long sound, like ‘aaah’ or ‘oooh,’ doesn’t.
+- Flag on "not_yet" (from 12m) → **discuss** [no floor: judgment flag] — recap label: "Not yet babbling in strings of sounds"
 - Recheck note (on "not_yet" before 12m): Consonant babbling usually appears between 6 and 10 months. If it hasn’t arrived by 12 months, raise it, and ask about hearing at the same time.
 
 **Does your child say any single words?** (tk_words; asked 10m+; answers: Yes / Sometimes / Not yet)
-- Help text: Words in any language your family speaks. Consistent word approximations count, like ‘baba’ for bottle. Sounds that don’t stand for anything yet do not.
+- Help text: Count words in any language your family speaks, but not the words for mom and dad (‘mama,’ ‘dada,’ ‘papa,’ or ‘baba’ if it means dad). A word doesn’t have to sound right: ‘wawa’ counts if it always means water. Sounds that don’t stand for anything yet don’t count.
 - Flag on "not_yet" (from 16m) → **discuss** [floor: no_words_16m] — recap label: "No single words yet"
 - Recheck note (on "not_yet" before 16m): Most children say a first word between 10 and 15 months. If there are no words by 16 months, that’s the point to raise it.
 
@@ -430,7 +430,7 @@ Entry description: "Responding to sounds, voices, and their name"
 - Flag on "yes" (any age) → **priority_discuss** [floor: skill_loss_any_domain] — recap label: "Lost responses to sound they used to have"
 
 **Do you have a feeling that your child doesn’t hear well?** (hr_concern; always asked; answers: Yes / No)
-- Help text: Any nagging sense counts: needing to be very loud, no reaction to sounds that should register, or just something you can’t quite name.
+- Help text: Any worry counts, even a small one. Maybe you have to be very loud, or your child doesn’t react to sounds they should notice, or you can’t say exactly what it is.
 - Flag on "yes" (any age) → **discuss** [floor: hearing_concern_any_age] — recap label: "A feeling that my child doesn’t hear well"
 
 **Does your child respond to loud sounds?** (hr_loud; always asked; answers: Yes / Sometimes / Not yet)

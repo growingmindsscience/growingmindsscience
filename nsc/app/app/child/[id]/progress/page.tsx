@@ -7,6 +7,7 @@ import { getGamesCatalog } from "@/lib/content.server";
 import { Card, EnrichmentFooter } from "@/components/ui";
 import { Ladder } from "@/components/ladder";
 import { brand } from "@/lib/config/brand";
+import { PRICE_DISPLAY } from "@/lib/stripe";
 import { isRungReading, RUNG_LABEL } from "@/lib/labels";
 import { ageInMonths } from "@/lib/age";
 import { isoWeek } from "@/lib/isoweek";
@@ -19,8 +20,7 @@ import { nextCheckin, shortDate } from "@/lib/checkin";
 const RANK: Record<string, number> = { L0: 0, L1: 1, L2: 2, L3: 3, L4: 4, CP: 5 };
 
 /** The concrete Give-N meaning of a rung — "can hand you exactly this many." */
-const GIVES: Record<string, string> = {
-  L0: "—",
+const GIVES: Partial<Record<string, string>> = {
   L1: "1",
   L2: "2",
   L3: "3",
@@ -116,6 +116,16 @@ export default async function ProgressPage({
     if (title) favorite = { title, count };
   }
 
+  const checkins = history?.length ?? 0;
+  const games = plays?.length ?? 0;
+  const gives = latestGiveN?.placement ? GIVES[latestGiveN.placement] : undefined;
+  const facts = [
+    checkins > 0 && { value: checkins, label: checkins === 1 ? "check-in" : "check-ins" },
+    games > 0 && { value: games, label: games === 1 ? "game played" : "games played" },
+    gives && { value: gives, label: "can hand you exactly this many" },
+    weeksPlayed > 0 && { value: weeksPlayed, label: weeksPlayed === 1 ? "recent week with a game" : "recent weeks with a game" },
+  ].filter((fact) => !!fact);
+
   // Climb summary across the Give-N history.
   const first = giveNHistory[0];
   const rungsClimbed =
@@ -169,7 +179,7 @@ export default async function ProgressPage({
             footer={
               <p className="mt-3 text-xs leading-relaxed text-ink-muted">
                 {NORMS_NOTE}{" "}
-                <Link href="/evidence#for-their-age" className="text-research underline">
+                <Link href={`/evidence?child=${id}#for-their-age`} className="text-research underline">
                   The evidence
                 </Link>
               </p>
@@ -189,37 +199,22 @@ export default async function ProgressPage({
               href="/app/upgrade"
               className="mt-2 inline-flex min-h-11 items-center underline"
             >
-              Unlock the full plan
+              See the full plan, {PRICE_DISPLAY}
             </Link>
           </Card>
         ))}
 
-      <section className="grid grid-cols-2 gap-4 max-[18rem]:grid-cols-1">
-        <Card className="text-center">
-          <p className="font-display text-3xl text-ink-deep">{history?.length ?? 0}</p>
-          <p className="text-sm text-ink-muted">check-ins</p>
-        </Card>
-        <Card className="text-center">
-          <p className="font-display text-3xl text-ink-deep">{plays?.length ?? 0}</p>
-          <p className="text-sm text-ink-muted">games played</p>
-        </Card>
-        <Card className="text-center">
-          <p className="font-display text-3xl text-ink-deep">
-            {latestGiveN?.placement ? GIVES[latestGiveN.placement] ?? "—" : "—"}
-          </p>
-          <p className="text-sm text-ink-muted">
-            can hand you exactly this many
-          </p>
-        </Card>
-        <Card className="text-center">
-          {/* "0 of 6" would read as a failing score to a brand-new family —
-              the rhythm stat only appears once there's a rhythm to show. */}
-          <p className="font-display text-3xl text-ink-deep">
-            {(plays?.length ?? 0) > 0 ? `${weeksPlayed} of 6` : "—"}
-          </p>
-          <p className="text-sm text-ink-muted">recent weeks with play</p>
-        </Card>
-      </section>
+      {/* Only what there is to show: a zero or a dash would read as a mark against a family that has just begun. */}
+      {facts.length > 0 && (
+        <section aria-label="So far" className="grid grid-cols-2 gap-4 max-[18rem]:grid-cols-1">
+          {facts.map(({ value, label }) => (
+            <Card key={label} className="text-center [&:last-child:nth-child(odd)]:col-span-full">
+              <p className="font-display text-3xl text-ink-deep">{value}</p>
+              <p className="text-sm text-ink-muted">{label}</p>
+            </Card>
+          ))}
+        </section>
+      )}
 
       {favorite && (
         <Card className="bg-tint">

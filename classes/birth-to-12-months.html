@@ -6,20 +6,20 @@
   <script>/* Enable motion only when it is welcome; otherwise content stays visible (no-JS & reduced-motion safe). */try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');}catch(e){}
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
   /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/house'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
-  <title>Birth to 12 months: a parenting class | From Little Onward</title>
+  <title>Baby class for parents, birth to 12 months | From Little Onward</title>
   <meta name="description" content="A self-paced first-year parenting class with 4 modules, 16 short lessons, captions, and lifetime access. Enrollment is open: $49 one time." />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Birth to 12 months: cues, attachment, and the first year" />
+  <meta property="og:title" content="Baby class: cues, attachment, and the first year" />
   <meta property="og:description" content="A self-paced parent class for the first year of life. Four modules, 16 captioned lessons, and lifetime access for $49 one time. Enrollment is open." />
   <meta property="og:site_name" content="From Little Onward" />
   <meta property="og:url" content="https://www.fromlittleonward.com/classes/birth-to-12-months" />
   <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/class-birth-to-12-months.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Birth to 12 months. A painted hill with a family on it." />
+  <meta property="og:image:alt" content="Baby class. A painted hill with a family on it." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/og/class-birth-to-12-months.jpg" />
 
@@ -37,7 +37,7 @@
     {
       "@context": "https://schema.org",
       "@type": "Course",
-      "name": "Birth to 12 Months: Cues, Attachment, and the First Year",
+      "name": "Baby class: cues, attachment, and the first year",
       "description": "A self-paced first-year parenting class with 4 modules, 16 short lessons, captions, and lifetime access. Enrollment is open: $49 one time.",
       "inLanguage": "en",
       "url": "https://www.fromlittleonward.com/classes/birth-to-12-months",
@@ -94,7 +94,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Birth to 12 Months: Cues, Attachment, and the First Year",
+          "name": "Baby class: cues, attachment, and the first year",
           "item": "https://www.fromlittleonward.com/classes/birth-to-12-months"
         }
       ]
@@ -102,13 +102,13 @@
   ]
   </script>
   <!-- STRUCTURED-DATA:end -->
-  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=2937c4316e" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=3deabe9da9" />
-  <link rel="stylesheet" href="/assets/css/classes.css?v=b2a5bd7767" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=2f6e26ec28" />
+  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=00d549c91f" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=c5ee6bbc86" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=823c099dd2" />
+  <link rel="stylesheet" href="/assets/css/classes.css?v=6504da0081" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=9087a9a044" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=e300681e8e" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=8f651e10b4" />
 </head>
 <body class="fg fg--page cp">
   <!-- header:start -->
@@ -125,27 +125,45 @@
 
         <ul class="nav__list" id="primary-nav-list">
           <li class="nav__now"><a class="nav__link" href="/tools/right-now">It&rsquo;s hard right now</a></li>
-          <li><a class="nav__link" href="/classes/" aria-current="page">Classes</a></li>
+          <li class="nav__ages"><a class="nav__link" href="/explore/">Free help by age</a>
+            <ul class="nav__years">
+              <li><a href="/explore/birth-to-1">Birth to 1</a></li>
+              <li><a href="/explore/1-to-2">1 to 2</a></li>
+              <li><a href="/explore/2-to-3">2 to 3</a></li>
+              <li><a href="/explore/3-to-4">3 to 4</a></li>
+              <li><a href="/explore/4-to-5">4 to 5</a></li>
+            </ul>
+          </li>
           <li class="nav__item">
             <details class="nav__details">
-              <summary class="nav__link nav__summary">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+              <summary class="nav__link nav__summary"><span>Free <span class="nav__roomy">guides and </span>tools</span> <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
-                <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A free ten-minute counting check-in.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/explore/"><span class="nav__submenu-title">Explore by age</span><span class="nav__submenu-desc">Guides, tools and articles for each age, birth to five.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Developmental science in plain language.</span></a></li>
-                </ul>
-                <a class="nav__menu-all" href="/tools/">All free tools and guides <span aria-hidden="true">&rarr;</span></a>
+                <div class="nav__group nav__group--read">
+                  <p class="nav__group-name" id="nav-read">Things to read</p>
+                  <ul class="nav__submenu" aria-labelledby="nav-read">
+                    <li><a class="nav__submenu-link" href="/tools/#guides"><span class="nav__submenu-title">Guides</span><span class="nav__submenu-desc">What to do and say in one situation, like a meltdown or bedtime.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Longer reads on one subject, with the studies listed.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Parenting claims</span><span class="nav__submenu-desc">Things parents hear a lot, checked against the research.</span></a></li>
+                  </ul>
+                </div>
+                <div class="nav__group nav__group--use">
+                  <p class="nav__group-name" id="nav-use">Things to use</p>
+                  <ul class="nav__submenu" aria-labelledby="nav-use">
+                    <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Type a question. An AI answers from our research library.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/activity-library"><span class="nav__submenu-title">Activity library</span><span class="nav__submenu-desc">Play ideas with things you have at home, birth to three.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/reading-prompt-cards"><span class="nav__submenu-title">Reading prompt cards</span><span class="nav__submenu-desc">Questions to ask while you read, 18 months to 5.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A counting check-in, ages 2 to 5. It needs a free account.</span></a></li>
+                  </ul>
+                </div>
+                <a class="nav__menu-all" href="/tools/">All free guides and tools <span aria-hidden="true">&rarr;</span></a>
               </div>
             </details>
           </li>
           <li><a class="nav__link" href="/about/">About</a></li>
           <li class="nav__item nav__auth"><a class="nav__link" href="/nsc/class-login">My classes</a></li>
-          <li class="nav__cta"><a class="btn btn--primary" href="/nsc/class-signup?next=%2Fapp%2Fclasses%2Finfant%2Fenroll">Enroll, $49</a></li>
+          <li class="nav__cta"><a class="btn" href="/classes/" aria-current="true">Classes, $49 each</a></li>
         </ul>
 
         <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
@@ -163,17 +181,21 @@
     <section class="class-hero cp-hero on-hill" aria-labelledby="hero-title">
       <div class="container cp-hero__grid">
         <div class="cp-hero__copy">
-          <h1 class="cp-hero__title" id="hero-title"><span class="cp-hero__stage">Birth to 12 months</span><span class="u-visually-hidden">: </span>What is my baby trying to tell me?</h1>
-          <p class="cp-hero__promise">Read your baby&rsquo;s cues and make more sense of crying, sleep and feeding, one short lesson at a time.</p>
+          <h1 class="cp-hero__title" id="hero-title"><span class="cp-hero__stage">Baby class, birth to 12 months</span><span class="u-visually-hidden">: </span>What is my baby trying to tell me?</h1>
+          <p class="cp-hero__promise">Short lessons you can watch or read. They explain what crying, sleep, feeding and babbling tell you before your baby can talk.</p>
           <div class="hero__ctas">
             <a class="hb-btn btn" href="/nsc/class-signup?next=%2Fapp%2Fclasses%2Finfant%2Fenroll">Enroll, $49</a>
             <a class="hb-btn hb-btn--quiet btn" href="/nsc/classes/infant/preview">Watch a free lesson</a>
           </div>
-          <p class="cp-hero__facts">&ldquo;Serve and Return&rdquo; is free to watch, no account needed.</p>
-          <p class="cp-hero__facts"><span><b>$49 once</b>, with lifetime access.</span> <span><b>16 lessons</b>, about 3 hours, with captions and transcripts.</span></p>
-          <p class="cp-hero__facts"><span><b>Full refund within 14 days</b> if you&rsquo;ve watched 4 lessons or fewer; the free preview lesson doesn&rsquo;t count. <a href="/terms-of-sale/">Refund terms</a></span></p>
+          <p class="cp-hero__facts">&ldquo;Serve and Return&rdquo; is free to watch or read, no account needed.</p>
+          <ul class="cp-hero__facts">
+            <li><b>$49 once</b>, with lifetime access.</li>
+            <li><b>Full refund within 14 days</b> if you&rsquo;ve watched 4 lessons or fewer; the free preview lesson doesn&rsquo;t count. <a href="/terms-of-sale/">Refund terms</a></li>
+            <li><b>16 lessons</b> of narrated slides, about 3 hours in all, with captions. Each one comes in two short parts.</li>
+            <li>Written by Matthew McArthur, who has a master&rsquo;s in developmental psychology and coached more than 100 families, and read by <b>an AI model of his own voice</b>.</li>
+          </ul>
           <nav class="cp-jump" aria-label="On this page">
-            <a href="#syllabus">What&rsquo;s inside</a><a href="#educator">Who teaches it</a><a href="#questions">Common questions</a>
+            <a href="#syllabus">What&rsquo;s inside</a><a href="#educator">Who writes the lessons</a><a href="#questions">Common questions</a>
           </nav>
         </div>
       </div>
@@ -183,7 +205,7 @@
     </section>
 
     <!-- A TEACHING MOMENT: situation, what is growing, what to try (from Modules 1 and 2) -->
-    <section class="cp-moment" aria-labelledby="moment-heading">
+    <section class="cp-moment" id="for" aria-labelledby="moment-heading">
       <div class="container">
         <h2 id="moment-heading">When your baby looks away</h2>
         <ol class="cp-moment__steps">
@@ -194,22 +216,11 @@
       </div>
     </section>
 
-    <!-- WHO IT'S FOR -->
-    <section class="cp-for" id="for">
-      <div class="container container--narrow">
-        <h2 data-rise>Who this is for</h2>
-        <div class="cp-prose" data-rise>
-          <p>You have a baby under one and a lot of questions. Is this much crying normal? Is this sleep normal? Advice comes from every direction and doesn&rsquo;t always agree.</p>
-          <p>This class explains, in plain language, what the research says babies are doing and why.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- WHAT WILL FEEL EASIER -->
     <section class="section--alt wash" id="easier">
       <div class="container container--narrow">
-        <h2 data-rise>What this class helps with</h2>
-        <ol class="cp-benefits" data-rise>
+        <h2>What this class helps with</h2>
+        <ol class="cp-benefits">
           <li>
             <h3>Crying makes more sense</h3>
             <p>See the normal crying curve, what helps, and what to realistically expect from crying and sleep.</p>
@@ -223,35 +234,17 @@
             <p>Secure attachment forms through everyday moments, and babies attach to more than one person.</p>
           </li>
         </ol>
-        <details class="cp-more" data-rise>
-          <summary>Everything you&rsquo;ll learn</summary>
-          <ul class="check-list">
-            <li>What your baby&rsquo;s brain is building in the first year, and why responsive care matters more than enrichment.</li>
-            <li>How to read your baby&rsquo;s signals for ready, hungry, tired, and had enough.</li>
-            <li>How secure attachment forms through everyday moments, and why it doesn&rsquo;t require perfection.</li>
-            <li>What to realistically expect from crying and sleep, based on the research.</li>
-            <li>How babies build language before their first words, and how movement and play drive learning.</li>
-          </ul>
-        </details>
-        <div class="cp-free-tools" data-rise>
-          <h3 class="cp-free-tools__head">Free tools for the same moments</h3>
-          <ul class="reading">
-            <li><a href="/tools/right-now#crying"><span class="reading__kind">Free tool</span><span class="reading__title">It&rsquo;s hard right now, for crying that won&rsquo;t settle</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
-            <li><a href="/milestones"><span class="reading__kind">Free tool</span><span class="reading__title">Milestone tracker, for what&rsquo;s typical month by month</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
-            <li><a href="/tools/ask-the-research"><span class="reading__kind">Free tool</span><span class="reading__title">Ask the research, for any baby question</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
-          </ul>
-        </div>
       </div>
     </section>
 
     <!-- FREE LESSON -->
     <section class="cp-try" id="sample">
       <div class="container container--narrow">
-        <h2 data-rise>Try a lesson first</h2>
-        <div class="cp-try__panel" data-rise>
+        <h2>Try a lesson first</h2>
+        <div class="cp-try__panel">
           <p class="cp-try__title">Serve and Return</p>
           <p class="cp-try__meta">A full lesson from Module 1. It&rsquo;s 16 minutes, in two parts, and you don&rsquo;t need an account.</p>
-          <a class="hb-btn hb-btn--quiet btn" href="/nsc/classes/infant/preview">Watch a free lesson</a>
+          <p class="cp-try__cta"><a class="hb-btn btn" href="/nsc/classes/infant/preview">Watch the full lesson free</a> <a class="hb-btn hb-btn--quiet btn" href="/nsc/class-signup?next=%2Fapp%2Fclasses%2Finfant%2Fenroll">Enroll, $49</a></p>
         </div>
       </div>
     </section>
@@ -259,12 +252,12 @@
     <!-- WHAT'S INSIDE -->
     <section id="syllabus" class="section--alt wash wash--dawn">
       <div class="container">
-        <div class="section-head" data-rise>
-          <h2 data-rise>What&rsquo;s inside</h2>
-          <p class="section-head__lede" data-rise>Four modules, 16 lessons, about 3 hours, self-paced, with captions and transcripts. Each lesson comes in two short parts.</p>
+        <div class="section-head">
+          <h2>What&rsquo;s inside</h2>
+          <p class="section-head__lede">Four modules, 16 lessons, about 3 hours, self-paced.</p>
         </div>
         <ol class="syllabus">
-          <li class="syllabus__item" data-rise>
+          <li class="syllabus__item">
             <div><h3 class="syllabus__title">Module 1: <span class="syllabus__name">The Newborn Brain</span></h3><p class="syllabus__meta">5 lessons, about 1 hour. Lesson 3 is free to watch.</p></div>
             <div class="syllabus__body">
               <p>What newborns can already do, how experience builds the brain, the back-and-forth that shapes it, why babies cry and how to help them calm, and why a baby can be capable and fragile at the same time.</p>
@@ -280,7 +273,7 @@
               </details>
             </div>
           </li>
-          <li class="syllabus__item" data-rise>
+          <li class="syllabus__item">
             <div><h3 class="syllabus__title">Module 2: <span class="syllabus__name">Reading Your Baby&rsquo;s Cues</span></h3><p class="syllabus__meta">4 lessons, about 40 minutes</p></div>
             <div class="syllabus__body">
               <p>The signals that mean ready, hungry, tired, or had enough. Your baby&rsquo;s temperament, feeding as a two-way conversation, and what sleep looks like across the first year.</p>
@@ -295,7 +288,7 @@
               </details>
             </div>
           </li>
-          <li class="syllabus__item" data-rise>
+          <li class="syllabus__item">
             <div><h3 class="syllabus__title">Module 3: <span class="syllabus__name">Attachment in the First Year</span></h3><p class="syllabus__meta">3 lessons, about 30 minutes</p></div>
             <div class="syllabus__body">
               <p>What secure attachment is and isn&rsquo;t, how babies attach to more than one person (including in childcare), and why separation and stranger wariness show up later in the year.</p>
@@ -309,7 +302,7 @@
               </details>
             </div>
           </li>
-          <li class="syllabus__item" data-rise>
+          <li class="syllabus__item">
             <div><h3 class="syllabus__title">Module 4: <span class="syllabus__name">The Explorer:</span> Language, Movement, and Play</h3><p class="syllabus__meta">4 lessons, about 40 minutes</p></div>
             <div class="syllabus__body">
               <p>Babbling, pointing, and the first words your baby understands. Tummy time, crawling, and how moving changes everything. Play, hiding games, and what the evidence says about screens.</p>
@@ -331,8 +324,8 @@
     <!-- OPTIONAL: the chart and the research -->
     <section class="cp-science" id="science">
       <div class="container container--narrow">
-        <h2 data-rise>For the curious</h2>
-        <div data-rise>
+        <h2>For the curious</h2>
+        <div>
           <details class="cp-more">
             <summary>Optional: the crying chart and the research behind the class</summary>
             <figure class="hb-fig" id="crying-curve" aria-labelledby="fig-infant-caption">
@@ -395,21 +388,21 @@
       </div>
     </section>
 
-    <!-- WHO TEACHES IT -->
+    <!-- WHO WRITES THE LESSONS -->
     <section class="section--alt wash wash--late" id="educator">
       <div class="container container--narrow">
-        <h2 data-rise>Who teaches it</h2>
-        <div class="educator" data-rise>
+        <h2>Who writes the lessons</h2>
+        <div class="educator">
           <img class="educator__photo" src="/assets/img/matthew-avatar-144.jpg" alt="Matthew McArthur" width="72" height="72" loading="lazy" decoding="async" />
           <div class="educator__body">
             <p>
-              Created and taught by <strong>Matthew McArthur</strong>, a Child Development Specialist. At San Diego State
+              <strong>Matthew McArthur</strong> is a Child Development Specialist. At San Diego State
               University he studied how parent stress, changes at home, screen time, and back-and-forth interaction
               shape language and thinking from 6 months to 5 years, after working with developmental researchers at
               UCLA, and he wrote <a href="https://doi.org/10.3389/frym.2024.1426649" target="_blank" rel="noopener">&ldquo;Why Early Chatter Matters&rdquo;</a> for Frontiers for Young Minds.
             </p>
             <p>He then spent two years in state-funded early intervention, coaching families with children under 3 who were experiencing delays.</p>
-            <p>Matthew writes and reviews every lesson. The narration is an AI model of his own voice, reading his script word for word.</p>
+            <p>Matthew writes and reviews every lesson, in plain language, from published research. The narration is an AI model of his own voice, reading his script word for word.</p>
           </div>
         </div>
       </div>
@@ -418,13 +411,18 @@
     <!-- FAQ -->
     <section id="questions">
       <div class="container container--narrow">
-        <h2 data-rise>Common questions</h2>
-        <div data-rise>
+        <h2>Common questions</h2>
+        <div>
           <div class="faq-class-list">
 
             <details class="faq-class-item">
               <summary>How do I start, and how do I get back in?</summary>
-              <p>When you <a href="/nsc/class-signup?next=%2Fapp%2Fclasses%2Finfant%2Fenroll">enroll</a>, you create a free account, pay securely with Stripe, and the class opens right away. After that it lives in <a href="/nsc/class-login">My classes</a>, which remembers where you left off in every lesson.</p>
+              <p>When you <a href="/nsc/class-signup?next=%2Fapp%2Fclasses%2Finfant%2Fenroll">enroll</a>, you create a free account, confirm your email, pay securely with Stripe, and the class opens right away. After that it lives in <a href="/nsc/class-login">My classes</a>, which remembers where you left off in every lesson.</p>
+            </details>
+
+            <details class="faq-class-item">
+              <summary>Can my partner watch too?</summary>
+              <p>Yes. What you buy is for you and your household. Your partner can sign in with the same email and password, on any device. It&rsquo;s one account, so each lesson remembers one place for both of you.</p>
             </details>
 
             <details class="faq-class-item">
@@ -438,16 +436,22 @@
             </details>
 
           </div>
-          <details class="cp-more cp-reading">
-            <summary>More free reading for the first year</summary>
-            <ul class="reading">
-              <li><a href="/nsc/classes/infant/preview"><span class="reading__kind">Free lesson</span><span class="reading__title">Serve and Return, from Module 1</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
-              <li><a href="/articles/serve-and-return"><span class="reading__kind">Free article</span><span class="reading__title">What &ldquo;serve and return&rdquo; means</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
-              <li><a href="/tools/co-regulation-primer"><span class="reading__kind">Free guide</span><span class="reading__title">A nervous-system primer for parents</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
-              <li><a href="/tools/routines-transitions-night-waking"><span class="reading__kind">Free guide</span><span class="reading__title">Routines, transitions, and night waking</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
-            </ul>
-          </details>
         </div>
+      </div>
+    </section>
+
+    <!-- FREE HELP for the same years: tools, articles and guides in one list -->
+    <section class="cp-free" aria-labelledby="free-heading">
+      <div class="container container--narrow">
+        <h2 id="free-heading">Free help for your baby&rsquo;s first year</h2>
+        <ul class="reading">
+          <li><a href="/tools/right-now#crying"><span class="reading__kind">Tool</span><span class="reading__title">It&rsquo;s hard right now, for crying that won&rsquo;t settle</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="/milestones"><span class="reading__kind">Tool</span><span class="reading__title">Milestone tracker, for what&rsquo;s typical month by month</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="/tools/ask-the-research"><span class="reading__kind">Tool</span><span class="reading__title">Ask the research, for any baby question</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="/articles/serve-and-return"><span class="reading__kind">Article</span><span class="reading__title">What &ldquo;serve and return&rdquo; means</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="/tools/co-regulation-primer"><span class="reading__kind">Guide</span><span class="reading__title">A nervous-system primer for parents</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
+          <li><a href="/tools/routines-transitions-night-waking"><span class="reading__kind">Guide</span><span class="reading__title">Routines, transitions, and night waking</span><span class="reading__arrow" aria-hidden="true">&rarr;</span></a></li>
+        </ul>
       </div>
     </section>
 
@@ -456,9 +460,9 @@
       <div class="container signup__inner signup__inner--offer">
         <h2 class="signup__head">Start the baby class for $49</h2>
         <div class="signup__form" aria-labelledby="enroll-heading">
-          <h3 id="enroll-heading" class="signup__form-title">Birth to 12 months</h3>
+          <h3 id="enroll-heading" class="signup__form-title">Baby class, birth to 12 months</h3>
           <p class="signup__price"><strong>$49</strong> once, with lifetime access</p>
-          <p class="signup__note">Set up a free account (or sign in), pay securely, and the first lesson opens right away.</p>
+          <p class="signup__note">Set up a free account and confirm your email (or sign in), pay securely, and the first lesson opens right away.</p>
           <a class="btn btn--primary btn--block btn--lg" href="/nsc/class-signup?next=%2Fapp%2Fclasses%2Finfant%2Fenroll">Enroll, $49</a>
           <p class="signup__refund">Full refund within 14 days if you&rsquo;ve watched 4 lessons or fewer. <a href="/terms-of-sale/">Terms of sale</a>.</p>
           <p class="signup__fine"><span>Not sure yet? <a href="/nsc/classes/infant/preview">Watch a free lesson</a>.</span> <span>Already enrolled? <a href="/nsc/class-login">Open My classes</a>.</span> <span>Questions first? <a href="/contact/">Ask Matthew</a>.</span></p>
@@ -470,13 +474,6 @@
     </section>
 
   </main>
-
-  <!-- Phone-only enroll bar: appears once the hero buttons have scrolled away,
-       and steps aside for the enroll section and the footer. -->
-  <div class="enroll-bar" role="region" aria-label="Enroll in this class" data-enroll-bar hidden>
-    <p class="enroll-bar__label"><strong>Birth to 12 months</strong> $49 once</p>
-    <a class="hb-btn" href="/nsc/class-signup?next=%2Fapp%2Fclasses%2Finfant%2Fenroll">Enroll</a>
-  </div>
 
   <!-- footer:start -->
   <footer class="site-footer" role="contentinfo">
@@ -490,42 +487,31 @@
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
-          <h2 class="site-footer__heading">Classes</h2>
+          <h2 class="site-footer__heading">Guides and tools</h2>
           <ul class="footer-list">
-            <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
-            <li><a href="/classes/toddlerhood">Toddler years</a></li>
-            <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">The whole family</a></li>
-            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/explore/">Free help by age</a></li>
+            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
+            <li><a href="/tools/ask-the-research">Ask the research</a></li>
+            <li><a href="/articles/">Articles</a></li>
+            <li><a href="/tools/">All free guides and tools</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="site-footer__heading">Tools</h2>
+          <h2 class="site-footer__heading">Classes</h2>
           <ul class="footer-list">
-            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
-            <li><a href="/tools/ask-the-research">Ask the research</a></li>
-            <li><a href="/milestones">Milestone tracker</a></li>
-            <li><a href="/claims/">Claims library</a></li>
-            <li><a href="/tools/communication-snapshot">Communication snapshot</a></li>
-            <li><a href="/nsc">Tallykin, for counting</a></li>
-            <li><a href="/tools/">All tools and guides</a></li>
+            <li><a href="/classes/">Online classes</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/nsc/class-login">My classes</a></li>
+            <li><a href="/programs/">For libraries and programs</a></li>
           </ul>
         </div>
         <div>
           <h2 class="site-footer__heading">About</h2>
           <ul class="footer-list">
-            <li><a href="/about/">Our approach</a></li>
-            <li><a href="/articles/">Articles</a></li>
-            <li><a href="/faq/">FAQ</a></li>
-            <li><a href="/programs/">For programs</a></li>
+            <li><a href="/about/">About Matthew</a></li>
+            <li><a href="/faq/">Common questions</a></li>
             <li><a href="/contact/">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="site-footer__heading">Elsewhere</h2>
-          <ul class="footer-list">
             <li><a href="https://www.instagram.com/fromlittleonward/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
@@ -541,10 +527,10 @@
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=5f3c40687c"></script>
+  <script src="/assets/js/chrome.js?v=52092166e9"></script>
 
-  <script src="../assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="/assets/js/home.js?v=a6b13d1096" defer></script>
+  <script src="../assets/js/main.js?v=0dc943e791" defer></script>
+  <script src="/assets/js/home.js?v=1aaec91220" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { giftCodeForSession } from "@/lib/gift.server";
+import { GiftCode } from "@/components/gift-code";
 import { Card, EnrichmentFooter, LinkButton } from "@/components/ui";
 import { brand } from "@/lib/config/brand";
 
@@ -24,8 +25,8 @@ export default async function GiftSuccessPage({
       {code ? (
         <Card>
           <p className="text-sm text-ink-muted">The code to give</p>
-          <p className="mt-2 whitespace-nowrap font-mono text-2xl font-bold tracking-widest text-teal sm:text-3xl">
-            {code}
+          <p className="mt-2 font-mono text-2xl font-bold tracking-widest text-teal max-sm:text-[min(1.5rem,13vw)] sm:text-3xl">
+            <GiftCode code={code} />
           </p>
           <p className="mt-4 text-ink">
             We&rsquo;ve emailed it to you as well. Print a card to hand over, or

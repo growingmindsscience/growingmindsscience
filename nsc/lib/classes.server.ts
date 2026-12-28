@@ -6,7 +6,7 @@ import {
   type ClassCourseSlug, type ClassLesson,
 } from "@/lib/classes";
 import { freePreviewPartsWith, type FreePreviewLesson } from "@/lib/class-preview";
-import type { JourneyProgressRow } from "@/lib/class-journey";
+import { classJourney, type JourneyProgressRow } from "@/lib/class-journey";
 
 export async function hasClassAccess(userId: string, courseSlug: ClassCourseSlug = TODDLER_COURSE.slug): Promise<boolean> {
   const supabase = await createClient();
@@ -97,4 +97,12 @@ export async function progressForUser(userId: string): Promise<JourneyProgressRo
     .eq("user_id", userId);
   if (error) throw new Error(`Could not load class progress: ${error.message}`);
   return (data ?? []) as JourneyProgressRow[];
+}
+
+/** Where a parent landing on a class's welcome page goes: its first lesson, or the one they're up to if they've begun. */
+export async function welcomeLesson(userId: string, courseSlug: ClassCourseSlug): Promise<{ firstLessonSlug?: string; started: boolean }> {
+  const [lessons, progress] = await Promise.all([publishedLessons(courseSlug), progressForUser(userId).catch(() => [])]);
+  const journey = classJourney(lessons, progress);
+  const started = journey.status === "in-progress";
+  return { firstLessonSlug: (started ? journey.next : lessons[0])?.slug, started };
 }

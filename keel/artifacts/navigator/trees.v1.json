@@ -64,10 +64,10 @@
           "asked_from_months": 6,
           "asked_until_months": 16,
           "answers": "skill3",
-          "prompt": "Does your child babble with consonant sounds?",
-          "help": "Strings like ‘ba-ba’, ‘da-da’, ‘ma-ma’, not just cooing vowel sounds.",
+          "prompt": "Does your child babble in strings of sounds, like ‘bababa’?",
+          "help": "‘Dadada,’ ‘mamama’ and mixes like ‘badagu’ count too. One long sound, like ‘aaah’ or ‘oooh,’ doesn’t.",
           "flags": [
-            { "on": "not_yet", "age_gte": 12, "class": "discuss", "label": "Not yet babbling with consonant sounds" }
+            { "on": "not_yet", "age_gte": 12, "class": "discuss", "label": "Not yet babbling in strings of sounds" }
           ],
           "recheck": { "on": "not_yet", "age_lt": 12, "note": "Consonant babbling usually appears between 6 and 10 months. If it hasn’t arrived by 12 months, raise it, and ask about hearing at the same time." }
         },
@@ -76,11 +76,11 @@
           "asked_from_months": 10,
           "answers": "skill3",
           "prompt": "Does your child say any single words?",
-          "help": "Words in any language your family speaks. Consistent word approximations count, like ‘baba’ for bottle. Sounds that don’t stand for anything yet do not.",
+          "help": "Count words in any language your family speaks, but not the words for mom and dad (‘mama,’ ‘dada,’ ‘papa,’ or ‘baba’ if it means dad). A word doesn’t have to sound right: ‘wawa’ counts if it always means water. Sounds that don’t stand for anything yet don’t count.",
           "flags": [
-            { "on": "not_yet", "age_gte": 16, "class": "discuss", "floor_id": "no_words_16m", "label": "No single words yet" }
+            { "on": "not_yet", "age_gte": 16, "class": "discuss", "floor_id": "no_words_16m", "label": "No single words yet, besides words for mom and dad" }
           ],
-          "recheck": { "on": "not_yet", "age_lt": 16, "note": "Most children say a first word between 10 and 15 months. If there are no words by 16 months, that’s the point to raise it." }
+          "recheck": { "on": "not_yet", "age_lt": 16, "note": "Most children say a first word between 10 and 15 months. If there are none by 15 months, ask your pediatrician." }
         },
         {
           "id": "tk_combines",
@@ -720,7 +720,7 @@
           "always_asked": true,
           "answers": "yesno",
           "prompt": "Do you have a feeling that your child doesn’t hear well?",
-          "help": "Any nagging sense counts: needing to be very loud, no reaction to sounds that should register, or just something you can’t quite name.",
+          "help": "Any worry counts, even a small one. Maybe you have to be very loud, or your child doesn’t react to sounds they should notice, or you can’t say exactly what it is.",
           "flags": [
             { "on": "yes", "class": "discuss", "floor_id": "hearing_concern_any_age", "label": "A feeling that my child doesn’t hear well" }
           ]

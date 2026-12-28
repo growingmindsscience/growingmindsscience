@@ -1,365 +1,357 @@
 #!/usr/bin/env node
-// Builds the Explore hub from assets/data/explore.json. Age is the first
-// gate: /explore/ picks a period, and each period's page gathers the pages
-// written for that age, by moment and by topic.
-//   explore/index.html          the gate; its head and chrome are the
+// Builds the pages by age from assets/data/explore.json.
+//   explore/index.html          pick an age; its head and chrome are the
 //                               template (stamp-assets maintains them), and
 //                               this script rewrites what sits between
 //                               <!-- explore:start --> and <!-- explore:end -->
-//   explore/<stage slug>.html   one page per period, generated whole from
-//                               that template
-// Graded claims take their wording from the claims artifact, so a claim is
-// never paraphrased here. Deterministic, so CI can verify with --check.
+//   explore/<age slug>.html     one page per age, generated whole from that
+//                               template: what you might see (a story in three
+//                               pictures), what's developing, what to try, what
+//                               most children do by the next birthday, a room to
+//                               play in, the hard moments, and the questions
+//                               parents ask, each leading to one page
+// A claim keeps the words of the claims artifact, and an article the length its
+// own list gives, so neither can drift here. Deterministic, so CI can verify
+// with --check.
 //   node scripts/build-explore.mjs          # write the pages
 //   node scripts/build-explore.mjs --check  # exit 1 if a page drifts from the data
 
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { hill, SITE_ORIGIN, esc, txt } from "./site.mjs";
+import { hill, SITE_ORIGIN, CLAIM_QUESTIONS, esc, txt } from "./site.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
-const ORIGIN = SITE_ORIGIN;
+const read = (...p) => readFileSync(join(ROOT, ...p), "utf8");
 
-const d = JSON.parse(readFileSync(join(ROOT, "assets", "data", "explore.json"), "utf8"));
-const claimsArtifact = JSON.parse(readFileSync(join(ROOT, "keel", "artifacts", "claims", "claims.v1.json"), "utf8"));
-const claims = claimsArtifact.claims;
-
-// esc() escapes; txt() escapes and sets typographic quotes for visible text (site.mjs, shared
-// with build-claims.mjs). The claim's words are unchanged; only the glyphs are.
-const claimOf = (it) => {
-  const c = claims.find((x) => `/claims/${x.slug}` === it.href);
-  if (!c) throw new Error(`no claim for ${it.href}`);
-  return c;
-};
-const title = (it) => (it.type !== "claim" ? txt(it.title) : `“${txt(claimOf(it).claim_text.replace(/\.$/, ""))}”`);
-// The strength label's tone: ink for a firm answer either way (evidence that holds, or evidence
-// against), muted for thin evidence. The grade is never colored by whether the news is good or
-// bad (DESIGN, The grade), so contradicted is ink too. Ink, not forest: forest is the action color.
-const gradeClass = (s) => (s === "contradicted" ? "ex-grade--contra" : s === "strong" || s === "moderate" ? "ex-grade--solid" : "ex-grade--thin");
-const ORDER = ["lens", "tool", "guide", "article", "claim", "class"];
-const sorted = (items) => [...items].sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type));
-// A noindex page is not launched (today the milestone navigator, held for attorney review,
-// keel/DECISIONS.md D3), so Explore leaves it off; it returns by itself when its noindex is removed.
-function launched(href) {
-  if (!href.startsWith("/") || href.includes("#")) return true;
-  const p = href.replace(/^\//, "").replace(/\/$/, "/index");
-  const file = join(ROOT, p.endsWith(".html") ? p : `${p}.html`);
-  if (!existsSync(file)) return true;
-  return !/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(readFileSync(file, "utf8"));
-}
-const forAge = (id) => d.items.filter((it) => it.ages.includes(id) && it.type !== "class" && launched(it.href));
-const allAges = d.items.filter((it) => d.stages.every((s) => it.ages.includes(s.id)) && it.type !== "class" && launched(it.href));
-const I = (n) => " ".repeat(n);
+const d = JSON.parse(read("assets", "data", "explore.json"));
+const claims = JSON.parse(read("keel", "artifacts", "claims", "claims.v1.json")).claims;
+const articles = read("articles", "index.html");
 const href = (s) => `/explore/${s.slug}`;
-const RIGHT_NOW = "/tools/right-now";
+const heading = (s) => `${s.years}: ${s.name.charAt(0).toLowerCase()}${s.name.slice(1)}`;
+const lower = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 
-// A graded claim carries its grade and verdict under the claim, both in the claims artifact's own
-// words, so the row teaches before it is opened. The label sits with the grade, as in the topic index.
-function verdict(it) {
-  if (it.type !== "claim") return "";
-  const c = claimOf(it);
-  const label = claimsArtifact.strength_labels[c.grade_strength];
-  return `<p class="ex-verdict">${txt(d.types[it.type])}: <span class="ex-grade ${gradeClass(c.grade_strength)}">${txt(label.charAt(0).toLowerCase() + label.slice(1))}.</span> ${txt(c.verdict_label)}</p>`;
+// ---------- where a row leads ----------
+// Every link to a page reads the same way: the parent's words, then what opens. A claim is its question
+// over the claims library's own short answer.
+const file = (path) => {
+  const p = path.replace(/#.*$/, "").replace(/^\//, "");
+  return p.startsWith("nsc") ? null : p.endsWith("/") || !p ? `${p}index.html` : `${p}.html`;
+};
+function opens(path) {
+  const f = file(path);
+  if (f && !existsSync(join(ROOT, f))) throw new Error(`explore.json: no page at ${path}`);
+  const line = d.pages[path] ?? d.anyAge.find(([, h, l]) => h === path && l)?.[2];
+  if (!line) throw new Error(`explore.json: nothing says what opens at ${path}`);
+  const mins = /^Article, (\d+) min:/.exec(line);
+  if (mins && !new RegExp(`href="${path}"[^>]*>[\\s\\S]{0,600}?${mins[1]} min`).test(articles))
+    throw new Error(`explore.json: ${path} is not ${mins[1]} min on /articles/`);
+  return line;
 }
-// The compact form, for the topic index: the grade stays beside the type, the verdict sentence
-// waits on the claim's own page.
-function links(items, pad) {
-  const grade = (it) => {
-    if (it.type !== "claim") return "";
-    const c = claimOf(it);
-    const label = claimsArtifact.strength_labels[c.grade_strength];
-    return `: <span class="ex-grade ${gradeClass(c.grade_strength)}">${txt(label.charAt(0).toLowerCase() + label.slice(1))}</span>`;
-  };
-  return `${I(pad)}<ul class="ex-links">\n` + sorted(items).map((it) =>
-    `${I(pad + 2)}<li><a href="${esc(it.href)}">${title(it)}</a><span class="ex-type">${txt(d.types[it.type])}${grade(it)}</span></li>`
-  ).join("\n") + `\n${I(pad)}</ul>`;
+function question(q) {
+  if (q.length > 1) return { q: q[0], href: q[1], line: q[2] ?? opens(q[1]) };
+  const slug = q[0].replace("/claims/", "");
+  const c = claims.find((x) => x.slug === slug);
+  if (!c || !CLAIM_QUESTIONS[slug]) throw new Error(`explore.json: no claim or question for ${q[0]}`);
+  return { q: CLAIM_QUESTIONS[slug], href: q[0], line: c.verdict_label };
 }
-function list(items, pad) {
-  return `${I(pad)}<ul class="ex-list">\n` + sorted(items).map((it) =>
-    `${I(pad + 2)}<li><a href="${esc(it.href)}">${title(it)}</a>${verdict(it) || `<span class="ex-type">${txt(d.types[it.type])}</span>`}</li>`
-  ).join("\n") + `\n${I(pad)}</ul>`;
-}
+const rows = (list) => `        <ul class="ex-rows">
+${list.map((r) => `          <li><a href="${esc(r.href)}"><b>${txt(r.q)}</b><span>${txt(r.line)}</span></a></li>`).join("\n")}
+        </ul>`;
 
-// The age line: on the gate it is the door (each period with its summary) over a 0 to 5 year
-// scale; on a period's page it is the way between periods, the current one marked.
-function ageLine(current) {
-  const stages = d.stages.map((s) => {
-    const cur = s.id === current;
-    return `          <a class="ex-line__stage${cur ? " is-current" : ""}" href="${href(s)}"${cur ? ' aria-current="page"' : ""}>
-            <span class="ex-line__years">${txt(s.years)}</span>
-            <strong>${txt(s.name)}</strong>${current ? "" : `\n            <span class="ex-line__sum">${txt(s.summary)}</span>`}
-          </a>`;
-  }).join("\n");
-  // Each period is 12 months wide, so the scale's marks fall on the rules between the periods.
-  const ticks = ["birth", ...d.stages.slice(1).map((s) => String(s.from / 12)), `${d.stages[d.stages.length - 1].to / 12} years`];
-  return `      <div class="ex-line${current ? " ex-line--nav" : ""} wash wash--ground">
+// ---------- the way between ages ----------
+const ageNav = (s) => `      <div class="ex-line ex-line--nav wash wash--ground">
         <div class="hb-container">
           <nav class="ex-line__stages" aria-label="Ages">
-${stages}
-          </nav>${current ? "" : `\n          <div class="ex-line__track" aria-hidden="true">${ticks.map((t) => `<span>${t}</span>`).join("")}</div>`}
+${d.stages.map((x) => `            <a class="ex-line__stage${x === s ? " is-current" : ""}" href="${href(x)}"${x === s ? ' aria-current="page"' : ""}><span class="ex-line__years">${txt(x.years)}</span> <strong>${txt(x.name)}</strong></a>`).join("\n")}
+          </nav>
         </div>
       </div>`;
-}
 
-// The ink close band (hubs.css .hub-close): one statement, one line, the actions together.
-function close(heading, line, actions) {
-  return `    <section class="hub-sec hub-close" aria-labelledby="close-heading">
+// ---------- the closing band ----------
+const close = (line, actions) => `    <section class="hub-sec hub-close" aria-labelledby="close-heading">
       <div class="hb-container">
-        <div data-rise>
-          <h2 class="hb-display" id="close-heading">${heading}</h2>
+        <div>
+          <h2 class="hb-display" id="close-heading">If you want to go deeper</h2>
           <p>${line}</p>
         </div>
         <div class="hub-close__act">${actions}</div>
       </div>
     </section>`;
-}
 
-// ---------- the gate: /explore/ ----------
-function gate() {
-  return `    <section class="ex-title ex-title--gate on-hill">
-      <div class="hb-container">
-        <div class="ex-title__head" data-rise>
-          <h1 class="hb-display">How old is your child?</h1>
-          <p class="hb-lead">A lot of what helps depends on age. Pick one to see the moments and topics that go with it.</p>
-        </div>
+// ---------- one age ----------
+const people = "/assets/flo/people/";
+// The three pictures stand on the hill side by side. A phone puts the first one there, large, and the
+// other two beside their words. The words under them say what happens, so the pictures need no more.
+function picture(s) {
+  const { strip, alt, beats } = s.story;
+  const one = beats[0];
+  if (!strip) return `      <div class="hb-container ex-strip ex-strip--one">
+        <img src="${people}${one.img}.webp" width="${one.w}" height="${one.h}" alt="" decoding="async" />
       </div>
-${hill("walk", { on: true, at: "swing" })}    </section>
-${ageLine(null)}
-    <section class="hub-sec ex-sec" id="any-age" aria-labelledby="any-heading">
-      <div class="hb-container ex-row">
-        <div class="ex-row__head" data-rise>
-          <h2 class="hb-display" id="any-heading">For any age</h2>
-          <p>These work at every age, from birth to five.</p>
-        </div>
-${list(allAges, 8)}
-      </div>
-    </section>
-${close("If you want to go deeper",
-  "The classes spend more time on why children do what they do at each age. There&rsquo;s one for babies, one for toddlers, one for preschoolers and one for the whole family. Each is $49, with lifetime access.",
-  `<a class="hb-btn hb-btn--paper" href="/classes/">Browse the classes</a><a class="hb-btn hb-btn--quiet" href="${RIGHT_NOW}">It&rsquo;s hard right now</a>`)}`;
-}
-
-// ---------- a period's page ----------
-// Start here: the period's curated Read / Try / Learn (explore.json stages[].home), in the Lens
-// page's notation: a clay Inter label beside a Newsreader name, under quiet rules.
-const START = [["read", "Read"], ["try", "Try"], ["learn", "Learn"]];
-// Three-beat watercolor strip, standing on the hill, with a pencil note under each beat (a phone shows one
-// beat and no notes). 4-to-5 has none, so one pair stands there instead.
-const STRIPS = {
-  "birth-to-1": { alt: "Three moments between a parent and a baby sitting face to face: the baby waves, the parent answers with an open hand, and they reach toward each other.", notes: ["a wave", "you answer", "and again"], w: 1600, h: 460, bw: 572, bh: 486 },
-  "1-to-2": { alt: "Three moments: a toddler notices a cat, points at it while looking up at his mother, and she holds out a hand toward the cat as they both look.", notes: ["sees it", "shows you", "you look too"], w: 1600, h: 469, bw: 512, bh: 577 },
-  "2-to-3": { alt: "Three moments at a slide: a parent crouches and talks with a toddler, holds out a hand while the toddler hesitates, then they walk away hand in hand.", notes: ["time to go", "not yet", "there we go"], w: 1600, h: 468, beat: "park-2", bw: 578, bh: 391 },
-  "3-to-4": { alt: "Three moments with a picture book: a child points at a rabbit on the page, the parent points and talks, and the child tells the story back.", notes: ["“a rabbit!”", "“where’s he going?”", "“home, for tea”"], w: 1600, h: 471, bw: 628, bh: 550 },
-};
-function stageStrip(s) {
-  const t = STRIPS[s.slug];
-  if (!t) return "";
-  const base = `/assets/flo/people/strip-${s.slug}`;
-  return `      <div class="hb-container ex-strip" data-rise style="--i:2">
+`;
+  const base = `${people}strip-${s.slug}`;
+  return `      <div class="hb-container ex-strip">
         <picture>
-          <source media="(max-width: 640px)" srcset="${t.beat ? `/assets/flo/people/${t.beat}` : `${base}-beat`}.webp" width="${t.bw}" height="${t.bh}" />
-          <img src="${base}-800.webp" srcset="${base}-800.webp 800w, ${base}-1600.webp 1600w" sizes="(min-width: 1400px) 1320px, 92vw" width="${t.w}" height="${t.h}" alt="${esc(t.alt)}" loading="eager" decoding="async" />
+          <source media="(max-width: 640px)" srcset="${people}${one.img}.webp" width="${one.w}" height="${one.h}" />
+          <img src="${base}-800.webp" srcset="${base}-800.webp 800w, ${base}-1600.webp 1600w" sizes="(min-width: 1400px) 1100px, 92vw" width="${strip[0]}" height="${strip[1]}" alt="${esc(alt)}" decoding="async" />
         </picture>
-        <p class="ex-beats">${t.notes.map((n) => `<span>${n}</span>`).join(" ")}</p>
       </div>
 `;
 }
 
-function startHere(s) {
-  if (!s.home) return "";
-  const rows = START.filter(([k]) => s.home[k]).map(([k, label]) =>
-    `            <li><span class="ex-start__k">${label}</span><a class="ex-start__link" href="${esc(s.home[k].href)}">${txt(s.home[k].label)}</a></li>`).join("\n");
-  return `        <div class="ex-start" data-rise style="--i:1">
-          <h2 class="ex-start__title" id="start-heading">Start here</h2>
-          <ul class="ex-start__list" aria-labelledby="start-heading">
-${rows}
-          </ul>
-        </div>`;
-}
-
-// The Lens as a door, on the ages it is written for. Its words, picture and alt text are the
-// Lens page's own (lens/leaving-the-playground.html): the meta line, the lead, the four steps and
-// their questions, and one of its Observe labels on the plate. Keep them in step with that page.
-const LENS = {
-  meta: "For 18 months to 4 years",
-  // The part in the span shows only where the four steps under it don't (phones).
-  lead: `Go through one hard moment step by step<span class="ex-lens__also">: what you see, what may be developing, what you could do, and what to notice next time</span>.`,
-  steps: [
-    ["Observe", "What are we actually seeing?"],
-    ["Understand", "What might be developing beneath the surface?"],
-    ["Respond", "What can this understanding change?"],
-    ["Reflect", "What might you notice next time?"],
-  ],
-  img: `<img src="/assets/flo/hill/playground-park-560.webp" srcset="/assets/flo/hill/playground-park-560.webp 560w, /assets/flo/hill/playground-park.webp 1000w" sizes="(min-width: 861px) 34vw, 92vw" width="1000" height="1250" alt="A toddler stands with one hand on the slide and a wobbly face; a parent crouches facing them with one hand held out low." loading="lazy" decoding="async" />`,
-  label: "<b>A hand on the slide</b>the run back",
-};
-function lensDoor(lens) {
-  const steps = LENS.steps.map(([name, q], i) =>
-    `              <li><span class="ex-lens__step">${name}</span><span class="ex-lens__q">${q}</span></li>`).join("\n");
-  return `    <section class="ex-lens-sec" aria-labelledby="lens-heading">
+function look(s) {
+  const { beats, more, study } = s.story;
+  const words = (b) => `<h3>${txt(b.title)}</h3><p>${txt(b.text)}</p>`;
+  const told = beats.length === 1 ? `        <div class="ex-beats ex-beats--one"><div>${words(beats[0])}</div></div>` : `        <ol class="ex-beats">
+${beats.map((b, i) => `          <li>${i ? `<img src="${people}${b.img}.webp" width="${b.w}" height="${b.h}" alt="" loading="lazy" decoding="async" />` : ""}<div>${words(b)}</div></li>`).join("\n")}
+        </ol>`;
+  return `    <section class="ex-look wash wash--ground" aria-labelledby="see-heading">
       <div class="hb-container">
-        <div class="ex-lens patch" data-rise>
-          <figure class="ex-lens__plate">
-            ${LENS.img}
-            <figcaption class="ex-lens__label">${LENS.label}</figcaption>
-          </figure>
-          <div class="ex-lens__body">
-            <h2 class="hb-display ex-lens__title" id="lens-heading">${txt(lens.title)}</h2>
-            <p class="ex-lens__meta">${LENS.meta}</p>
-            <p class="ex-lens__lead">${LENS.lead}</p>
-            <ol class="ex-lens__steps">
-${steps}
-            </ol>
-            <div class="hb-actions"><a class="hb-btn" href="${esc(lens.href)}">Walk through this moment</a></div>
+        <h2 class="hb-display ex-h2" id="see-heading">What you might see</h2>
+${told}${more ? `\n        <p class="ex-more"><a href="${esc(more.href)}">${txt(more.label)}</a></p>` : ""}
+        <div class="ex-why">
+          <div>
+            <h2 class="hb-display ex-h2">What&rsquo;s developing</h2>
+            <p>${txt(s.developing)}</p>
+            <details class="ex-study"><summary>The research behind this</summary>${study.text.map((t) => `<p>${txt(t)}</p>`).join("")}<p><a href="${esc(study.href)}" target="_blank" rel="noopener">${txt(study.cite)}</a></p></details>
+          </div>
+          <div>
+            <h2 class="hb-display ex-h2">What to try</h2>
+            <p class="try-this">${txt(s.try)}</p>
           </div>
         </div>
       </div>
     </section>`;
 }
 
-function stagePage(s) {
-  const items = forAge(s.id);
-  const lens = items.find((it) => it.type === "lens");
-  // Each page is listed once. "It's hard right now" covers every hard moment and is named in the
-  // moments' lede; the Lens has its own door. Topics then list only what the moments have not.
-  const seen = new Set([RIGHT_NOW, ...(lens ? [lens.href] : [])]);
-  const take = (its) => { const out = its.filter((it) => !seen.has(it.href)); out.forEach((it) => seen.add(it.href)); return out; };
-  const topic = (id, name, its) => `          <div class="ex-topic" id="${id}">
-            <h3>${txt(name)}</h3>
-${links(its, 12)}
-          </div>`;
-  const row = (id, name, hint, its) => `        <article class="ex-row ex-row--tight" id="${id}">
-          <div class="ex-row__head">
-            <h3>${txt(name)}</h3>${hint ? `\n            <p>${txt(hint)}</p>` : ""}
+// What most children do by the next birthday, in the CDC's words, and what to do about a "not yet".
+// The advice is the milestone tracker's own (milestones.html, "When not to wait"). Under three there are
+// also the talking steps on the way, because a list for a second birthday says little about a child of
+// thirteen months, and the tracker has the rest. From three on there is the page to bring to a checkup.
+const months = (b) => b.replace("-", " to ");
+const CDC = "https://www.cdc.gov/act-early/milestones/";
+const listUrl = (age) => `${CDC}${age.replace(" ", "-")}.html`;
+function way(s) {
+  const { way: steps, words, early } = s.usual;
+  const notes = [words && "Count words in every language your family speaks, but not your words for mom and dad.",
+    early && "Born more than 3 weeks early? Until age 2, work out your child’s age from the due date."].filter(Boolean);
+  return !steps ? "" : `          <h3 class="ex-way__head">Talking, on the way there</h3>
+          <dl class="ex-way">
+${steps.map(([age, ...does]) => `            <div><dt>By ${txt(age)}</dt>${does.map((t) => `<dd>${txt(t)}</dd>`).join("")}</div>`).join("\n")}
+          </dl>
+          <p>${notes.map(txt).join(" ")}</p>
+`;
+}
+const BIRTHDAY = ["", "first", "second", "third", "fourth", "fifth"];
+function usual(s) {
+  const u = s.usual;
+  const baby = s.to <= 36;
+  const age = u.href.slice(CDC.length).replace(".html", "").replace("-", " ");
+  const lists = u.way ? [...u.way.map(([t]) => [t, listUrl(t)]), [age, u.href]] : [["The CDC’s whole list", u.href]];
+  return `    <section class="ex-sec ex-usual" id="usual" aria-labelledby="usual-heading">
+      <div class="hb-container ex-two">
+        <div>
+          <h2 class="hb-display ex-h2" id="usual-heading">${txt(u.title)}</h2>
+          <p>A few lines from the CDC&rsquo;s checklist, which covers what most children (75% or more) can do by each age.</p>
+          <ul class="ex-can">
+${u.items.map((t) => `            <li>${txt(t)}</li>`).join("\n")}
+          </ul>
+${way(s)}          <p class="ex-steps">${u.way ? "The CDC&rsquo;s whole lists:" : ""} ${lists.map(([t, h]) => `<a href="${esc(h)}" target="_blank" rel="noopener">${txt(t)}</a>`).join(" ")}</p>${u.bands ? `
+          <p class="ex-steps">Smaller steps, in the milestone tracker: ${u.bands.map((b) => `<a href="/milestones#band=${encodeURIComponent(b)}">${months(b)}</a>`).join(" ")}</p>` : ""}
+        </div>
+        <div class="ex-ask patch">
+          <h3>When not to wait</h3>
+          <p>If your child has lost a skill they had, even a few words, call their doctor now and ask to be seen soon.</p>
+          <p>The list is for the ${BIRTHDAY[s.to / 12]} birthday, so a younger child may still be working on some of it.${u.way ? " The steps for talking give their own ages." : ""} Once your child reaches ${u.way ? "the age a line is for" : "that birthday"}, talk to their doctor about anything they don&rsquo;t do yet, rather than waiting to see.</p>
+          <p>If something worries you before then, call now. You don&rsquo;t need to wait for a birthday or a checkup.</p>
+          <p>You can also ask for a free evaluation yourself, through your ${baby ? "state&rsquo;s early intervention program" : "local public school district"}. You don&rsquo;t need a referral. <a href="https://www.cdc.gov/act-early/families/concerned.html" target="_blank" rel="noopener">How to ask, on the CDC&rsquo;s site</a></p>${s.to === 36 ? `
+          <p>Turning three soon? Ask now. From the third birthday on, your local public school district does these evaluations, and they&rsquo;re free too.</p>` : ""}
+          <p>${baby
+            ? `If talking is the worry, the <a href="/tools/communication-snapshot">communication snapshot</a> asks a few questions and gives you notes for the visit.`
+            : `Before a checkup, you can <a href="/tools/checkup-prep">write down what you&rsquo;ve noticed</a> and print one page to bring.`}</p>
+        </div>
+      </div>
+    </section>`;
+}
+
+// The year before school: what "ready" means, with its studies.
+function ready(s) {
+  const r = s.ready;
+  return !r ? "" : `    <section class="ex-sec ex-ready" id="kindergarten" aria-labelledby="ready-heading">
+      <div class="hb-container ex-two">
+        <div>
+          <h2 class="hb-display ex-h2" id="ready-heading">${txt(r.title)}</h2>
+          ${r.text.map((t) => `<p>${txt(t)}</p>`).join("\n          ")}
+          <p class="ex-steps">${r.sources.map(([c, h]) => `<a href="${esc(h)}" target="_blank" rel="noopener">${txt(c)}</a>`).join(" ")}</p>
+        </div>
+        <div>
+          <h3>What to try</h3>
+          <p class="try-this">${txt(r.try)}</p>
+        </div>
+      </div>
+    </section>
+`;
+}
+
+// The painted room. With scripts you pick a thing and read about it (room.js); without, all four are there.
+function room(s) {
+  const r = d.room;
+  const w = s.walkers && r.walkers;
+  return `    <section class="ex-sec ex-room wash wash--dawn" id="together" aria-labelledby="together-heading" data-room>
+      <div class="hb-container">
+        <h2 class="hb-display ex-h2" id="together-heading">Something to do together</h2>
+        <p class="ex-room__how">Pick something in the room.</p>
+        <div class="ex-room__in">
+          <div>
+            <div class="ex-map"><img src="${r.img}" width="${r.w}" height="${r.h}" alt="${esc(r.alt)}" loading="lazy" decoding="async" />
+              <div class="ex-pins" hidden>${r.things.map((t, i) => `<button type="button" data-thing="${i}" style="left:${t.x}%;top:${t.y}%" aria-label="${esc(t.pin)}" tabindex="-1"></button>`).join("")}</div>
+            </div>
+            <div class="ex-things" role="group" aria-label="Things in the room" hidden>${r.things.map((t, i) => `<button type="button" data-thing="${i}" aria-pressed="false">${txt(t.name)}</button>`).join("")}</div>
           </div>
-${list(its, 10)}
-        </article>`;
-  const momentRows = d.moments
-    .map((m) => ({ m, its: take(items.filter((it) => it.moments.includes(m.id))) }))
-    .filter((x) => x.its.length)
-    .map(({ m, its }) => row(`m-${m.id}`, m.label, m.hint, its)).join("\n");
-  const topicRows = d.topics
-    .map((t) => ({ t, its: take(items.filter((it) => it.topics.includes(t.id))) }))
-    .filter((x) => x.its.length)
-    .map(({ t, its }) => topic(`t-${t.id}`, t.name, its));
-  const rest = take(items);
-  if (rest.length) topicRows.push(topic("also", "Also for this age", rest));
-  const cls = d.items.find((it) => it.type === "class" && it.href === s.class);
-  if (!cls) throw new Error(`explore.json: no class item for ${s.class}`);
+          <div class="ex-cards" aria-live="polite">
+${r.cards[s.room].map((c, i) => `            <article data-card="${i}">
+              <h3>${txt(c.title)}</h3>
+              ${c.text.map((t) => `<p>${txt(t)}</p>`).join("\n              ")}
+              <p class="try-this">${txt(c.try)}</p>
+            </article>`).join("\n")}
+          </div>
+        </div>${w ? `
+        <details class="ex-study"><summary>${txt(w.title)}</summary>${w.text.map((t) => `<p>${txt(t)}</p>`).join("")}<p><a href="${esc(w.href)}" target="_blank" rel="noopener">${txt(w.cite)}</a></p></details>` : ""}
+      </div>
+    </section>`;
+}
+
+const hard = (s) => `    <section class="ex-sec" id="hard" aria-labelledby="hard-heading">
+      <div class="hb-container">
+        <div class="ex-hard__head">
+          <div>
+            <h2 class="hb-display ex-h2" id="hard-heading">When it&rsquo;s hard</h2>
+            <p>If you&rsquo;re in the middle of it, start here.</p>
+          </div>
+          <a class="hb-btn" href="/tools/right-now">Get three steps</a>
+        </div>
+${rows(s.hard.map(([m, h]) => {
+    if (!d.moments[m]) throw new Error(`explore.json: no moment ${m}`);
+    return { q: d.moments[m], href: h, line: opens(h) };
+  }))}
+      </div>
+    </section>`;
+
+const asks = (s) => `    <section class="ex-sec wash wash--dusk" id="questions" aria-labelledby="questions-heading">
+      <div class="hb-container">
+        <h2 class="hb-display ex-h2" id="questions-heading">Questions parents ask at this age</h2>
+${rows([...s.questions, d.anyAge.at(-1)].map(question))}
+      </div>
+    </section>`;
+
+// The name, who it's for, the lessons, their length and what they're about, as each class page says them.
+const CLASSES = {
+  "/classes/birth-to-12-months": ["baby class", "from birth to 12 months", 16, "3 hours", "why babies do what they do"],
+  "/classes/toddlerhood": ["toddler class", "for ages 1 to 3", 13, "2.5 hours", "why toddlers do what they do"],
+  "/classes/preschool": ["preschool class", "for ages 3 to 5", 15, "2.5 hours", "why children do what they do, and what being ready for kindergarten means"],
+};
+function stagePage(s) {
+  const [name, ages, lessons, hours, about] = CLASSES[s.class];
   return `    <section class="ex-title ex-title--stage on-hill">
-${ageLine(s.id)}
+${ageNav(s)}
       <div class="hb-container ex-stage-head">
-        <div data-rise>
-          <h1 class="hb-display">${txt(s.name)}</h1>
-          <p class="ex-stage-head__years">${txt(s.years)}</p>
-          <p class="hb-lead">${txt(s.summary)}</p>
-        </div>
-${startHere(s)}
+        <h1 class="hb-display">${txt(s.years)}: <span>${txt(s.name.charAt(0).toLowerCase() + s.name.slice(1))}</span></h1>
+        <p class="hb-lead">${txt(s.summary)}</p>
       </div>
-${stageStrip(s)}${STRIPS[s.slug] ? hill(null, { at: "bare", on: !lens }) : hill("listen", { on: !lens, at: "swing" })}    </section>
-${lens ? lensDoor(lens) + "\n" : ""}    <section class="hub-sec hub-sec--white ex-sec wash${lens ? "" : " wash--ground"}" id="moments" aria-labelledby="moments-heading">
+${picture(s)}${hill(null, { at: "bare", on: true })}    </section>
+${look(s)}
+${usual(s)}
+${ready(s)}${room(s)}
+${hard(s)}
+${asks(s)}
+${close(`Everything on this page is free. The ${name}, ${ages}, is ${lessons} short lessons of narrated slides on ${about}. That&rsquo;s about ${hours}, to watch or to read. It&rsquo;s $49, paid once, with lifetime access, and one lesson is free.`,
+  `<a class="hb-btn hb-btn--paper" href="${esc(s.free)}">Watch the free lesson</a><a class="hb-btn hb-btn--quiet" href="${esc(s.class)}">See the class</a>`)}`;
+}
+
+// ---------- pick an age: /explore/ ----------
+const FACES = [["wc-infant", 480, 534], ["wc-toddler", 480, 385], ["park-3", 450, 462], ["wc-preschool", 480, 350], ["wc-listen", 440, 404]];
+// The five ages, each with somebody that age. Also on the 404 page (<!-- explore:ages -->).
+const ageList = () => `        <ul class="ex-ages">
+${d.stages.map((s, i) => `          <li><a href="${href(s)}"><span class="ex-ages__who"><img src="${people}${FACES[i][0]}-240.webp" srcset="${people}${FACES[i][0]}-240.webp 240w, ${people}${FACES[i][0]}.webp ${FACES[i][1]}w" sizes="(min-width: 901px) 190px, 84px" width="${FACES[i][1]}" height="${FACES[i][2]}" alt="" decoding="async" /></span><b>${txt(s.years)}</b><span class="ex-ages__name">${txt(s.name)}</span></a></li>`).join("\n")}
+        </ul>`;
+function gate() {
+  return `    <section class="ex-title ex-title--gate">
       <div class="hb-container">
-        <div class="ex-sec__head" data-rise>
-          <h2 class="hb-display ex-sec__title" id="moments-heading">Moments at this age</h2>
-          <p class="ex-sec__lede">Situations you&rsquo;ll probably recognize, and pages that help with them. If you&rsquo;re in the middle of one now, <a href="${RIGHT_NOW}">It&rsquo;s hard right now</a> gives you a next step in two minutes.</p>
+        <div class="ex-title__head">
+          <h1 class="hb-display">Free help by age</h1>
+          <p class="hb-lead">How old is your child? Pick an age for what you might see, what most children can do by then, things to try together, and help with the hard parts.</p>
         </div>
-${momentRows}
+${ageList()}
       </div>
-    </section>${topicRows.length ? `
-    <section class="hub-sec ex-sec" id="topics" aria-labelledby="topics-heading">
+    </section>
+    <section class="ex-sec wash wash--dusk" id="any-age" aria-labelledby="any-heading">
       <div class="hb-container">
-        <div class="ex-sec__head" data-rise>
-          <h2 class="hb-display ex-sec__title" id="topics-heading">More by topic</h2>
-          <p class="ex-sec__lede">Everything else for this age.</p>
-        </div>
-        <div class="ex-topics">
-${topicRows.join("\n")}
-        </div>
+        <h2 class="hb-display ex-h2" id="any-heading">At any age</h2>
+${rows(d.anyAge.map(question))}
       </div>
-    </section>` : ""}
-${close("If you want to go deeper",
-  `The class for this age, ${txt(cls.title.replace(/,.*$/, ""))}, explains why children do what they do, in short, self-paced lessons based on the research. It&rsquo;s $49 once, with lifetime access.`,
-  `<a class="hb-btn hb-btn--paper" href="${esc(s.class)}">See the class</a><a class="hb-btn hb-btn--quiet" href="${RIGHT_NOW}">It&rsquo;s hard right now</a>`)}`;
+    </section>
+${close("The online classes spend more time on why children do what they do. There&rsquo;s one for babies, one for toddlers, one for preschoolers and one about the whole family. Each is $49 once, with lifetime access, and each has a free lesson.",
+  `<a class="hb-btn hb-btn--paper" href="/classes/">See the classes</a>`)}`;
 }
 
 // ---------- write ----------
-const indexPath = join(ROOT, "explore", "index.html");
-const template = readFileSync(indexPath, "utf8");
+const template = read("explore", "index.html");
 const MARK = /(<!-- explore:start -->\n)[\s\S]*?<!-- explore:end -->/;
 if (!MARK.test(template)) throw new Error("explore/index.html: no explore markers");
 const fill = (html, main) => html.replace(MARK, (_, a) => a + main + "\n<!-- explore:end -->");
 
 const outputs = [["explore/index.html", fill(template, gate())]];
+const AGES = /(<!-- explore:ages:start -->\n)[\s\S]*?( *<!-- explore:ages:end -->)/;
+const lost = read("404.html");
+if (!AGES.test(lost)) throw new Error("404.html: no explore:ages markers");
+outputs.push(["404.html", lost.replace(AGES, (_, a, b) => `${a}${ageList()}\n${b}`)]);
+// The front page's doorframe: pick an age, read what you might see and one thing to try, go on to that
+// age's page. A free lesson sits under it, named as its class names it.
+const FREE = { infant: "Serve and Return", toddlerhood: "Inside a Tantrum", preschool: "Sharing, Fairness, and Helping" };
+const door = (s, i) => {
+  const lesson = FREE[s.free.split("/")[3]];
+  if (!lesson) throw new Error(`explore.json: no free lesson named for ${s.free}`);
+  return `        <article data-for="${i}" aria-labelledby="for-${s.id}">
+          <h3 id="for-${s.id}">${txt(heading(s))}</h3>
+          <p>${txt(s.see)}</p>
+          <p class="try-this">${txt(s.tryhome ?? s.try)}</p>
+          <p class="pick-go"><a class="primary" href="${href(s)}">See more for ${txt(lower(s.years))}</a></p>
+          <p class="pick-free">Free lesson for this age: <a href="${esc(s.free)}">${txt(lesson)}</a></p>
+        </article>`;
+};
+const DOOR = /(<!-- explore:door:start -->\n)[\s\S]*?(<!-- explore:door:end -->)/;
+const home = read("index.html");
+if (!DOOR.test(home)) throw new Error("index.html: no explore:door markers");
+outputs.push(["index.html", home.replace(DOOR, (_, a, b) => `${a}${d.stages.map(door).join("\n")}\n${b}`)]);
 for (const s of d.stages) {
-  const name = `${s.name}, ${s.years.toLowerCase()}`;
-  // The search description. Google shows about 160 letters, so the short line only goes on when it fits.
-  const more = `${s.summary} Guides, tools and articles for this age.`;
-  const desc = more.length <= 160 ? more : s.summary;
-  let html = fill(template, stagePage(s))
-    .replace("l.href='/assets/flo/world/swing'", (a) => (STRIPS[s.slug] ? a.replace("swing", "hills") : a))
-    .replace(/<title>.*?<\/title>/, `<title>${esc(name)} | Explore | From Little Onward</title>`)
+  const name = heading(s).replace(/^(?=\d)/, "Age ");   // "1 to 2" says nothing on its own in a search result or a shared link
+  // The search description. Google shows about 160 letters.
+  const desc = `What you might see from ${lower(s.years)}, ${lower(s.usual.title)}, things to try together, and help with the hard parts.`;
+  if (desc.length > 160) throw new Error(`${s.slug}: the description is ${desc.length} letters`);
+  const html = fill(template, stagePage(s))
+    .replace(/<title>.*?<\/title>/, `<title>${esc(name)} | From Little Onward</title>`)
     .replace(/(<meta name="description" content=")[^"]*"/, (_, a) => `${a}${esc(desc)}"`)
     .replace(/(<meta property="og:title" content=")[^"]*"/, (_, a) => `${a}${esc(name)} | From Little Onward"`)
     .replace(/(<meta property="og:description" content=")[^"]*"/, (_, a) => `${a}${esc(desc)}"`)
     .replaceAll("/assets/img/og/explore.jpg", `/assets/img/og/explore-${s.slug}.jpg`)   // build-og-cards.mjs
-    .replace(/(<meta property="og:image:alt" content=")Explore the field guide/, (_, a) => a + esc(name))
-    .replace(/(<link rel="canonical" href=")[^"]*"/, (_, a) => `${a}${ORIGIN}${href(s)}"`)
-    .replace(/(<meta property="og:url" content=")[^"]*"/, (_, a) => `${a}${ORIGIN}${href(s)}"`)
-    // The period is the current page; the Explore entry in the header's Tools menu marks the section it sits in.
+    .replace(/(<meta property="og:image:alt" content=")Free help by age, birth to five/, (_, a) => a + esc(name))
+    .replace(/(<link rel="canonical" href=")[^"]*"/, (_, a) => `${a}${SITE_ORIGIN}${href(s)}"`)
+    .replace(/(<meta property="og:url" content=")[^"]*"/, (_, a) => `${a}${SITE_ORIGIN}${href(s)}"`)
+    // This age is the current page; the menu's entry for the ages marks the section it sits in.
     .replace(/(<a class="nav__submenu-link" href="\/explore\/") aria-current="page"/, '$1 aria-current="true"');
   outputs.push([`explore/${s.slug}.html`, html]);
 }
 
-// ---------- the homepage's class rows list their windows from the same file ----------
-// Each class row on the homepage names the windows it covers, over one range bar for the class.
-// The names are text, not links: the whole row opens the class, so a tap in it never lands on Explore. Every stage must sit under exactly one class.
-const ent = (t) => esc(t).replace(/\u2018/g, "&lsquo;").replace(/\u2019/g, "&rsquo;").replace(/\u201c/g, "&ldquo;").replace(/\u201d/g, "&rdquo;");
-const CLASSES = [
-  { id: "infant", stages: ["birth-to-1"] },
-  { id: "toddler", stages: ["1-to-2", "2-to-3"] },
-  { id: "preschool", stages: ["3-to-4", "4-to-5"] },
-];
-const homePath = join(ROOT, "index.html");
-// Another hand may be editing index.html, so its class rows are rewritten from the file as it is at
-// write time, and the file is written only if those rows changed.
-const homeRows = (home) => {
-  let placed = 0;
-  for (const c of CLASSES) {
-    const stages = c.stages.map((slug) => {
-      const s = d.stages.find((x) => x.slug === slug);
-      if (!s) throw new Error(`explore.json: no stage ${slug} for the ${c.id} class`);
-      return s;
-    });
-    placed += stages.length;
-    const from = (stages[0].from / 60) * 100, to = (stages[stages.length - 1].to / 60) * 100;
-    const block = `            <div class="range" aria-hidden="true"><div class="range__track" style="--from:${from}%;--to:${to}%"><i></i></div><small><span>birth</span><span>5 years</span></small></div>`;
-    const re = new RegExp(`(<!-- explore:class:${c.id}:start -->)[\\s\\S]*?(<!-- explore:class:${c.id}:end -->)`);
-    if (!re.test(home)) throw new Error(`index.html: no explore:class:${c.id} markers`);
-    home = home.replace(re, (_, a, b) => `${a}\n${block}\n${b}`);
-  }
-  if (placed !== d.stages.length) throw new Error(`explore.json: ${d.stages.length - placed} stage(s) sit under no class`);
-  return home;
-};
-homeRows(readFileSync(homePath, "utf8")); // fail early on a missing marker
-outputs.push(["index.html", homeRows]);
-
 let drift = 0;
-// An output is the page's html, or a function from the file as it stands to what it should be.
-// A file is written only when its content changes.
-for (const [rel, out] of outputs) {
+for (const [rel, html] of outputs) {
   const path = join(ROOT, rel);
   const cur = existsSync(path) ? readFileSync(path, "utf8") : "";
-  const html = typeof out === "function" ? out(cur) : out;
-  if (CHECK) {
-    if (cur !== html) { console.error(`✗ drift: ${rel}`); drift++; }
-  } else if (cur !== html) {
-    writeFileSync(path, html);
-    console.log(`  ✓ ${rel} (written)`);
-  } else {
-    console.log(`  · ${rel} (unchanged)`);
-  }
+  if (cur === html) { if (!CHECK) console.log(`  · ${rel} (unchanged)`); continue; }
+  if (CHECK) { console.error(`✗ drift: ${rel}`); drift++; continue; }
+  writeFileSync(path, html);
+  console.log(`  ✓ ${rel} (written)`);
 }
 if (CHECK) {
   console.log(drift ? `FAILED (${drift} drifted)` : `✓ explore pages match the data (${outputs.length} files)`);

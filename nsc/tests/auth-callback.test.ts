@@ -117,6 +117,13 @@ describe("auth callback, unchanged paths", () => {
     expect(r.error).toContain("That link did not work here.");
   });
 
+  it("a failed Tallykin sign-up link says to sign in, or to use the first device", async () => {
+    const r = await land(callback("/app", "x"));
+    expect(r.path).toBe("/nsc/login");
+    expect(r.next).toBeNull();
+    expect(r.error).toBe("That link did not work here. Sign in below, or open the link on the device where you signed up.");
+  });
+
   it("an offsite outer next falls back to the Tallykin sign-in", async () => {
     const r = await land(callback("//evil.example", "x"));
     expect(r.to.origin).toBe("https://example.test");

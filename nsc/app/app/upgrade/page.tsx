@@ -9,13 +9,13 @@ import { TALLYKIN_REFUND_POLICY } from "@/lib/refund-policy";
 import { PRICE_DISPLAY } from "@/lib/stripe";
 import { brand } from "@/lib/config/brand";
 
-export const metadata = { title: "Unlock Tallykin | From Little Onward" };
+export const metadata = { title: "Tallykin’s full plan | From Little Onward" };
 
 /** What the purchase unlocks (the check-in, re-check-ins, one weekly game
  * and today's prompt are free for everyone, and so is the age comparison on
  * a check-in's last screen; the plan keeps it on the progress page). */
 const INCLUDED = [
-  "All three games each week, matched to your child’s rung",
+  "All three games each week, matched to your child",
   "The whole week of number-talk prompts, to read ahead",
   "From about 2½ to 5, where they sit in the typical range for their age, kept on their progress page",
   "The printable pack: board game, dot cards, ladder poster, prompt cards",
@@ -42,7 +42,7 @@ export default async function UpgradePage({
     <main className="mx-auto flex max-w-md flex-col gap-6 px-6 py-8 sm:min-h-screen sm:justify-center sm:py-12">
       <div className="sm:text-center">
         <h1 className="text-3xl text-ink-deep sm:text-4xl">
-          Unlock the full plan
+          The full plan
         </h1>
         <p className="mt-2 text-ink-soft">{brand.productName}. One payment, yours for good.</p>
       </div>
@@ -60,7 +60,7 @@ export default async function UpgradePage({
           ))}
         </ul>
         <p className="mt-4 text-sm text-ink-muted">
-          The check-in, every re-check-in, and today&rsquo;s prompt stay free.
+          The check-in, every re-check-in, one matched game a week and today&rsquo;s prompt stay free.
         </p>
         {error && (
           <p className="mt-4 text-sm text-danger" role="alert">

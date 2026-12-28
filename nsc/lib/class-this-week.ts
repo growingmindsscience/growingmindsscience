@@ -193,6 +193,51 @@ export function thisWeekPlan(courseSlug: ClassCourseSlug, lessonSlug: string): T
   return PLANS[courseSlug]?.[lessonSlug] ?? null;
 }
 
+/** The heading over the passage that gives the hotline, in the lesson on parents arguing. */
+const NOT_SAFE_HEADING = "If there is fear, threats or harm";
+
+/**
+ * Headings for the written version of a lesson that has no plan, so a long read on a phone has places to look.
+ * Keyed by course, then lesson slug. Each stands over the lesson's own words, which never change. In the class a
+ * lesson's second half is its own page ("serve-and-return-part-2"); it shows the headings whose passages it holds.
+ */
+const LESSON_HEADINGS: Partial<Record<ClassCourseSlug, Record<string, readonly JumpAnchor[]>>> = {
+  infant: {
+    "serve-and-return": [
+      { label: "What counts as a serve", anchor: "A serve is any bid for you" },
+      { label: "When the return doesn’t come", anchor: "Now, what happens when the return doesn’t come?" },
+      { label: "Most babies recover", anchor: "When the parent comes back after the still face, most babies recover" },
+      { label: "Turns matter more than words", anchor: "What predicts language best is not how many words a baby hears" },
+      { label: "The voice you use with a baby", anchor: "Almost everywhere in the world, adults talking to babies shift into a particular voice" },
+      { label: "When you’re on your phone", anchor: "You may have already noticed that the still-face experiment looks a lot like" },
+      { label: "What to do: four moves", anchor: "So here is what to do, and what not to worry about" },
+      { label: "What not to worry about", anchor: "Now what not to worry about" },
+    ],
+  },
+  preschool: {
+    "sharing-fairness-and-helping": [
+      { label: "Why children love to help", anchor: "In a well-known set of studies, an adult dropped a clothespin out of reach" },
+      { label: "When rewards get in the way", anchor: "So what happens if you pay a toddler to help?" },
+      { label: "Why sharing is harder", anchor: "Sharing is a different story" },
+      { label: "What feels fair", anchor: "What about fairness?" },
+      { label: "Taking turns", anchor: "Forced sharing means handing a toy over now" },
+      { label: "What to do at home", anchor: "Here’s how the pieces fit together at home" },
+    ],
+  },
+  family: {
+    "when-parents-argue": [
+      { label: "Babies notice too", anchor: "It is easy to think a baby is too young to notice" },
+      { label: "What a child is listening for", anchor: "So what is a child listening for?" },
+      { label: "Silence counts too", anchor: "Many parents try to keep the peace by going silent" },
+      { label: "Making up helps", anchor: "Here is the most hopeful finding" },
+      { label: "Keeping children out of the middle", anchor: "One part of conflict is especially hard on children" },
+      { label: "What to say afterward", anchor: "With a baby or toddler, words matter less than tone" },
+      { label: NOT_SAFE_HEADING, anchor: "There is a line worth saying plainly, once" },
+      { label: "What to do this week", anchor: "So what can you do this week?" },
+    ],
+  },
+};
+
 /** Lowercases, straightens curly quotes and collapses whitespace so an anchor matches however the transcript was typeset. */
 function normalizeForMatch(text: string): string {
   return text
@@ -225,11 +270,40 @@ export function resolveJumpPoints(jumps: readonly JumpAnchor[], paragraphs: read
   return found.sort((a, b) => a.index - b.index);
 }
 
-/** Jump points for one lesson's written text; empty when the lesson has no plan or nothing matches. */
+/** Jump points for one lesson's written text, from its plan or its headings; empty when it has neither or nothing matches. */
 export function lessonJumpPoints(courseSlug: ClassCourseSlug, lessonSlug: string, paragraphs: readonly string[]): JumpPoint[] {
-  const plan = thisWeekPlan(courseSlug, lessonSlug);
-  return plan ? resolveJumpPoints(plan.jumps, paragraphs) : [];
+  const jumps = thisWeekPlan(courseSlug, lessonSlug)?.jumps
+    ?? LESSON_HEADINGS[courseSlug]?.[lessonSlug.replace(/-part-\d+$/, "")]
+    ?? [];
+  return resolveJumpPoints(jumps, paragraphs);
 }
 
 /** The element id of the heading over a written paragraph that a jump point targets. */
 export const lessonParagraphId = (index: number) => `lesson-text-${index + 1}`;
+
+export type LessonLink = { href: string; label: string };
+
+/**
+ * The link to what a free lesson says to do at home: Try this week when the lesson has a plan, otherwise the
+ * written lesson's own heading that starts "What to do". Null when the page has neither.
+ */
+export function whatToDoLink(courseSlug: ClassCourseSlug, lessonSlug: string, paragraphs: readonly string[]): LessonLink | null {
+  if (thisWeekPlan(courseSlug, lessonSlug)) return { href: "#try-heading", label: "Try this week" };
+  const point = lessonJumpPoints(courseSlug, lessonSlug, paragraphs).find((jump) => jump.label.startsWith("What to do"));
+  return point ? { href: `#${lessonParagraphId(point.index)}`, label: "What to do" } : null;
+}
+
+/**
+ * The row of links over a free lesson's video, in the order the page has them. The lesson on parents arguing also
+ * says, before anything plays, where its hotline is.
+ */
+export function freeLessonLinks(courseSlug: ClassCourseSlug, lessonSlug: string, paragraphs: readonly string[]): LessonLink[] {
+  const read = { href: "#read", label: "Read" };
+  const whatToDo = whatToDoLink(courseSlug, lessonSlug, paragraphs);
+  const notSafe = lessonJumpPoints(courseSlug, lessonSlug, paragraphs).find((jump) => jump.label === NOT_SAFE_HEADING);
+  return [
+    { href: "#watch", label: "Watch" },
+    ...(thisWeekPlan(courseSlug, lessonSlug) ? [whatToDo, read] : [read, whatToDo]),
+    notSafe ? { href: `#${lessonParagraphId(notSafe.index)}`, label: "If you don’t feel safe" } : null,
+  ].filter((link) => link !== null);
+}

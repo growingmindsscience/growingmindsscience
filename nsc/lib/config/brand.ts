@@ -11,7 +11,6 @@ export const brand = {
   productName: "Tallykin",
   codename: "nsc",
   assessmentName: "The Feed-the-Bear Game",
-  tagline: "Reading together, but numbers.",
   parentSite: "From Little Onward",
   parentSiteUrl: DEFAULT_SITE_ORIGIN,
   // §3.1(6) — static neutral footer, rendered on every readout, never

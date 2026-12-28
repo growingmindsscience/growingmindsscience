@@ -17,7 +17,7 @@
       "severity": "priority_discuss",
       "tags": ["regression"],
       "title": "Lost words or skills",
-      "body": "You told us your child has lost words or skills they used to have. This is the one observation where the guidance is unambiguous: it deserves a prompt conversation with your pediatrician, at any age, even if everything else looks fine. Most of the time there is a path forward, and acting early is what protects it.",
+      "body": "You told us your child has lost words or skills they used to have. The guidance on this is clear: call your pediatrician promptly, at any age, even if everything else looks fine. Most of the time there is a way forward, and acting early keeps it open.",
       "sources": ["filipek1999", "zwaigenbaum2015"]
     },
     {
@@ -28,7 +28,7 @@
       "severity": "discuss",
       "tags": ["social_communication", "hearing"],
       "title": "Not yet responding to their name",
-      "body": "By 12 months, most children reliably turn when they hear their name. There are two common threads to check here, and both are checkable: how your child is hearing, and how they are tuning in to people. Your pediatrician can start on both at the same visit.",
+      "body": "By 12 months, most children reliably turn when they hear their name. There are two things to check: how your child is hearing, and how they pay attention to people. Your pediatrician can start on both at the same visit.",
       "sources": ["zwaigenbaum2015", "cdc_ltsae"]
     },
     {
@@ -42,7 +42,7 @@
       "severity": "discuss",
       "tags": ["social_communication"],
       "title": "Not yet using gestures",
-      "body": "Gestures like waving, reaching to be picked up, and pointing usually arrive before words and do a lot of a child’s communicating in the second year. When they haven’t appeared by 12 months, that’s worth a conversation.",
+      "body": "Gestures like waving, reaching to be picked up, and pointing usually arrive before words and do a lot of a child’s communicating in the second year. If your child doesn’t use any by 12 months, ask your pediatrician about it.",
       "sources": ["filipek1999"]
     },
     {
@@ -53,7 +53,7 @@
       "severity": "discuss",
       "tags": ["social_communication"],
       "title": "Not yet pointing to show you things",
-      "body": "Pointing just to share something, not to ask for it, usually appears between 12 and 15 months. It is one of the clearest early signs of a child pulling you into what they’re noticing, so its absence at this age is worth raising.",
+      "body": "Pointing just to share something, not to ask for it, usually appears between 12 and 15 months. It’s one of the clearest early signs that a child wants to show you what they’ve noticed. If your child isn’t doing it yet, ask your pediatrician about it now.",
       "sources": ["zwaigenbaum2015"]
     },
     {
@@ -64,7 +64,7 @@
       "severity": "discuss",
       "tags": ["expressive"],
       "title": "No words yet",
-      "body": "No single words by 16 months is one of the best-established markers for a language conversation. Consistent word approximations count as words; ‘mama’ and ‘dada’ are left out of the count, because the CDC milestones look for words beyond them. Many children who start late catch up, and the ones who benefit most from support are the ones whose parents raised it early.",
+      "body": "No single words by 16 months is one of the best-established markers for a language conversation. A word that doesn’t sound right yet still counts if your child always uses it for the same thing. The words for mom and dad, in any language, are left out, because the CDC milestones look for words beyond them. Many children who start late catch up, and the ones who benefit most from support are the ones whose parents asked early.",
       "sources": ["filipek1999", "cdc_ltsae"]
     },
     {
@@ -77,8 +77,8 @@
       ] },
       "severity": "discuss",
       "tags": ["expressive"],
-      "title": "Fewer words or combinations than expected at two",
-      "body": "At 24 months, fewer than 50 words or no two-word combinations of their own is the standard marker for a ‘late talker’ conversation. Either one alone is enough to raise it. This is a common conversation for pediatricians and speech-language pathologists, and an early evaluation is useful whichever way it goes.",
+      "title": "Fewer words or two-word phrases than expected at 24 months",
+      "body": "At 24 months, fewer than 50 words or no two-word combinations of their own is the standard marker for a ‘late talker’ conversation. Either one alone is enough reason to ask your pediatrician. This is a common conversation for pediatricians and speech-language pathologists, and an early evaluation is useful whichever way it goes.",
       "sources": ["rescorla1989", "filipek1999"]
     },
     {
@@ -89,7 +89,7 @@
       "severity": "discuss",
       "tags": ["receptive"],
       "title": "Not yet following simple directions",
-      "body": "Following a one-step direction without gesture cues is about understanding, not talking, and understanding is easy to miss when everyone is watching for words. Receptive concerns are at least as important to raise as expressive ones.",
+      "body": "Following a one-step direction without gesture cues is about understanding, not talking, and understanding is easy to miss when everyone is watching for words. Trouble understanding is at least as important to ask about as trouble talking.",
       "sources": ["cdc_ltsae", "zubler2022"],
       "note": "This mirrors the same red line in our Milestone Navigator, so the two tools can never disagree here."
     },
@@ -99,8 +99,8 @@
       "condition": { "all": [{ "behavior": "babbles_consonants", "op": "eq", "value": "not_yet" }] },
       "severity": "discuss",
       "tags": ["expressive", "hearing"],
-      "title": "Not yet babbling with consonants",
-      "body": "Consonant babbling like ‘ba-ba’ and ‘da-da’ usually appears well before 12 months. When it hasn’t, pediatricians look at hearing first, because babbling is one of the earliest things hearing feeds.",
+      "title": "Not babbling yet",
+      "body": "Strings of sounds like ‘bababa’ and ‘dadada’ usually come well before 12 months. When they haven’t, hearing is the first thing pediatricians look at. Ask your pediatrician now, and ask about a hearing check.",
       "sources": ["filipek1999", "jcih2019"]
     },
     {
@@ -110,7 +110,7 @@
       "severity": "discuss",
       "tags": ["social_communication"],
       "title": "Not yet looking to share enjoyment",
-      "body": "Looking at your face to share something fun is early two-way communication without words. By 12 months, most children do this often, so its absence is worth raising in the same conversation as the rest of this snapshot.",
+      "body": "Looking at your face to share something fun is early two-way communication without words. By 12 months, most children do this often. If your child doesn’t yet, ask your pediatrician about it along with the rest of this snapshot.",
       "sources": ["zwaigenbaum2015"]
     },
     {
@@ -120,7 +120,7 @@
       "severity": "discuss",
       "tags": ["receptive", "social_communication"],
       "title": "Not yet following your point",
-      "body": "Looking where you point, rather than at your finger, shows a child joining their attention to yours. By 18 months this is well established for most children, and it matters for how language gets learned.",
+      "body": "Looking where you point, rather than at your finger, shows a child joining their attention to yours. By 18 months this is well established for most children, and it matters for how language gets learned. If your child doesn’t do it yet, ask your pediatrician about it.",
       "sources": ["zwaigenbaum2015", "cdc_ltsae"]
     },
     {
@@ -130,8 +130,8 @@
       "condition": { "all": [{ "behavior": "babbles_consonants", "op": "eq", "value": "not_yet" }] },
       "severity": "watch",
       "tags": ["expressive", "hearing"],
-      "title": "Babbling hasn’t arrived yet",
-      "body": "Strings of sounds like ‘mamamama’ and ‘babababa’ are on the CDC’s milestone list for 9 months. Watch for them on purpose over the next few weeks, mention it at the next visit, and ask about a hearing check, because babbling is one of the first things hearing feeds. If it hasn’t come by 12 months, raise it.",
+      "title": "Not yet babbling in strings of sounds",
+      "body": "Strings of sounds like ‘mamamama’ and ‘babababa’ are on the CDC’s milestone list for 9 months. Listen for them over the next few weeks, mention it at your next visit, and ask about a hearing check. If you don’t hear them by 12 months, or if you’re worried before that, ask your pediatrician.",
       "sources": ["cdc_ltsae", "zubler2022", "jcih2019"]
     },
     {
@@ -142,7 +142,7 @@
       "severity": "watch",
       "tags": ["expressive"],
       "title": "First words haven’t arrived yet",
-      "body": "Most children say a first word between 10 and 15 months, and there is real range in that. The CDC’s 15-month list includes trying one or two words besides ‘mama’ or ‘dada’, so this is one to watch closely now, and to raise if none have come by 15 months.",
+      "body": "Most children say a first word between 10 and 15 months, and there is real range in that. The CDC’s 15-month list includes trying one or two words besides ‘mama’ or ‘dada’ (or your own words for mom and dad), so watch closely now, and ask your pediatrician if none have come by 15 months.",
       "sources": ["filipek1999", "cdc_ltsae"]
     },
     {
@@ -153,7 +153,7 @@
       "severity": "watch",
       "tags": ["social_communication"],
       "title": "Gestures haven’t arrived yet",
-      "body": "Lifting arms up to be picked up is on the CDC’s milestone list for 9 months, and waving and pointing follow over the next few months. Gestures respond quickly to being modeled in games and routines, so model them on purpose, and mention it at the next visit. If there are still no gestures at 12 months, raise it.",
+      "body": "Lifting arms up to be picked up is on the CDC’s milestone list for 9 months, and waving and pointing follow over the next few months. Babies pick up gestures quickly when they see you use them in games and routines, so wave and point often, and mention it at your next visit. If there are still no gestures at 12 months, or if you’re worried before that, ask your pediatrician.",
       "sources": ["cdc_ltsae", "filipek1999"]
     },
     {
@@ -164,7 +164,7 @@
       "severity": "watch",
       "tags": ["social_communication"],
       "title": "Pointing to show hasn’t arrived yet",
-      "body": "Pointing to share something usually appears between 12 and 15 months, so there is still normal room here. If it hasn’t appeared by 15 months, that’s the time to raise it.",
+      "body": "Pointing to share something usually appears between 12 and 15 months, so your child still has time. If it hasn’t appeared by 15 months, that’s the time to ask your pediatrician.",
       "sources": ["zwaigenbaum2015"]
     },
     {
@@ -173,8 +173,8 @@
       "condition": { "all": [{ "behavior": "responds_to_name", "op": "eq", "value": "sometimes" }] },
       "severity": "watch",
       "tags": ["hearing"],
-      "title": "Responds to their name inconsistently",
-      "body": "Sometimes-response is a real answer, not a failure. But when name-response is patchy past 12 months, it’s worth quietly testing hearing at home (a voice from another room, a quiet sound behind them) and mentioning the pattern at your next visit.",
+      "title": "Turns to their name only sometimes",
+      "body": "If your child is past 12 months and turns to their name only sometimes, test their hearing at home with a voice from another room or a quiet sound behind them. Mention it at your next visit, even if they turn to those sounds.",
       "sources": ["jcih2019", "zwaigenbaum2015"]
     },
     {
@@ -184,8 +184,8 @@
       "condition": { "all": [{ "metric": "vocab_says", "op": "gte", "value": 3 }, { "metric": "vocab_says", "op": "lt", "value": 10 }] },
       "severity": "watch",
       "tags": ["expressive"],
-      "title": "A small word bank for 18 months and up",
-      "body": "By this stretch, most children have a fast-growing set of words. A handful of words here is worth an active watch, and it’s a great window for the talk-boosting strategies below because vocabulary growth is steepest right now.",
+      "title": "Fewer than ten words at 18 months or older",
+      "body": "The CDC’s milestone list for 18 months looks for three or more words besides ‘mama’ or ‘dada’ (or your own words for mom and dad), and your child has that many. Most children this age are adding new words fast, though, so fewer than ten is still worth watching. At 24 months, fewer than 50 words is a reason to ask your pediatrician. The talking ideas below are a good place to start.",
       "sources": ["cdc_ltsae", "rescorla1989"]
     },
     {
@@ -195,8 +195,8 @@
       "condition": { "all": [{ "behavior": "combines_two_words", "op": "eq", "value": "not_yet" }] },
       "severity": "watch",
       "tags": ["expressive"],
-      "title": "Two-word combinations haven’t arrived yet",
-      "body": "Children usually start combining words between 18 and 24 months. There’s still normal room, and combinations often appear in a burst once the single-word bank passes about 50 words. If there are none by 24 months, raise it then.",
+      "title": "Not yet putting two words together",
+      "body": "Children usually start putting two words together between 18 and 24 months, so your child still has time. It often comes once they say about 50 single words. If there are no two-word phrases by 24 months, or if you’re worried before that, ask your pediatrician.",
       "sources": ["rescorla1989"]
     },
     {
@@ -217,7 +217,7 @@
       "severity": "watch",
       "tags": ["social_communication"],
       "title": "Back-and-forth exchanges are still rare",
-      "body": "Taking turns making sounds with you is on the CDC’s milestone list for 6 months, and that back-and-forth rhythm, sounds now, words later, is the engine early language runs on. The serve-and-return strategies below are the most direct thing you can practice this month, and it’s worth mentioning at the next visit.",
+      "body": "Taking turns making sounds with you is on the CDC’s milestone list for 6 months, and early language grows from it. Practice it this month: answer your child’s sounds, then wait for the next one. Mention it at your next visit.",
       "sources": ["cdc_ltsae", "zubler2022"]
     },
     {
@@ -227,7 +227,7 @@
       "severity": "discuss",
       "tags": ["social_communication", "hearing"],
       "title": "Back-and-forth exchanges haven’t started yet",
-      "body": "Taking turns making sounds with you is on the CDC’s milestone list for 6 months. When back-and-forth exchanges, in sounds, smiles, or words, still aren’t happening after the first birthday, that’s worth raising, along with a hearing check. The serve-and-return ideas below are still the best thing to practice at home.",
+      "body": "Taking turns making sounds with you is on the CDC’s milestone list for 6 months. When back-and-forth exchanges, in sounds, smiles, or words, still aren’t happening after the first birthday, ask your pediatrician about it, and ask about a hearing check. The back-and-forth ideas below are still the best thing to practice at home.",
       "sources": ["cdc_ltsae", "zubler2022"]
     },
     {
@@ -238,7 +238,7 @@
       "severity": "discuss",
       "tags": ["receptive", "hearing"],
       "title": "Not yet following simple directions",
-      "body": "Following a one-step direction said in words alone, like ‘give it to me’ with no hand held out, is on the CDC’s milestone list for 18 months. It is about understanding, not talking, and understanding is easy to miss when everyone is watching for words. Raise it now rather than waiting for two, and ask about a developmental screen and a hearing check.",
+      "body": "Following a one-step direction said in words alone, like ‘give it to me’ with no hand held out, is on the CDC’s milestone list for 18 months. It is about understanding, not talking, and understanding is easy to miss when everyone is watching for words. Ask your pediatrician now. Don’t wait for the second birthday. Ask about a developmental screen and a hearing check too.",
       "sources": ["cdc_ltsae", "zubler2022"]
     },
     {
@@ -260,7 +260,7 @@
       "severity": "discuss",
       "tags": ["expressive", "hearing"],
       "title": "Unfamiliar adults understand less than half of their speech",
-      "body": "By 3, the CDC’s milestone list expects a child to talk well enough for others to understand most of the time. When unfamiliar adults understand less than half, that’s worth raising: a speech-language evaluation can tell a sound-pattern difference from other causes, and a hearing check belongs in the same ask.",
+      "body": "By 3, the CDC’s milestone list expects a child to talk well enough for others to understand most of the time. When unfamiliar adults understand less than half, ask your pediatrician about a speech-language evaluation, which can help show the cause, and about a hearing check.",
       "sources": ["flipsen2006", "cdc_ltsae"]
     },
     {
@@ -271,7 +271,7 @@
       "severity": "watch",
       "tags": ["expressive"],
       "title": "Unfamiliar adults understand less than half",
-      "body": "Clarity climbs steeply between 2 and 4. By age 3, the CDC’s milestone list expects others to understand your child most of the time. Watch this one on purpose, mention it at the next visit, and if it’s still below half at 3, raise it.",
+      "body": "Speech gets much clearer between 2 and 4. By age 3, the CDC’s milestone list expects others to understand your child most of the time. Watch this one, mention it at your next visit, and if it’s still less than half at 3, ask your pediatrician about it then.",
       "sources": ["cdc_ltsae", "flipsen2006"]
     },
     {
@@ -281,7 +281,7 @@
       "severity": "watch",
       "tags": ["expressive"],
       "title": "Unfamiliar adults understand about half",
-      "body": "The CDC’s 3-year list expects others to understand your child most of the time. About half is worth an active watch and a mention at the next visit; clarity climbs steeply between 3 and 4, and a speech-language pathologist can tell you whether the pattern is on track.",
+      "body": "The CDC’s 3-year list expects others to understand your child most of the time. About half is worth watching, and worth mentioning at your next visit. Speech gets much clearer between 3 and 4, and a speech-language pathologist can tell you whether your child is on track.",
       "sources": ["cdc_ltsae", "flipsen2006"]
     },
     {
@@ -291,7 +291,7 @@
       "severity": "discuss",
       "tags": ["expressive"],
       "title": "Not yet putting words together with an action word",
-      "body": "Saying two or more words together with one action word, like ‘doggie run’, is on the CDC’s milestone list for 30 months. It’s worth raising now, and a speech-language evaluation is a reasonable ask.",
+      "body": "Saying two or more words together with one action word, like ‘doggie run’, is on the CDC’s milestone list for 30 months. Ask your pediatrician now, and ask about a speech-language evaluation.",
       "sources": ["cdc_ltsae", "zubler2022"]
     },
     {
@@ -311,7 +311,7 @@
       "severity": "discuss",
       "tags": ["expressive", "social_communication"],
       "title": "Not yet keeping a short conversation going",
-      "body": "Talking with you in a conversation of at least two back-and-forth exchanges is on the CDC’s milestone list for 3 years. Conversation pulls together understanding, words, and turn-taking, so its absence is worth raising, and a speech-language evaluation is a reasonable ask.",
+      "body": "Talking with you in a conversation of at least two back-and-forth exchanges is on the CDC’s milestone list for 3 years. Conversation pulls together understanding, words, and turn-taking. If it isn’t happening yet, ask your pediatrician about it, and ask about a speech-language evaluation.",
       "sources": ["cdc_ltsae", "zubler2022"]
     },
     {
@@ -320,8 +320,8 @@
       "condition": { "all": [{ "behavior": "combines_two_words", "op": "eq", "value": "sometimes" }] },
       "severity": "watch",
       "tags": ["expressive"],
-      "title": "Two-word combinations are still occasional",
-      "body": "By 30 months, most children put words together every day, often with an action word. Combinations that show up only sometimes are worth an active watch and a mention at the next visit.",
+      "title": "Puts two words together only sometimes",
+      "body": "By 30 months, most children put words together every day, often with an action word. If your child only does it sometimes, keep watching, and mention it at your next visit.",
       "sources": ["cdc_ltsae", "rescorla1989"]
     },
     {
@@ -330,8 +330,8 @@
       "condition": { "all": [{ "behavior": "follows_one_step", "op": "eq", "value": "sometimes" }] },
       "severity": "watch",
       "tags": ["receptive"],
-      "title": "Following directions is still patchy",
-      "body": "Following a one-step direction said in words alone is on the CDC’s list for 18 months. Past two, if it only lands some of the time, test it gently without gestures now and then, and mention the pattern at the next visit.",
+      "title": "Follows directions only sometimes",
+      "body": "Following a one-step direction said in words alone is on the CDC’s list for 18 months. Past age 2, if your child does it only some of the time, try it now and then without pointing or gestures, and mention it at your next visit.",
       "sources": ["cdc_ltsae", "zubler2022"]
     },
     {
@@ -342,7 +342,7 @@
       "severity": "watch",
       "tags": ["hearing", "social_communication"],
       "title": "Not yet turning to their name",
-      "body": "Most babies look when they hear their name by about 9 months, and it becomes reliable by 12. Test hearing gently at home (a voice from another room, a quiet sound behind them) and mention it at the next visit. If it isn’t there by 12 months, raise it.",
+      "body": "Most babies look when they hear their name by about 9 months, and it becomes reliable by 12. Test hearing gently at home (a voice from another room, a quiet sound behind them) and mention it at the next visit. If it isn’t there by 12 months, or if you’re worried before that, ask your pediatrician.",
       "sources": ["cdc_ltsae", "zubler2022", "jcih2019"]
     },
     {
@@ -353,7 +353,7 @@
       "severity": "discuss",
       "tags": ["hearing", "social_communication"],
       "title": "Several early communication skills haven’t arrived yet",
-      "body": "Turning to their name, babbling, back-and-forth sounds, and reaching up to be picked up are things most babies do by 9 months. When several are missing together, that is worth raising now rather than waiting, and a hearing check is a sensible first ask.",
+      "body": "Turning to their name, babbling, back-and-forth sounds, and reaching up to be picked up are things most babies do by 9 months. When several are missing together, ask your pediatrician now. Don’t wait. A hearing check is a sensible first thing to ask for.",
       "sources": ["cdc_ltsae", "zubler2022", "jcih2019"]
     },
     {
@@ -363,7 +363,7 @@
       "severity": "discuss",
       "tags": ["social_communication"],
       "title": "Not yet using everyday gestures",
-      "body": "Reaching up to be picked up is on the CDC’s milestone list for 9 months, and waving, head shakes, and pushing away to mean ‘no’ usually join it by the first birthday. Pointing is a good start, but when the other everyday gestures haven’t appeared by 12 months, that’s worth a conversation.",
+      "body": "Reaching up to be picked up is on the CDC’s milestone list for 9 months, and waving, head shakes, and pushing away to mean ‘no’ usually join it by the first birthday. Pointing is a good start, but if your child doesn’t use the other everyday gestures by 12 months, ask your pediatrician about it.",
       "sources": ["cdc_ltsae", "filipek1999"]
     },
     {
@@ -373,7 +373,7 @@
       "severity": "discuss",
       "tags": ["social_communication"],
       "title": "Not yet pointing to ask for things",
-      "body": "Pointing to ask for something, like a snack or a toy out of reach, is on the CDC’s milestone list for 15 months. It usually arrives well before many words do, so its absence is worth raising at this age even if your child waves or reaches. Ask your pediatrician about a developmental screen.",
+      "body": "Pointing to ask for something, like a snack or a toy out of reach, is on the CDC’s milestone list for 15 months. It usually arrives well before many words do, so ask your pediatrician about it at this age even if your child waves or reaches, and ask about a developmental screen.",
       "sources": ["cdc_ltsae", "zubler2022"]
     },
     {
@@ -384,7 +384,7 @@
       "severity": "watch",
       "tags": ["receptive", "social_communication"],
       "title": "Not yet following your point",
-      "body": "Following a point usually settles in between 12 and 18 months. Point at interesting things often, and name them as you do. If it hasn’t come by 18 months, raise it.",
+      "body": "Following a point usually settles in between 12 and 18 months. Point at interesting things often, and name them as you do. If it hasn’t come by 18 months, or if you’re worried before that, ask your pediatrician.",
       "sources": ["zwaigenbaum2015"]
     },
     {
@@ -394,7 +394,7 @@
       "severity": "discuss",
       "tags": ["receptive", "hearing"],
       "title": "Understanding only a few words",
-      "body": "By 18 months, most children understand many everyday words and can follow a simple direction said in words alone, which is on the CDC’s milestone list for that age. Understanding fewer than 10 words is worth raising, and it runs through two checkable channels: hearing, and language itself. Your pediatrician can start on both at one visit.",
+      "body": "By 18 months, most children understand many everyday words and can follow a simple direction said in words alone, which is on the CDC’s milestone list for that age. If your child understands fewer than 10 words, ask your pediatrician now. There are two things to check, hearing and language itself, and your pediatrician can start on both at one visit.",
       "sources": ["cdc_ltsae", "zubler2022"]
     },
     {
@@ -405,7 +405,7 @@
       "severity": "discuss",
       "tags": ["expressive"],
       "title": "No words yet",
-      "body": "Trying to say one or two words besides ‘mama’ or ‘dada’ is on the CDC’s milestone list for 15 months. None yet is worth raising now rather than waiting for the 16-month line, and a hearing check is a reasonable part of the ask. Many children who start late catch up, and the ones who benefit most are the ones whose parents raised it early.",
+      "body": "Trying to say one or two words besides ‘mama’ or ‘dada’ (or your own words for mom and dad) is on the CDC’s milestone list for 15 months. If there are none yet, ask your pediatrician now, and ask about a hearing check too. Many children who start late catch up, and the ones who benefit most are the ones whose parents asked early.",
       "sources": ["cdc_ltsae", "zubler2022"]
     },
     {
@@ -416,29 +416,29 @@
       "severity": "discuss",
       "tags": ["expressive"],
       "title": "Fewer than three words at 18 months",
-      "body": "Trying to say three or more words besides ‘mama’ or ‘dada’ is on the CDC’s milestone list for 18 months. One or two is worth raising now rather than waiting for two, and the talk-boosting ideas below help whatever the visit finds.",
+      "body": "Trying to say three or more words besides ‘mama’ or ‘dada’ (or your own words for mom and dad) is on the CDC’s milestone list for 18 months. If your child says one or two, ask your pediatrician now. Don’t wait for the second birthday. The talking ideas below help whatever the visit finds.",
       "sources": ["cdc_ltsae", "zubler2022"]
     }
   ],
   "severity_templates": {
     "none": {
       "headline": "In the typical range right now",
-      "lead": "Nothing you reported crosses the lines this snapshot checks for {age_phrase}. Communication at this age has a wide normal range.",
+      "lead": "For {age_phrase}, none of the warning signs this snapshot checks came up. Communication at this age has a wide normal range.",
       "includes_invitation": true
     },
     "watch": {
       "headline": "Mostly typical, with something worth watching",
-      "lead": "Nothing here crosses a red line for {age_phrase}. One or more things are worth an active watch, which means noticing on purpose for the next 4 to 6 weeks rather than filing it away. Retake this snapshot then; if a watch item hasn’t moved, mention it at your next visit.",
+      "lead": "For {age_phrase}, none of the main warning signs came up, but what’s listed below is worth watching. Write down what you see, and do this snapshot again in 4 to 6 weeks. If anything on the list still hasn’t changed by then, tell your pediatrician at your next visit.",
       "includes_invitation": true
     },
     "discuss": {
-      "headline": "Worth a conversation with your pediatrician",
-      "lead": "Something in this snapshot has reached the point where the research says: bring it up. That is not a diagnosis and not an emergency. It means your child has earned a proper look from someone who can actually evaluate, and the earlier that conversation happens, the more options it opens. It’s fine to call and make an appointment rather than waiting for the next scheduled well visit.",
+      "headline": "Talk to your pediatrician about this",
+      "lead": "Something here has reached the point where the research says to ask your pediatrician. That is not a diagnosis and not an emergency. It means your child should be seen by someone who can do a proper evaluation. The earlier you ask, the more options you have. You can call and make an appointment now. You don’t have to wait for the next checkup.",
       "includes_invitation": false
     },
     "priority_discuss": {
       "headline": "Call your pediatrician and ask for an appointment soon",
-      "lead": "What you described is the kind of observation pediatricians want to hear about promptly, ideally within the next week or two, not at the next routine visit. For a change that has built up gradually, soon does not mean emergency, and it does not mean a diagnosis. It means this particular observation is too useful to sit on.",
+      "lead": "What you described is the kind of observation pediatricians want to hear about promptly, ideally within the next week or two, not at the next routine visit. For a change that has built up gradually, soon does not mean emergency, and it does not mean a diagnosis. It means this is too important to leave for later.",
       "includes_invitation": false
     }
   },
@@ -446,28 +446,35 @@
     "hearing_check": {
       "when_tags": ["hearing"],
       "title": "Check hearing first",
-      "body": "Several items in this snapshot run through hearing before they run through language. Ask your pediatrician about a hearing test; for babies and toddlers this is painless and routine. One important detail: a passed newborn hearing screen is a point-in-time result. It does not rule out hearing changes later, so ‘she passed at birth’ should never close this question."
+      "body": "Some of the signs above can come from trouble hearing, so ask your pediatrician about a hearing test. For babies and toddlers it’s painless and routine. Ask even if your child passed the hearing screen at birth, because hearing can change later."
     },
     "regression_next_steps": {
       "when_tags": ["regression"],
       "title": "About lost skills",
-      "body": "When you call, say the words ‘my child has lost skills they used to have’ rather than describing it loosely. Those words reliably get the right response. Write down what was lost and roughly when you last saw it; that timeline is the most useful thing you can bring."
+      "body": "When you call, say these words: ‘my child has lost skills they used to have.’ Write down what was lost and about when you last saw it. Those dates are the most useful thing you can bring."
     },
     "talk_boost": {
       "always": true,
-      "title": "What builds language at every level",
-      "body": "Whatever else this snapshot says, the same engine drives growth: back-and-forth with you. Narrate what you’re doing in short phrases. When your child makes any sound, gesture, or word, respond to it like a conversational turn, then wait, visibly, for their next one. Add one word to whatever they give you (‘dog’ becomes ‘big dog’). Shared books are especially good for this, because the pictures hold both of your attention on the same thing."
+      "title": "What helps a child talk",
+      "body": "Talk about what you’re doing, in short phrases. When your child makes a sound, points, or says a word, answer them, then stop and wait for the next one. Add one word to what they say: if they say ‘dog,’ you say ‘big dog.’ Looking at books together is especially good for this, because the pictures keep you both looking at the same thing."
     },
     "visit_script": {
       "min_severity": "discuss",
-      "title": "What to say at the visit",
-      "body": "Bring the printed summary below, or your notes, and lead with the specifics rather than a general worry: ‘I want to talk about communication. Specifically: ...’ and name the flagged items. Specific observations get specific responses. If you want a concrete ask, ‘Would a hearing test and a speech-language evaluation make sense?’ is a reasonable, standard request. You don’t have to wait for the visit, either: every US state has an early intervention program for children under 3, you can call it yourself without a doctor’s referral, and the evaluation is free. From age 3, your local public school district does these evaluations, also free.",
+      "title": "What to say to your pediatrician",
+      "body": "Take your printed notes, or your own, and start with exactly what you’ve seen: ‘I want to talk about communication. Specifically: ...’ Then name the items above. If you want something to ask for, ‘Would a hearing test and a speech-language evaluation make sense?’ is a normal request.",
       "sources": ["idea_part_c", "cdc_ltsae"]
     },
     "recheck_plan": {
       "exact_severity": "watch",
-      "title": "How to watch on purpose",
-      "body": "Pick the watch items above and give each one a little daily stage: the games, routines, and reading moments where that skill would naturally show up. Retake this snapshot in 4 to 6 weeks. Movement in the right direction is reassuring; no movement is exactly the kind of specific observation worth mentioning at your next visit."
+      "title": "What to do for the next 4 to 6 weeks",
+      "body": "Practice what’s on the list in games, at meals, and when you read together. Write down each new thing you see, with the date. Then do this snapshot again. If you see progress, that’s reassuring. If something on the list hasn’t changed, take your notes to your next visit."
+    },
+    "early_intervention": {
+      "min_severity": "watch",
+      "title": "You can ask for a free evaluation yourself",
+      "body": "In the US, every state has an early intervention program for children under 3. You can call it yourself, without waiting for a visit or a doctor’s referral, and the evaluation is free. From age 3, your local public school district does these evaluations, also free.",
+      "link": { "href": "https://www.cdc.gov/act-early/families/concerned.html", "label": "CDC: what to do if you’re concerned" },
+      "sources": ["idea_part_c", "cdc_ltsae"]
     },
     "corrected_age_note": {
       "when_corrected": true,
@@ -476,8 +483,8 @@
     },
     "bilingual_note": {
       "always": true,
-      "title": "Raising a child with more than one language?",
-      "body": "Count words across all languages; that’s how clinicians count for children learning more than one language, and it’s how this one counts. Hearing two languages does not cause language delay, and being bilingual is never a reason to wait on any of the lines in this snapshot. If someone tells you to drop a home language to help speech, the research does not support that trade."
+      "title": "Two languages at home don’t cause a delay",
+      "body": "Being bilingual is never a reason to wait on any of the warning signs in this snapshot. Count words across all your languages. That’s how clinicians count, and it’s how this snapshot counts. If someone tells you to drop a home language to help speech, the research does not support that trade."
     }
   }
 }

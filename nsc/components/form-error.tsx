@@ -58,5 +58,6 @@ export function FormError({ message, field, keep = field }: { message?: string |
     forget();   // put back, or it went through
   }, [pending, data, message, field, keep]);
   const words = lost ? "The connection dropped before we got an answer. Check your internet, then try again." : message;
-  return words ? <p className="text-sm text-danger" role="alert">{curly(words)}</p> : null;
+  // A damaged link can carry the error twice, which arrives as a list.
+  return words ? <p className="text-sm text-danger" role="alert">{curly(String(words))}</p> : null;
 }

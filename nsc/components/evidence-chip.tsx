@@ -1,20 +1,20 @@
 import type { Consensus, Strength } from "@/lib/content-types";
 
 /**
- * Two-axis evidence chips (strength × consensus) — spec §6.1, rendered in the
- * same visual language as Child Evidence for cross-property consistency.
+ * The two evidence ratings (strength and consensus, spec §6.1) as one plain line.
+ * They used to be two boxes, which parents tried to press.
  */
 const STRENGTH_LABEL: Record<Strength, string> = {
-  "correlational-strong": "Strong correlation",
-  rct: "Randomized trial",
-  "rct-replicated": "Replicated trial",
-  "theory-derived": "Theory-based",
+  "correlational-strong": "strong correlation",
+  rct: "randomized trial",
+  "rct-replicated": "replicated trial",
+  "theory-derived": "theory-based",
 };
 
 const CONSENSUS_LABEL: Record<Consensus, string> = {
-  high: "High consensus",
-  moderate: "Moderate consensus",
-  emerging: "Emerging",
+  high: "high consensus",
+  moderate: "moderate consensus",
+  emerging: "emerging",
 };
 
 export function EvidenceChips({
@@ -25,13 +25,8 @@ export function EvidenceChips({
   consensus: Consensus;
 }) {
   return (
-    <div className="flex flex-wrap gap-2">
-      <span className="rounded-sm bg-sea-glass/60 px-3 py-1 text-xs font-medium text-ink">
-        {STRENGTH_LABEL[strength]}
-      </span>
-      <span className="rounded-sm border border-line px-3 py-1 text-xs font-medium text-ink">
-        {CONSENSUS_LABEL[consensus]}
-      </span>
-    </div>
+    <p className="text-sm text-ink-muted">
+      <span className="font-semibold">The research behind it:</span> {STRENGTH_LABEL[strength]}, {CONSENSUS_LABEL[consensus]}
+    </p>
   );
 }

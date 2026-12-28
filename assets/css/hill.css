@@ -117,14 +117,19 @@ html[data-theme="dark"] :is(.cl-stage,.pl-row):target::before{border-image-sourc
 
 /* ---------- What you picked ----------
    Dark green is kept for the next step. A choice that is already made is pale sage with a green edge, at
-   every size. This is the only place that styles it; paper prints a choice like the ones around it. */
+   every size. This is the only place that styles it; paper prints a choice like the ones around it.
+   Its words look bold by a thin line drawn around each letter: a real bold is wider, and a picked button
+   that grows can push its neighbors onto another line, away from a finger about to tap them. */
 @media screen{
   :root body.fg :is(.decoder-btn,.pattern-btn,.scenario-btn,.stage-btn,.cs-chip,.nv-chip,.al-chip,.rp-chip,.nv-answer,.gms-chip,.gms-band).is-active,
   :root body.fg :is(.tab-btn,.lens__tab,.topic-tab)[aria-selected="true"],
   :root body.fg :is(.chip,.mark-btn,.age-tabs button,.gms-arcade-choice,.groups__ctl)[aria-pressed="true"],
-  :root body.fg .ex-line__stage.is-current{background:var(--sage-mist-2);color:var(--ink);box-shadow:inset 0 0 0 2px var(--forest);font-weight:700}
+  :root body.fg .ex-line__stage.is-current{background:var(--sage-mist-2);color:var(--ink);box-shadow:inset 0 0 0 2px var(--forest);-webkit-text-stroke:.04em}
+  /* A title that is bold already needs no line, and a tab's small second line stays plain. */
+  :root body.fg :is(.is-active,[aria-selected="true"],[aria-pressed="true"]) :is(strong,.topic-tab__sub){-webkit-text-stroke:0}
   :root body.fg :is(.lens__tab[aria-selected="true"],.ex-line__stage.is-current) :is(small,span,strong){color:var(--ink)}
-  :root body.fg .ex-line__stage.is-current{border-radius:12px}
+  /* The age line's name is set in the heading face, which is never bold: there, only the years are. */
+  :root body.fg .ex-line__stage.is-current{border-radius:12px;-webkit-text-stroke:0}
   :root body.fg .ex-line__stage.is-current .ex-line__years{font-weight:700}
   :root body.fg :is(.gms-chip,.gms-band,.topic-tab,.gms-arcade-choice,.groups__ctl):is(.is-active,[aria-selected="true"],[aria-pressed="true"]){border-color:transparent}
   :root body.fg .mark-btn[aria-pressed="true"] .mark-tick{box-shadow:inset 0 0 0 1.5px var(--forest)}
@@ -154,8 +159,8 @@ html[data-theme="dark"] :is(.cl-stage,.pl-row):target::before{border-image-sourc
 @media(max-width:17em){
   :root body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:13 5 5;-webkit-hyphenate-limit-before:5;-webkit-hyphenate-limit-after:5}   /* long words only; Safari knows only the last two */
   :root body .nb{white-space:normal}
-  :root body :is(.btn,.hb-btn){white-space:normal;text-align:center;padding-block:.6em}
-  :root body .ex-start__list li{grid-template-columns:minmax(0,1fr)}
+  :root body :is(.btn,.hb-btn,.act){white-space:normal;text-align:center;padding-block:.6em;padding-inline:.5em;max-width:100%}
+  .hub-close .hb-container{grid-template-columns:minmax(0,1fr)}
 }
 
 /* ---------- Small print on phones: never under 14px ---------- */
@@ -280,7 +285,7 @@ html[data-theme="dark"] .horizon--bare{--wide:url(/assets/flo/world/hills-dark.w
   .horizon__who{bottom:22px;left:calc(50% - 98px);height:calc(var(--tall,150px)*.7)}
 }
 /* Pictures with their own sky are turned down a little at night. */
-:where(html[data-theme="dark"]) :where(.lens__plate,.model__photo,.ex-lens__plate) img{filter:brightness(.84)}
+:where(html[data-theme="dark"]) :where(.lens__plate,.model__photo) img{filter:brightness(.84)}
 /* 404: only the cat is home. */
 .horizon__cat{position:absolute;left:max(24px,calc(50% - 420px));bottom:30px;display:flex;align-items:flex-end;gap:14px;margin:0;color:var(--ink)}
 .horizon__cat img{width:62px;height:auto}
@@ -291,13 +296,10 @@ html[data-theme="dark"] .horizon--bare{--wide:url(/assets/flo/world/hills-dark.w
 }
 /* The ages stand on the ground under it. */
 :root body .ex-line.wash{color:var(--ink)}
-.on-hill + .ex-line{margin-top:0}
 .on-hill + .pg-ages{padding-top:8px}
-.pg-ages.wash .ex-line{background:none}
 /* On an age's page its own row of pictures stands on the hill. */
 .on-hill > .ex-strip{margin-bottom:-206px;padding-bottom:32px}   /* they sit on the grass, and their words are clear of the hill's edge */
 @media(max-width:800px){.on-hill > .ex-strip{margin-bottom:-150px}}
-.on-hill + .ex-lens-sec{padding-top:clamp(20px,3.4vw,48px)}
 /* The class list: whoever you'll meet on the class's own page. */
 .cl-hub .cl-stage__image{overflow:visible;aspect-ratio:auto;border-radius:0;background:none;text-align:center}
 .cl-stage__image .stands{display:inline-block}
@@ -356,14 +358,15 @@ html[data-theme="dark"] .horizon--bare{--wide:url(/assets/flo/world/hills-dark.w
   padding-inline:max(var(--fg-chrome-gutter),calc((100% - var(--fg-chrome-max))/2 + var(--fg-chrome-gutter)))}
 :root body .site-footer .footer-bottom{margin:0;padding:0;border:0}
 @media(max-width:640px){
-  /* Two even columns: About sits under Classes, and nothing in the small print is under 14px. */
-  :root body .site-footer .site-footer__nav{grid-template-columns:repeat(auto-fit,minmax(max(7.6rem,50% - 12px),1fr));grid-template-rows:auto auto 1fr;gap:20px 24px}
-  :root body .site-footer .site-footer__nav > div:is(:nth-child(2),:nth-child(3)){grid-row:span 2}
+  /* Two even columns, with About across both, and nothing in the small print is under 14px. */
+  :root body .site-footer :is(.site-footer__nav,.site-footer__nav > :nth-child(3) .footer-list){grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7.6rem,50% - 12px)),1fr));column-gap:24px}
+  :root body .site-footer .site-footer__nav{row-gap:20px}
+  :root body .site-footer .site-footer__nav > :nth-child(3){grid-column:1/-1}
   :root body .site-footer .footer-list a{line-height:1.25;padding-block:6px}
   :root body .site-footer :is(.footer-bottom,.footer-bottom p,.footer-legal,.footer-legal a,.footer-legal button){font-size:.875rem}
 }
 @media(max-width:800px){
-  .night{height:250px;margin-top:-8px;background-image:url(/assets/flo/world/night-phone.webp);background-size:640px 250px}
+  .night{height:250px;margin-top:6px;background-image:url(/assets/flo/world/night-phone.webp);background-size:640px 250px}
   .night__window{left:calc(50% + 98px);top:107px;width:21px;height:26px}
 }
 /* Art below the first screen waits until the visitor moves or the page has settled. Each page's head puts
@@ -392,7 +395,7 @@ html.far .night{background-image:none}
   main :is(.cp-benefits,.syllabus,.pq__list,.topic .rows,.ah-rows,.rows--price,.hub-split--stack .pl-list) > :first-child{border-top:2px solid var(--ink)!important}
   main :has(> h2 + :is(p,.pl-terms):last-child) > :last-child{break-inside:avoid}
   main details:not(.hb-toc,.hb-toc *,.al-row,.al-row *)::details-content{content-visibility:visible}   /* a phone can close the folds again before it draws the sheet */
-  main :is(figure,blockquote,tr,li,.cs-item,.btn,.hb-btn,.pl-row,.row,.principles > div,.ex-row,.ex-topics,.hard-door,:has(> a[href^="tel:"])){break-inside:avoid}
+  main :is(figure,blockquote,tr,li,.cs-item,.btn,.hb-btn,.pl-row,.row,.principles > div,.hard-door,:has(> a[href^="tel:"])){break-inside:avoid}
   .on-hill > .ex-strip{margin-bottom:0}   /* the drawing only hangs down where there is a hill under it */
   :root body main .topic{padding-top:20pt}
   /* The legal pages: screen-sized gaps, and the padding of a box that isn't drawn, pushed one last line onto a sheet of its own. */

@@ -3,24 +3,37 @@ import Link from "next/link";
 import type { ClassCourseSlug } from "@/lib/classes";
 import { curly } from "@/lib/curly";
 import { helpLineParts } from "@/lib/help-lines";
-import { lessonJumpPoints, lessonParagraphId, thisWeekPlan } from "@/lib/class-this-week";
+import { freeLessonLinks, lessonJumpPoints, lessonParagraphId, thisWeekPlan } from "@/lib/class-this-week";
 
 const focusLink = "inline-flex min-h-11 items-center rounded-sm underline";
 
 /**
- * A small Watch / Read / Practice row that jumps within the page. Plain hash
+ * A small Watch / Try this week / Read row that jumps within the page. Plain hash
  * links, so it works without JavaScript. Renders only for a lesson with a
  * companion, so it is safe to mount on every lesson page.
  */
 export function ClassLessonNav({ courseSlug, lessonSlug, always = false }: { courseSlug: ClassCourseSlug; lessonSlug: string; always?: boolean }) {
   const hasPractice = Boolean(thisWeekPlan(courseSlug, lessonSlug));
-  // `always` is for free previews, which have a video and a written lesson even without a Practice section.
+  // `always` is for lessons with no Practice section, which still have a video and a written version.
   if (!hasPractice && !always) return null;
   return (
     <nav aria-label="On this page" className="-mt-1 flex flex-wrap gap-x-5 text-sm">
       <a href="#watch" className={focusLink}>Watch</a>
-      {hasPractice && <a href="#practice" className={focusLink}>Practice</a>}
+      {hasPractice && <a href="#try-heading" className={focusLink}>Try this week</a>}
       <a href="#read" className={focusLink}>Read</a>
+    </nav>
+  );
+}
+
+/**
+ * The same row over a free lesson, in a first-time visitor's words: "Try this week" or "What to do", and in the lesson on parents arguing the way to its hotline.
+ */
+export function FreeLessonNav({ courseSlug, lessonSlug, paragraphs }: { courseSlug: ClassCourseSlug; lessonSlug: string; paragraphs: readonly string[] }) {
+  return (
+    <nav aria-label="On this page" className="-mt-1 flex flex-wrap gap-x-5 text-sm">
+      {freeLessonLinks(courseSlug, lessonSlug, paragraphs).map((link) => (
+        <a key={link.href} href={link.href} className={focusLink}>{link.label}</a>
+      ))}
     </nav>
   );
 }
@@ -29,7 +42,7 @@ export function ClassLessonNav({ courseSlug, lessonSlug, always = false }: { cou
 function Part({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-x-8 gap-y-3 border-t border-line-soft py-6 first:border-t-0 first:pt-0 sm:grid-cols-[8.5rem_minmax(0,1fr)]">
-      <h3 id={id} className="text-xl leading-snug text-ink-deep">{title}</h3>
+      <h3 id={id} className="scroll-mt-6 text-xl leading-snug text-ink-deep">{title}</h3>
       <div className="max-w-[38rem] text-ink">{children}</div>
     </div>
   );

@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { hill, SITE_ORIGIN, INSTAGRAM_URL, esc, txt } from "./site.mjs";
+import { hill, siteChrome, SITE_ORIGIN, CLAIM_QUESTIONS, esc, txt } from "./site.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = SITE_ORIGIN;
@@ -46,7 +46,7 @@ const longDate = (iso) => {
 // the summaries share ("What the evidence does not support...", "The practical read..."), and fold
 // a short tail into the paragraph before it. If re-joining the sentences does not give back the
 // original byte for byte, the summary renders as one paragraph, as before.
-const PIVOT = /^(What the|The practical|The pragmatic|The evidence-based rule)/;
+const PIVOT = /^(What the|The practical|The pragmatic|The evidence-based rule|Clinical reviews)/;
 function paragraphs(summary) {
   const sentences = summary.split(/(?<=[.!?])\s+(?=[A-Z'‘“(])/);
   if (sentences.join(" ") !== summary || sentences.length < 3) return [summary];
@@ -92,7 +92,7 @@ const TOOL_LINE = {
   "/tools/screens-language-attention": "What different kinds of screen use have to do with language and attention.",
   "/tools/beyond-less-is-better": "What your child is watching, and who’s watching with them. Background TV and a show you watch together aren’t the same thing.",
   "/tools/reading-prompt-cards": "Questions to ask while you read, so the book turns into a conversation. You can print the cards as a deck.",
-  "/tools/right-now": "A next step in two minutes.",
+  "/tools/right-now": "Pick what’s happening and get three steps.",
   "/tools/whats-typical-by-stage": "What’s typical in the first year and how much it varies from baby to baby.",
   "/tools/routines-transitions-night-waking": "Why toddler sleep changes, which routines help, and what to make of night waking.",
   "/articles/serve-and-return": "Your child reaches out, and you answer what they reached for. You don’t have to narrate the whole day to do it.",
@@ -121,12 +121,15 @@ const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 // A hyphenated word in a page title stays on one line ("spoon-feeding", never "spoon-" over "feeding").
 const whole = (s) => s.replace(/\p{L}+(?:-\p{L}+)+/gu, '<span class="nb">$&</span>');
 
-// Explore's records, by href.
-const EXPLORE_ITEM = Object.fromEntries(explore.items.map((i) => [i.href, i]));
+// The ages, by id, and which ages and topics each claim belongs to.
 const STAGE = Object.fromEntries(explore.stages.map((s) => [s.id, s]));
-const claimItem = (c) => EXPLORE_ITEM[`/claims/${c.slug}`] || { ages: [], topics: [] };
+const claimItem = (c) => explore.claims[c.slug] || { ages: [], topics: [] };
+// The age a claim page leads on to, where it isn't the first one the claim is filed under. Whether two
+// languages slow a child down comes up once words are expected, not in the first year.
+const LEADS_TO = { "bilingual-confusion": "1-to-2" };
+const leadAge = (c) => explore.stages.find((s) => s.slug === LEADS_TO[c.slug]) || STAGE[claimItem(c).ages[0]];
 
-// The ink close band on a claim page offers the class for the claim's first age. Statements and
+// The ink close band on a claim page offers the class for the age the page leads on to. Statements and
 // lines are the site's own, from the close bands of the guides that point at the same class.
 const CLASS_CLOSE = {
   "/classes/birth-to-12-months": {
@@ -146,7 +149,7 @@ const CLASS_CLOSE = {
   },
 };
 
-// Graded claims that belong with this one: a shared Explore topic first, then the same domain,
+// Claims that belong with this one: a shared Explore topic first, then the same domain,
 // then a shared age; ties keep the artifact's order.
 function relatedClaims(c, n) {
   const me = claimItem(c);
@@ -167,8 +170,8 @@ function relatedClaims(c, n) {
 
 // The grade as a figure: two scales in the age-line / range-bar vocabulary (8px track, 4px
 // corners, the claim's step filled in ink like the current period on the age line). Strength
-// reads from evidence against, set apart by a gap, to strong evidence; consensus from a fringe
-// position to scientific consensus. Every word is the artifact's own label.
+// reads from evidence against, set apart by a gap, to strong evidence; agreement from little to
+// broad. The claim's own step carries the artifact's label.
 const STRENGTH_SCALE = ["contradicted", "insufficient", "limited", "moderate", "strong"];
 const CONSENSUS_SCALE = ["fringe", "divided", "majority", "consensus"];
 // The two scales answer different questions, so each carries its own name and one plain line
@@ -180,9 +183,11 @@ const AXIS_NOTE = {
   [AXIS_STRENGTH]: "Far left: the research points against the claim. Far right: it supports it.",
   [AXIS_CONSENSUS]: "How closely researchers agree with each other, whichever way the evidence points.",
 };
+// The agreement labels are whole sentences about an answer, so that scale's ends have short names.
+const AXIS_ENDS = { [AXIS_CONSENSUS]: ["Little agreement", "Broad agreement"] };
 function scale(axis, steps, labels, current) {
   const at = steps.indexOf(current);
-  const first = labels[steps[0]], last = labels[steps[steps.length - 1]];
+  const [first, last] = AXIS_ENDS[axis] || [labels[steps[0]], labels[steps[steps.length - 1]]];
   const segs = steps.map((s) => `<span class="cl-scale__seg${s === current ? " is-on" : ""}"></span>`).join("");
   return `            <div class="cl-scale cl-scale--${steps.length}">
               <p class="cl-scale__head"><span class="cl-scale__axis">${axis}</span> <b class="cl-scale__val">${esc(labels[current])}</b></p>
@@ -202,7 +207,7 @@ ${steps.map((s) => `                <li><span class="cl-key__seg" aria-hidden="t
             </div>`;
 }
 
-const typeLabel = (href) => explore.types[(EXPLORE_ITEM[href] || {}).type] || (href.startsWith("/articles/") ? "Article" : "Tool");
+const typeLabel = (href) => (explore.pages[href] || (href.startsWith("/articles/") ? "Article" : "Tool")).split(":")[0];
 const nextRow = (href, name, line, meta) => `          <li class="hb-next__row">
             <a class="hb-next__name" href="${esc(href)}">${name}</a>
 ${line ? `            <p class="hb-next__line">${line}</p>\n` : ""}            <p class="hb-next__meta">${meta}</p>
@@ -219,6 +224,7 @@ const curly = (s) => String(s).replace(/(^|[\s(\[])"/g, "$1“").replace(/"/g, "
 
 function shell({ title, description: plain, canonicalPath, body, extraHead = "" }) {
   const description = curly(plain);
+  const { header, footer } = siteChrome(readFileSync(join(ROOT, "articles", "index.html"), "utf8"), { "/claims/": canonicalPath === "/claims/" ? "page" : "true" });
   const card = canonicalPath === "/claims/" ? "claims-library" : canonicalPath.slice(1).replace("claims/", "claim-"); // build-og-cards.mjs
   return `<!doctype html>
 <html lang="en">
@@ -253,132 +259,28 @@ ${extraHead}
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
-  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=2937c4316e" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=3deabe9da9" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
-  <link rel="stylesheet" href="/assets/css/claims.css?v=da050685d3" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=2f6e26ec28" />
+  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=00d549c91f" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=c5ee6bbc86" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=823c099dd2" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=dd2258d9d1" />
+  <link rel="stylesheet" href="/assets/css/claims.css?v=fc0aa1f1fa" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=9087a9a044" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=e300681e8e" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=8f651e10b4" />
 </head>
 <body class="fg fg--page hub claims">
-  <!-- header:start -->
-<a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header" role="banner">
-    <div class="container site-header__inner">
-      <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
-
-      <nav class="nav" aria-label="Primary">
-        <button class="nav-toggle" type="button" aria-controls="primary-nav-list" aria-expanded="false" aria-label="Open menu">
-          <span class="nav-toggle__bars"><span></span></span>
-        </button>
-
-        <ul class="nav__list" id="primary-nav-list">
-          <li class="nav__now"><a class="nav__link" href="/tools/right-now">It&rsquo;s hard right now</a></li>
-          <li><a class="nav__link" href="/classes/">Classes</a></li>
-          <li class="nav__item">
-            <details class="nav__details">
-              <summary class="nav__link nav__summary is-current">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
-              <div class="nav__menu">
-                <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/claims/" aria-current="${canonicalPath === "/claims/" ? "page" : "true"}"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A free ten-minute counting check-in.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/explore/"><span class="nav__submenu-title">Explore by age</span><span class="nav__submenu-desc">Guides, tools and articles for each age, birth to five.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Developmental science in plain language.</span></a></li>
-                </ul>
-                <a class="nav__menu-all" href="/tools/">All free tools and guides <span aria-hidden="true">&rarr;</span></a>
-              </div>
-            </details>
-          </li>
-          <li><a class="nav__link" href="/about/">About</a></li>
-          <li class="nav__item nav__auth"><a class="nav__link" href="/nsc/class-login">My classes</a></li>
-          <li class="nav__cta"><a class="btn btn--primary" href="/classes/">Enroll, from $49</a></li>
-        </ul>
-
-        <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
-          <svg class="theme-toggle__moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="theme-toggle__sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
-        </button>
-      </nav>
-    </div>
-  </header>
+  ${header}
 
   <main id="main" tabindex="-1">
 ${body}
   </main>
 
-  <!-- footer:start -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="container site-footer__inner">
-      <div class="site-footer__brand">
-        <a class="brand" href="/" aria-label="From Little Onward, home"><img class="sunrise" src="/assets/flo/signature-color.svg" alt="" width="294" height="46"><img class="sunrise-inverse" src="/assets/flo/signature-dark.svg" alt="" width="294" height="46"></a>
-        <p class="site-footer__line">Every grown-up starts little.</p>
-        <p class="site-footer__tag">Child development classes and free tools for anyone raising a child from birth to five.</p>
-        <p class="site-footer__note">Up with a baby at 3 a.m.? <a href="/tools/right-now">Start here</a>.</p>
-        <p class="site-footer__note site-footer__cat" hidden>There&rsquo;s a cat hiding on this page. See who spots it first, you or your child.</p>
-      </div>
-      <nav class="site-footer__nav" aria-label="Footer">
-        <div>
-          <h2 class="site-footer__heading">Classes</h2>
-          <ul class="footer-list">
-            <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
-            <li><a href="/classes/toddlerhood">Toddler years</a></li>
-            <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">The whole family</a></li>
-            <li><a href="/pricing">Pricing</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="site-footer__heading">Tools</h2>
-          <ul class="footer-list">
-            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
-            <li><a href="/tools/ask-the-research">Ask the research</a></li>
-            <li><a href="/milestones">Milestone tracker</a></li>
-            <li><a href="/claims/">Claims library</a></li>
-            <li><a href="/tools/communication-snapshot">Communication snapshot</a></li>
-            <li><a href="/nsc">Tallykin, for counting</a></li>
-            <li><a href="/tools/">All tools and guides</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="site-footer__heading">About</h2>
-          <ul class="footer-list">
-            <li><a href="/about/">Our approach</a></li>
-            <li><a href="/articles/">Articles</a></li>
-            <li><a href="/faq/">FAQ</a></li>
-            <li><a href="/programs/">For programs</a></li>
-            <li><a href="/contact/">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="site-footer__heading">Elsewhere</h2>
-          <ul class="footer-list">
-            <li><a href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade games</a></li>
-          </ul>
-        </div>
-      </nav>
-    </div>
-    <div class="night" aria-hidden="true"><i class="night__window"></i></div>
-    <div class="container site-footer__close">
-      <div class="footer-bottom">
-        <p>&copy; <span data-year>2026</span> From Little Onward</p>
-        <p class="footer-legal"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of use</a> <a href="/terms-of-sale/">Terms of sale</a></p>
-        <p>Educational content only. Not medical or psychological advice.</p>
-      </div>
-    </div>
-  </footer>
-<!-- footer:end -->
+  ${footer}
 
-  <script src="/assets/js/chrome.js?v=5f3c40687c"></script>
+  <script src="/assets/js/chrome.js?v=52092166e9"></script>
 
-  <script src="/assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="/assets/js/home.js?v=a6b13d1096" defer></script>
+  <script src="/assets/js/main.js?v=0dc943e791" defer></script>
+  <script src="/assets/js/home.js?v=1aaec91220" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
@@ -388,17 +290,31 @@ ${body}
 // The method, said once. The hub sets it open beside the key to both scales; a claim page folds
 // it into a closed question, since the scales in its grade panel already carry the legend.
 const METHOD_P = [
-  `Every claim is graded on two independent axes. <strong>What the research says</strong> (evidence strength) asks: how good is the research behind the claim as parents state it, and does it point for or against? Randomized trials and meta-analyses outrank single observational studies, which outrank expert opinion. <strong>How settled it is</strong> (consensus) asks a different question: how much do researchers agree? A claim can rest on limited evidence while researchers still broadly agree, and both facts belong on the label.`,
-  `Every empirical statement in a summary is tied to the sources listed on its page, and an automated check enforces the honesty rules: claims below strong evidence cannot use proof-language, and claims with limited or insufficient evidence must say so in plain words. The check runs on every update to this site, and a summary that overclaims doesn’t get published.`,
-  `The grades are educational summaries of published research, not medical advice, and they can change; each page shows when it was last reviewed.`,
+  `Each claim gets two grades. <strong>What the research says</strong> asks how strong the studies are, and whether they point for the claim or against it. Randomized trials and reviews that pool many studies count for more than a single study that only observed families, which counts for more than expert opinion. <strong>How settled it is</strong> asks how much researchers agree with each other. They can agree even when the evidence is limited, so we show both.`,
+  `Every finding on a claim page comes from the sources listed there. If the evidence isn’t strong, the page can’t say something is proven. If it’s limited, the page has to say so. An automatic check of the wording runs each time the site is updated.`,
+  `The grades are educational summaries of published research, not medical advice, and they can change. Each page shows when its sources were last checked.`,
 ];
 const METHOD_TITLE = "How claims get graded";
+const METHOD_ID = METHOD_TITLE.toLowerCase().replace(/\s+/g, "-");
 
-// One obvious next step on the three health and safety claims, set above Sources. The sentence is
-// each page's own, quoted from its summary; the link is a trusted resource the site already links
-// elsewhere (tools/whats-typical-by-stage, tools/activity-library). Nothing here is new guidance.
+// One obvious next step on the three health and safety claims and the two-language one, right after
+// the evidence. On the first three the sentence is the page's own, quoted from its summary, and the
+// link is a trusted resource the site already links elsewhere (tools/whats-typical-by-stage,
+// tools/activity-library). The two-language list is the communication snapshot's own rules
+// (keel/artifacts/lmc/interpretation.v1.json: no_words_15m, few_words_18m, late_talker_24m,
+// skill_loss_any_age): change it there first. Nothing here is new guidance.
 const HC = "https://www.healthychildren.org/English/";
 const NEXT_STEP = {
+  "bilingual-confusion": {
+    h: "When to ask about talking",
+    top: "Is your child not talking much yet?",
+    p: "Ask your child’s doctor now if your child:",
+    list: ["says no words by 15 months", "says fewer than three words by 18 months", "at age two, says fewer than 50 words or never puts two words together."],
+    after: "Count the words in all your languages, but not the words for mom and dad, like “mama,” or “baba” if it means dad. If your child has lost words they used to say, call now, at any age.",
+    // The sources are floor_sources.v1.json's own for these rules.
+    from: `The first two ages are the <a href="https://www.cdc.gov/act-early/milestones/" target="_blank" rel="noopener noreferrer">CDC’s milestones</a>. The third comes from a <a href="https://doi.org/10.1044/jshd.5404.587" target="_blank" rel="noopener noreferrer">study of two-year-olds’ words</a> (Rescorla, 1989).`,
+    button: { href: "/tools/communication-snapshot", label: "Start the communication snapshot" },
+  },
   "teething-fever": {
     h: "If your baby has a fever",
     p: "The American Academy of Pediatrics explains when to call your child’s doctor about a fever.",
@@ -419,26 +335,26 @@ const NEXT_STEP = {
   },
 };
 
-// What each claim page is called in search results and browser tabs: the claim as the question a
-// parent types. Google shows about 60 letters of a title, and most claims word for word run past
-// that. The claim itself stays the page's heading.
-const SEARCH_TITLES = {
-  "bilingual-confusion": "Will two languages confuse my baby?",
-  "baby-walkers": "Do baby walkers help babies walk sooner?",
-  "tummy-time": "Does tummy time really matter?",
-  "screen-time-language": "Does screen time harm toddler language?",
-  "pacifiers-speech": "Do pacifiers delay speech?",
-  "talking-to-baby": "Does talking to my baby build language?",
-  "teething-fever": "Does teething cause fevers?",
-  "baby-led-weaning": "Is baby-led weaning better than purées?",
-  "shared-reading": "Does reading to toddlers build language?",
-};
+// The box itself. Links that leave the site open a new tab; the button stays in this one.
+const stepBox = (s) => `        <aside class="cl-step" aria-labelledby="step-h">
+          <h2 id="step-h">${s.h}</h2>
+          <p>${txt(s.p)}${s.href ? ` <a href="${s.href}" target="_blank" rel="noopener noreferrer">${esc(s.link)}</a>` : ""}</p>
+${s.list ? `          <ul>
+${s.list.map((x) => `            <li>${txt(x)}</li>`).join("\n")}
+          </ul>
+          <p>${txt(s.after)}</p>
+` : ""}${s.from ? `          <p class="cl-step__from">${s.from}</p>
+` : ""}${s.button ? `          <div class="hb-actions"><a class="hb-btn" href="${s.button.href}">${esc(s.button.label)}</a></div>
+` : ""}        </aside>
+`;
 
-// The search description: the grade, then the verdict. Google shows about 155 letters, so where the
-// two together run longer the verdict goes alone, and its last words are not cut off.
+// The search description: the verdict, then the grade as a sentence. Google shows about 155 letters,
+// so where the two together run longer the verdict goes alone, and its last words are not cut off.
+// "Contradicted by evidence" is about the claim, which a search result doesn't show: right after the
+// verdict it would seem to contradict the verdict, so it stays off.
 const searchDescription = (c) => {
-  const graded = `${a.strength_labels[c.grade_strength]}, ${a.consensus_labels[c.grade_consensus].toLowerCase()}: ${c.verdict_label}`;
-  return graded.length <= 155 ? graded : c.verdict_label;
+  const graded = `${c.verdict_label} ${a.strength_labels[c.grade_strength]}.`;
+  return graded.length <= 155 && c.grade_strength !== "contradicted" ? graded : c.verdict_label;
 };
 
 function claimPage(c) {
@@ -453,34 +369,36 @@ function claimPage(c) {
     publisher: { "@type": "Organization", name: "From Little Onward", url: ORIGIN },
     mainEntityOfPage: `${ORIGIN}/claims/${c.slug}`,
   };
-  const item = claimItem(c);
-  const firstAge = STAGE[item.ages[0]];
+  const age = leadAge(c);
+  const step = NEXT_STEP[c.slug];
 
-  // Keep going: the practice tools the artifact names (launched and on topic), then graded claims
-  // that belong with this one, then the claim's first period on Explore. Four rows at most.
-  const tools = relatedTools(c).slice(0, 2);
+  // Keep going: the practice tools the artifact names (launched, on topic, and not already the button
+  // in the box above), then claims that belong with this one, then the claim's age on Explore. Four
+  // rows at most.
+  const tools = relatedTools(c).filter((t) => !(step && step.button && step.button.href === t)).slice(0, 2);
   const claims = relatedClaims(c, Math.max(1, 3 - tools.length));
   const rows = [
     ...tools.map((t) => nextRow(t, txt(TOOL_NAME[t] || t.split("/").pop().replace(/-/g, " ")), TOOL_LINE[t] ? txt(TOOL_LINE[t]) : "", esc(typeLabel(t)))),
-    ...claims.map((o) => nextRow(`/claims/${o.slug}`, `&ldquo;${txt(o.claim_text)}&rdquo;`, txt(o.verdict_label), `Graded claim: ${esc(lower(a.strength_labels[o.grade_strength]))}`)),
-    ...(firstAge ? [nextRow(`/explore/${firstAge.slug}`, `${esc(firstAge.years)}: ${txt(firstAge.name)}`, txt(firstAge.summary), "Explore by age")] : []),
+    ...claims.map((o) => nextRow(`/claims/${o.slug}`, `&ldquo;${txt(o.claim_text)}&rdquo;`, txt(o.verdict_label), `Parenting claim: ${esc(lower(a.strength_labels[o.grade_strength]))}`)),
+    ...(age ? [nextRow(`/explore/${age.slug}`, `${esc(age.years)}: ${txt(lower(age.name))}`, "What you might see at this age, what most children can do by the end of it, and things to try together.", "Your child’s age")] : []),
   ];
 
-  const close = CLASS_CLOSE[firstAge && firstAge.class];
+  const close = CLASS_CLOSE[age && age.class];
   const paras = paragraphs(c.summary_public);
   const ask = `/tools/ask-the-research?q=${encodeURIComponent(c.claim_text)}`;
   const n = c.sources.length;
 
   const body = `    <section class="cl-title on-hill">
       <div class="hb-container cl-title__grid">
-        <div data-rise>
+        <div>
           <h1 class="hb-display">&ldquo;${whole(txt(c.claim_text))}&rdquo;</h1>
-          <p class="cl-meta">From the <a href="/claims/">claims library</a>. Reviewed <time datetime="${esc(c.last_reviewed)}">${esc(longDate(c.last_reviewed))}</time>.</p>
+          <p class="cl-meta">Sources checked <time datetime="${esc(c.last_reviewed)}">${esc(longDate(c.last_reviewed))}</time>. See <a href="/claims/">all the claims</a>.</p>
         </div>
-        <aside class="cl-grade patch" aria-label="The grade" data-rise style="--i:1">
+        <aside class="cl-grade patch" aria-label="The grade" data-draw>
           <p class="cl-verdict-label">The short answer</p>
           <p class="cl-verdict">${txt(c.verdict_label)}</p>
-          <div class="cl-scales">
+${NEXT_STEP[c.slug]?.top ? `          <p class="cl-verdict__more">${NEXT_STEP[c.slug].top} <a href="#step-h">See when to ask</a></p>
+` : ""}          <div class="cl-scales">
 ${scale(AXIS_STRENGTH, STRENGTH_SCALE, a.strength_labels, c.grade_strength)}
 ${scale(AXIS_CONSENSUS, CONSENSUS_SCALE, a.consensus_labels, c.grade_consensus)}
           </div>
@@ -505,15 +423,11 @@ ${hill(ON_THE_HILL[c.slug], { at: "mailbox" })}    </section>
           <h2 class="sr-only" id="evidence-h">The evidence</h2>
 ${paras.map((p, i) => `          <p class="cl-summary${i === 0 && paras.length > 1 ? " cl-summary--lead" : ""}">${txt(p).replace(/(\d)([CF])\b/g, "$1\u00b0$2")}</p>`).join("\n")}
         </div>
-        <div class="hb-actions cl-ask">
-          <a class="hb-btn" href="${esc(ask)}">Ask about this</a>
-          <a class="hb-btn hb-btn--quiet" href="/claims/">All graded claims</a>
+${step ? stepBox(step) : ""}        <div class="hb-actions cl-ask">
+          <a class="hb-btn${step && step.button ? " hb-btn--quiet" : ""}" href="${esc(ask)}">Ask about this</a>
+          <a class="hb-btn hb-btn--quiet" href="/claims/">All parenting claims</a>
         </div>
-${NEXT_STEP[c.slug] ? `        <aside class="cl-step" aria-labelledby="step-h">
-          <h2 id="step-h">${NEXT_STEP[c.slug].h}</h2>
-          <p>${txt(NEXT_STEP[c.slug].p)}${NEXT_STEP[c.slug].href ? ` <a href="${NEXT_STEP[c.slug].href}" target="_blank" rel="noopener noreferrer">${esc(NEXT_STEP[c.slug].link)}</a>` : ""}</p>
-        </aside>
-` : ""}        <section class="cl-sources" id="sources" aria-labelledby="sources-h">
+        <section class="cl-sources" id="sources" aria-labelledby="sources-h">
           <h2 id="sources-h">Sources</h2>
           <ol>
 ${c.sources.map((s) => `            <li><p class="cl-src__role">${txt(s.role)}</p><p class="cl-src__cite">${cite(s)}</p></li>`).join("\n")}
@@ -531,7 +445,7 @@ ${METHOD_P.map((p) => `            <p>${p}</p>`).join("\n")}
     </section>
     <section class="hb-section--tight cl-next" aria-labelledby="next-h">
       <div class="hb-container">
-        <div class="hb-next hb-next--split" data-rise>
+        <div class="hb-next hb-next--split">
           <h2 class="hb-next__title" id="next-h">Keep going</h2>
           <ul class="hb-next__list">
 ${rows.join("\n")}
@@ -541,17 +455,17 @@ ${rows.join("\n")}
     </section>${close ? `
     <section class="hub-sec hub-close" aria-labelledby="close-heading">
       <div class="hb-container">
-        <div data-rise>
+        <div>
           <h2 class="hb-display" id="close-heading">${close.h}</h2>
           <p>${close.p}</p>
         </div>
-        <div class="hub-close__act" data-rise style="--i:1">
-          <a class="hb-btn hb-btn--paper" href="${esc(firstAge.class)}">${close.btn}</a>
+        <div class="hub-close__act">
+          <a class="hb-btn hb-btn--paper" href="${esc(age.class)}">${close.btn}</a>
         </div>
       </div>
     </section>` : ""}`;
   return shell({
-    title: SEARCH_TITLES[c.slug] ?? `${c.claim_text.replace(/\.$/, "")} (graded)`,
+    title: CLAIM_QUESTIONS[c.slug] ?? `${c.claim_text.replace(/\.$/, "")} (graded)`,
     description: searchDescription(c),
     canonicalPath: `/claims/${c.slug}`,
     extraHead: `  <script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n`,
@@ -568,16 +482,18 @@ function hubPage() {
     const rows = a.claims.filter((c) => c.grade_strength === s).map((c) => `            <div class="row row--link">
               <div>
                 <h3 class="row__name"><a href="/claims/${esc(c.slug)}">&ldquo;${whole(txt(c.claim_text))}&rdquo;</a></h3>
+              </div>
+              <div>
+                <p class="row__desc">${txt(c.verdict_label)}</p>
                 <p class="row__meta">${esc(a.consensus_labels[c.grade_consensus])}</p>
               </div>
-              <p class="row__desc">${txt(c.verdict_label)}</p>
             </div>`).join("\n");
     return `        <section class="cl-group" id="${s}" aria-labelledby="${s}-h">
-          <div class="cl-group__head" data-rise>
+          <div class="cl-group__head">
             <h2 id="${s}-h">${esc(a.strength_labels[s])}</h2>
             <p class="cl-group__meta">${plural(count(s))}</p>
           </div>
-          <div class="rows" data-rise style="--i:1">
+          <div class="rows">
 ${rows}
           </div>
         </section>`;
@@ -586,17 +502,17 @@ ${rows}
 
   const body = `    <section class="hub-title on-hill">
       <div class="hb-container hub-title__grid">
-        <div data-rise>
-          <h1 class="hb-display">Parenting claims, graded</h1>
-          <p class="hb-lead">The internet states every parenting claim with the same confidence. The research doesn&rsquo;t. Here, each claim is worded the way a parent would say it, then graded on two things: how strong the evidence is, and how much researchers agree.</p>
-          <p class="hub-title__fine">${a.claims.length} claims so far, all free to read.</p>
+        <div>
+          <h1 class="hb-display">Parenting claims</h1>
+          <p class="hb-lead">The internet states every parenting claim with the same confidence. The research doesn&rsquo;t. These are things parents hear a lot. Each one has a short answer, a grade for how strong the evidence is, and its sources.</p>
+          <p class="hub-title__fine">${a.claims.length} claims so far, all free to read. <a class="cl-how" href="#${METHOD_ID}">${METHOD_TITLE}</a></p>
         </div>
-        <nav class="cl-glance patch" aria-labelledby="glance-h" data-rise style="--i:1">
+        <nav class="cl-glance patch" aria-labelledby="glance-h">
           <h2 class="cl-glance__title" id="glance-h">By evidence strength</h2>
           <ol class="cl-glance__list">
 ${glance}
           </ol>
-          <p class="cl-glance__more"><a href="#${METHOD_TITLE.toLowerCase().replace(/\s+/g, "-")}">${METHOD_TITLE}</a></p>
+          <p class="cl-glance__more"><a href="#${METHOD_ID}">${METHOD_TITLE}</a></p>
         </nav>
       </div>
 ${hill("point", { at: "mailbox" })}    </section>
@@ -605,39 +521,39 @@ ${hill("point", { at: "mailbox" })}    </section>
 ${groups}
       </div>
     </div>
-    <section class="hub-sec hub-sec--mist cl-method-sec wash wash--night" id="${METHOD_TITLE.toLowerCase().replace(/\s+/g, "-")}" aria-labelledby="method-h">
+    <section class="hub-sec hub-sec--mist cl-method-sec wash wash--night" id="${METHOD_ID}" aria-labelledby="method-h">
       <div class="hb-container hub-split">
-        <div class="hub-split__head" data-rise>
+        <div class="hub-split__head">
           <h2 id="method-h">${METHOD_TITLE}</h2>
           <p>Every claim gets the same two questions, and the same rules.</p>
         </div>
-        <div class="cl-method" data-rise style="--i:1">
+        <div class="cl-method">
           <p>${METHOD_P[0]}</p>
           <figure class="cl-key" aria-labelledby="key-cap">
 ${key(AXIS_STRENGTH, STRENGTH_SCALE, a.strength_labels)}
 ${key(AXIS_CONSENSUS, CONSENSUS_SCALE, a.consensus_labels)}
-            <figcaption id="key-cap">The two scales, from evidence against to strong evidence and from a fringe position to scientific consensus. Each claim page fills in its own step on both. The lowest step on the first scale means the research points against the claim, not that the research is weak.</figcaption>
+            <figcaption id="key-cap">The two scales. On the first, the far left means the research points against the claim, not that the research is weak. On the second, the far right means researchers agree on the answer, whichever way it goes.</figcaption>
           </figure>
 ${METHOD_P.slice(1).map((p) => `          <p>${p}</p>`).join("\n")}
-          <p class="cl-note">Educational summaries of published research, not medical advice. Grades reflect the cited literature at the review date shown on each page.</p>
+          <p class="cl-note">Educational summaries of published research, not medical advice. Grades reflect the sources on the date shown on each page.</p>
         </div>
       </div>
     </section>
     <section class="hub-sec hub-close" aria-labelledby="close-heading">
       <div class="hb-container">
-        <div data-rise>
+        <div>
           <h2 class="hb-display" id="close-heading">Heard a claim that isn&rsquo;t here yet?</h2>
-          <p>Try Ask the research. It answers parenting questions from a research library.</p>
+          <p>Try Ask the research. An AI writes the answer from published research, and 5 questions a day are free.</p>
         </div>
-        <div class="hub-close__act" data-rise style="--i:1">
+        <div class="hub-close__act">
           <a class="hb-btn hb-btn--paper" href="/tools/ask-the-research">Ask the research</a>
           <a class="hb-btn hb-btn--quiet" href="/classes/">Browse the classes</a>
         </div>
       </div>
     </section>`;
   return shell({
-    title: "Parenting claims, graded",
-    description: "Things parents hear all the time, graded on how strong the evidence is and how much researchers agree. Every page lists its sources.",
+    title: "Parenting claims",
+    description: "Things parents hear a lot, checked against the research. Every page has a short answer, a grade for how strong the evidence is, and its sources.",
     canonicalPath: "/claims/",
     body,
   });

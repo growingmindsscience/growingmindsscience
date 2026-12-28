@@ -17,63 +17,48 @@ function lesson(slug: string, module_number: number): ClassLesson {
 
 const lessons = [lesson("a", 1), lesson("b", 1), lesson("c", 2), lesson("d", 3)];
 
-function index(html: string): string {
-  const start = html.indexOf('<nav aria-label="Jump to a module"');
-  return start < 0 ? "" : html.slice(start, html.indexOf("</nav>", start));
+/** One row of the outline, by the lesson's name. */
+function row(html: string, title: string): string {
+  const at = html.indexOf(`>${title}<`);
+  return html.slice(html.lastIndexOf("<li", at), html.indexOf("</li>", at));
 }
 
-describe("ClassOutline module index", () => {
-  it("links each populated module to its heading, before the outline", () => {
-    const html = renderToStaticMarkup(createElement(ClassOutline, { modules, lessons, courseSlug: "infant" }));
-    const nav = index(html);
-    for (const n of [1, 2, 3]) {
-      expect(nav).toContain(`href="#module-${n}"`);
-      expect(html).toContain(`id="module-${n}"`);
+describe("ClassOutline modules", () => {
+  const outline = (props: object = {}) => renderToStaticMarkup(createElement(ClassOutline, { modules, lessons, courseSlug: "infant", ...props }));
+
+  it("names each module once, over its lessons, where a lesson page's link back lands", () => {
+    const html = outline();
+    for (const [index, name] of modules.entries()) {
+      expect(html).toContain(`id="module-${index + 1}"`);
+      expect(html.split(name)).toHaveLength(2);
     }
-    expect(html.indexOf("Jump to a module")).toBeLessThan(html.indexOf('id="module-1"'));
   });
 
-  it("leaves out empty modules, and the index itself when fewer than two have lessons", () => {
-    const partial = renderToStaticMarkup(createElement(ClassOutline, { modules, lessons: lessons.slice(0, 3), courseSlug: "infant" }));
-    expect(index(partial)).not.toContain('href="#module-3"');
-    expect(partial).toContain("Lessons are being prepared.");
-    const single = renderToStaticMarkup(createElement(ClassOutline, { modules, lessons: lessons.slice(0, 2), courseSlug: "infant" }));
-    expect(single).not.toContain("Jump to a module");
+  it("says when a module's lessons are still being prepared", () => {
+    expect(outline()).not.toContain("Lessons are being prepared.");
+    expect(outline({ lessons: lessons.slice(0, 3) })).toContain("Lessons are being prepared.");
   });
 
-  it("marks nothing before any progress, and nothing for a locked outline", () => {
-    for (const locked of [false, true]) {
-      const nav = index(renderToStaticMarkup(createElement(ClassOutline, { modules, lessons, courseSlug: "infant", locked })));
-      expect(text(nav)).not.toMatch(/Up next|Resume here|Done/);
-    }
-    const locked = renderToStaticMarkup(createElement(ClassOutline, {
-      modules, lessons, courseSlug: "infant", locked: true,
-      progress: [{ lesson_id: "a", position_seconds: 300, completed_at: "2026-11-01T00:00:00Z" }],
-    }));
-    expect(text(index(locked))).not.toMatch(/Up next|Resume here|Done/);
+  it("marks nothing for a locked outline, even with progress, and links to no lesson", () => {
+    const locked = outline({ locked: true, progress: [{ lesson_id: "a", position_seconds: 300, completed_at: "2026-11-01T00:00:00Z" }] });
+    expect(text(locked)).not.toMatch(/up next|resume here|done/i);
     expect(locked).not.toContain("/app/classes/infant/lessons/");
   });
 
-  it("gives a phone the index only once the class is yours: before that the outline is short enough to scroll", () => {
-    const nav = (locked: boolean) => index(renderToStaticMarkup(createElement(ClassOutline, { modules, lessons, courseSlug: "infant", locked })));
-    expect(nav(true)).toContain('class="max-sm:hidden"');
-    expect(nav(false)).not.toContain("max-sm:hidden");
-  });
-
-  it("marks finished modules and the module to resume from real progress", () => {
-    const html = renderToStaticMarkup(createElement(ClassOutline, {
-      modules, lessons, courseSlug: "infant",
+  it("marks finished lessons and the one to resume from real progress", () => {
+    const html = outline({
       progress: [
         { lesson_id: "a", position_seconds: 300, completed_at: "2026-11-01T00:00:00Z", updated_at: "2026-11-01T00:00:00Z" },
         { lesson_id: "b", position_seconds: 300, completed_at: "2026-11-02T00:00:00Z", updated_at: "2026-11-02T00:00:00Z" },
         { lesson_id: "c", position_seconds: 90, completed_at: null, updated_at: "2026-11-03T00:00:00Z" },
       ],
-    }));
-    const nav = text(index(html));
-    expect(nav).toContain("Module 1, ✓ done First module");
-    expect(nav).toContain("Module 2, resume here Second module");
-    expect(nav).toMatch(/Module 3 Third module/);
-    // Every lesson route is still linked from the outline itself.
+    });
+    expect(text(row(html, "Title a"))).toMatch(/✓ done/);
+    expect(text(row(html, "Title c"))).toMatch(/resume here/);
+    expect(row(html, "Title c")).toContain('aria-current="step"');
+    expect(text(row(html, "Title d"))).toMatch(/5 min/);
+    expect(html.match(/aria-current="step"/g)).toHaveLength(1);
+    // Every lesson is linked from the outline.
     for (const slug of ["a", "b", "c", "d"]) expect(html).toContain(`href="/app/classes/infant/lessons/${slug}"`);
   });
 });
@@ -107,15 +92,49 @@ describe("the outline before you enroll", () => {
     for (const { slug } of parted) expect(html).toContain(`href="/app/classes/infant/lessons/${slug}"`);
     expect(text(html)).not.toContain("Free to watch");
   });
+
+  it("gives an owner one row per lesson: the name once, then each part and where they are in it", () => {
+    const at = (minute: number) => `2026-11-01T00:0${minute}:00Z`;
+    const html = renderToStaticMarkup(createElement(ClassOutline, {
+      modules, lessons: parted, courseSlug: "infant",
+      progress: [
+        { lesson_id: "serve-1", position_seconds: 480, completed_at: at(1), updated_at: at(1) },
+        { lesson_id: "serve-2", position_seconds: 480, completed_at: at(2), updated_at: at(2) },
+        { lesson_id: "sleep-1", position_seconds: 300, completed_at: at(3), updated_at: at(3) },
+        { lesson_id: "sleep-2", position_seconds: 40, completed_at: null, updated_at: at(4) },
+      ],
+    }));
+    expect(text(html).match(/Serve and Return/g)).toHaveLength(1);
+    expect(text(row(html, "Serve and Return"))).toMatch(/✓ Part 1 , done ✓ Part 2 , done/);
+    const sleep = row(html, "Sleep");
+    expect(text(sleep)).toMatch(/✓ Part 1 , done Part 2 , resume here/);
+    // A tap on the row opens the part to watch next.
+    expect(sleep.slice(0, sleep.indexOf(">Sleep<"))).toContain('href="/app/classes/infant/lessons/sleep-2"');
+    // The number the lessons use for each other stands before the name.
+    expect(text(sleep)).toContain("1.2 Sleep");
+    // A lone part keeps its own name and is one link.
+    expect(row(html, "On Its Own, Part 1").match(/href=/g)).toHaveLength(1);
+  });
 });
 
 describe("ClassResume", () => {
   const progress = [{ lesson_id: "a", position_seconds: 300, completed_at: "2026-11-01T00:00:00Z", updated_at: "2026-11-01T00:00:00Z" }];
-  const line = (list: ClassLesson[]) => text(renderToStaticMarkup(createElement(ClassResume, { modules, lessons: list, progress, courseSlug: "infant" })));
+  const line = (list: ClassLesson[], extra: object = {}) => text(renderToStaticMarkup(createElement(ClassResume, { lessons: list, progress, courseSlug: "infant", ...extra })));
 
   it("counts parts when lessons come in parts, so the line matches the rows below it", () => {
     expect(line(lessons)).toContain("1 of 4 lessons done");
     const halves = lessons.map((row, index) => ({ ...row, title: `Lesson ${Math.ceil((index + 1) / 2)}, Part ${(index % 2) + 1}` }));
     expect(line(halves)).toContain("1 of 4 parts done");
+  });
+
+  it("says how much is left of this part and of the whole class", () => {
+    const halves = lessons.map((row, index) => ({ ...row, title: `Lesson ${Math.ceil((index + 1) / 2)}, Part ${(index % 2) + 1}` }));
+    expect(line(halves)).toContain("Lesson 1.1, 5 min");
+    expect(line(halves)).toContain("1 of 4 parts done, about 15 minutes left");
+    const partway = [...progress, { lesson_id: "b", position_seconds: 180, completed_at: null, updated_at: "2026-11-02T00:00:00Z" }];
+    expect(line(halves, { progress: partway })).toContain("Lesson 1.1, about 2 min left in this part");
+    expect(line(halves, { progress: partway })).toContain("about 12 minutes left");
+    // One unknown length and the total would be wrong, so it isn't given.
+    expect(line(halves.map((row, index) => (index === 3 ? { ...row, duration_seconds: null } : row)))).toMatch(/1 of 4 parts done /);
   });
 });

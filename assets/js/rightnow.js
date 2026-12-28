@@ -1,7 +1,9 @@
 /* Right Now: presentation and controls for the situation router.
-   Advice and narration are sourced only from #router-data. The interface-only
-   safety lines (never shake, when to call, sources) come from #router-notes and
-   never enter the narration. */
+   Listen reads only #router-data, word for word as recorded. What the screen, the
+   pocket card and a saved card show may be plainer: the "screen" words in
+   #router-notes are laid over that data (shown). The interface-only safety lines
+   (never shake, when to call, sources) come from #router-notes too. Nothing from
+   there ever enters the narration. */
 (function () {
   'use strict';
 
@@ -33,8 +35,11 @@
 
   function note(s) { return NOTES[s.id] || {}; }
 
-  // Typographic quotes and apostrophes for interface strings only. The narrated
-  // fields (title, body, seq, tryLine) are shown and copied exactly as recorded.
+  // The situation as it is shown and kept: its screen words laid over the recorded ones.
+  function shown(s) { return Object.assign({}, s, note(s).screen); }
+
+  // Typographic quotes and apostrophes for interface strings only. The advice
+  // (title, body, seq, tryLine) is shown and copied exactly as written.
   function smart(t) {
     return String(t == null ? '' : t)
       .replace(/(^|[\s(\[{])"/g, '$1\u201C').replace(/"/g, '\u201D')
@@ -56,8 +61,8 @@
     var n = note(s);
     if (n.full) return { href: n.full.href, text: smart(n.full.text) };
     var m = childMonths();
-    if (n.infant && m != null && m < 12) return { href: n.infant.href, text: smart(n.infant.text), infant: true };
-    return { href: '/tools/' + s.toolSlug, text: 'Read the full tool' };
+    if (n.infant && m != null && m < 12) return { href: n.infant.href, text: smart(n.infant.text) };
+    return { href: '/tools/' + s.toolSlug, text: 'Read the full guide' };
   }
 
   function el(tag, attrs, kids) {
@@ -72,6 +77,13 @@
       if (c != null) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
     });
     return n;
+  }
+
+  // One line of interface text: plain words, or words with a link in them.
+  function line(className, t) {
+    return el('p', { class: className }, t.href
+      ? [smart(t.lead), el('a', { href: t.href, text: smart(t.text) }), smart(t.tail)]
+      : [smart(t)]);
   }
 
   function icon(name, className) {
@@ -110,7 +122,7 @@
       el('p', { class: 'rn-reassurance' }, ['You don\u2019t have to solve', el('br'), 'the whole day.'])
     ]);
     var choices = el('div', { class: 'rn-choices', role: 'group', 'aria-label': 'Choose your situation' });
-    DATA.situations.forEach(function (s) {
+    DATA.situations.map(shown).forEach(function (s) {
       choices.appendChild(el('button', {
         type: 'button', class: 'rn-choice', onclick: function () { go(s.id); }
       }, [
@@ -250,11 +262,16 @@
       }).catch(selectWords);
     });
     return el('aside', { class: 'rn-answer__try', 'aria-labelledby': 'rn-try-label' }, [
-      el('span', { id: 'rn-try-label', class: 'rn-answer__try-label', text: 'Try saying' }), quote, copy, status
+      el('span', { id: 'rn-try-label', class: 'rn-answer__try-label', text: 'Try saying' }), quote, copy, status,
+      s.also ? el('p', { class: 'rn-answer__also' }, [el('strong', { text: s.also.label }), ' \u201C' + s.also.text + '\u201D']) : null
     ]);
   }
 
-  function actionRow(s, status) {
+  // The words to say on one line, for the saved card: it has one place for them.
+  function say(s) { return s.tryLine + (s.also ? ' ' + s.also.label + ' ' + s.also.text : ''); }
+
+  // s is the situation as shown; recorded is the same one as Listen reads it.
+  function actionRow(s, status, recorded) {
     var key = 'right-now:' + s.id;
     var row = el('div', { class: 'rn-actions', role: 'group', 'aria-label': 'Keep this guide or get more support' });
     function isSaved() { return !!(window.GMS && GMS.shelf.has(key)); }
@@ -272,11 +289,11 @@
         toolUrl: '/tools/right-now#' + s.id, title: s.title,
         // The safety lines (never shake, when to call) travel with the saved card.
         body: [s.body, smart(n.edge), smart(n.when)].filter(Boolean).join(' '),
-        seq: s.seq, tryLine: s.tryLine });
+        seq: s.seq, tryLine: say(s) });
       save.textContent = isSaved() ? savedText() : 'Save this';
       save.setAttribute('aria-pressed', String(isSaved()));
       status.textContent = !isSaved() ? 'Removed from Saved for you.'
-        : kept() ? 'Find this again in Saved for you, under All tools.'
+        : kept() ? 'Find this again in Saved for you, under Free guides and tools.'
         : 'This browser isn\u2019t keeping site data, so this lasts only until you leave the page.';
     });
     row.appendChild(save);
@@ -286,10 +303,10 @@
     row.appendChild(ask);
 
     // Recording identity depends on this exact script. Keep its words, order,
-    // punctuation normalization, and "Try saying:" prefix unchanged. UI labels
-    // and the guided view must never be included in the narration text.
+    // punctuation normalization, and "Try saying:" prefix unchanged. The screen
+    // words, UI labels and the guided view must never be included in the narration text.
     if (window.GMS && GMS.mountListen) {
-      var text = [s.title, s.body].concat(s.seq).concat(['Try saying: ' + s.tryLine]).map(function (t) {
+      var text = [recorded.title, recorded.body].concat(recorded.seq).concat(['Try saying: ' + recorded.tryLine]).map(function (t) {
         t = String(t).trim();
         return /[.?!:;]$/.test(t) ? t : t + '.';
       }).join(' ');
@@ -312,7 +329,8 @@
     pocket.appendChild(ol);
     var n = note(s);
     if (n.edge) pocket.appendChild(el('p', { class: 'pocket-when', text: smart(n.edge) }));
-    pocket.appendChild(el('div', { class: 'pocket-try', text: 'Try saying: ' + s.tryLine }));
+    pocket.appendChild(el('div', { class: 'pocket-try' }, ['Try saying: ' + s.tryLine,
+      s.also ? el('br') : null, s.also ? s.also.label + ' ' + s.also.text : null]));
     if (n.when) pocket.appendChild(el('p', { class: 'pocket-when', text: smart(n.when) }));
     pocket.appendChild(el('p', { class: 'pocket-help', text: 'If you might hurt your child, put them somewhere safe and step away. In the US, call or text 988 any time, or call 911 in an emergency.' }));
     pocket.appendChild(el('p', { class: 'pocket-foot', text: 'From Little Onward · fromlittleonward.com' }));
@@ -320,22 +338,17 @@
 
   function renderAnswer(id) {
     stopListening();
-    var s = byId(id);
-    if (!s) return renderStart();
+    var recorded = byId(id);
+    if (!recorded) return renderStart();
+    var s = shown(recorded);
     fillPocket(s);
     main.innerHTML = '';
     var title = el('h1', { class: 'rn-answer__title', text: s.title, tabindex: '-1' });
     var saveStatus = el('p', { class: 'rn-save-status', role: 'status', 'aria-live': 'polite' });
     var n = note(s);
-    var infant = onward(s).infant;
     // When to call: the pediatrician or 911, under the phrase (interface text,
-    // not part of the recording). Its further read is dropped when the guide
-    // link already goes there.
-    var when = n.when ? el('p', { class: 'rn-answer__when' }, [
-      smart(n.when),
-      (n.whenLink && !infant) ? ' ' : null,
-      (n.whenLink && !infant) ? el('a', { href: n.whenLink.href, text: smart(n.whenLink.text) }) : null
-    ]) : null;
+    // not part of the recording).
+    var when = n.when ? line('rn-answer__when', n.when) : null;
     var sources = (n.sources && n.sources.length) ? el('section', { class: 'rn-sources', 'aria-labelledby': 'rn-sources-title' }, [
       el('h2', { id: 'rn-sources-title', class: 'rn-sources__title', text: 'Sources' }),
       el('ul', {}, n.sources.map(function (src) {
@@ -343,16 +356,12 @@
       }))
     ]) : null;
     var card = el('article', { class: 'rn-answer' }, [
-      el('header', { class: 'rn-answer__header' }, [title, el('p', { class: 'rn-answer__state', text: smart(s.state) })]),
+      el('header', { class: 'rn-answer__header' }, [title, line('rn-answer__state', s.state)]),
       el('div', { class: 'rn-answer__layout' }, [guidance(s), el('div', { class: 'rn-answer__side' }, [phrase(s), when]), why(s)]),
-      actionRow(s, saveStatus), saveStatus,
+      actionRow(s, saveStatus, recorded), saveStatus,
       // After the help: an optional, quiet next step into a class lesson
       // (router-notes "next"), for the situations a lesson covers.
-      n.next ? el('p', { class: 'rn-next' }, [
-        smart(n.next.lead),
-        el('a', { href: n.next.href, text: smart(n.next.text) }),
-        smart(n.next.tail)
-      ]) : null,
+      n.next ? line('rn-next', n.next) : null,
       sources
     ]);
     main.appendChild(card);

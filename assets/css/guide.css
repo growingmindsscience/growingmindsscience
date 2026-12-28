@@ -4,7 +4,7 @@
    Primitives from fg-base.css, the decoder and gms-tools controls from
    tools.css, the close band from hubs.css. Each guide keeps its own markup
    and gms-tools.js hooks; this file gives those components the system's
-   look: one reading column (with an "On this page" rail on wide screens),
+   look: one reading column (with an "In this guide" rail on wide screens),
    sage-mist panels, quiet rules between rows, choices as calm outlined
    buttons, the words to say on mist, sources in the research-blue module,
    and a print sheet that carries every answer.
@@ -17,7 +17,8 @@
 .gpage .g-lede { margin-top: 22px; color: var(--ink-soft); max-width: 52ch; }
 .gpage .g-lede + .g-lede { margin-top: 12px; }
 .gpage .g-meta { margin-top: 16px; font-size: 0.9375rem; color: var(--ink-muted); text-wrap: balance; }
-.g-meta a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--ink-soft); }
+/* A link in the small line keeps the line's own spacing, with room around it to tap. */
+.g-meta a { padding-block: 12px; color: var(--ink-soft); }
 .g-title__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .g-glance { padding: clamp(24px, 3vw, 36px); border-radius: var(--radius-lg); background: var(--sage-mist); }
 .g-glance h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.15; letter-spacing: -0.01em; }
@@ -25,10 +26,6 @@
 .g-glance li { padding-block: 10px; border-top: 1px solid var(--sage-mist-2); color: var(--ink-soft); }
 .g-glance li:first-child { border-top: 0; padding-top: 0; }
 @media (max-width: 900px) { .g-title__grid { grid-template-columns: minmax(0, 1fr); } }
-/* On a phone a guide's glance only restates the lede and stands between the
-   reader and the chooser, so the title block ends on its actions. The tool
-   apps keep theirs: it says what the tool is not. */
-@media screen and (max-width: 900px) { .gpage:not(.tool-app) .g-glance { display: none; } }
 @media (max-width: 640px) {
   .g-title__actions { gap: 4px; }
   .g-title__actions .hb-btn { width: 100%; }
@@ -39,7 +36,7 @@
 /* ---------- Sections: one reading column ---------- */
 /* The column shares the title block's left edge and stops at a reading measure. */
 .gpage .g-narrow > * { max-width: 880px; }
-.gpage .g-narrow > :is(.what-panel, .summary-card, .panel):first-child { margin-top: 0; }
+.gpage .g-narrow > :is(.what-panel, .panel):first-child { margin-top: 0; }
 /* fg-base sets .hb-fig { margin: 0 }; in the column a figure keeps its distance from the intro. */
 .gpage .g-narrow > .hb-fig { margin-top: 24px; }
 .gpage .hb-fig__plate { background: var(--sage-mist); }
@@ -57,35 +54,33 @@
 .gpage .section-intro + .section-intro { margin-top: 10px; }
 .gpage .g-sec p { line-height: 1.65; }
 /* Cards and choosers use the whole column. Anything read a line at a time keeps the reading width. */
-.gpage :is(.tip-item__body, .what-block__text, .research-list, .safety-list, .sources-panel, .source-list, .summary-card ul, .hb-next) { max-width: var(--read, 42rem); }
+.gpage :is(.tip-item__body, .what-block__text, .research-list, .safety-list, .sources-panel, .source-list, .hb-next) { max-width: var(--read, 42rem); }
 .gpage .small { font-size: 0.9375rem; color: var(--ink-muted); }
 .gpage [hidden] { display: none !important; }
 
-/* ---------- Layout: the reading column beside an "On this page" rail ----------
+/* ---------- Layout: the reading column beside the guide's contents ----------
    <div class="hb-container g-layout"> wraps the .g-sec stack, with a
-   <nav class="g-aside"> first and the sections in .g-layout__main. From
-   1100px the rail sits in the empty right-hand track and stays in view;
-   below that the page is one column and the rail is not shown (the title
-   block's actions already jump to the chooser and the short version). */
+   <nav class="g-aside" data-toc> first and the sections in .g-layout__main.
+   The nav holds the same fold as an article's contents (.hb-toc__fold in
+   hubs.css), named "In this guide". From 1100px it is an open rail in the
+   empty right-hand track and stays in view, with the print button under it;
+   below that it is one closed row above the first section. */
 .g-layout .hb-container { width: auto; margin-inline: 0; }
 .g-title + .g-layout { border-top: 1px solid var(--border-soft); padding-top: clamp(48px, 6vw, 80px); }
 .g-layout__main > .g-sec:first-child { padding-top: 0; }
-.g-aside { display: none; }
+@media screen and (max-width: 1099px) {
+  .g-aside { margin-bottom: clamp(28px, 6vw, 48px); }
+  .g-aside__act { display: none; }
+}
 @media screen and (min-width: 1100px) {
   .g-layout { display: grid; grid-template-columns: minmax(0, 880px) minmax(208px, 256px); justify-content: space-between; column-gap: clamp(48px, 5vw, 96px); align-items: start; }
   .g-layout__main { grid-column: 1; grid-row: 1; min-width: 0; }
-  /* The 6px inset keeps focus rings clear of the rail's scroll edge. */
-  .g-aside { display: block; grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--header-h, 72px) + 26px); max-height: calc(100vh - var(--header-h, 72px) - 52px); overflow-y: auto; overscroll-behavior: contain; margin: -6px; padding: 6px; }
+  /* The inset keeps focus rings, and on the left the ochre you-are-here dot, clear of the rail's scroll edge. */
+  .g-aside { display: block; grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--header-h, 72px) + 26px); max-height: calc(100vh - var(--header-h, 72px) - 52px); overflow-y: auto; overscroll-behavior: contain; margin: -6px -6px -6px -20px; padding: 6px 6px 6px 20px; }
 }
-.gpage .g-aside__title { font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--ink); }
-.gpage .g-toc { list-style: none; margin: 8px 0 0; padding: 0; display: grid; }
-.g-toc a { display: flex; align-items: center; min-height: 44px; padding-block: 6px; border-top: 1px solid var(--border-soft); font-size: 0.9375rem; line-height: 1.35; color: var(--ink-soft); text-decoration: none; }
-.g-toc li:first-child a { border-top: 0; }
-.g-toc a:hover { color: var(--forest); text-decoration: underline; }
-.g-toc a:is([aria-current="true"], [aria-current="location"]) { color: var(--ink); font-weight: 600; }
-.g-toc a:focus-visible, .g-aside .hb-btn:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
 .g-aside__act { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-soft); }
 .fg.gpage .g-aside__act .hb-btn { width: 100%; }
+.g-aside .hb-btn:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
 
 /* Labels. Standing alone they title a panel; under a heading they are its subline. */
 .gpage .tag { display: block; font-family: var(--font-display); font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1.2; color: var(--ink); }
@@ -94,7 +89,7 @@
 /* ---------- Panels ---------- */
 .gpage .what-panel { margin-top: 24px; padding: clamp(22px, 3vw, 36px); border-radius: var(--radius-lg); background: var(--sage-mist); }
 .gpage .what-panel .section-intro { margin-top: 10px; }
-.gpage .what-panel > :is(.research-list, .safety-list):first-child { margin-top: 0; }
+.gpage .what-panel > :is(.research-list, .safety-list, .what-panel__blocks):first-child { margin-top: 0; }
 .gpage .what-panel > :is(.research-list, .safety-list):first-child > li:first-child { padding-top: 0; }
 .gpage .what-panel > :is(.research-list, .safety-list):last-child > li:last-child { padding-bottom: 0; }
 .what-panel__blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(24px, 3vw, 40px); margin-top: 18px; }
@@ -104,12 +99,9 @@
 .gpage .what-block__text { margin-top: 6px; color: var(--ink-soft); }
 @media (max-width: 700px) { .what-panel__blocks { grid-template-columns: minmax(0, 1fr); } }
 
-.gpage .summary-card { margin-top: 0; padding: clamp(22px, 3vw, 36px); border-radius: var(--radius-lg); background: var(--surface); }
-.gpage .summary-card h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); }
-.gpage .summary-card ul, .gpage .compare-box ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; }
-.gpage .summary-card li, .gpage .compare-box li { padding-block: 10px; border-top: 1px solid var(--border-soft); color: var(--ink-soft); }
-.gpage .summary-card li:first-child, .gpage .compare-box li:first-child { border-top: 0; }
-.gpage .summary-card ul + p { margin-top: 18px; }
+.gpage .compare-box ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; }
+.gpage .compare-box li { padding-block: 10px; border-top: 1px solid var(--border-soft); color: var(--ink-soft); }
+.gpage .compare-box li:first-child { border-top: 0; }
 .gpage .panel { margin-top: 0; }
 
 /* ---------- Choices and their answers (decoder, pattern, scenario, stage) ---------- */
@@ -175,8 +167,8 @@
 
 /* ---------- Steps, principles, comparisons ---------- */
 .gpage :is(.response-grid, .principle-grid) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(20px, 3vw, 40px); margin-top: 24px; }
-/* Exactly four steps read as two rows of two, not three and an orphan. */
-@media (min-width: 761px) { .gpage :is(.response-grid, .principle-grid):has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Exactly four steps read as two rows of two, not three and an orphan, and two share the one row. */
+@media (min-width: 761px) { .gpage :is(.response-grid, .principle-grid):is(:has(> :nth-child(4):last-child), :has(> :nth-child(2):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .gpage :is(.response-card, .principle-card) { padding: 16px 0 0; border: 0; border-top: 1.5px solid var(--ink); border-radius: 0; background: none; box-shadow: none; }
 .gpage .response-card__num { display: block; width: auto; height: auto; margin: 0 0 6px; background: none; color: var(--forest); font-family: var(--font-display); font-size: 1.75rem; font-weight: 400; line-height: 1; }
 .gpage :is(.response-card, .principle-card) p { margin-top: 8px; color: var(--ink-soft); font-size: 1rem; }
@@ -263,7 +255,8 @@
   .gpage .sources-panel h2 { font-size: 11pt; break-after: avoid; }
   .gpage .sources-panel h2 + :is(ul, ol) { break-before: avoid; }
   .gpage :is(.g-sec h3, .tag:not(.tag--sub), .what-block__label) { font-size: 13pt; break-after: avoid; }
-  .gpage :is(.what-panel, .summary-card, .g-glance, .tab-tip) { padding: 0; background: none; }
+  .gpage :is(.what-panel, .g-glance, .tab-tip, .hb-short) { padding: 0; background: none; }
+  .gpage .g-title__grid > :is(.g-now-glance, .g-quick, .hb-short) { margin: 14pt 0 0; }
   .gpage :is(.what-block, .response-card, .principle-card, .compare-box, .tip-item, .pattern-fact, .stage-fact, .repair-step, .sources-panel li, .source-list li) { break-inside: avoid; }
 
   /* Every answer under its choice: the choices and the answers join one
@@ -322,28 +315,36 @@
 .g-now__img { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto 18px; }
 .g-now__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
 .g-now__n { color: var(--clay-text); margin-right: 4px; }
-.g-now__safety { margin: clamp(24px, 3vw, 36px) 0 0; font-weight: 500; color: var(--ink); }
+.g-now__safety { margin: 0 0 clamp(20px, 3vw, 32px); font-weight: 500; color: var(--ink); }
 .g-now__next { margin: 16px 0 0; max-width: 60ch; font-size: 0.9375rem; color: var(--ink-soft); }
 .g-now__next a { display: inline-block; padding-block: 11px; margin-block: -11px; color: var(--forest); text-underline-offset: 3px; }
 .g-now__next a:hover { color: var(--ink); }
 .g-now__next a:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
 .g-underneath { padding-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--border-soft); }
+/* The lead-in above runs straight on into the first panel. */
+.g-underneath + .g-sec { padding-top: 24px; }
 .g-underneath__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.75rem); line-height: 1.05; letter-spacing: -0.02em; color: var(--ink); }
 /* The watercolors sit bare on the dark ground, dimmed a little like the homepage spots. */
 [data-theme="dark"] .g-now__img { filter: brightness(0.88) saturate(1.05); }
 
-/* The meltdown guide: the three steps come before any button. Wider screens set them beside the words. On a
-   phone the hill leaves the two people to the first step's painting, which follows straight after. */
+/* The nine guides: what to do (the steps, or the short version) comes before the who-line and the buttons.
+   The three are direct children of the grid, in that order. Wider screens set the box beside the words; the
+   second row takes whatever height is left, so the who-line stays close under the title. */
 .g-now-title .g-title__grid { row-gap: 0; }
 @media (min-width: 901px) {
-  .g-now-title .g-now-glance { grid-column: 2; grid-row: 1 / span 2; }
+  .g-now-title .g-title__grid { grid-template-rows: auto 1fr; }
+  .g-now-title .g-title__grid > :is(.g-now-glance, .g-quick, .hb-short) { grid-column: 2; grid-row: 1 / span 2; }
+  .g-now-title .g-title__grid > :last-child { align-self: start; }
+  .g-now-title .g-quick { margin-block: 0; }
 }
 @media (max-width: 900px) {
-  .fg .g-now-title .g-now-glance { margin-top: 20px; }
+  .fg .g-now-title .g-title__grid > :is(.g-now-glance, .g-quick, .hb-short) { margin-top: 20px; }
   .g-now-title .g-title__actions { margin-top: 22px; }
 }
+/* On a phone the meltdown guide's hill leaves the two people to the first step's painting, which follows
+   straight after. */
 @media (max-width: 640px) {
-  .g-now-title .horizon__who { display: none; }
+  .g-now-title:has(+ .g-now) .horizon__who { display: none; }
 }
 /* On a phone and on paper, three short steps to read in one look: a small painting beside the words, and what
    to say under both. */
@@ -360,6 +361,4 @@
   /* A panel's title is larger than the names inside it. */
   .gpage .tag:not(.tag--sub) { font-size: 1.5rem; }
   .gpage .g-sec .what-block__label { font-size: 1.1875rem; line-height: 1.25; }
-  /* A link in the small line keeps the line's own spacing, with room around it to tap. */
-  .g-meta a { display: inline; padding-block: 12px; }
 }

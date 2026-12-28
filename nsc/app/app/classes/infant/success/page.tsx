@@ -1,6 +1,6 @@
 import { requireClassAuth } from "@/lib/auth";
 import { checkoutSessionId } from "@/lib/class-paths";
-import { hasClassAccess, publishedLessons } from "@/lib/classes.server";
+import { hasClassAccess, welcomeLesson } from "@/lib/classes.server";
 import { INFANT_COURSE } from "@/lib/classes";
 import { ClassWelcome, welcomeState } from "@/components/class-welcome";
 import { stripe } from "@/lib/stripe";
@@ -28,11 +28,11 @@ export default async function InfantClassSuccessPage({ searchParams }: {
     } catch { /* The signed webhook remains the primary fulfillment path. */ }
   }
   const ready = await hasClassAccess(user.id, INFANT_COURSE.slug);
-  const first = ready ? (await publishedLessons(INFANT_COURSE.slug))[0] : undefined;
+  const start = ready ? await welcomeLesson(user.id, "infant") : undefined;
   return (
     <main className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-6 py-12 text-center">
       {paid && sessionId && <TrackPurchase classId="infant" sessionId={sessionId} />}
-      <ClassWelcome state={welcomeState(ready, Boolean(sessionId))} courseSlug={INFANT_COURSE.slug} firstLessonSlug={first?.slug} />
+      <ClassWelcome state={welcomeState(ready, Boolean(sessionId))} courseSlug={INFANT_COURSE.slug} {...start} />
     </main>
   );
 }

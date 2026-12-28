@@ -268,10 +268,10 @@ const MESSAGES = {
   questionRequired: "Please enter a question.",
   questionTooLong: "Please keep questions under 1,200 characters.",
   codeRequired: "Please enter your access code.",
-  invalidCode: "That code didn’t work. If you have the toddler class or a bundle, you can sign in instead, no code needed.",
+  invalidCode: "That code didn’t work. If you have the toddler class, you can sign in instead, no code needed.",
   tooManyCodes: "Too many codes were tried from here. Please wait an hour and try again, or sign in to your class account.",
-  freeLimit: "You’ve used today’s free questions. If you have the toddler class or a bundle, sign in to keep going, or come back tomorrow.",
-  classLimit: `You’ve asked ${LIMITS.CLASS_DAILY_LIMIT} questions today, the fair-use limit that comes with your class. Your questions reset tomorrow.`,
+  freeLimit: "You’ve used today’s free questions. If you have the toddler class, sign in to keep going, or come back tomorrow.",
+  classLimit: `You’ve asked ${LIMITS.CLASS_DAILY_LIMIT} questions today, the daily limit that comes with your class. Your questions reset tomorrow.`,
   unreachable: "We couldn’t reach the AI service. Please try again in a moment.",
   unavailable: "Ask the research couldn’t answer right now. Please try again.",
 };

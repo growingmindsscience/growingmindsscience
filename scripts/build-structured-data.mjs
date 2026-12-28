@@ -133,7 +133,7 @@ function injectHead(html, jsonBlocks) {
 // has its own hand-authored Course + Offer block and is left alone.
 const CLASSES = {
   "birth-to-12-months.html": {
-    name: "Birth to 12 Months: Cues, Attachment, and the First Year",
+    name: "Baby class: cues, attachment, and the first year",
     audience: "Parents of infants aged 0–12 months",
     offer: {
       price: "49.00",
@@ -142,8 +142,8 @@ const CLASSES = {
     },
   },
   "family-systems.html": {
-    name: "The whole family: how family life shapes your child",
-    audience: "Parents and caregivers of children aged 0–5",
+    name: "Family class: how family life shapes your child",
+    audience: "Parents and caregivers of children of any age",
     offer: {
       price: "49.00",
       url: `${ORIGIN}/nsc/app/classes/family`,
@@ -151,7 +151,7 @@ const CLASSES = {
     },
   },
   "preschool.html": {
-    name: "Preschool Years: Self-Regulation, Play, and Kindergarten Readiness",
+    name: "Preschool class: self-regulation, play, and kindergarten readiness",
     audience: "Parents of preschoolers aged 3–5",
     offer: {
       price: "49.00",

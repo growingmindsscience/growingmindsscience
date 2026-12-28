@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { lessonCount, lessonNumbers, lessonPart, rowNoun, sameLesson } from "@/lib/class-parts";
+import { groupLessons, lessonCodes, lessonCount, lessonNumbers, lessonPart, rowNoun, sameLesson } from "@/lib/class-parts";
 import { CLASS_PREVIEW_CONFIGS } from "@/lib/class-preview-configs";
 import { CLASS_COURSES, PARTS_PER_LESSON, type ClassCourseSlug } from "@/lib/classes";
 import { CLASS_REFUND_POLICY } from "@/lib/refund-policy";
@@ -51,6 +51,21 @@ describe("whole lessons", () => {
 // In November 2026 the lessons were split in two and only the app was updated:
 // the sales page said 16 lessons and the free lesson said 32. These read the
 // static class pages, so the two cannot drift apart again unnoticed.
+describe("lesson numbers", () => {
+  const row = (module_number: number, title: string) => ({ module_number, title });
+  const rows = [row(1, "A, Part 1"), row(1, "A, Part 2"), row(1, "B, Part 1"), row(1, "B, Part 2"), row(2, "C, Part 1"), row(2, "C, Part 2"), row(2, "D")];
+
+  it("counts lessons inside their module, the way the lessons name each other", () => {
+    expect(lessonCodes(rows)).toEqual(["1.1", "1.1", "1.2", "1.2", "2.1", "2.1", "2.2"]);
+    expect(lessonCodes([])).toEqual([]);
+  });
+
+  it("puts both parts of a lesson in one group", () => {
+    expect(groupLessons(rows).map((parts) => parts.length)).toEqual([2, 2, 2, 1]);
+    expect(groupLessons([])).toEqual([]);
+  });
+});
+
 describe("the app and the class pages count lessons the same way", () => {
   const page = (slug: ClassCourseSlug) => readFileSync(join(__dirname, "../..", `${CLASS_COURSES[slug].detailsPath}.html`), "utf8");
   const slugs = Object.keys(CLASS_COURSES) as ClassCourseSlug[];
@@ -65,10 +80,12 @@ describe("the app and the class pages count lessons the same way", () => {
 
   it.each(slugs)("%s: the free lesson's introduction gives the number the page marks free", (slug) => {
     const lists = page(slug).split(/See the \d+ lessons/).slice(1).map((list) => list.slice(0, list.indexOf("</ol>")).split("<li").slice(1));
-    const free = lists.flat().findIndex((item) => /Free to watch/i.test(item)) + 1;
-    expect(free).toBeGreaterThan(0);
+    const free = lists.map((items) => items.findIndex((item) => /Free to watch/i.test(item)) + 1);
+    const inModule = free.findIndex((lesson) => lesson > 0);
+    expect(free.filter((lesson) => lesson > 0)).toHaveLength(1);
+    const ordinal = ["first", "second", "third", "fourth", "fifth"][free[inModule] - 1];
     for (const leadIn of Object.values(CLASS_PREVIEW_CONFIGS[slug].leadIns)) {
-      expect(leadIn).toMatch(new RegExp(`^You are joining at lesson ${free}\\b`));
+      expect(leadIn).toMatch(new RegExp(`^You are joining at Lesson ${inModule + 1}\\.${free[inModule]}, the ${ordinal} lesson of Module ${inModule + 1}\\b`));
     }
   });
 

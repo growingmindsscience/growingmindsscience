@@ -31,15 +31,15 @@
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
-  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=2937c4316e" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=3deabe9da9" />
-  <link rel="stylesheet" href="/assets/css/tools.css?v=adf8890ad3" />
-  <link rel="stylesheet" href="/assets/css/hubs.css?v=0852df0444" />
-  <link rel="stylesheet" href="/assets/css/guide.css?v=620b27f8a9" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=2f6e26ec28" />
+  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=00d549c91f" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=c5ee6bbc86" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=823c099dd2" />
+  <link rel="stylesheet" href="/assets/css/tools.css?v=dcf4d003dd" />
+  <link rel="stylesheet" href="/assets/css/hubs.css?v=dd2258d9d1" />
+  <link rel="stylesheet" href="/assets/css/guide.css?v=f158d1a717" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=9087a9a044" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=e300681e8e" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=8f651e10b4" />
 
 </head>
 <body class="fg fg--page hub gpage">
@@ -57,27 +57,45 @@
 
         <ul class="nav__list" id="primary-nav-list">
           <li class="nav__now"><a class="nav__link" href="/tools/right-now">It&rsquo;s hard right now</a></li>
-          <li><a class="nav__link" href="/classes/">Classes</a></li>
+          <li class="nav__ages"><a class="nav__link" href="/explore/">Free help by age</a>
+            <ul class="nav__years">
+              <li><a href="/explore/birth-to-1">Birth to 1</a></li>
+              <li><a href="/explore/1-to-2">1 to 2</a></li>
+              <li><a href="/explore/2-to-3">2 to 3</a></li>
+              <li><a href="/explore/3-to-4">3 to 4</a></li>
+              <li><a href="/explore/4-to-5">4 to 5</a></li>
+            </ul>
+          </li>
           <li class="nav__item">
             <details class="nav__details">
-              <summary class="nav__link nav__summary is-current">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+              <summary class="nav__link nav__summary is-current"><span>Free <span class="nav__roomy">guides and </span>tools</span> <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
-                <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A free ten-minute counting check-in.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/explore/"><span class="nav__submenu-title">Explore by age</span><span class="nav__submenu-desc">Guides, tools and articles for each age, birth to five.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Developmental science in plain language.</span></a></li>
-                </ul>
-                <a class="nav__menu-all" href="/tools/">All free tools and guides <span aria-hidden="true">&rarr;</span></a>
+                <div class="nav__group nav__group--read">
+                  <p class="nav__group-name" id="nav-read">Things to read</p>
+                  <ul class="nav__submenu" aria-labelledby="nav-read">
+                    <li><a class="nav__submenu-link" href="/tools/#guides"><span class="nav__submenu-title">Guides</span><span class="nav__submenu-desc">What to do and say in one situation, like a meltdown or bedtime.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Longer reads on one subject, with the studies listed.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Parenting claims</span><span class="nav__submenu-desc">Things parents hear a lot, checked against the research.</span></a></li>
+                  </ul>
+                </div>
+                <div class="nav__group nav__group--use">
+                  <p class="nav__group-name" id="nav-use">Things to use</p>
+                  <ul class="nav__submenu" aria-labelledby="nav-use">
+                    <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Type a question. An AI answers from our research library.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/activity-library"><span class="nav__submenu-title">Activity library</span><span class="nav__submenu-desc">Play ideas with things you have at home, birth to three.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/reading-prompt-cards"><span class="nav__submenu-title">Reading prompt cards</span><span class="nav__submenu-desc">Questions to ask while you read, 18 months to 5.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A counting check-in, ages 2 to 5. It needs a free account.</span></a></li>
+                  </ul>
+                </div>
+                <a class="nav__menu-all" href="/tools/">All free guides and tools <span aria-hidden="true">&rarr;</span></a>
               </div>
             </details>
           </li>
           <li><a class="nav__link" href="/about/">About</a></li>
           <li class="nav__item nav__auth"><a class="nav__link" href="/nsc/class-login">My classes</a></li>
-          <li class="nav__cta"><a class="btn btn--primary" href="/classes/">Enroll, from $49</a></li>
+          <li class="nav__cta"><a class="btn" href="/classes/">Classes, $49 each</a></li>
         </ul>
 
         <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
@@ -89,83 +107,53 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="g-title on-hill">
+    <section class="g-title g-now-title on-hill">
       <div class="hb-container g-title__grid">
-        <div data-rise>
+        <div>
           <h1 class="hb-display">Beyond &ldquo;less is better&rdquo;</h1>
-          <p class="hb-lead g-lede">A minute count only tells you so much. For babies and young toddlers the guidelines still set a ceiling. Inside it, the research points to other questions: what the content is, the context it&rsquo;s used in, the child it&rsquo;s for, and what it crowds out.</p>
-          <p class="g-meta">Free guide, birth to 5 years. See <a href="/tools/">all tools</a>.</p>
-          <div class="g-title__actions">
-            <a class="hb-btn" href="#screen-moment">Open the chooser</a>
-            <a class="hb-btn hb-btn--quiet" href="#one-minute-summary">Jump to summary</a>
-          </div>
+          <p class="hb-lead g-lede" id="tool-at-a-glance">What the guidelines say at each age, and what else to look at besides the minutes.</p>
         </div>
-        <aside class="g-glance patch" aria-labelledby="tool-at-a-glance" data-rise style="--i:1">
-          <h2 id="tool-at-a-glance">What this guide helps with</h2>
+        <aside class="hb-short patch" id="one-minute-summary" aria-labelledby="short-h">
+          <h2 class="hb-short__title" id="short-h">The short version</h2>
           <ul>
-            <li>Thinking past a stopwatch toward content, context, and the individual child.</li>
-            <li>Knowing why the youngest children get less from passive screens.</li>
-            <li>Spotting background TV as its own underrated issue.</li>
-            <li>Protecting what screens can displace: sleep, talk, movement, and play.</li>
+            <li>Before about 18 months, the advice for years has been to avoid screens, other than video chat.</li>
+            <li>Before age 2, the World Health Organization doesn&rsquo;t recommend screen time spent sitting, like TV or videos. From 2 to 4, it says no more than an hour a day, and less is better.</li>
+            <li>Inside those limits, what&rsquo;s on, who&rsquo;s watching with them, and what it replaces tell you more than the minutes.</li>
+            <li>Turn off background TV when no one is watching. It cuts into talk and play even when your child isn&rsquo;t looking.</li>
           </ul>
         </aside>
+        <div>
+          <p class="g-meta">Free guide, birth to 5 years, by <a href="/about/">Matthew McArthur</a>, who has a master&rsquo;s in developmental psychology and coached more than 100 families with children under three. See <a href="/tools/#guides">all guides</a>.</p>
+          <div class="g-title__actions">
+            <a class="hb-btn" href="#screen-moment">Pick a screen moment</a>
+          </div>
+        </div>
       </div>
       <div class="horizon horizon--swing" aria-hidden="true"><span class="horizon__who" style="--tall:116px"><img src="/assets/flo/hill/tea.webp" alt="" width="316" height="230" decoding="async"></span></div>
     </section>
 
     <div class="hb-container g-layout">
-      <nav class="g-aside" data-toc aria-label="On this page">
-        <p class="g-aside__title">On this page</p>
-        <ol class="g-toc">
-          <li><a href="#core-idea">The core idea</a></li>
-          <li><a href="#guidelines">What the guidelines still say</a></li>
-          <li><a href="#screen-moment">Helping, or just filling time?</a></li>
-          <li><a href="#better-question">A better question than &ldquo;how much?&rdquo;</a></li>
-          <li><a href="#framing">Two ways to frame it</a></li>
-          <li><a href="#one-minute-summary">The short version</a></li>
-        </ol>
+      <nav class="g-aside" data-toc aria-label="In this guide">
+        <details class="hb-toc__fold">
+          <summary>In this guide</summary>
+          <ol class="hb-toc__list">
+            <li><a href="#guidelines">What the guidelines still say</a></li>
+            <li><a href="#screen-moment">Helping, or just filling time?</a></li>
+            <li><a href="#framing">Two ways to frame it</a></li>
+            <li><a href="#support">A note on support</a></li>
+            <li><a href="#core-idea">Four things to weigh</a></li>
+          </ol>
+        </details>
         <div class="g-aside__act">
           <button type="button" class="hb-btn hb-btn--quiet" onclick="window.print()">Print this guide</button>
         </div>
       </nav>
       <div class="g-layout__main">
 
-    <section class="g-sec" id="core-idea">
-      <div class="hb-container g-narrow">
-        <h2>The core idea</h2>
-        <p class="section-intro">For years the main message was &ldquo;less is better,&rdquo; and a single number of minutes carried all the weight. For babies and young toddlers that number still matters most. Past it, the American Academy of Pediatrics now puts far more emphasis on content quality, watching together, and what screens crowd out than on a blanket time cap. A video call with a grandparent and an autoplay feed at bedtime are not the same exposure, even at the same minute count.</p>
-
-        <div class="what-panel">
-          <span class="tag">Four things to weigh</span>
-          <div class="what-panel__blocks">
-            <div class="what-block">
-              <p class="what-block__label">Content: what is on the screen</p>
-              <p class="what-block__text">Slow, age-appropriate, made-for-children content sits in a different category from fast-paced apps, open platforms, and autoplay. Even good content lands better when an adult helps connect it to the real world.</p>
-            </div>
-
-            <div class="what-block">
-              <p class="what-block__label">Context: how it&rsquo;s being used</p>
-              <p class="what-block__text">Solo at bedtime is different from shared on the couch. Background TV that no one is watching is different again. The same show can help or just fill time depending on what&rsquo;s happening around it.</p>
-            </div>
-
-            <div class="what-block">
-              <p class="what-block__label">The child: age and individual</p>
-              <p class="what-block__text">Under about two and a half, children learn markedly less from screens than from a live person. This is the &ldquo;video deficit.&rdquo; Older children, and the same content with a responsive adult, change the math.</p>
-            </div>
-
-            <div class="what-block">
-              <p class="what-block__label">What it tends to displace</p>
-              <p class="what-block__text">The clearest mechanism we have is displacement: screens become more of a concern when they repeatedly replace sleep, conversation, movement, and unstructured play. If you guard those, a little screen time carries less weight.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="g-sec" id="guidelines">
       <div class="hb-container g-narrow">
         <h2>What the guidelines still say</h2>
-        <p class="section-intro">&ldquo;Less is better&rdquo; hasn&rsquo;t gone away for the youngest children. These are the age lines the major guidelines draw. Inside them, the questions on the rest of this page tell you more than the clock does.</p>
+        <p class="section-intro">&ldquo;Less is better&rdquo; hasn&rsquo;t gone away for the youngest children. These are the age lines the major guidelines draw.</p>
         <ul class="research-list">
           <li>
             <p class="what-block__label">Before about 18 months</p>
@@ -208,7 +196,7 @@
             <article class="decoder-output" data-output="together" data-ai-question="We watch shows together and talk about them. How can I make that time more useful?">
               <h3>Talking about it together helps</h3>
               <p class="tag tag--sub">Watching with you</p>
-              <p>When an adult watches alongside and talks about what&rsquo;s happening, screens shift toward what researchers call joint media engagement. The video deficit shrinks, because the screen now sits inside a real conversation.</p>
+              <p>When an adult watches alongside and talks about what&rsquo;s happening, screens shift toward what researchers call joint media engagement. Children learn less from a screen than from a person, but that gap shrinks, because the screen now sits inside a real conversation.</p>
               <p class="g-say small"><strong class="g-say__label">One adjustment:</strong> <span class="g-say__line">keep narrating in plain turns. &ldquo;What do you think happens next?&rdquo; does more than the show does alone.</span></p>
             </article>
 
@@ -238,34 +226,9 @@
       </div>
     </section>
 
-    <section class="g-sec" id="better-question">
-      <div class="hb-container g-narrow">
-        <h2>A better question than &ldquo;how much?&rdquo;</h2>
-        <p class="section-intro">When a moment feels off, these three questions tell you more than the minute count does. They also give you something to adjust.</p>
-
-        <div class="response-grid">
-          <article class="response-card">
-            <span class="response-card__num">1</span>
-            <h3>What is it displacing?</h3>
-            <p>Is this screen time replacing sleep, talk, movement, or play? Displacement is the clearest mechanism the research has. Protect those first.</p>
-          </article>
-          <article class="response-card">
-            <span class="response-card__num">2</span>
-            <h3>Is it solo or shared?</h3>
-            <p>Co-viewing isn&rsquo;t required every second. But a nearby adult who talks about what&rsquo;s happening turns a passive show into something closer to a conversation.</p>
-          </article>
-          <article class="response-card">
-            <span class="response-card__num">3</span>
-            <h3>Does it fit this child, today?</h3>
-            <p>Age matters most under two and a half. So does how your own child handles the transition off. What you see in your own kid beats any general rule.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section class="g-sec" id="framing">
       <div class="hb-container g-narrow">
-        <h2>Two ways to frame it</h2>
+        <h2 id="better-question">Two ways to frame it</h2>
         <div class="compare-grid">
           <article class="compare-box compare-box--helpful">
             <h3>More helpful framing</h3>
@@ -291,28 +254,42 @@
       </div>
     </section>
 
-    <section class="g-sec" id="one-minute-summary">
+    <section class="g-sec" id="support">
       <div class="hb-container g-narrow">
-        <div class="summary-card">
-          <h2>When you need the short version</h2>
-          <p class="tag tag--sub">One-minute summary</p>
-          <ul>
-            <li>For babies and young toddlers, the guidelines still set a ceiling. Inside it, content, context, and the child matter more than the minute count.</li>
-            <li>Under about two and a half, children learn far less from screens than from a live person.</li>
-            <li>Background TV is its own issue: it cuts into talk and play even when the child isn&rsquo;t watching.</li>
-            <li>Watching together shrinks the gap and turns a screen into a conversation.</li>
-            <li>Live video calls work differently from video, because a responsive person keeps some back-and-forth.</li>
-            <li>Guard what screens displace, sleep, talk, movement, and play, more than the minutes.</li>
-          </ul>
+        <div class="what-panel">
+          <span class="tag">A note on support</span>
+          <p class="section-intro">Most of this research is correlational, and heavy screen use often travels with other stressors, so we can&rsquo;t cleanly separate the screen from everything around it. This guide is educational and can&rsquo;t assess your individual child. If screens feel like they&rsquo;re displacing sleep, eating, or relationships in a way you can&rsquo;t shift, or you have concerns about development, it&rsquo;s worth talking with your pediatrician or an early childhood specialist.</p>
         </div>
       </div>
     </section>
 
-    <section class="g-sec">
+    <section class="g-sec" id="core-idea">
       <div class="hb-container g-narrow">
+        <h2>Four things to weigh</h2>
+        <p class="section-intro">For years the main message was &ldquo;less is better,&rdquo; and a single number of minutes carried all the weight. For babies and young toddlers that number still matters most. Past it, the American Academy of Pediatrics now puts far more emphasis on content quality, watching together, and what screens crowd out than on a blanket time cap. A video call with a grandparent and an autoplay feed at bedtime are not the same exposure, even at the same minute count.</p>
+
         <div class="what-panel">
-          <span class="tag">A note on support</span>
-          <p class="section-intro">Most of this research is correlational, and heavy screen use often travels with other stressors, so we can&rsquo;t cleanly separate the screen from everything around it. This tool is educational and can&rsquo;t assess your individual child. If screens feel like they&rsquo;re displacing sleep, eating, or relationships in a way you can&rsquo;t shift, or you have concerns about development, it&rsquo;s worth talking with your pediatrician or an early childhood specialist.</p>
+          <div class="what-panel__blocks">
+            <div class="what-block">
+              <p class="what-block__label">Content: what is on the screen</p>
+              <p class="what-block__text">Slow, age-appropriate, made-for-children content sits in a different category from fast-paced apps, open platforms, and autoplay. Even good content lands better when an adult helps connect it to the real world.</p>
+            </div>
+
+            <div class="what-block">
+              <p class="what-block__label">Context: how it&rsquo;s being used</p>
+              <p class="what-block__text">Solo at bedtime is different from shared on the couch. Background TV that no one is watching is different again. The same show can help or just fill time depending on what&rsquo;s happening around it.</p>
+            </div>
+
+            <div class="what-block">
+              <p class="what-block__label">The child: age and individual</p>
+              <p class="what-block__text">Under about two and a half, children learn markedly less from screens than from a live person. This is the &ldquo;video deficit.&rdquo; Older children, and the same content with a responsive adult, change the math.</p>
+            </div>
+
+            <div class="what-block">
+              <p class="what-block__label">What it tends to displace</p>
+              <p class="what-block__text">The clearest mechanism we have is displacement: screens become more of a concern when they repeatedly replace sleep, conversation, movement, and unstructured play. If you guard those, a little screen time carries less weight.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -337,8 +314,8 @@
 
     <section class="g-sec" aria-labelledby="next-h">
       <div class="hb-container g-narrow">
-        <div class="hb-next" data-rise>
-          <h2 class="hb-next__title" id="next-h">Keep reading</h2>
+        <div class="hb-next">
+          <h2 class="hb-next__title" id="next-h">Keep going</h2>
           <ul class="hb-next__list">
             <li class="hb-next__row">
               <a class="hb-next__name" href="/tools/screens-language-attention">Screens, language, and attention</a>
@@ -347,13 +324,18 @@
             </li>
             <li class="hb-next__row">
               <a class="hb-next__name" href="/claims/screen-time-language">&ldquo;Screen time is harming my toddler&rsquo;s language development.&rdquo;</a>
-              <p class="hb-next__line">Heavy, passive, background screen use is linked to less language input; the dose and the type matter more than the screen.</p>
-              <p class="hb-next__meta">Graded claim: moderate evidence, majority view</p>
+              <p class="hb-next__line">Partly. Heavy, passive, or background screen use is linked to children hearing less talk. How much and what kind matter more than the screen itself.</p>
+              <p class="hb-next__meta">Parenting claim: moderate evidence, and most researchers agree</p>
             </li>
             <li class="hb-next__row">
               <a class="hb-next__name" href="/articles/screen-time">What the research says about screen time</a>
               <p class="hb-next__line">A video call with Grandma and autoplay at bedtime are not the same thing. The article covers what the research supports.</p>
               <p class="hb-next__meta">Article, 6 min</p>
+            </li>
+            <li class="hb-next__row">
+              <a class="hb-next__name" href="/explore/">Free help by age</a>
+              <p class="hb-next__line">Pick your child&rsquo;s age for what you might see, things to try together, and help with the hard parts.</p>
+              <p class="hb-next__meta">Birth to five</p>
             </li>
           </ul>
         </div>
@@ -365,13 +347,13 @@
 
     <section class="hub-sec hub-close" aria-labelledby="close-heading">
       <div class="hb-container">
-        <div data-rise>
+        <div>
           <h2 class="hb-display" id="close-heading">There&rsquo;s a class on the toddler years</h2>
           <p>It covers language, attention, big feelings, and what changes between one and three. The <a href="/classes/birth-to-12-months">baby</a> and <a href="/classes/preschool">preschool</a> classes each have a lesson on screens. Each class is $49 once, with lifetime access.</p>
         </div>
-        <div class="hub-close__act" data-rise style="--i:1">
+        <div class="hub-close__act">
           <a class="hb-btn hb-btn--paper" href="/classes/toddlerhood">See the toddler class</a>
-          <a class="hb-btn hb-btn--quiet" href="/tools/">Back to tools</a>
+          <a class="hb-btn hb-btn--quiet" href="/nsc/classes/toddlerhood/preview">Watch a free lesson</a>
         </div>
       </div>
     </section>
@@ -389,42 +371,31 @@
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
-          <h2 class="site-footer__heading">Classes</h2>
+          <h2 class="site-footer__heading">Guides and tools</h2>
           <ul class="footer-list">
-            <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
-            <li><a href="/classes/toddlerhood">Toddler years</a></li>
-            <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">The whole family</a></li>
-            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/explore/">Free help by age</a></li>
+            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
+            <li><a href="/tools/ask-the-research">Ask the research</a></li>
+            <li><a href="/articles/">Articles</a></li>
+            <li><a href="/tools/">All free guides and tools</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="site-footer__heading">Tools</h2>
+          <h2 class="site-footer__heading">Classes</h2>
           <ul class="footer-list">
-            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
-            <li><a href="/tools/ask-the-research">Ask the research</a></li>
-            <li><a href="/milestones">Milestone tracker</a></li>
-            <li><a href="/claims/">Claims library</a></li>
-            <li><a href="/tools/communication-snapshot">Communication snapshot</a></li>
-            <li><a href="/nsc">Tallykin, for counting</a></li>
-            <li><a href="/tools/">All tools and guides</a></li>
+            <li><a href="/classes/">Online classes</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/nsc/class-login">My classes</a></li>
+            <li><a href="/programs/">For libraries and programs</a></li>
           </ul>
         </div>
         <div>
           <h2 class="site-footer__heading">About</h2>
           <ul class="footer-list">
-            <li><a href="/about/">Our approach</a></li>
-            <li><a href="/articles/">Articles</a></li>
-            <li><a href="/faq/">FAQ</a></li>
-            <li><a href="/programs/">For programs</a></li>
+            <li><a href="/about/">About Matthew</a></li>
+            <li><a href="/faq/">Common questions</a></li>
             <li><a href="/contact/">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="site-footer__heading">Elsewhere</h2>
-          <ul class="footer-list">
             <li><a href="https://www.instagram.com/fromlittleonward/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
@@ -441,11 +412,11 @@
 <!-- footer:end -->
 
 
-  <script src="/assets/js/chrome.js?v=5f3c40687c"></script>
+  <script src="/assets/js/chrome.js?v=52092166e9"></script>
 
-  <script src="../assets/js/main.js?v=eb1605be76" defer></script>
-  <script src="../assets/js/gms-tools.js?v=624f0285fb" defer></script>
-  <script src="/assets/js/home.js?v=a6b13d1096" defer></script>
+  <script src="../assets/js/main.js?v=0dc943e791" defer></script>
+  <script src="../assets/js/gms-tools.js?v=4905b07e3f" defer></script>
+  <script src="/assets/js/home.js?v=1aaec91220" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

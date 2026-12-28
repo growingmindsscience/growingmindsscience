@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { requireClassAuth } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { bundleForSlug, CLASS_COURSES, classNoun, isClassCourseSlug } from "@/lib/classes";
+import { bundleForSlug, CLASS_COURSES, isClassCourseSlug } from "@/lib/classes";
 import { getEntitlementSummary } from "@/lib/entitlements.server";
 import { Card, LinkButton } from "@/components/ui";
 import { SubmitButton } from "@/components/submit-button";
 import { signoutClasses } from "@/app/auth/actions";
 import { openClassBillingPortal } from "@/app/app/account/actions";
+import { CLASS_REFUND_POLICY } from "@/lib/refund-policy";
+import { sitePath } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Account" };
@@ -15,7 +17,7 @@ const SCOPE_LABELS: Record<string, string> = {
   membership: "Membership",
   numberpath_full: "Tallykin, full access",
   "ai:unlimited": "Ask the research, included with your class",
-  ...Object.fromEntries(Object.values(CLASS_COURSES).map((course) => [course.scope, `${classNoun(course)}, lifetime access`])),
+  ...Object.fromEntries(Object.values(CLASS_COURSES).map((course) => [course.scope, `${course.shortTitle}, lifetime access`])),
 };
 
 const ORDER_STATUS: Record<string, string> = { paid: "Paid", refunded: "Refunded", disputed: "Disputed" };
@@ -107,11 +109,19 @@ export default async function ClassAccountPage({ searchParams }: {
             No on-site class purchases yet. Your payment receipt is also emailed by Stripe at checkout.
           </p>
         )}
+        {!!orders?.length && (
+          <p className="mt-4 text-sm text-ink-soft">
+            {CLASS_REFUND_POLICY} To ask for one, <a href={sitePath("/contact/")} className="underline">email Matthew</a> with the address you bought with.
+          </p>
+        )}
       </Card>
 
       <Card>
         <h2 className="text-xl text-ink-deep">Sign-in</h2>
-        <p className="mt-3 text-ink-soft">One login covers your classes and everything else in your account.</p>
+        <p className="mt-3 text-ink-soft">
+          One login covers your classes and everything else in your account. Your partner can use the same email and password on
+          any device. Each lesson then remembers one place for both of you.
+        </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <LinkButton href="/reset?class=1" variant="peer" size="sm">Change password</LinkButton>
           <form action={signoutClasses}>

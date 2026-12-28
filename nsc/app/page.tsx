@@ -8,6 +8,9 @@ import { brand } from "@/lib/config/brand";
 import { DEFAULT_SITE_ORIGIN } from "@/lib/site";
 
 export const metadata = {
+  title: `${brand.productName}, a counting check-in for ages 2 to 5 | ${brand.parentSite}`,
+  description:
+    "You play for about ten minutes with a bowl, ten blocks and any stuffed animal, and it picks counting games to play at home. The check-in is free.",
   alternates: { canonical: `${DEFAULT_SITE_ORIGIN}/nsc` },
 };
 
@@ -16,15 +19,15 @@ const PRICE = process.env.NEXT_PUBLIC_NSC_PRICE_DISPLAY ?? "$34";
 const STEPS = [
   {
     title: "Play the check-in",
-    body: "Ten minutes at the kitchen table with a bowl, ten blocks, and any stuffed animal. You read short scripted lines (“Can you feed the bear three?”) and tap what happened. The app adjusts each question to the last answer, so it never drags.",
+    body: "You read short scripted lines (“Can you feed the bear three?”) and tap what happened. The app picks each next question to fit, so it never drags.",
   },
   {
     title: "See the ladder",
-    body: "Your child lands on a rung of the counting ladder: the order most children climb between reciting number words and knowing what they mean. You’ll see the rung in plain words, and what usually comes next.",
+    body: "From about age 2½, your child lands on a rung of the counting ladder: the order most children climb between reciting number words and knowing what they mean. You’ll see the rung in plain words, and what usually comes next.",
   },
   {
     title: "Play the week",
-    body: "Household games matched to that exact rung, plus a daily ten-second number-talk prompt. One matched game each week is free, and the full plan opens all three. A fresh set arrives each week, and every six weeks you re-run the check-in to see where things stand. Rungs take months, so it’s normal to see the same one again at the next check-in.",
+    body: "Household games matched to what the check-in found, plus a daily ten-second number-talk prompt. One matched game each week is free, and the full plan opens all three. A fresh set arrives each week, and every six weeks you re-run the check-in to see where things stand. Rungs take months, so it’s normal to see the same one again at the next check-in.",
   },
 ];
 
@@ -39,11 +42,11 @@ const FAQ = [
   },
   {
     q: "Do I need to be good at math?",
-    a: "No. Every line you say is written out for you, word for word. Research on parent-child math, listed on the evidence page, suggests structured, low-pressure moments like these help families who feel shaky about math build a number habit.",
+    a: "No. Every line you say is written out for you, word for word. There’s nothing to work out ahead of time.",
   },
   {
     q: "What do I get free?",
-    a: `The whole check-in (and every re-check-in), one matched game each week, and a daily number-talk prompt, all free. From about 2½, you also see your child’s place on the ladder, and until about 5, where that sits in the typical range for their age. One payment of ${PRICE} unlocks all three games each week, the whole week of prompts to read ahead, the for-their-age view on the progress page, and the printable pack. Yours for good, no subscription.`,
+    a: `The whole check-in (and every re-check-in), one matched game each week, and a daily number-talk prompt, all free. From about age 2½, you also see your child’s place on the ladder, and until about 5, where that sits in the typical range for their age. One payment of ${PRICE} unlocks all three games each week, the whole week of prompts to read ahead, the for-their-age view on the progress page, and the printable pack. Yours for good, no subscription.`,
   },
 ];
 
@@ -52,29 +55,38 @@ export default async function Home() {
   const citations = await getCitations();
   const exclusion = citations.citations.find((c) => c.tag_id === "ev.exclusion.ans");
   const start = user ? "/app" : "/signup";
+  const startWords = user ? `Open ${brand.productName}` : "Start the free check-in";
 
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-14 px-6 py-10 sm:gap-20 sm:py-16">
       {/* Hero */}
       <section className="flex flex-col gap-4 sm:items-center sm:gap-6 sm:text-center">
         <h1 className="text-4xl text-ink-deep sm:text-5xl">
-          {brand.productName}
+          {brand.productName}, a counting check-in
         </h1>
         <p className="max-w-md text-lg text-ink">
-          {brand.tagline} A ten-minute check-in places your child on the
-          counting ladder, then gives you a week of counting games to play with
-          things around the house.
+          For ages 2 to 5. You play for about ten minutes with a bowl, ten
+          blocks and any stuffed animal, and it picks counting games to play at
+          home. Under about age 2½, it&rsquo;s a{" "}
+          <span className="whitespace-nowrap">two-minute</span> pointing game on
+          your screen instead.
         </p>
-        <p className="text-sm text-ink-muted sm:-mt-3">A From Little Onward tool</p>
-        <p className="text-sm text-ink-muted">You need a bowl, ten blocks and any stuffed animal.</p>
-        <LinkButton href={start} className="max-sm:w-full">Start the free check-in</LinkButton>
+        <LinkButton href={start} className="max-sm:w-full">{startWords}</LinkButton>
         {!user && (
-          <p className="-my-2 text-sm text-ink-muted">
-            Already have an account?{" "}
-            <Link href="/login" className="inline-flex min-h-11 items-center underline">
-              Sign in
-            </Link>
-          </p>
+          <>
+            <p className="max-w-md text-sm text-ink-muted sm:[text-wrap:balance]">
+              The check-in is free, and so is one matched game a week.
+              You&rsquo;ll make a free account first, with an email and a
+              password, so your child&rsquo;s results are saved. The full plan,
+              with all three games each week, is {PRICE} once.
+            </p>
+            <p className="-my-2 text-sm text-ink-muted">
+              Already have an account?{" "}
+              <Link href="/login" className="inline-flex min-h-11 items-center underline">
+                Sign in
+              </Link>
+            </p>
+          </>
         )}
         <Horizon who="blocks" className="-mt-4 sm:-mt-8" />
       </section>
@@ -102,29 +114,33 @@ export default async function Home() {
           What the counting ladder is
         </h2>
         <p className="text-ink">
-          Somewhere between two and five, most children climb the same
-          ladder, in the same order. First the number words are a song. Then
-          &ldquo;one&rdquo; snaps onto meaning: ask a one-knower for one block
-          and they&rsquo;re right every time, ask for three and you get a
-          fistful. Then &ldquo;two&rdquo; clicks. Then &ldquo;three,&rdquo;
-          then &ldquo;four,&rdquo; and then the bigger idea comes together,
-          sometimes over weeks, sometimes over months: counting itself tells
-          you how many. Developmental scientists have mapped this staircase for over
-          thirty years using a simple game called Give-N:
-          &ldquo;can you give me three?&rdquo;
+          Somewhere between two and five, most children learn what number
+          words mean in the same order: &ldquo;one,&rdquo; then
+          &ldquo;two,&rdquo; then &ldquo;three,&rdquo; then
+          &ldquo;four.&rdquo; Then the bigger idea comes together, sometimes
+          over weeks, sometimes over months: counting itself tells you how
+          many. Each step is a rung. Most children reach the top one somewhere
+          around three or four, and the timing varies widely among children who
+          are all doing fine.
         </p>
         <div className="relative my-2 w-full sm:my-4">
           <Ladder className="w-full" meanings />
           <LadderGloss className="sr-only" />
         </div>
         <p className="text-ink">
-          The Feed-the-Bear check-in is that same game, scripted for your
-          kitchen. The question engine behind it adjusts to each answer and was
-          tested against tens of thousands of simulated children before it was
-          allowed near a real one. It is tuned so that when a noisy day pushes
-          it off the true rung, it lands <em>low</em> far more often than
-          high. A rung too low means a bored week. A rung too high means a frustrated two-year-old. We chose
-          bored.
+          Developmental scientists have mapped these steps for over thirty years
+          with a simple game: &ldquo;Can you give me three?&rdquo; The
+          Feed-the-Bear check-in is that same game, scripted for your kitchen.
+          Each answer decides the next question, a little harder or a little
+          easier.
+        </p>
+        <p className="text-ink">
+          Before any family used it, we ran it on a computer tens
+          of thousands of times, with the computer playing the child, mistakes
+          and lucky guesses included, to check that it finds the right rung.
+          When it&rsquo;s off, it lands <em>low</em> more often than high. A
+          rung too low means a bored week. A rung too high means a frustrated
+          two-year-old. We chose bored.
         </p>
       </section>
 
@@ -139,9 +155,9 @@ export default async function Home() {
           house. In a randomized trial of parent number talk, which numbers
           helped depended on where the child stood: small numbers for most,
           bigger ones once a child was further along the climb. Generic
-          counting apps send every family the same drills. Tallykin
-          matches every game to the rung your child is on, uses that rung to
-          pick the daily prompts, and changes both as they climb.
+          counting apps send every family the same drills. Tallykin matches
+          the games and the daily prompts to where your child is, and changes
+          both as they climb.
         </p>
         <Card className="bg-sea-glass/30">
           <p className="text-ink sm:text-sm">
@@ -150,9 +166,8 @@ export default async function Home() {
             </span>{" "}
             You&rsquo;re the parent we wrote every script for. Each game is
             spelled out word for word: what to grab, what to say, when to
-            stop. Structured moments like that are how research suggests
-            math-anxious parents share numbers warmly, without passing the
-            nerves along.
+            stop. In a trial with first graders, a math-story app that families
+            used together helped most when a parent felt anxious about math.
           </p>
         </Card>
       </section>
@@ -187,8 +202,9 @@ export default async function Home() {
             those studies stop. If a reading lands well outside the typical
             range, we say so plainly and suggest who to ask. Words that
             alarm or label are kept out by a mechanical check on every line
-            of the check-in, game and prompt content. The readout tells you which
-            rung your child is on and what makes a good next week.
+            of the check-in, game and prompt content. The readout tells you what
+            makes a good next week and, from about age 2½, which rung your
+            child is on.
           </p>
         </Card>
         <p className="text-sm text-ink-muted">
@@ -207,8 +223,9 @@ export default async function Home() {
         <Card className="sm:text-center">
           <h3 className="text-lg text-ink-deep">Free</h3>
           <p className="mt-1 text-ink">
-            The full Feed-the-Bear check-in, your child&rsquo;s place on the
-            ladder, one matched game each week, and a daily number-talk prompt.
+            The full check-in, one matched game each week, a daily number-talk
+            prompt and, from about age 2½, your child&rsquo;s place on the
+            ladder.
           </p>
           <div className="my-5 h-px bg-line sm:mx-auto sm:w-24" />
           <h3 className="text-lg text-ink-deep">The full plan, {PRICE} once</h3>
@@ -218,12 +235,18 @@ export default async function Home() {
             the printable pack. Yours for good.
           </p>
           <LinkButton href={start} className="mt-6 max-sm:w-full">
-            Start the free check-in
+            {startWords}
           </LinkButton>
+          {!user && (
+            <p className="mt-4 text-sm text-ink-muted sm:[text-wrap:balance]">
+              You&rsquo;ll make a free account first, with an email and a
+              password, so your child&rsquo;s results are saved. No card.
+            </p>
+          )}
           <p className="mt-4 text-sm text-ink-muted">
             Or{" "}
             <Link href="/gift" className="py-3 underline">
-              give it as a gift
+              give the full plan as a gift
             </Link>
             . It&rsquo;s one payment, with nothing to cancel.
           </p>

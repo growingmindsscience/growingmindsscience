@@ -57,11 +57,14 @@ export async function GET(req: Request) {
   // A class link that fails (opened in another browser, or expired) still
   // knows where the parent was headed, including through a class reset.
   const destination = isClassPath(next) ? next : resetDestination;
+  // Only a password reset can be asked for again. Any other link confirms a new account, and signing in
+  // or opening it on the first device may be all it takes.
+  const isReset = next.split(/[?#]/, 1)[0] === RESET_UPDATE_PATH;
   const keepNext = destination ? `&next=${encodeURIComponent(destination)}` : "";
   return NextResponse.redirect(new URL(
-    `${loginPath}?error=${encodeURIComponent(isClassPath(next)
-      ? "That link did not work here. Sign in below, or open the link on the device where you signed up."
-      : "That link expired. Please request a fresh one.")}${keepNext}`,
+    `${loginPath}?error=${encodeURIComponent(isReset
+      ? "That link expired. Please request a fresh one."
+      : "That link did not work here. Sign in below, or open the link on the device where you signed up.")}${keepNext}`,
     origin,
   ));
 }

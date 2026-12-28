@@ -7,7 +7,7 @@
   /* Apply saved/system theme before paint (same key as chrome.js so the choice follows the visitor). */var t;try{t=localStorage.getItem('gms-theme')}catch(e){}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');
   /* The hill under the title comes first, and art further down waits until the visitor moves or the page has settled (hill.css, .far). */(function(d,h){function near(){h.classList.remove('far')}h.classList.add('far');['scroll','pointerdown','keydown'].forEach(function(e){addEventListener(e,near,{once:true,passive:true})});addEventListener('load',function(){setTimeout(near,1200)});var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.href='/assets/flo/world/house'+(h.hasAttribute('data-theme')?'-dark':'')+(matchMedia('(max-width:800px)').matches?'-phone':'')+'.webp';d.head.appendChild(l)})(document,document.documentElement)</script>
   <title>Online parenting classes by age | From Little Onward</title>
-  <meta name="description" content="Self-paced parent classes: birth to 12 months, the toddler years, the preschool years, and the whole family at any age. $49 each, with lifetime access." />
+  <meta name="description" content="Self-paced parent classes: a baby class, a toddler class, a preschool class, and a family class for any age. $49 each, with lifetime access." />
   <meta name="theme-color" content="#FFFFFF" />
   <meta name="color-scheme" content="light dark" />
 
@@ -24,20 +24,20 @@
   <meta property="og:image" content="https://www.fromlittleonward.com/assets/img/og/classes.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Classes for the first five years. A painted hill with a family on it." />
+  <meta property="og:image:alt" content="Online parenting classes. A painted hill with a family on it." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://www.fromlittleonward.com/assets/img/og/classes.jpg" />
 
   <link rel="preload" href="/assets/flo/Lora_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/flo/DMSans_400Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css?v=a9295d8c01" />
-  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=9e2aef4b3b" />
-  <link rel="stylesheet" href="/assets/css/field-guide.css?v=2937c4316e" />
-  <link rel="stylesheet" href="/assets/css/fg-base.css?v=3deabe9da9" />
-  <link rel="stylesheet" href="/assets/css/classes.css?v=b2a5bd7767" />
-  <link rel="stylesheet" href="/assets/css/chrome.css?v=c515a40ad1" />
-  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=02f8997dd2" />
-  <link rel="stylesheet" href="/assets/css/hill.css?v=2f6e26ec28" />
+  <link rel="stylesheet" href="/assets/css/tokens-field-guide.css?v=00d549c91f" />
+  <link rel="stylesheet" href="/assets/css/field-guide.css?v=c5ee6bbc86" />
+  <link rel="stylesheet" href="/assets/css/fg-base.css?v=823c099dd2" />
+  <link rel="stylesheet" href="/assets/css/classes.css?v=6504da0081" />
+  <link rel="stylesheet" href="/assets/css/chrome.css?v=9087a9a044" />
+  <link rel="stylesheet" href="/assets/css/brand-sunrise.css?v=e300681e8e" />
+  <link rel="stylesheet" href="/assets/css/hill.css?v=8f651e10b4" />
 </head>
 <body class="fg fg--page cl-hub">
   <!-- header:start -->
@@ -54,27 +54,45 @@
 
         <ul class="nav__list" id="primary-nav-list">
           <li class="nav__now"><a class="nav__link" href="/tools/right-now">It&rsquo;s hard right now</a></li>
-          <li><a class="nav__link" href="/classes/" aria-current="page">Classes</a></li>
+          <li class="nav__ages"><a class="nav__link" href="/explore/">Free help by age</a>
+            <ul class="nav__years">
+              <li><a href="/explore/birth-to-1">Birth to 1</a></li>
+              <li><a href="/explore/1-to-2">1 to 2</a></li>
+              <li><a href="/explore/2-to-3">2 to 3</a></li>
+              <li><a href="/explore/3-to-4">3 to 4</a></li>
+              <li><a href="/explore/4-to-5">4 to 5</a></li>
+            </ul>
+          </li>
           <li class="nav__item">
             <details class="nav__details">
-              <summary class="nav__link nav__summary">Tools <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+              <summary class="nav__link nav__summary"><span>Free <span class="nav__roomy">guides and </span>tools</span> <svg class="nav__chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
               <div class="nav__menu">
-                <ul class="nav__submenu">
-                  <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Answers to parenting questions, from a research library.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Claims library</span><span class="nav__submenu-desc">Parenting claims, graded for evidence.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A free ten-minute counting check-in.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/explore/"><span class="nav__submenu-title">Explore by age</span><span class="nav__submenu-desc">Guides, tools and articles for each age, birth to five.</span></a></li>
-                  <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Developmental science in plain language.</span></a></li>
-                </ul>
-                <a class="nav__menu-all" href="/tools/">All free tools and guides <span aria-hidden="true">&rarr;</span></a>
+                <div class="nav__group nav__group--read">
+                  <p class="nav__group-name" id="nav-read">Things to read</p>
+                  <ul class="nav__submenu" aria-labelledby="nav-read">
+                    <li><a class="nav__submenu-link" href="/tools/#guides"><span class="nav__submenu-title">Guides</span><span class="nav__submenu-desc">What to do and say in one situation, like a meltdown or bedtime.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/articles/"><span class="nav__submenu-title">Articles</span><span class="nav__submenu-desc">Longer reads on one subject, with the studies listed.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/claims/"><span class="nav__submenu-title">Parenting claims</span><span class="nav__submenu-desc">Things parents hear a lot, checked against the research.</span></a></li>
+                  </ul>
+                </div>
+                <div class="nav__group nav__group--use">
+                  <p class="nav__group-name" id="nav-use">Things to use</p>
+                  <ul class="nav__submenu" aria-labelledby="nav-use">
+                    <li><a class="nav__submenu-link" href="/tools/ask-the-research"><span class="nav__submenu-title">Ask the research</span><span class="nav__submenu-desc">Type a question. An AI answers from our research library.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/activity-library"><span class="nav__submenu-title">Activity library</span><span class="nav__submenu-desc">Play ideas with things you have at home, birth to three.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/milestones"><span class="nav__submenu-title">Milestone tracker</span><span class="nav__submenu-desc">What&rsquo;s typical at each age, birth to three.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/reading-prompt-cards"><span class="nav__submenu-title">Reading prompt cards</span><span class="nav__submenu-desc">Questions to ask while you read, 18 months to 5.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/tools/communication-snapshot"><span class="nav__submenu-title">Communication snapshot</span><span class="nav__submenu-desc">Turn what you notice about talking into notes for a checkup.</span></a></li>
+                    <li><a class="nav__submenu-link" href="/nsc"><span class="nav__submenu-title">Tallykin</span><span class="nav__submenu-desc">A counting check-in, ages 2 to 5. It needs a free account.</span></a></li>
+                  </ul>
+                </div>
+                <a class="nav__menu-all" href="/tools/">All free guides and tools <span aria-hidden="true">&rarr;</span></a>
               </div>
             </details>
           </li>
           <li><a class="nav__link" href="/about/">About</a></li>
           <li class="nav__item nav__auth"><a class="nav__link" href="/nsc/class-login">My classes</a></li>
-          <li class="nav__cta"><a class="btn btn--primary" href="/classes/" aria-current="page">Enroll, from $49</a></li>
+          <li class="nav__cta"><a class="btn" href="/classes/" aria-current="page">Classes, $49 each</a></li>
         </ul>
 
         <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
@@ -90,22 +108,24 @@
     <!-- Welcome -->
     <section class="hb-container cl-welcome on-hill" aria-labelledby="page-heading">
       <div class="cl-welcome__head">
-        <h1 class="hb-display" id="page-heading">How old is your child?</h1>
-        <p class="hb-lead">Find short, self-paced lessons on what you&rsquo;re seeing and what to try next.</p>
+        <h1 class="hb-display" id="page-heading">Online parenting classes</h1>
+        <p class="hb-lead">Short lessons of narrated slides, on what you&rsquo;re seeing and what to try next. Watch them or read them. Each class is $49, paid once.</p>
       </div>
-      <nav class="cl-jump" aria-label="Jump to your child&rsquo;s age">
+      <h2 class="cl-ask" id="age-heading">How old is your child?</h2>
+      <nav class="cl-jump" aria-labelledby="age-heading">
         <a href="#infant"><b>Baby</b><span>Birth to 12 months</span></a>
         <a href="#toddler"><b>Toddler</b><span>1 to 3 years</span></a>
         <a href="#preschool"><b>Preschool</b><span>3 to 5 years</span></a>
       </nav>
       <div class="cl-welcome__more">
-        <p class="cl-tiebreak"><strong>Just turned three?</strong> Choose Toddler if your days are mostly tantrums, &ldquo;no&rdquo; and hard transitions. Choose Preschool if you&rsquo;re thinking more about play, friendships and getting ready for school.</p>
+        <p class="cl-tiebreak"><strong>About to turn one?</strong> The baby class is about the first year. The toddler class starts at 1 and goes to 3, so it may fit better.</p>
+        <p class="cl-tiebreak"><strong>Just turned three?</strong> Choose the toddler class if your days are mostly tantrums, &ldquo;no&rdquo; and hard transitions. Choose the preschool class if you&rsquo;re thinking more about play, friendships and getting ready for school.</p>
         <div>
-          <p class="cl-terms">Each class is $49, paid once, with lifetime access and no subscription. <a href="/pricing#all-three">Baby, Toddler and Preschool together are $119</a>, and <a href="/pricing#all-four">all four, with the family class, are $159</a>.</p>
+          <p class="cl-terms">Lifetime access, no subscription. <a href="/pricing#all-three">The three age classes together are $119</a>, and <a href="/pricing#all-four">all four, with the family class, are $159</a>.</p>
           <p class="cl-terms">Full refund within 14 days if you&rsquo;ve watched 4 lessons or fewer. <a href="/terms-of-sale/">Refund terms</a></p>
         </div>
       </div>
-      <div class="horizon" aria-hidden="true"><span class="horizon__who" style="--tall:200px"><img src="/assets/flo/hill/walk.webp" alt="" width="346" height="420" decoding="async"></span></div>
+      <div class="horizon" aria-hidden="true"><span class="horizon__who"><img src="/assets/flo/hill/story.webp" alt="" width="317" height="300" decoding="async"></span></div>
     </section>
 
     <!-- The classes, by age -->
@@ -116,39 +136,40 @@
         <li class="cl-stage" id="infant" aria-labelledby="infant-heading">
           <a class="cl-stage__image" href="/classes/birth-to-12-months" tabindex="-1" aria-hidden="true"><span class="stands"><img src="/assets/flo/hill/infant.webp" alt="" width="270" height="300" decoding="async"></span></a>
           <div class="cl-stage__body">
-            <h3 id="infant-heading"><a href="/classes/birth-to-12-months">Baby <span class="cl-stage__age">Birth to 12 months</span></a></h3>
+            <h3 id="infant-heading"><a href="/classes/birth-to-12-months">Baby class <span class="cl-stage__age">Birth to 12 months</span></a></h3>
             <p class="cl-stage__help">Make sense of crying, sleep, feeding, and what babies tell us before they can talk.</p>
             <p class="cl-stage__meta">16 lessons, about 3 hours. <b>$49</b>, once.</p>
           </div>
           <div class="cl-stage__act">
-            <a class="hb-btn" href="/classes/birth-to-12-months">See the baby class<span class="u-visually-hidden">: Birth to 12 months</span></a>
-            <a class="cl-stage__free" href="/nsc/classes/infant/preview">Free lesson: Serve and Return<span class="u-visually-hidden">, Birth to 12 months</span></a>
+            <a class="hb-btn" href="/classes/birth-to-12-months">See the baby class</a>
+            <a class="cl-stage__free" href="/nsc/classes/infant/preview">Free lesson: Serve and Return<span class="u-visually-hidden">, from the baby class</span></a>
           </div>
         </li>
 
         <li class="cl-stage" id="toddler" aria-labelledby="toddler-heading">
           <a class="cl-stage__image" href="/classes/toddlerhood" tabindex="-1" aria-hidden="true"><span class="stands"><img src="/assets/flo/hill/comfort.webp" alt="" width="296" height="310" decoding="async"></span></a>
           <div class="cl-stage__body">
-            <h3 id="toddler-heading"><a href="/classes/toddlerhood">Toddler <span class="cl-stage__age">1 to 3 years</span></a></h3>
-            <p class="cl-stage__help">Understand what happens during tantrums and what helps when your toddler says &ldquo;no&rdquo; or has to stop playing.</p>
-            <p class="cl-stage__meta">13 lessons, about 2.5 hours. Includes Ask the research. <b>$49</b>, once.</p>
+            <h3 id="toddler-heading"><a href="/classes/toddlerhood">Toddler class <span class="cl-stage__age">1 to 3 years</span></a></h3>
+            <p class="cl-stage__help">How toddlers learn to talk, what happens during a tantrum, and what helps when yours says &ldquo;no&rdquo; or has to stop playing.</p>
+            <p class="cl-stage__meta">13 lessons, about 2.5 hours. <b>$49</b>, once.</p>
+            <p class="cl-stage__meta">Includes Ask the research, the AI question tool: up to 50 questions a day, instead of the free 5.</p>
           </div>
           <div class="cl-stage__act">
-            <a class="hb-btn" href="/classes/toddlerhood">See the toddler class<span class="u-visually-hidden">: Toddler years</span></a>
-            <a class="cl-stage__free" href="/nsc/classes/toddlerhood/preview">Free lesson: Inside a Tantrum<span class="u-visually-hidden">, Toddler years</span></a>
+            <a class="hb-btn" href="/classes/toddlerhood">See the toddler class</a>
+            <a class="cl-stage__free" href="/nsc/classes/toddlerhood/preview">Free lesson: Inside a Tantrum<span class="u-visually-hidden">, from the toddler class</span></a>
           </div>
         </li>
 
         <li class="cl-stage" id="preschool" aria-labelledby="preschool-heading">
           <a class="cl-stage__image" href="/classes/preschool" tabindex="-1" aria-hidden="true"><span class="stands"><img src="/assets/flo/hill/tea.webp" alt="" width="316" height="230" decoding="async"></span></a>
           <div class="cl-stage__body">
-            <h3 id="preschool-heading"><a href="/classes/preschool">Preschool <span class="cl-stage__age">3 to 5 years</span></a></h3>
+            <h3 id="preschool-heading"><a href="/classes/preschool">Preschool class <span class="cl-stage__age">3 to 5 years</span></a></h3>
             <p class="cl-stage__help">See how play and friendships help your child build the skills they&rsquo;ll use in school.</p>
             <p class="cl-stage__meta">15 lessons, about 2.5 hours. <b>$49</b>, once.</p>
           </div>
           <div class="cl-stage__act">
-            <a class="hb-btn" href="/classes/preschool">See the preschool class<span class="u-visually-hidden">: Preschool years</span></a>
-            <a class="cl-stage__free" href="/nsc/classes/preschool/preview">Free lesson: Sharing, Fairness, and Helping<span class="u-visually-hidden">, Preschool years</span></a>
+            <a class="hb-btn" href="/classes/preschool">See the preschool class</a>
+            <a class="cl-stage__free" href="/nsc/classes/preschool/preview">Free lesson: Sharing, Fairness, and Helping<span class="u-visually-hidden">, from the preschool class</span></a>
           </div>
         </li>
       </ol>
@@ -159,13 +180,13 @@
       <div class="cl-stage" id="family">
         <a class="cl-stage__image" href="/classes/family-systems" tabindex="-1" aria-hidden="true"><span class="stands"><img src="/assets/flo/hill/family.webp" alt="" width="330" height="311" loading="lazy" decoding="async"></span></a>
         <div class="cl-stage__body">
-          <h2 id="family-heading"><a href="/classes/family-systems">The whole family</a></h2>
-          <p class="cl-stage__help">An optional class for any age: how family stress affects children, and which everyday supports make a difference.</p>
-          <p class="cl-stage__meta">4 modules, 13 lessons, about 2 hours 10 minutes. <b>$49</b>, once.</p>
+          <h2 id="family-heading"><a href="/classes/family-systems">Family class <span class="cl-stage__age">Any age</span></a></h2>
+          <p class="cl-stage__help">How family stress affects children, and which everyday supports make a difference.</p>
+          <p class="cl-stage__meta">13 lessons, about 2 hours 10 minutes. <b>$49</b>, once.</p>
         </div>
         <div class="cl-stage__act">
-          <a class="hb-btn" href="/classes/family-systems">See the family class<span class="u-visually-hidden">: The whole family</span></a>
-          <a class="cl-stage__free" href="/nsc/classes/family/preview">Free lesson: When Parents Argue<span class="u-visually-hidden">, The whole family</span></a>
+          <a class="hb-btn" href="/classes/family-systems">See the family class</a>
+          <a class="cl-stage__free" href="/nsc/classes/family/preview">Free lesson: When Parents Argue<span class="u-visually-hidden">, from the family class</span></a>
         </div>
       </div>
     </section>
@@ -173,22 +194,22 @@
     <!-- Featured infant lesson and free tools -->
     <section class="cl-free-section" aria-labelledby="free-heading">
       <div class="hb-container cl-free">
-        <h2 class="hb-display" id="free-heading">Start with Serve and Return</h2>
+        <h2 class="hb-display" id="free-heading">Watch a whole lesson free</h2>
         <a class="cl-lesson" href="/nsc/classes/infant/preview">
           <span class="cl-lesson__scene"><img src="/assets/flo/people/ba-1.webp" srcset="/assets/flo/people/ba-1-400.webp 390w, /assets/flo/people/ba-1.webp 581w" sizes="300px" width="581" height="596" alt="A baby babbles and reaches out a hand, and their mother leans in to listen." loading="lazy" decoding="async" /></span>
           <span class="cl-lesson__play" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="m9 5 11 7-11 7Z" /></svg></span>
-          <span class="cl-lesson__caption"><span><b>Serve and Return</b><span>Free lesson, from the baby class</span></span><span class="cl-lesson__duration">16 min</span></span>
+          <span class="cl-lesson__caption"><span><b>Serve and Return</b><span>Free to watch or read</span></span><span class="cl-lesson__duration">16 min</span></span>
         </a>
         <div class="cl-free__body">
-          <p>See how everyday back-and-forth helps babies communicate. This free lesson needs no account.</p>
+          <p>&ldquo;Serve and Return&rdquo; is from the baby class: how everyday back-and-forth helps babies communicate. No account needed. Each class above has its own free lesson.</p>
           <div class="cl-free__act">
             <a class="hb-btn hb-btn--paper" href="/nsc/classes/infant/preview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m10 8 6 4-6 4Z" stroke-linejoin="round" /></svg>Watch a free lesson<span class="u-visually-hidden">: Serve and Return, Birth to 12 months</span></a>
           </div>
           <details class="cl-free__more">
             <summary>More free reading and tools</summary>
-            <p class="cl-free__links"><a href="/articles/">Articles</a><a href="/tools/">Free tools</a><a href="/milestones">Milestone tracker</a></p>
+            <p class="cl-free__links"><a href="/articles/">Articles</a><a href="/tools/">Free guides and tools</a><a href="/milestones">Milestone tracker</a></p>
           </details>
-          <p class="cl-free__note">Written by Matthew, narrated with an AI model of his voice. Captions and transcripts included. <a href="/terms-of-sale/">Refund policy</a>.</p>
+          <p class="cl-free__note">Every lesson is written by Matthew and narrated with an AI model of his own voice, with captions and a written version. <a href="/terms-of-sale/">Refund policy</a>.</p>
         </div>
       </div>
     </section>
@@ -206,42 +227,31 @@
       </div>
       <nav class="site-footer__nav" aria-label="Footer">
         <div>
-          <h2 class="site-footer__heading">Classes</h2>
+          <h2 class="site-footer__heading">Guides and tools</h2>
           <ul class="footer-list">
-            <li><a href="/classes/birth-to-12-months">Birth to 12 months</a></li>
-            <li><a href="/classes/toddlerhood">Toddler years</a></li>
-            <li><a href="/classes/preschool">Preschool years</a></li>
-            <li><a href="/classes/family-systems">The whole family</a></li>
-            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/explore/">Free help by age</a></li>
+            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
+            <li><a href="/tools/ask-the-research">Ask the research</a></li>
+            <li><a href="/articles/">Articles</a></li>
+            <li><a href="/tools/">All free guides and tools</a></li>
           </ul>
         </div>
         <div>
-          <h2 class="site-footer__heading">Tools</h2>
+          <h2 class="site-footer__heading">Classes</h2>
           <ul class="footer-list">
-            <li><a href="/tools/right-now">It&rsquo;s hard right now</a></li>
-            <li><a href="/tools/ask-the-research">Ask the research</a></li>
-            <li><a href="/milestones">Milestone tracker</a></li>
-            <li><a href="/claims/">Claims library</a></li>
-            <li><a href="/tools/communication-snapshot">Communication snapshot</a></li>
-            <li><a href="/nsc">Tallykin, for counting</a></li>
-            <li><a href="/tools/">All tools and guides</a></li>
+            <li><a href="/classes/" aria-current="page">Online classes</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/nsc/class-login">My classes</a></li>
+            <li><a href="/programs/">For libraries and programs</a></li>
           </ul>
         </div>
         <div>
           <h2 class="site-footer__heading">About</h2>
           <ul class="footer-list">
-            <li><a href="/about/">Our approach</a></li>
-            <li><a href="/articles/">Articles</a></li>
-            <li><a href="/faq/">FAQ</a></li>
-            <li><a href="/programs/">For programs</a></li>
+            <li><a href="/about/">About Matthew</a></li>
+            <li><a href="/faq/">Common questions</a></li>
             <li><a href="/contact/">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="site-footer__heading">Elsewhere</h2>
-          <ul class="footer-list">
             <li><a href="https://www.instagram.com/fromlittleonward/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="/arcade/">Arcade games</a></li>
           </ul>
         </div>
       </nav>
@@ -257,8 +267,8 @@
   </footer>
 <!-- footer:end -->
 
-  <script src="/assets/js/chrome.js?v=5f3c40687c"></script>
-  <script src="/assets/js/home.js?v=a6b13d1096" defer></script>
+  <script src="/assets/js/chrome.js?v=52092166e9"></script>
+  <script src="/assets/js/home.js?v=1aaec91220" defer></script>
 
   <script defer src="/_vercel/insights/script.js"></script>
 </body>

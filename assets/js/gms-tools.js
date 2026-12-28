@@ -565,7 +565,7 @@
         [].forEach.call(facts, function (f) {
           var label = f.querySelector("strong");
           var text = f.querySelector("span");
-          parts.push((label ? label.textContent.trim() + ": " : "") + sentence(text ? text.textContent : f.textContent));
+          parts.push((label ? (label.dataset.say || label.textContent.trim()) + ": " : "") + sentence(text ? text.textContent : f.textContent));
         });
         return;
       }
@@ -933,7 +933,7 @@
       syncLinks(items.length);
       if (!items.length) {
         host.appendChild(el("p", { class: "gms-shelf__empty",
-          text: "Nothing saved yet. When a tool gives you an answer that fits, tap “Save this” and it will wait for you here." }));
+          text: "Nothing saved yet. When an answer in a guide or tool fits, tap “Save this” and it will wait for you here." }));
         return;
       }
       var grid = el("div", { class: "gms-shelf__grid" });
@@ -961,7 +961,7 @@
           }
         });
         var foot = el("div", { class: "gms-shelf__foot" }, [
-          href ? el("a", { class: "gms-link", href: href, text: "Open tool" }) : null,
+          href ? el("a", { class: "gms-link", href: href, text: "Open it again" }) : null,
           removeBtn
         ]);
         card.appendChild(foot);
@@ -1038,9 +1038,9 @@
   // the class list. The HTML default is the class list, so nothing is lost
   // without script or storage.
   var NEXT_CLASSES = [
-    { max: 11, href: "/classes/birth-to-12-months", name: "Birth to 12 months", short: "baby class" },
-    { max: 35, href: "/classes/toddlerhood", name: "Toddler years, 1 to 3", short: "toddler class" },
-    { max: 71, href: "/classes/preschool", name: "Preschool years, 3 to 5", short: "preschool class" }
+    { max: 11, href: "/classes/birth-to-12-months", name: "the baby class, for birth to 12 months", short: "baby class" },
+    { max: 35, href: "/classes/toddlerhood", name: "the toddler class, for ages 1 to 3", short: "toddler class" },
+    { max: 71, href: "/classes/preschool", name: "the preschool class, for ages 3 to 5", short: "preschool class" }
   ];
   function mountNextClass(host) {
     var line = host.querySelector("[data-gms-next-line]");
@@ -1057,7 +1057,7 @@
         line.textContent = defaults.line; btn.textContent = defaults.text; btn.setAttribute("href", defaults.href);
         return;
       }
-      line.textContent = "For your " + phrase + ", that\u2019s " + pick.name + ": self-paced, built from peer-reviewed research, $49 once with lifetime access.";
+      line.textContent = "For your " + phrase + ", that\u2019s " + pick.name + ". It\u2019s self-paced and built from peer-reviewed research, $49 once, with lifetime access.";
       btn.textContent = "See the " + pick.short;
       btn.setAttribute("href", pick.href);
     }

@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { EvidenceBack, EvidenceBackPlain } from "@/components/evidence-back";
 import Link from "next/link";
 import { getCitations } from "@/lib/content.server";
 import { Card, EnrichmentFooter } from "@/components/ui";
@@ -10,7 +12,7 @@ import { curly } from "@/lib/curly";
 export const metadata = {
   title: "The evidence | Tallykin",
   description:
-    "Every study behind Tallykin: the counting-ladder research, the trials behind each game, and what we deliberately left out.",
+    "The studies behind Tallykin: the counting-ladder research, the evidence behind each game, and what we deliberately left out.",
   alternates: { canonical: `${DEFAULT_SITE_ORIGIN}/nsc/evidence` },
 };
 
@@ -20,37 +22,36 @@ const GROUPS: { prefix: string[]; title: string; blurb: string }[] = [
     prefix: ["ev.given.", "ev.knower."],
     title: "The ladder and the check-in",
     blurb:
-      "The counting ladder is the knower-level framework, and Feed-the-Bear is a home adaptation of the titrated Give-N task these labs built and refined.",
+      "Children learn what number words mean one at a time: first one, then two, then three. Researchers call these steps knower levels. Our check-in, Feed-the-Bear, is a home version of the task these labs built to find a child’s step: asking for a number of things and seeing how many you get.",
   },
   {
     prefix: ["ev.numbertalk."],
     title: "Number talk",
     blurb:
-      "Why a daily ten-second prompt is on the plan: how much parents talk about number, and which numbers, tracks and causally shifts what children learn.",
+      "Why the plan has a ten-second prompt each day. How much parents talk about numbers, and which numbers they use, goes along with what children learn, and in trials it changed what they learned.",
   },
   {
     prefix: ["ev.boardgame.", "ev.spatial."],
     title: "The games",
     blurb:
-      "The linear board game is the most-studied home activity in this literature: real but modest effects, strongest in one-on-one play, and one preregistered school trial found none. Level-matched book counting carries the core randomized evidence.",
+      "Board games with the numbers in a row are the most-studied home activity here. The effects are real but modest, and strongest when one adult plays with one child. One school trial, with its plan published ahead of time, found none. The trial evidence for counting in books at the child’s own level is under Number talk.",
   },
   {
     prefix: ["ev.protocol."],
     title: "Running it at home",
     blurb:
-      "Evidence that parent-run and remote assessment holds up, and the protocol adaptations for the youngest children.",
+      "Studies of how well a check like this holds up when it’s repeated or done from a distance, why the way it’s given and scored matters, and a pointing version for the youngest children.",
   },
   {
     prefix: ["ev.mathanx."],
     title: "For math-anxious parents",
     blurb:
-      "Why every line is scripted: unstructured help from a math-anxious parent can pass the anxiety on, while structured, low-pressure formats buffer it.",
+      "Why every line is written out for you. When a parent who feels anxious about math often helps with homework, a first or second grader can learn less and pick up the anxiety too. In a trial with first graders, a math-story app to use together helped those families most.",
   },
   {
     prefix: ["ev.exclusion."],
     title: "What we deliberately left out",
-    blurb:
-      "The claims we examined and chose not to build on.",
+    blurb: "What we looked at and chose not to build on.",
   },
 ];
 
@@ -80,65 +81,38 @@ export default async function EvidencePage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-14 px-6 py-10 sm:py-16">
       <header className="flex flex-col gap-4">
-        <Link href="/" className="-mb-2 inline-flex min-h-11 items-center self-start text-sm underline">
-          ← {brand.productName}
-        </Link>
+        <Suspense fallback={<EvidenceBackPlain name={brand.productName} />}><EvidenceBack name={brand.productName} /></Suspense>
         <h1 className="text-3xl text-ink-deep sm:text-4xl">
           The evidence
         </h1>
         <p className="max-w-xl text-lg text-ink">
-          Tallykin makes narrow claims on purpose. This page is the receipt
-          for the check-in and the games: the studies they lean on, what each
-          one shows, and the one popular idea we examined and left
-          out. Each entry was checked against the publisher&rsquo;s record and
-          abstract before it was published here. Where only the abstract was read, we
-          quote no more than the abstract reports.
+          These are the studies behind the check-in and the games: what each
+          one found, and the one popular idea we looked at and left out. We
+          checked each entry against the publisher&rsquo;s record and abstract
+          before it went up. Where we read only the abstract, we quote no more
+          than the abstract says.
         </p>
       </header>
 
-      {/* How to read the chips */}
       <section className="flex flex-col gap-3">
-        <h2 className="text-2xl text-ink-deep">
-          How we label evidence in the app
-        </h2>
+        <h2 className="text-2xl text-ink-deep">What to expect</h2>
         <p className="text-ink">
-          Each game card carries two labels: how strong the evidence is (
-          <em>randomized trial</em>, <em>replicated trial</em>,{" "}
-          <em>strong correlation</em>, or <em>theory-based</em>) and how much
-          the field agrees: <em>high consensus</em>, <em>moderate consensus</em>,
-          or <em>emerging</em>. Most early-math products stop at
-          &ldquo;research-based.&rdquo; We&rsquo;d rather you see which kind of
-          research, per game.
-        </p>
-        <p className="text-ink">
-          A few short forms come up in the notes below. RCT means a randomized
-          controlled trial. CP is the cardinal principle: knowing that the last
-          number you count is how many there are. 2AFC is a task where the
-          child picks one of two.
+          The effects are real and modest. Nothing here turns a two-year-old
+          into a prodigy, and anyone promising that is selling something else.
+          What the research supports is steady, level-matched number talk and
+          play adding up over months, and Tallykin is set up that way: a few
+          relaxed minutes a day, and rungs that take months.
         </p>
       </section>
 
-      {/* The engine */}
-      <section className="flex flex-col gap-3">
-        <h2 className="text-2xl text-ink-deep">
-          How the question engine is tested
-        </h2>
-        <Card>
-          <p className="text-ink">
-            The check-in&rsquo;s question engine is a deterministic state
-            machine, and every release must pass an automated certification
-            suite before the app will even load its content. In the certified
-            acceptance tiers it runs against 31,500 simulated children across
-            every rung and three levels of toddler-style noise, and thousands
-            more sessions of stress tests on top. It must finish within 18
-            questions (typically about a dozen), and when noise does push it
-            off the true rung, its errors are required to land <em>low</em>{" "}
-            more often than high. An over-placed toddler gets frustrating games
-            for a week; an under-placed one gets slightly easy ones. We tuned
-            for the second, and the test suite enforces it.
-          </p>
-        </Card>
-      </section>
+      {/* The key to the notes stands with the first group, not on its own. */}
+      <p className="-mb-6 text-sm text-ink-muted">
+        A few short forms come up in these notes. RCT means a randomized
+        controlled trial: children or families were put in groups by chance, so
+        the groups can be compared fairly. CP is the cardinal principle: knowing
+        that the last number you count is how many there are. 2AFC is a task
+        where the child picks one of two.
+      </p>
 
       {/* Citation groups */}
       {GROUPS.map((g, gi) => {
@@ -149,7 +123,7 @@ export default async function EvidencePage() {
         return (
           <section key={g.title} className="flex flex-col gap-3">
             <h2 className="text-2xl text-ink-deep">{g.title}</h2>
-            <p className="text-sm text-ink-muted">{g.blurb}</p>
+            <p className="text-ink">{g.blurb}</p>
             <div className="flex flex-col gap-3">
               {rows.map((c) => (
                 <Card key={c.tag_id}>
@@ -173,7 +147,7 @@ export default async function EvidencePage() {
         <h2 className="text-2xl text-ink-deep">
           Where the <span className="whitespace-nowrap max-[18rem]:whitespace-normal">for-their-age</span> ranges come from
         </h2>
-        <p className="text-sm text-ink-muted">
+        <p className="text-ink">
           The typical ranges lean on the knower-level studies above (Wynn; Le
           Corre &amp; Carey; Sarnecka &amp; Carey), which find children of the
           same age spread across several rungs, plus a longitudinal sample
@@ -193,18 +167,40 @@ export default async function EvidencePage() {
         </div>
       </section>
 
+      {/* How to read the labels on a game card */}
       <section className="flex flex-col gap-3">
         <h2 className="text-2xl text-ink-deep">
-          What the effects look like
+          How we label evidence in the app
         </h2>
         <p className="text-ink">
-          They&rsquo;re real and modest. Nothing here turns a two-year-old
-          into a prodigy, and anyone promising that is selling something else.
-          What the research supports is steady, level-matched number talk and
-          play adding up over months, and Tallykin is set up that way: a few
-          relaxed minutes a day, and a ladder that moves every couple of
-          months.
+          Each game card carries two labels: how strong the evidence is (
+          <em>randomized trial</em>, <em>replicated trial</em>,{" "}
+          <em>strong correlation</em>, or <em>theory-based</em>) and how much
+          the field agrees: <em>high consensus</em>, <em>moderate consensus</em>,
+          or <em>emerging</em>. Most early-math products stop at
+          &ldquo;research-based.&rdquo; We&rsquo;d rather you see which kind of
+          research, per game.
         </p>
+      </section>
+
+      {/* The numbers come from tests/titration.property.test.ts. */}
+      <section className="flex flex-col gap-3">
+        <h2 className="text-2xl text-ink-deep">How the check-in is tested</h2>
+        <Card>
+          <p className="text-ink">
+            The check-in picks each next question by fixed rules. Every update
+            has to pass an automatic test before the app will load it. The test
+            runs the check-in 31,500 times with the computer playing the child,
+            covering every rung and three levels of toddler-style mistakes, and
+            thousands more times to push it to its limits. It has to finish
+            within 18 questions, plus at most one easy one so the game ends on a
+            win. The average is seven to nine. When mistakes do push it off the
+            true rung, it has to land low more often than high. A toddler placed
+            too high gets frustrating games for a week; one placed too low gets
+            slightly easy ones. We tuned for the second, and the test enforces
+            it.
+          </p>
+        </Card>
       </section>
 
       <EnrichmentFooter text={brand.enrichmentFooter} />

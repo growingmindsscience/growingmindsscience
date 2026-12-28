@@ -36,9 +36,16 @@ export default async function ClassLoginPage({ searchParams }: {
           ? undefined
           : "Classes you enrolled in on this site, and your lesson progress, live in your From Little Onward account."}
       footer={
-        <p>New here?{" "}
-          <Link href={`/class-signup?next=${encodeURIComponent(destination)}`} className="inline-flex min-h-11 items-center underline">Create an account</Link>
-        </p>
+        <>
+          <p>New here?{" "}
+            <Link href={`/class-signup?next=${encodeURIComponent(destination)}`} className="inline-flex min-h-11 items-center underline">Create an account</Link>
+          </p>
+          {!enrolling && (
+            <p>Looking for Tallykin?{" "}
+              <Link href="/login" className="inline-flex min-h-11 items-center underline">Sign in to Tallykin</Link>
+            </p>
+          )}
+        </>
       }
     >
       {confirm ? (

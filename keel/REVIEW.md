@@ -503,6 +503,117 @@ already work. And before the "Should I be worried?" guide in the class app
 it: it would set a one-year cookie and store the age, the answers and the
 result on our server.
 
+## 2026-12-28 — Reading prompt cards in plainer words (needs your sign-off)
+
+`artifacts/drc/prompt-cards.v1.json` stays
+`drafted_pending_matthew_verification`. The questions on the cards, their
+stage directions, ages and book kinds are unchanged.
+
+- [ ] The five kinds of card have plain names: Finish the line (completion),
+  What happened (recall), Tell me about it (open-ended), What, where, who, why
+  (wh- questions), Your own life (distancing). Each explanation ends with the
+  researchers' name for it.
+- [ ] The note under 34 of the 41 cards is reworded for a tired reader. Same
+  advice, no terms ("narrative", "retelling", "expand"). The others were
+  already plain.
+- [ ] On the page, the PEER steps read: Ask, Answer warmly, Say it back a
+  little bigger, Let them try it. A line under them names PEER.
+- [ ] The page starts with six cards, one of each kind first, and a button
+  shows the rest. Printing still takes every card that matches.
+
+## 2026-12-28 — Communication Snapshot and Navigator in plainer words (needs your sign-off)
+
+In a test with six simulated first-time visitors, readers stumbled on
+"raise it", "active watch", "red lines" and "patchy", and one counted her
+son's word for dad. `lmc/instrument.v1.json`, `lmc/interpretation.v1.json` and
+`navigator/trees.v1.json` stay `drafted_pending_matthew_verification`.
+Only words changed, plus one new block. Every rule keeps its id, ages,
+condition, level, tags and sources. The old and new versions gave the same
+level on 850,000 made-up sets of answers to the snapshot and 585,000 to the
+Navigator, at every age, with and without corrected age.
+
+- [ ] The words for mom and dad stay out of the word count in any language
+  ('mama', 'dada', 'papa', or 'baba' if it means dad), in the question, the
+  recap, the printed notes and the Navigator's word question. This replaces
+  the help text in the 2026-11-02 entry, which named only 'mama' and 'dada'.
+  It can only lower a count, so it can only make a result more careful.
+- [ ] "Raise it" and "worth raising" become "ask your pediatrician", with the
+  same timing. The label over a "discuss" item is now "Ask your pediatrician",
+  and over a "talk soon" item "Call your pediatrician now and ask to be seen
+  soon", as the milestone tracker says.
+- [ ] `few_words_18m` and `no_one_step_directions_18m`: "rather than waiting
+  for two" could be read as two words. Now: "ask your pediatrician now. Don't
+  wait for the second birthday."
+- [ ] The opening paragraphs of the typical, watch, discuss and talk soon
+  results. The watch one no longer says that no lines were crossed: "none of
+  the main warning signs came up, but what's listed below is worth watching."
+  Check back in 4 to 6 weeks, as before. The "discuss" headline is now "Talk to
+  your pediatrician about this"; "worth a conversation" sounded optional.
+- [ ] New block `early_intervention` on every watch, discuss and talk soon
+  result: a parent can ask for a free evaluation without a visit or a
+  referral, with the CDC's page linked. The facts were in `visit_script`,
+  which keeps only what to say at the visit. New for a watch result.
+- [ ] "Check hearing first", "About lost skills", "What helps a child talk",
+  "What to do for the next 4 to 6 weeks", and the two-language note, whose
+  title now gives the answer: "Two languages at home don't cause a delay".
+- [ ] The babbling question asks about "strings of sounds, like 'bababa'" and
+  its help counts mixed babble like 'badagu', as your baby lesson does. The
+  help under the hearing question says any worry counts, even a small one.
+  Both read the same in the Navigator.
+- [ ] The Navigator page (not launched) says "warning signs" where it said
+  "red lines". Its results still say "raise it" in the notes; those are not
+  touched.
+- [ ] Unchanged, word for word: "If something still feels off to you", the
+  sentence on a sudden change and the emergency number, and the advice on
+  keeping a home language.
+- [ ] Every "worth watching" line that names an age to ask by now ends "or if
+  you're worried before that, ask your pediatrician", so naming the age can't
+  read as an instruction to wait.
+- [ ] Navigator: "no single words" now says to ask by 15 months, the CDC's age
+  and the Snapshot's. Its rule still starts at 16 months (`no_words_16m`).
+
+**Also yours to decide.** The tracker says any "not yet" on the CDC's checklist
+means talking to the doctor "rather than waiting to see". The Snapshot keeps
+gestures and turning to a name at 9-11 months, and taking turns with sounds
+from 6 months, at "worth watching", with a mention at the next visit. Decide
+these together with babbling below.
+
+**Yours to decide.** `watch_babble_9m` still says to watch from 9 months and
+to ask at 12, because single misses at 9-11m stay watch (2026-11-02 entry
+above). Your baby lesson says to ask, and to get a hearing check, by about ten
+months. The text still says to ask about a hearing check at the next visit;
+the ages and the level wait for you. If the lesson is right, this rule ends at
+10 months and a new "discuss" rule starts there, here and in the Navigator's
+`tk_babble`.
+
+## 2026-12-28 — Parenting claims in plainer words (needs your sign-off)
+
+`claims/claims.v1.json` stays `drafted_pending_matthew_verification`. No
+grade, source or date changed.
+
+- [ ] Agreement labels: "Researchers agree on this answer", "Most researchers
+  agree on this answer", "Researchers are divided on this", "Few researchers
+  hold this view". They replace "Scientific consensus", "Majority view",
+  "Field is divided" and "Fringe position", which could be read as agreement
+  with the quote.
+- [ ] Seven short answers now open with yes, no, partly, "Not clearly" or
+  "There isn't enough evidence": two languages, walkers, tummy time, screens,
+  pacifiers, teething and baby-led weaning.
+- [ ] Two languages: the first sentence, how to count words, mixing languages
+  in one sentence, and the last sentence, in plainer words with the same
+  findings and the same doubt about the one weak link.
+- [ ] New box on the two-language page, "When to ask about talking". Its ages
+  and numbers are the snapshot's own rules (`no_words_15m`, `few_words_18m`,
+  `late_talker_24m`, `skill_loss_any_age`), in `scripts/build-claims.mjs`,
+  with the CDC and Rescorla (1989) named under them.
+- [ ] Teething: "blaming teeth for a real illness" for "attribution error",
+  and "we say most researchers agree, not all of them". Walkers: the first
+  sentence. Reading: the sentence on why it likely helps, and a short answer
+  that keeps the page's own doubt ("may help more, though not every review
+  finds that").
+- [ ] The method no longer says who gives the grade. The claims pages can say
+  "Reviewed by Matthew McArthur" once you have signed the claims in Tier 4.
+
 ## 2026-11-02 — Prompt card edits (needs your sign-off)
 
 `artifacts/drc/prompt-cards.v1.json` stays

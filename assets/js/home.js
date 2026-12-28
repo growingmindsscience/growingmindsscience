@@ -1,14 +1,13 @@
 /* Growing Minds Science: home.js
    The homepage's behavior, also loaded by inner pages on the same system for
-   their entrances (every other part is guarded and does nothing there).
+   their drawings and open questions (every other part is guarded and does nothing there).
    The header, menu and theme live in chrome.js.
    - The hero plate: holds its draw-in until the painting is in view; hover or tap picks out a stroke.
    - The Lens: a four-step tablist; the plate's labels follow the active step.
    - The Lens sequence (homepage): a carousel of four frames; its rail, arrows and phone bar
      follow the scroll.
    - The age row: a progress bar for the sideways row on narrow screens.
-   - Entrances: [data-rise] parts rise once. Anything in the first screen plays
-     from load (field-guide.css); anything below it waits and plays as it enters.
+   - Drawings: a [data-draw] figure below the first screen draws once as it comes into view.
    - Questions: an address or link naming a <details> (#id) opens it under the header.
    - Contents: nav[data-toc] opens beside the text on wide screens and marks the
      section in view with aria-current="location".
@@ -25,41 +24,24 @@
     else if (mql.addListener) mql.addListener(fn);
   }
 
-  /* Entrances. field-guide.css plays every [data-rise] once from page load. Here, anything that
-     starts below the first screen is held (.rise-wait) and plays as it scrolls into view (.is-in),
-     so the entrance happens where the reader is. Nothing is gated on it: whatever is in or above
-     the first screen keeps its load sequence; keyboard focus, reaching the foot of the page and
-     the print dialog show what is still held at once; without html.anim (no script, reduced
-     motion) or IntersectionObserver nothing is held. */
-  var rises = Array.prototype.slice.call(document.querySelectorAll("[data-rise]"));
-  function enter(el) { el.classList.add("is-in"); }
-  if (root.classList.contains("anim") && "IntersectionObserver" in window && rises.length) {
-    var fold = window.innerHeight || root.clientHeight;
-    // The homepage rise elements all follow the playground story. Leave their
-    // initial visibility check to the observer instead of laying out the page.
-    var held = body.classList.contains("fg--home") ? rises : rises.filter(function (el) { return el.getBoundingClientRect().top >= fold; });
-    rises.forEach(function (el) { if (held.indexOf(el) === -1) enter(el); });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { enter(en.target); io.unobserve(en.target); }
+  /* Drawings that explain something (data-draw). The page itself is simply there; a drawing that
+     starts below the first screen waits, then draws once as it comes into view. Keyboard focus is
+     never inside one, and print, no script and reduced motion show it finished. */
+  var drawings = Array.prototype.slice.call(document.querySelectorAll("[data-draw]"));
+  if (root.classList.contains("anim") && "IntersectionObserver" in window && drawings.length) {
+    var draw = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove("is-waiting");
+        entry.target.classList.add("is-in");
+        draw.unobserve(entry.target);
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
-    held.forEach(function (el) { el.classList.add("rise-wait"); io.observe(el); });
-    var release = function (el) { if (!el.classList.contains("is-in")) { enter(el); io.unobserve(el); } };
-    window.addEventListener("beforeprint", function () { held.forEach(release); });
-    document.addEventListener("focusin", function (e) {
-      for (var el = e.target; el && el.classList; el = el.parentElement) {
-        if (el.classList.contains("rise-wait")) release(el);
-      }
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.15 });
+    drawings.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add("is-waiting");
+      draw.observe(el);
     });
-    // A short part at the very foot of a page may never cross the observer's line: at the bottom,
-    // show whatever is on screen.
-    window.addEventListener("scroll", function () {
-      if (window.innerHeight + window.pageYOffset < root.scrollHeight - 4) return;
-      held.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight) release(el); });
-    }, { passive: true });
-  } else {
-    rises.forEach(enter);
   }
 
   /* Questions. A link or the address naming a <details> (or something inside one) opens it and

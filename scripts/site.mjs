@@ -35,6 +35,22 @@ export const PREVIOUS_ORIGINS = [
   "https://www.growingmindsscience.com",
 ];
 
+// The skip link, header and footer as they stand on the articles hub, for the generators that write whole
+// pages (claims, library), so those pages always carry the site's current ones. "You are here" marks are
+// dropped; `here` marks one menu link instead: { "/claims/": "page" }.
+export function siteChrome(hub, here = {}) {
+  const cut = (from, to) => {
+    const a = hub.indexOf(from), b = a < 0 ? -1 : hub.indexOf(to, a);
+    if (b < 0) throw new Error(`articles/index.html has no ${from} ... ${to}; cannot copy the header and footer`);
+    return hub.slice(a, b).replace(/ aria-current="\w+"/g, "").trimEnd();
+  };
+  const header = Object.entries(here).reduce((h, [href, how]) => {
+    if (!h.includes(`href="${href}"`)) throw new Error(`the menu has no link to ${href}`);
+    return h.replace(`href="${href}"`, `href="${href}" aria-current="${how}"`);
+  }, cut("<!-- header:start -->", "<main"));
+  return { header, footer: cut("<!-- footer:start -->", "<!-- footer:end -->") + "\n<!-- footer:end -->" };
+}
+
 // HTML-escape text for an element or attribute.
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -67,3 +83,18 @@ export function hill(who, { on = false, at = "house" } = {}) {
   const [w, h, tall] = PEOPLE[who];
   return `      <div class="${cls}" aria-hidden="true"><span class="horizon__who"${tall === 150 ? "" : ` style="--tall:${tall}px"`}><img src="/assets/flo/hill/${who}.webp" alt="" width="${w}" height="${h}" decoding="async"></span></div>\n`;
 }
+
+// Each graded claim as the question a parent asks. It is the claim page's name in search results and
+// browser tabs (build-claims.mjs; Google shows about 60 letters of a title, and most claims word for word
+// run past that) and its row on the pages by age (build-explore.mjs).
+export const CLAIM_QUESTIONS = {
+  "bilingual-confusion": "Will two languages confuse my baby?",
+  "baby-walkers": "Do baby walkers help babies walk sooner?",
+  "tummy-time": "Does tummy time really matter?",
+  "screen-time-language": "Does screen time harm toddler language?",
+  "pacifiers-speech": "Do pacifiers delay speech?",
+  "talking-to-baby": "Does talking to my baby build language?",
+  "teething-fever": "Does teething cause fevers?",
+  "baby-led-weaning": "Is baby-led weaning better than purées?",
+  "shared-reading": "Does reading to toddlers build language?",
+};

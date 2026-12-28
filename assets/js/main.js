@@ -122,7 +122,7 @@
       var status = form.querySelector("[data-form-status]") || form.querySelector(".form-status, .inline-signup__status");
       var submit = form.querySelector('button[type="submit"]');
       var successText = form.getAttribute("data-success") ||
-        "You’re on the list. We’ll send a short email when there’s a new article or tool.";
+        "You’re on the list. We’ll send a short email when there’s a new article, guide or tool.";
       var busy = false;
 
       // JS owns validation from here; without JS the native required /
@@ -374,34 +374,5 @@
           });
       });
     }
-  });
-
-  // Class pages, phones: a slim enroll bar appears once the hero buttons have
-  // scrolled away, and steps aside for any other Enroll button and the footer.
-  ready(function () {
-    var bar = document.querySelector("[data-enroll-bar]");
-    var hero = document.querySelector(".class-hero .hero__ctas");
-    if (!bar || !hero || !("IntersectionObserver" in window)) return;
-    var seen = { hero: true, end: false };
-    var ends = [document.querySelector(".cp-try__cta"), document.getElementById("enroll"), document.querySelector(".site-footer")].filter(Boolean);
-    var visibleEnds = new Set();
-    function update() {
-      var show = !seen.hero && !seen.end;
-      if (show) bar.hidden = false;
-      bar.classList.toggle("is-visible", show);
-      bar.inert = !show;
-    }
-    new IntersectionObserver(function (entries) {
-      seen.hero = entries[0].isIntersecting || entries[0].boundingClientRect.top > 0;
-      update();
-    }).observe(hero);
-    var endObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) visibleEnds.add(entry.target); else visibleEnds.delete(entry.target);
-      });
-      seen.end = visibleEnds.size > 0;
-      update();
-    });
-    ends.forEach(function (node) { endObserver.observe(node); });
   });
 })();

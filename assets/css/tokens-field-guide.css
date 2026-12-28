@@ -159,7 +159,6 @@
   --t-press: 140ms;
   --t-hover: 180ms;
   --t-ui: 240ms;
-  --t-reveal: 800ms;
   --ease: var(--ease-out);
   --transition: 240ms var(--ease-out);
   --t: 240ms var(--ease-out);

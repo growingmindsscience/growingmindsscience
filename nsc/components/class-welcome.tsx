@@ -109,10 +109,12 @@ export function FounderNote({ className = "" }: { className?: string }) {
  * theirs it leads with one button to the first lesson; until then it says
  * only what it knows (see WelcomeState).
  */
-export function ClassWelcome({ state, courseSlug, firstLessonSlug }: {
+export function ClassWelcome({ state, courseSlug, firstLessonSlug, started = false }: {
   state: WelcomeState;
   courseSlug: ClassCourseSlug;
+  /** The lesson the button opens: the first one, or where a parent who has started is up to. */
   firstLessonSlug?: string;
+  started?: boolean;
 }) {
   const course = CLASS_COURSES[courseSlug];
   const classHref = `/app/classes/${courseSlug}`;
@@ -122,10 +124,10 @@ export function ClassWelcome({ state, courseSlug, firstLessonSlug }: {
       <Horizon who="wave" className="-mt-10" />
       <Card>
         <h1 className="text-2xl text-ink-deep sm:text-3xl">Welcome. Your class is ready.</h1>
-        <p className="mt-3 text-ink">{`The ${course.noun} is yours to keep. Each lesson comes in two short parts, and your place is saved as you go.`}</p>
+        <p className="mt-3 text-ink">{`The ${course.noun} is yours to keep. Each lesson comes in two short parts, and your place is saved as you go. Matthew wrote every word, and an AI model of his own voice reads it.`}</p>
         <div className="mt-5 flex flex-col items-center gap-2">
           <LinkButton href={firstLessonSlug ? lessonPath(firstLessonSlug, courseSlug) : classHref} className="w-full sm:w-auto">
-            {firstLessonSlug ? "Start the first lesson" : "Open class"}
+            {!firstLessonSlug ? "Open class" : started ? "Continue your class" : "Start the first lesson"}
           </LinkButton>
           {firstLessonSlug && <Link href={classHref} className="inline-flex min-h-11 items-center text-sm underline">See all lessons</Link>}
         </div>
@@ -160,7 +162,7 @@ export function BundleWelcome({ title = CLASS_BUNDLE.title, state, starts }: {
               <li key={courseSlug} className="flex items-center justify-between gap-4 border-t border-line py-3">
                 <span className="min-w-0">
                   <strong className="block font-semibold text-ink-deep">{course.shortTitle}</strong>
-                  {course.ages !== course.shortTitle && <span className="block text-sm text-ink-muted">{course.ages}</span>}
+                  <span className="block text-sm text-ink-muted">{course.ages}</span>
                 </span>
                 <LinkButton size="sm" variant="peer" className="shrink-0 whitespace-nowrap" href={firstLessonSlug ? lessonPath(firstLessonSlug, courseSlug) : `/app/classes/${courseSlug}`}>
                   {firstLessonSlug ? "Start lesson 1" : "Open class"}

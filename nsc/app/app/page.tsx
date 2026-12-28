@@ -98,7 +98,12 @@ export default async function AppHome({
 
       {!children?.length && (
         <Card>
-          <p className="text-ink">Start by adding your child. The <span className="whitespace-nowrap">check-in</span> takes about ten minutes.</p>
+          <p className="text-ink">Start by adding your child: a nickname and a birth month.</p>
+          <p className="mt-3 text-ink">
+            Then you play the <span className="whitespace-nowrap">check-in</span> together. From about 2½ it takes ten minutes, with ten blocks, a bowl and
+            a stuffed animal. Before that it&rsquo;s a two-minute pointing game on your screen.
+          </p>
+          <p className="mt-3 text-ink">It&rsquo;s free, and so is one matched game a week.</p>
           <LinkButton href="/app/child/new" className="mt-5 w-full sm:w-auto">Add a child</LinkButton>
         </Card>
       )}

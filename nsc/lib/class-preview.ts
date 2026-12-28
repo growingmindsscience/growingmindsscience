@@ -20,10 +20,12 @@ export type FreePreviewLesson = Pick<ClassLesson,
 
 const LESSON_COLUMNS = "id, module_number, position, slug, title, summary, transcript, duration_seconds, mux_playback_id";
 
-/** A row's lesson number across the whole class, counted the way the site sells it: two parts are one lesson. */
-export function classLessonNumber(moduleCounts: readonly number[], moduleNumber: number, position: number): number {
-  const row = moduleCounts.slice(0, moduleNumber - 1).reduce((sum, count) => sum + count, 0) + position;
-  return Math.ceil(row / PARTS_PER_LESSON);
+/**
+ * A row's lesson number the way the lessons say it out loud and the class itself shows it (lessonCodes in
+ * class-parts.ts): "4.1" is the first lesson of Module 4. A lesson is two rows, so rows 1 and 2 of a module are its first.
+ */
+export function previewLessonCode(row: Pick<ClassLesson, "module_number" | "position">): string {
+  return `${row.module_number}.${Math.ceil(row.position / PARTS_PER_LESSON)}`;
 }
 
 /**

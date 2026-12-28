@@ -10,7 +10,7 @@ vi.mock("@/lib/audio.server", () => ({ getAudioManifest: async () => ({ games: {
 vi.mock("@/components/game-card", () => ({ GameCard: () => null }));
 const { default: PlanPage } = await import("@/app/app/child/[id]/plan/page");
 
-/** What the "Unlock the full plan" box says to the parent of a child this old. */
+/** What the "The full plan, $34" box says to the parent of a child this old. */
 async function offer(months: number, instrument: "give_n" | "point_and_seek", confidence = "high"): Promise<string | undefined> {
   const now = new Date();
   const born = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - months, 1));
@@ -25,7 +25,7 @@ async function offer(months: number, instrument: "give_n" | "point_and_seek", co
     recentPlays: [],
   };
   const html = renderToStaticMarkup(await PlanPage({ params: Promise.resolve({ id: "mia" }) }));
-  return /Unlock the full plan<\/h2><p[^>]*>(.*?)<\/p>/s.exec(html)?.[1].replace(/<[^>]*>/g, "");
+  return /The full plan, \$34<\/h2><p[^>]*>(.*?)<\/p>/s.exec(html)?.[1].replace(/<[^>]*>/g, "");
 }
 
 describe("the full plan's offer on a free plan page", () => {

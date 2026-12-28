@@ -14,7 +14,7 @@
     "vocab_says": {
       "asked_from_months": 9,
       "prompt": "About how many words does your child say?",
-      "help": "Count any word your child uses on purpose to mean something, in any language your family speaks. Word approximations count if they are used consistently, like ‘baba’ for bottle. Animal sounds used to name the animal count (‘moo’ for cow). Leave out ‘mama’ and ‘dada’: they usually come first, and the CDC milestones count the words beyond them. Do not count sounds that don’t stand for anything yet.",
+      "help": "Count any word your child uses on purpose to mean something, in any language your family speaks. Don’t count the words for mom and dad in any language (‘mama,’ ‘dada,’ ‘papa,’ or ‘baba’ if it means dad). They usually come first, and the CDC milestones count the words beyond them. A word doesn’t have to sound right: ‘wawa’ counts if it always means water. ‘Moo’ counts if it means cow. Sounds that don’t stand for anything yet don’t count.",
       "buckets": [
         { "label": "None yet", "value": 0, "phrase": "no words yet" },
         { "label": "1 or 2", "value": 2, "phrase": "1 or 2 words" },
@@ -55,8 +55,8 @@
       "id": "babbles_consonants",
       "asked_from_months": 6,
       "asked_until_months": 18,
-      "prompt": "Babbles with consonant sounds",
-      "help": "Strings of sounds like ‘ba-ba’, ‘da-da’, ‘ma-ma’, not just cooing vowel sounds.",
+      "prompt": "Babbles in strings of sounds, like ‘bababa’",
+      "help": "‘Dadada,’ ‘mamama’ and mixes like ‘badagu’ count too. One long sound, like ‘aaah’ or ‘oooh,’ doesn’t.",
       "values": ["yes", "sometimes", "not_yet"]
     },
     {
@@ -155,7 +155,7 @@
       "id": "parent_hearing_concern",
       "asked_from_months": 6,
       "prompt": "Do you have a feeling that your child doesn’t hear well?",
-      "help": "Any nagging sense counts: needing to be very loud, no reaction to sounds that should register, or just something you can’t quite name.",
+      "help": "Any worry counts, even a small one. Maybe you have to be very loud, or your child doesn’t react to sounds they should notice, or you can’t say exactly what it is.",
       "recap": "A feeling that they don’t hear well",
       "values": ["yes", "no"]
     },

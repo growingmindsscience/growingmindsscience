@@ -65,9 +65,9 @@ export async function GET(
     `DTSTART;VALUE=DATE:${day(dueISO)}`,
     `DTEND;VALUE=DATE:${day(addDaysISO(dueISO, 1))}`,
     `SUMMARY:Tallykin check-in: ${icsText(child.nickname)}`,
-    "DESCRIPTION:Ten minutes\\, a bowl\\, ten blocks\\, and the bear. Re-run " +
-      "the counting-ladder check-in and see where things stand: " +
-      `${siteOrigin()}/nsc/app`,
+    // The younger children's check-in is played on the screen, with nothing to gather.
+    `DESCRIPTION:Re-run the check-in and see where things stand: ${siteOrigin()}/nsc/app` +
+      "\\nFrom about age 2½\\, have a bowl\\, ten blocks\\, and the bear ready.",
     "END:VEVENT",
     "END:VCALENDAR",
     "",
@@ -76,7 +76,7 @@ export async function GET(
   return new NextResponse(ics, {
     headers: {
       "content-type": "text/calendar; charset=utf-8",
-      "content-disposition": `attachment; filename="number-path-checkin.ics"`,
+      "content-disposition": `attachment; filename="tallykin-checkin.ics"`,
     },
   });
 }

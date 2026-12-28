@@ -54,6 +54,17 @@ describe.each(rules)("what the visit counter is told by %s", (_, rule) => {
   });
 });
 
+it("the class app's rule leaves out the code of a child or a check-in", () => {
+  const rule = rules[0][1];
+  const code = "3f2b8c1d-9a4e-4f6b-8c2d-1e5a7b9c0d2f";
+  const told = (address: string) => rule({ type: "pageview", url: at + address })?.url;
+  expect(told(`/nsc/app/child/${code}`)).toBe(`${at}/nsc/app/child/id`);
+  expect(told(`/nsc/app/child/${code.toUpperCase()}/plan?welcome=1`)).toBe(`${at}/nsc/app/child/id/plan`);
+  expect(told(`/nsc/app/assess/${code}?utm_source=kit`)).toBe(`${at}/nsc/app/assess/id?utm_source=kit`);
+  // A name is not a code: lessons and activities are still counted one by one.
+  expect(told("/nsc/app/classes/infant/lessons/serve-and-return-part-1")).toBe(`${at}/nsc/app/classes/infant/lessons/serve-and-return-part-1`);
+});
+
 it("a request from our pages names the site it came from, never the page's whole address", () => {
   const { headers } = JSON.parse(readFileSync(join(__dirname, "../../vercel.json"), "utf8")) as {
     headers: { source: string; headers: { key: string; value: string }[] }[];
