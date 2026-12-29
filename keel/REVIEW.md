@@ -237,7 +237,8 @@ Discuss (each is a CDC 2022 milestone past its age; CDC's advice is to talk
 with the doctor when a child misses any milestone):
 - [ ] `early_communication_cluster_9m` (9-11m): 3 of name, babbling,
   turn-taking, gestures not yet. CDC 6m/9m; `jcih2019` for the hearing ask.
-  Single misses at 9-11m stay watch, matching the Navigator's 9-11m posture.
+  Single misses at 9-11m stay watch, matching the Navigator's 9-11m posture
+  (changed 2026-12-28: they are now discuss; see that entry).
 - [ ] `no_everyday_gestures_12m`: no everyday gestures at 12m+ while pointing
   to ask is present (when both are absent the floor rule already fires). CDC
   9m "lifts arms up"; `filipek1999`.
@@ -572,19 +573,43 @@ Navigator, at every age, with and without corrected age.
 - [ ] Navigator: "no single words" now says to ask by 15 months, the CDC's age
   and the Snapshot's. Its rule still starts at 16 months (`no_words_16m`).
 
-**Also yours to decide.** The tracker says any "not yet" on the CDC's checklist
-means talking to the doctor "rather than waiting to see". The Snapshot keeps
-gestures and turning to a name at 9-11 months, and taking turns with sounds
-from 6 months, at "worth watching", with a mention at the next visit. Decide
-these together with babbling below.
+**Decided 2026-12-28.** This entry left two questions open: whether gestures and
+turning to a name at 9-11 months, taking turns with sounds from 6 months, and
+babbling at 10-11 months should stay "worth watching". The owner chose "ask
+your pediatrician" for all of them. The next entry has the rules.
 
-**Yours to decide.** `watch_babble_9m` still says to watch from 9 months and
-to ask at 12, because single misses at 9-11m stay watch (2026-11-02 entry
-above). Your baby lesson says to ask, and to get a hearing check, by about ten
-months. The text still says to ask about a hearing check at the next visit;
-the ages and the level wait for you. If the lesson is right, this rule ends at
-10 months and a new "discuss" rule starts there, here and in the Navigator's
-`tk_babble`.
+## 2026-12-28 — Snapshot: ask the doctor sooner, like the tracker (level decided; wording needs your sign-off)
+
+The milestone tracker says a "not yet" on the CDC's checklist means talking to
+the doctor "rather than waiting to see", and the CDC says the same ("If your
+child is not meeting one or more milestones ... act early. Talk with your
+child's doctor", 9-month page, read 2026-12-28). The Snapshot still said to
+watch in three cases. It now says to ask in all three.
+`lmc/interpretation.v1.json` stays `drafted_pending_matthew_verification`.
+
+- [ ] `watch_name_9m` (watch) → `no_name_9m` (discuss, 9-11m). Asks about a
+  hearing check. The home hearing test is gone, so a baby who turns to one
+  sound at home isn't taken as proof that they hear well. In its place:
+  notice whether they turn to other sounds, and write it down.
+- [ ] `watch_gestures_9m` (watch) → `no_gestures_9m` (discuss, 9-11m).
+- [ ] `watch_turns_6m` (watch) → `no_turns_6m` (discuss, 6-11m). Its title was
+  "Back-and-forth exchanges are still rare"; the answer is "not yet", so it now
+  reads "haven't started yet".
+- [ ] New `no_babble_10m` (discuss, 10-11m), with the hearing check, as your
+  baby lesson says. `watch_babble_9m` now covers 9 months only and says to call
+  at 10 months instead of asking at 12, without waiting for the next visit.
+- [ ] `early_communication_cluster_9m` keeps its rule and words. It still comes
+  first when three or more are missing.
+- [ ] Unchanged: the floors, every rule from 12 months on, and "sometimes",
+  which never counts as "not yet".
+
+Checked on 1,000,000 made-up sets of answers, 6 to 36 months, with and without
+corrected age: 21,380 results moved, every one from watch to discuss in these
+cases, and none became softer.
+
+**Before the Navigator launches:** it isn't public and was not changed. Its
+`tk_babble`, `un_name` and `se_name` still say to check back at 12 months, and
+`hr_name` already says to ask. Bring them in line with this entry first.
 
 ## 2026-12-28 — Parenting claims in plainer words (needs your sign-off)
 

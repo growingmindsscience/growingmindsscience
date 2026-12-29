@@ -261,6 +261,35 @@ try {
   await page.locator('.cs-nav .btn--primary', { hasText: 'See the snapshot' }).click();
   ok(await page.locator('.cs-now strong', { hasText: 'call your local emergency number now' }).isVisible(), 'snapshot: lost skills says when a sudden change is an emergency');
 
+  // A single "not yet" in the first year says to ask the doctor, as the milestone tracker does.
+  // The one exception: strings of sounds are watched at 9 months and asked about from 10.
+  for (const [age, missing, level, title] of [
+    [6, 'takes_turns_vocalizing', 'discuss', 'Back-and-forth exchanges haven’t started yet'],
+    [9, 'waves_gestures', 'discuss', 'Not yet using gestures'],
+    [11, 'responds_to_name', 'discuss', 'Not yet turning to their name'],
+    [9, 'babbles_consonants', 'watch', 'Not yet babbling in strings of sounds'],
+    [10, 'babbles_consonants', 'discuss', 'Not yet babbling in strings of sounds'],
+  ]) {
+    await page.goto('about:blank');
+    await page.goto(`${BASE}/tools/communication-snapshot.html`, { waitUntil: 'networkidle' });
+    await page.fill('#cs-age', String(age));
+    await page.locator('.cs-chip', { hasText: 'No, full term or close' }).click();
+    await page.locator('.cs-nav .btn--primary', { hasText: 'Continue' }).click();
+    if (await page.locator('.cs-step-title', { hasText: 'Words' }).count()) {
+      await page.locator('.cs-item').nth(0).locator('.cs-chip').first().click();
+      await page.locator('.cs-item').nth(1).locator('.cs-chip').first().click();
+      await page.locator('.cs-nav .btn--primary', { hasText: 'Continue' }).click();
+    }
+    for (const item of await page.locator('.cs-item[data-behavior]').all()) {
+      const labels = (await item.locator('.cs-chip').allTextContents()).map(t => t.trim());
+      const answer = await item.getAttribute('data-behavior') === missing ? /^\s*Not yet\s*$/ : labels.includes('No') ? /^\s*No\s*$/ : /^\s*Yes\s*$/;
+      await item.locator('.cs-chip', { hasText: answer }).first().click();
+    }
+    await page.locator('.cs-nav .btn--primary', { hasText: 'See the snapshot' }).click();
+    ok(await page.locator(`.cs-sev--${level}`).count() === 1 && await page.locator('.cs-flag').count() === 1
+      && await page.locator(`.cs-flag--${level}`, { hasText: title }).count() === 1, `snapshot: ${missing} not yet at ${age} months says ${level}`);
+  }
+
   // --- Milestone navigator: hearing concern routes discuss (audiology-led) ---
   await page.goto(`${BASE}/tools/milestone-navigator.html`, { waitUntil: 'networkidle' });
   ok(await page.locator('.nv-domain').count() === 8, 'navigator: 8 worry domains render');

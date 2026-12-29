@@ -134,7 +134,7 @@ export const FIXTURES = [
     description: "a rule tests an answer value the instrument can never produce, so it silently never fires",
     apply(a) {
       const c = structuredClone(a);
-      c.interpretation.rules.find((r) => r.id === "watch_turns_6m").condition.all[0].value = "notyet";
+      c.interpretation.rules.find((r) => r.id === "no_turns_6m").condition.all[0].value = "notyet";
       return c;
     },
   },
