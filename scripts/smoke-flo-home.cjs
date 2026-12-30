@@ -104,7 +104,7 @@ async function run(browser) {
   // What's free: four ways in, each with a line saying what it is.
   assert.deepEqual(await page.locator('#tools .needs a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
     ['/tools/right-now', '/tools/#guides', '/tools/', '/articles/']);
-  assert.match(await page.innerText('#tools'), /AI answers.*don.t need an account, except for Tallykin/s);
+  assert.match(await page.innerText('#tools'), /No account needed, except for Tallykin.*AI that answers/s);
   assert.equal(await page.locator('#tools a[href="/articles/milestone-worry#when-to-ask"]').count(), 1);
   assert.ok(fs.readFileSync(path.join(root, 'articles/milestone-worry.html'), 'utf8').includes('id="when-to-ask"'));
   assert.ok(fs.readFileSync(path.join(root, 'tools/index.html'), 'utf8').includes('id="guides"'));

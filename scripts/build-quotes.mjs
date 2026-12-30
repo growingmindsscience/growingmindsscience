@@ -21,15 +21,14 @@ const CHECK = process.argv.includes("--check");
 
 // Page keys, as in the <!-- quotes:<key>:start --> markers. A quote lists the pages it appears on.
 // Quotes stand beside Matthew's experience, never beside an Enroll button: no class or pricing page
-// (decision 2026-11-25). "inline" sets them inside the homepage's "person behind the classes"
-// section as equal columns; "section" is a section of its own.
+// (decision 2026-11-25). "inline" sets one on the homepage, where the page writes the heading
+// and the line on permission and format around it; "section" is a section of its own.
 const PAGES = {
-  home: { file: "index.html", variant: "inline", max: 2 },
+  home: { file: "index.html", variant: "inline", max: 1 },
   about: { file: "about/index.html", variant: "section", max: 4 },
 };
 // Matthew's families so far worked with him in person, so the section says so: no reader should
 // take these for reviews of the video classes.
-// Both pages speak as Matthew, so the heading does too.
 const HEADING = "From families I’ve worked with";
 const INTRO = "Shared with the families’ written permission. Each of them worked with me in person.";
 
@@ -73,9 +72,7 @@ function render(key) {
   if (variant === "inline") {
     return `
       <div class="hb-container pq pq--inline">
-        <h3 class="pq__heading" id="pq-heading">${esc(HEADING)}</h3>
-        <p class="pq__intro">${esc(INTRO)}</p>
-        <ul class="pq__list pq__list--even" aria-labelledby="pq-heading">
+        <ul class="pq__list" aria-labelledby="notes-heading">
 ${items.join("\n")}
         </ul>
       </div>
