@@ -56,7 +56,7 @@
     }
   ]
   </script>
-  <link rel="stylesheet" href="/assets/css/flo-home.css?v=6c5f4a5e2e" />
+  <link rel="stylesheet" href="/assets/css/flo-home.css?v=cc28d54f60" />
   <link rel="stylesheet" href="/assets/css/hill.css?v=8f651e10b4">
 </head>
 <body class="fg fg--home flo" id="top">
@@ -130,7 +130,7 @@
   <section class="wrap opening" id="moment" aria-labelledby="welcome">
     <div class="pitch">
       <h1 id="welcome" tabindex="-1">Every parent deserves to understand <span class="keep">child development.</span></h1>
-      <p class="lede">The science usually taught in graduate school, explained for anyone raising a child from birth to five. The guides and tools are free. Online classes are $49 each.</p>
+      <p class="lede">The science usually taught in graduate school, explained for anyone raising a child from birth to five. <strong>The guides and tools are free.</strong> Online classes are $49 each.</p>
       <div class="welcome-actions">
         <a class="primary" href="#age">Start with your child’s age</a>
         <div class="welcome-links">
@@ -295,38 +295,44 @@
         <p>No account needed, except for Tallykin, our counting check-in.</p>
       </div>
       <ul class="needs">
-        <li><a href="/tools/right-now"><b>It’s hard right now</b> <span>What to do and say in the next two minutes.</span></a></li>
+        <li class="needs__hard"><a href="/tools/right-now"><b>It’s hard right now</b> <span>What to do and say in the next two minutes.</span></a></li>
         <li><a href="/tools/#guides"><b>Guides</b> <span>Help with one situation, like waking at night.</span></a></li>
         <li><a href="/tools/"><b>Tools</b> <span>Play ideas, a milestone tracker, and an AI that answers from our research library.</span></a></li>
         <li><a href="/articles/"><b>Articles</b> <span>Longer reads on one subject, with the studies listed.</span></a></li>
       </ul>
-      <p>Worried about how your child is talking or growing? <a href="/articles/milestone-worry#when-to-ask">Here’s when to ask</a>.</p>
+      <div class="worried"><p>Worried about how your child is talking or growing?</p>
+        <a class="act" href="/articles/milestone-worry#when-to-ask">Here’s when to ask</a></div>
     </div>
   </section>
 
   <!-- 05 The classes: what a lesson is, what each one covers, what it costs, and a free lesson from each -->
   <section class="wrap band classes" id="lessons" tabindex="-1" aria-labelledby="lesson-title">
-    <div id="classes">
-      <h2 id="lesson-title">Online classes</h2>
-      <p class="lede">Short narrated slides on why children do what they do, to watch or read. Matthew writes every lesson, and the voice is an AI model of his own.</p>
-      <p>Each class is <b>$49, paid once</b>, with lifetime access. You can get a full refund within 14 days if you’ve watched 4 lessons or fewer.</p>
+    <div id="classes" class="split-head">
+      <div><h2 id="lesson-title">Online classes</h2>
+      <p class="lede">Short narrated slides on why children do what they do, to watch or read. Matthew writes every lesson, and the voice is an AI model of his own.</p></div>
+      <div class="price"><p class="price__sum"><b>$49</b> each, paid once</p>
+      <p>Lifetime access to each class. You can get a full refund within 14 days if you’ve watched 4 lessons or fewer.</p></div>
     </div>
     <ul class="class-list" id="class-picker">
       <li><img src="/assets/flo/hill/infant.webp" alt="" width="270" height="300" loading="lazy" decoding="async"><h3><a href="/classes/birth-to-12-months">Baby class</a></h3>
-        <p>Birth to 12 months. Crying, sleep, feeding, and what babies tell us before they can talk.</p>
-        <p><a class="go" href="/nsc/classes/infant/preview">Free lesson: Serve and Return</a></p></li>
+        <p class="ages">Birth to 12 months</p>
+        <p>Crying, sleep, feeding, and what babies tell us before they can talk.</p>
+        <p><a class="go" href="/nsc/classes/infant/preview"><span>Free lesson: <span class="title">Serve and Return</span></span></a></p></li>
       <li><img src="/assets/flo/hill/comfort.webp" alt="" width="296" height="310" loading="lazy" decoding="async"><h3><a href="/classes/toddlerhood">Toddler class</a></h3>
-        <p>1 to 3 years. Learning to talk, tantrums, and what helps when yours says “no.”</p>
-        <p><a class="go" href="/nsc/classes/toddlerhood/preview">Free lesson: Inside a Tantrum</a></p></li>
+        <p class="ages">1 to 3 years</p>
+        <p>Learning to talk, tantrums, and what helps when yours says “no.”</p>
+        <p><a class="go" href="/nsc/classes/toddlerhood/preview"><span>Free lesson: <span class="title">Inside a Tantrum</span></span></a></p></li>
       <li><img src="/assets/flo/hill/tea.webp" alt="" width="316" height="230" loading="lazy" decoding="async"><h3><a href="/classes/preschool">Preschool class</a></h3>
-        <p>3 to 5 years. How play and friendships help build the skills they’ll use in school.</p>
-        <p><a class="go" href="/nsc/classes/preschool/preview">Free lesson: Sharing, Fairness, and Helping</a></p></li>
+        <p class="ages">3 to 5 years</p>
+        <p>How play and friendships help build the skills they’ll use in school.</p>
+        <p><a class="go" href="/nsc/classes/preschool/preview"><span>Free lesson: <span class="title">Sharing, Fairness, and Helping</span></span></a></p></li>
       <li><img src="/assets/flo/hill/family.webp" alt="" width="330" height="311" loading="lazy" decoding="async"><h3><a href="/classes/family-systems">Family class</a></h3>
-        <p>Any age. How stress in a family affects children, and which everyday supports help.</p>
-        <p><a class="go" href="/nsc/classes/family/preview">Free lesson: When Parents Argue</a></p></li>
+        <p class="ages">Any age</p>
+        <p>How stress in a family affects children, and which everyday supports help.</p>
+        <p><a class="go" href="/nsc/classes/family/preview"><span>Free lesson: <span class="title">When Parents Argue</span></span></a></p></li>
     </ul>
-    <div class="class-foot"><a class="act" href="/classes/">Compare the classes</a>
-      <p><a href="/pricing#all-three">The three age classes together are $119</a>, and <a href="/pricing#all-four">all four are $159</a>. Already enrolled? <a href="/nsc/class-login">Sign in</a></p></div>
+    <div class="class-foot"><a class="primary" href="/classes/">Compare the classes</a>
+      <p><a href="/pricing#all-three">The three age classes together are <b>$119</b></a>, and <a href="/pricing#all-four">all four are <b>$159</b></a>. Already enrolled? <a href="/nsc/class-login">Sign in</a></p></div>
   </section>
 
   <!-- 06 Who made this, and where it comes from -->
@@ -335,7 +341,8 @@
     <div>
       <h2 id="about-heading">I’m Matthew</h2>
       <p>I coached families in early intervention, the state-funded programs for children under 3 with delays. The hard moments made more sense once parents understood what was happening underneath their child’s behavior.</p>
-      <p>I don’t think you should have to go to graduate school to learn this. That’s why I started From Little Onward.</p>
+      <p class="belief">I don’t think you should have to go to graduate school to learn this.</p>
+      <p>That’s why I started From Little Onward.</p>
       <p class="who">Master’s in developmental psychology, San Diego State University. <a href="/about/">More about Matthew</a></p>
       <p>See how strong the evidence is for <a href="/claims/">things parents hear a lot</a>.</p>
     </div>

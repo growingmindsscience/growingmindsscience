@@ -111,7 +111,7 @@ async function run(browser) {
   console.log('Passed what is free, and where each way leads');
 
   // The classes say what they are, what they cost, and give one lesson each for free.
-  assert.match(await page.innerText('#classes'), /voice is an AI model of his own.*\$49, paid once.*lifetime access.*14 days/s);
+  assert.match(await page.innerText('#classes'), /voice is an AI model of his own.*\$49 each, paid once.*Lifetime access.*full refund within 14 days if you.ve watched 4 lessons or fewer/s);
   assert.deepEqual(await page.locator('.class-list h3 a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
     ['/classes/birth-to-12-months', '/classes/toddlerhood', '/classes/preschool', '/classes/family-systems']);
   assert.deepEqual(await page.locator('.class-list .go').evaluateAll(links => links.map(a => a.getAttribute('href'))),
