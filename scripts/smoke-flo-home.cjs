@@ -104,14 +104,14 @@ async function run(browser) {
   // What's free: four ways in, each with a line saying what it is.
   assert.deepEqual(await page.locator('#tools .needs a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
     ['/tools/right-now', '/tools/#guides', '/tools/', '/articles/']);
-  assert.match(await page.innerText('#tools'), /AI answers.*don.t need an account, except for Tallykin/s);
+  assert.match(await page.innerText('#tools'), /No account needed, except for Tallykin.*AI that answers/s);
   assert.equal(await page.locator('#tools a[href="/articles/milestone-worry#when-to-ask"]').count(), 1);
   assert.ok(fs.readFileSync(path.join(root, 'articles/milestone-worry.html'), 'utf8').includes('id="when-to-ask"'));
   assert.ok(fs.readFileSync(path.join(root, 'tools/index.html'), 'utf8').includes('id="guides"'));
   console.log('Passed what is free, and where each way leads');
 
   // The classes say what they are, what they cost, and give one lesson each for free.
-  assert.match(await page.innerText('#classes'), /voice is an AI model of his own.*\$49, paid once.*lifetime access.*14 days/s);
+  assert.match(await page.innerText('#classes'), /voice is an AI model of his own.*\$49 each, paid once.*Lifetime access.*full refund within 14 days if you.ve watched 4 lessons or fewer/s);
   assert.deepEqual(await page.locator('.class-list h3 a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
     ['/classes/birth-to-12-months', '/classes/toddlerhood', '/classes/preschool', '/classes/family-systems']);
   assert.deepEqual(await page.locator('.class-list .go').evaluateAll(links => links.map(a => a.getAttribute('href'))),

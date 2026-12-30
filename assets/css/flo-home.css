@@ -57,8 +57,8 @@
 .flo main h1{font-size:min(var(--t-display),13.5vw);line-height:1.1;letter-spacing:-.028em}
 .flo main h2{font-size:var(--t-section);line-height:1.16;letter-spacing:-.022em}
 .flo main h3{font-size:var(--t-sub);line-height:1.25;letter-spacing:-.014em}
-/* Six sections teach and take the large heading. The short passages between them take the small one. */
-.flo main :is(.today,.families) h2{font-size:var(--t-sub);line-height:1.25;letter-spacing:-.014em}
+/* Every section takes the large heading but the parent's own words, which lead with the words. */
+.flo main .families h2{font-size:var(--t-sub);line-height:1.25;letter-spacing:-.014em}
 .flo main{text-wrap:pretty}
 .flo main p{max-width:62ch}
 .flo main p + p{margin-top:12px}
@@ -72,6 +72,10 @@
 .flo main img{border-radius:0}
 .flo .lede{font-size:var(--t-lede);line-height:1.5;max-width:46ch}
 html[data-theme="dark"] .flo main img{filter:brightness(.9) saturate(1.04)}
+
+/* Each section has one thing that is seen first, by size or by a filled shape: the age question, the door for a
+   hard moment, the price, what Matthew believes. Everything beside it stays at reading size. */
+.flo main #age h2{font-size:clamp(2.125rem,1.5rem + 2.5vw,3.25rem);line-height:1.12;letter-spacing:-.026em}
 
 /* A heading with its short explanation beside it on wide screens. */
 .flo .split-head{display:grid;gap:12px clamp(28px,4vw,56px);margin-bottom:clamp(20px,2.4vw,32px)}
@@ -92,7 +96,7 @@ html[data-theme="dark"] .flo main img{filter:brightness(.9) saturate(1.04)}
 .flo main .source{font-size:var(--t-small)}
 /* Links inside a sentence keep the sentence's own line spacing, with room around them to tap. */
 .flo main .source a{color:var(--research)}
-.flo .class-foot p a:not(.act),.flo .about .who a,.flo main .source a{padding-block:10px}
+.flo .class-foot p a:not(.act),.flo .about .who a,.flo .pick-wait a,.flo main .source a{padding-block:10px}
 
 /* ---------- Header and footer ----------
    The same menu and footer as every other page. brand-sunrise.css dresses them there, and the
@@ -137,7 +141,7 @@ html[data-theme="dark"] .flo .brand .sunrise-inverse{display:block}
 .flo .ink{overflow:visible}
 .flo .ink text{font:400 23px Caveat,cursive;fill:var(--note)}
 .flo .dots{stroke:var(--note);stroke-width:1.6;fill:none;stroke-dasharray:1.2 5.6;stroke-linecap:round}
-.flo main .explain{max-width:34rem;margin:0}
+.flo main .explain{max-width:34rem;margin:0;text-wrap:balance}
 @media(max-width:800px){
   .flo .opening{grid-template-columns:minmax(0,1fr);row-gap:8px;padding-block:18px 44px}
   .flo .opening h1{margin:0 0 12px}
@@ -311,22 +315,46 @@ html:not(.js) .flo .pick-answer{display:grid;gap:32px}
 .flo .needs span{display:block;margin-top:4px;color:var(--ink);font-size:1rem;line-height:1.5}
 .flo .needs b{display:block;font:400 1.1875rem/1.25 var(--font-display);letter-spacing:-.01em;text-wrap:balance}
 .flo main .needs a:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em}
-@media(min-width:700px){
-  .flo .needs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+/* Help for a hard moment is the door here, as it is on the page of tools. */
+.flo .needs .needs__hard{margin-bottom:10px}
+.flo main .needs .needs__hard a{display:grid;align-content:end;padding:22px 64px 22px 20px;border:0;border-radius:var(--radius);background:var(--field-ink)}
+.flo .needs .needs__hard b{font-size:clamp(1.625rem,1.1rem + 2.1vw,3rem);line-height:1.15;letter-spacing:-.02em;color:var(--on-ink)}
+.flo .needs .needs__hard span{margin-top:6px;font-size:var(--t-body);color:var(--on-ink)}
+.flo .needs .needs__hard::after{right:20px;width:26px;height:26px;margin-top:-13px;background:var(--gold)}
+.flo .needs .needs__hard + li a{border-top:0}
+@media(min-width:801px){
+  .flo .needs{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:clamp(32px,4vw,56px)}
+  .flo .needs .needs__hard{grid-row:1/4;margin:0}
+  .flo main .needs .needs__hard a{padding:32px 84px 30px 32px}
+  .flo .needs .needs__hard::after{right:32px;top:auto;bottom:36px;margin:0}
 }
+.flo .worried{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding-top:4px}
+.flo .worried p{font:400 var(--t-sub)/1.3 var(--font-display);letter-spacing:-.014em;color:var(--title);text-wrap:balance}
 
 /* ---------- 05 Online classes ---------- */
 .flo .classes{outline:none}
 .flo .classes .lede{margin-top:10px;max-width:54ch}
-.flo #classes .lede + p{margin-top:12px;max-width:62ch}
+.flo #classes{margin-bottom:0}
+.flo .price{padding-top:14px}
+@media(max-width:800px){.flo .price{margin-top:6px;border-top:1px solid var(--line)}}
+.flo .price__sum{font:400 var(--t-sub)/1.1 var(--font-display);letter-spacing:-.014em;color:var(--title)}
+.flo .price__sum b{font-weight:400;font-size:clamp(3rem,2.5rem + 1.6vw,4rem);line-height:1;letter-spacing:-.035em}
+.flo main .price p + p{margin-top:8px;max-width:44ch}
 .flo .class-list{margin:clamp(24px,3vw,40px) 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 clamp(28px,3.4vw,48px)}
-.flo .class-list li{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:18px;align-content:start;padding:20px 0 14px;border-top:1px solid var(--line)}
-.flo .class-list img{grid-row:1/5;width:100%;height:76px;object-fit:contain;object-position:50% 100%}
+.flo .class-list li{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:18px;align-content:start;padding:20px 0 14px;border-top:1px solid var(--line)}
+.flo .class-list img{grid-row:1/5;width:100%;height:92px;object-fit:contain;object-position:50% 100%}
 .flo .class-list li > :not(img){grid-column:2}
 .flo .class-list h3{font-size:1.375rem;line-height:1.25;letter-spacing:-.014em}
 .flo main .class-list h3 a{text-decoration-line:none}
 .flo main .class-list h3 a:hover{text-decoration-line:underline;text-decoration-thickness:1.5px}
 .flo main .class-list p{margin-top:4px;font-size:1rem;line-height:1.5}
+.flo main .class-list .ages{margin-top:1px;font-weight:700;color:var(--title)}
+/* The free lesson is the way in. A small sun with a play mark says it is something to watch. */
+.flo main .class-list .go{padding-block:8px;line-height:1.35;text-decoration:none}
+.flo .class-list .go::before{content:"";flex:none;width:40px;height:40px;margin-right:12px;border-radius:50%;
+  background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M12 9.2v11.6c0 .7.8 1.1 1.4.7l8.4-5.8c.5-.3.5-1.1 0-1.4l-8.4-5.8c-.6-.4-1.4 0-1.4.7z' fill='%23123f3b'/%3E%3C/svg%3E") 50%/100% no-repeat}
+.flo .class-list .title{display:block;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent);text-underline-offset:.22em}
+.flo .class-list .go:hover .title{text-decoration-thickness:2px;text-decoration-color:currentColor}
 @media(min-width:801px){.flo .class-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1081px){
   .flo .class-list{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -338,28 +366,25 @@ html:not(.js) .flo .pick-answer{display:grid;gap:32px}
 /* ---------- 06 Matthew and the families ---------- */
 .flo .about{display:grid;grid-template-columns:minmax(0,1fr);gap:20px clamp(32px,5vw,72px);align-items:center;padding-block:var(--band) clamp(28px,3vw,40px);outline:none}
 .flo .about h2{margin-bottom:14px}
+.flo .about .belief{margin-block:18px 14px;font:400 clamp(1.5rem,1.2rem + 1.2vw,2.125rem)/1.24 var(--font-display);letter-spacing:-.018em;color:var(--title);max-width:24ch;text-wrap:balance}
 .flo .about .who{font-size:var(--t-small);margin-top:20px}
-.flo .about .who b{display:block;color:var(--title)}
 .flo .about > *{min-width:0}
 .flo .about img{width:100%;height:auto;aspect-ratio:1448/1086}
 @media(max-width:800px){.flo .about__pic{width:min(84%,340px);justify-self:start;margin-inline:5% 0}}
 @media(min-width:801px){.flo .about{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
 .flo .no-art svg{display:none}
-/* The quotes come from the shared, generated block. */
+/* One quote, from the shared, generated block. */
 .flo .families{outline:none;padding-bottom:max(var(--band),92px)}   /* room for the cat on the hill below */
 .flo .families .wrap:first-child{padding-top:clamp(24px,2.6vw,32px);border-top:1px solid var(--line)}
 .flo .families .pq{margin:0 auto;padding:0;width:min(100% - 2*var(--gutter),var(--measure));max-width:none}
-/* The section heading and the permission line already say this. It stays for screen readers. */
-.flo .pq__heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.flo .pq__intro{font-size:var(--t-small);margin-top:4px}
-.flo .families .pq__list{margin-top:20px;border:0;gap:24px clamp(36px,5vw,72px)}
+.flo .families .pq__list{margin-top:14px;border:0}
 .flo .families .pq__li{padding:0;border:0;background:none}
-.flo .pq__text{margin-top:0;font:400 var(--t-body)/1.58 var(--font-body)}
+.flo .pq__item{max-width:46rem}
+.flo .pq__text{margin-top:0;font:400 clamp(1.125rem,1rem + .5vw,1.375rem)/1.5 var(--font-display)}
 .flo .pq__who{font-size:var(--t-small);margin-top:12px}
 .flo .pq__role{font-weight:400;color:var(--text)}
 .flo .pq__ctx{color:var(--text)}
 .flo .families .context{margin-top:20px;font-size:var(--t-small);max-width:min(100% - 2*var(--gutter),var(--measure))}
-@media(min-width:860px){.flo .families .pq__list{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start}}
 
 /* ---------- 07 One to watch for today ---------- */
 .flo .daily{outline:none;padding-block:clamp(36px,4vw,60px)}
@@ -367,7 +392,7 @@ html:not(.js) .flo .pick-answer{display:grid;gap:32px}
 .flo .today article{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 20px;align-items:center}
 .flo .today article[hidden]{display:none}
 .flo .today .sketch img{width:100%;max-height:150px;object-fit:contain}
-.flo .today h3{font-size:1.25rem;line-height:1.3;letter-spacing:-.01em;margin:0 0 6px}
+.flo .today h3{margin:0 0 6px}
 /* very large text: a picture sits above its words, not beside them */
 @media(max-width:18rem){.flo .today article{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:9rem){.flo .made-by{display:block}.flo .made-by img{margin-bottom:8px}.flo .class-list li{display:block}.flo .class-list img{width:84px}}
